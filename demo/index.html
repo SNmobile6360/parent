@@ -677,15 +677,15 @@ input{font:inherit}
   ];
   var BASE_SITES = ['ebs.co.kr'];
   var APPS = {
-    tube: { name:'📺 시내YouTube', tag:'부모님이 허락한 영상만 볼 수 있는 유튜브예요.', auto:false,
+    tube: { name:'📺 시내YouTube', tag:'부모님이 허락한 영상만 볼 수 있는 유튜브예요.', auto:true,
       ok:['허락한 영상은 바로 봐요','보고 싶은 영상은 「허락 요청」 한 번이면 부모님 폰으로 가요'],
       no:['쇼츠 · 추천 영상 · 댓글 · 검색이 없어요','다른 유튜브 영상으로 넘어가는 길이 막혀 있어요'],
       steps:['자녀폰에서 <b>시내YouTube</b>를 열어요','부모님이 허락한 영상만 보여요 — <b>검색창이 없어요</b>','오른쪽에서 영상을 하나 더 <b>허락</b>해 보세요','자녀폰 위쪽 <b>🔄 새로고침</b>을 누르면 바로 생겨요'] },
-    dm: { name:'💬 시내디엠', tag:'인스타그램 메시지(DM)만 쓸 수 있는 앱이에요.', auto:false,
+    dm: { name:'💬 시내디엠', tag:'인스타그램 메시지(DM)만 쓸 수 있는 앱이에요.', auto:true,
       ok:['친구들과 인스타 메시지(DM)는 그대로 해요'],
       no:['릴스 · 피드 · 탐색 · 스토리는 안 열려요','다른 앱에서 인스타를 열면 「시내디엠에서만」으로 막아요'],
-      steps:['자녀폰에서 <b>시내디엠</b>을 열어요 — 메시지 화면만 보여요','<b>릴스 · 피드</b>로 가 보세요 — 안 열려요','오른쪽 <b>「사진 보내기 막기」</b>를 켜 보세요','자녀폰 대화방에서 <b>사진 보내기</b>를 해 보세요 — 안 돼요'] },
-    chrome: { name:'🌐 공신폰 크롬', tag:'부모님이 허락한 사이트만 열리는 크롬이에요.', auto:false,
+      steps:['자녀폰에서 <b>시내디엠</b>을 열어요 — 메시지 화면만 보여요','<b>릴스 · 피드</b>로 가 보세요 — 안 열려요','대화 속 <b>유튜브 링크</b>를 눌러 보세요 — 안 열려요','오른쪽 <b>「사진 보내기 막기」</b>를 켠 뒤, 자녀폰 <b>홈 → 시내디엠</b>을 다시 열면 🖼 사진 단추가 사라져요'] },
+    chrome: { name:'🌐 공신폰 크롬', tag:'부모님이 허락한 사이트만 열리는 크롬이에요.', auto:true,
       ok:['허락한 학교 · 공부 사이트는 그대로 열려요'],
       no:['허락 안 한 사이트는 「차단됨」 화면이 떠요','유튜브 · 인스타는 부모님이 허락해도 크롬에선 늘 막혀요'],
       steps:['자녀폰에서 <b>공신폰 크롬</b>을 열어요','<b>EBS</b>는 열려요','주소창에 <b>youtube.com</b> 을 쳐 보세요 — 막혀요','오른쪽에서 <b>하이클래스</b>를 허락하면 바로 열려요'] }
@@ -715,7 +715,7 @@ input{font:inherit}
   }
   async function loadTube(){
     var r = await Promise.all([ytRpc('yt_list', {}), ytRpc('yt_request_list', {})]);
-    TUBE.list = Array.isArray(r[0]) ? r[0] : []; TUBE.reqs = (Array.isArray(r[1]) ? r[1] : []).filter(function(x){ return !x.status || x.status === 'pending'; });
+    TUBE.list = Array.isArray(r[0]) ? r[0] : []; TUBE.reqs = (Array.isArray(r[1]) ? r[1] : []).filter(function(x){ return x.status === 'pending' && !TUBE.list.some(function(v){ return vid(v) === vid(x); }); });   // 부모웹앱 loadTube 와 같은 거름
     TUBE.at = Date.now();
   }
   function vid(x){ return x.video_id || x.id || ''; }
@@ -771,7 +771,7 @@ input{font:inherit}
         await save([[k, String(on)]]);
         watchAck(k, String(on), '');
         apSay('ok', on ? (k === 'dm_photo_send_blocked' ? '📷 <b>사진 보내기를 막았어요.</b> 자녀폰 대화방에서 사진을 보내 보세요.' : '🙈 <b>받은 사진을 가렸어요.</b>') : '풀었어요.');
-        paintDm();
+        await readPol(); paintDm();   // 저장한 값을 서버에서 다시 읽어 그린다
       });
     };
   }
@@ -797,7 +797,7 @@ input{font:inherit}
         await save([['chrome_allowed_domains', v]]);
         watchAck('chrome_allowed_domains', v, '');
         apSay('ok', on ? '✅ <b>' + d + '</b> 를 허락했어요. 자녀폰 크롬에서 열어 보세요.' : '<b>' + d + '</b> 를 막았어요. 이제 「차단됨」이 떠요.');
-        paintChrome();
+        await readPol(); paintChrome();
       });
     };
   }
@@ -818,8 +818,21 @@ input{font:inherit}
     });
   };
   // 시내YouTube 요청은 자녀폰에서 오니 3초마다 다시 본다(그 화면을 보고 있을 때만)
+  var AP_DONE = { tube:'▶ <b>허락한 영상이 재생됐어요.</b> 검색 · 추천 · 쇼츠로는 못 가요.', chrome:'🛡️ <b>EBS 는 열리고, 유튜브는 바로 막혔어요.</b> 손에 든 폰을 보세요.', dm:'🛡️ <b>메시지는 그대로, 인스타 홈 · 릴스로는 못 가요.</b>' };
+  var apLastRun = '';
+  function paintApStatus(){
+    var v = POL.demo_run_status && POL.demo_run_status.v || ''; if (!v || v === apLastRun) return;
+    var p = v.split('|'), t = Date.parse(p[2] || '');
+    if (p[0] !== curApp || isNaN(t) || Date.now() - t > 60000) return;
+    apLastRun = v;
+    if (p[1] === 'done' || p[1] === 'blocked') apSay('ok', AP_DONE[curApp]);
+    else if (p[1] === 'fail') apSay('', '이번엔 끝까지 못 보여 줬어요. 손으로 따라 해 보세요.');
+    else apSay('wait', '📲 자녀폰이 하는 중… <b>' + esc(p[1]) + '</b>');
+  }
   function appsTick(){
     if ($('vApps').classList.contains('hide')) return;
+    paintApStatus();
+    if (curApp !== 'tube' && !document.querySelector('#apCtl button:disabled')) paintCtl();   // 디엠·크롬 스위치를 서버 값대로
     if (curApp === 'tube' && Date.now() - TUBE.at > 3000) loadTube().then(function(){ if (curApp === 'tube') paintTube(); }).catch(function(){});
     paintApRun();
   }
