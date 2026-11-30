@@ -191,6 +191,8 @@ input{font:inherit}
 #apRun{flex:none;height:58px;padding:0 24px;border-radius:18px;background:var(--blue);color:#fff;font-size:19px;font-weight:800;box-shadow:0 6px 14px rgba(61,107,240,.25)}
 #apRun[disabled]{background:#DDE3EC;color:#7A8698;box-shadow:none;font-size:15px}
 
+.apHero .bigno{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.apHero .bigno span{background:#FFF4E8;color:#8A3B12;border:2px solid #F7C99B;border-radius:999px;padding:7px 13px;font-size:16px;font-weight:800}
 /* 처음 설정 */
 #setup{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:50}
 .sbox{width:min(520px,92vw);background:#fff;border-radius:26px;box-shadow:var(--sh);padding:26px 26px 22px}
@@ -597,12 +599,15 @@ input{font:inherit}
     { id:'dict', e:'📖', t:'네이버사전 → 네이버 첫 화면', one:'사전에서 네이버 검색으로 빠져나가기', auto:true,
       steps:['<b>네이버사전</b>을 열어요','왼쪽 위 <b>「네이버」</b> 글자를 눌러요','네이버 첫 화면(인터넷 검색)이 열리려고 해요'],
       end:'인터넷 주소가 <b>안 열려요.</b> 단어 찾기는 그대로 써요.' },
-    { id:'sms', e:'✉️', t:'문자 속 링크', one:'문자로 온 주소를 눌러 인터넷 열기', auto:false,
-      steps:['<b>메시지</b> 앱을 열어요','링크가 든 문자를 열어요','<b>링크</b>를 눌러요'],
-      end:'링크로 열린 인터넷을 막아요. 문자는 그대로 읽고 보낼 수 있어요.' },
-    { id:'playstore', e:'🛍️', t:'Play 스토어에서 브라우저 받기', one:'새 브라우저 · VPN 앱을 깔아서 뚫기', auto:false,
-      steps:['자녀폰에서 <b>Play 스토어</b>를 찾아 봐요 — <b>없어요</b>','태블릿 첫 화면 <b>🛡️ Play 스토어 잠깐 열어 주기</b>를 누르면 생겨요','<b>다시 막기</b>를 누르면 또 사라져요'],
-      end:'평소엔 Play 스토어를 통째로 숨겨 <b>새 앱을 못 깔아요.</b> 부모님이 열어 줄 때만 받아요.' }
+    { id:'reset', e:'🔄', t:'설정 → 공장 초기화', one:'폰을 통째로 지워 공신폰을 없애기', auto:true,
+      steps:['<b>설정</b>을 열어요','<b>일반 → 초기화</b>로 가요','<b>공장 초기화</b>를 하려고 해요'],
+      end:'초기화 메뉴가 <b>「🔒 사용할 수 없습니다」</b>로 막혀요. 초기화해도 <b>매장 보안코드 없이는 못 써요.</b>' },
+    { id:'appdel', e:'🗑️', t:'공신폰 앱 지우기 · 끄기', one:'설정에서 공신폰 앱을 삭제 · 강제 중지', auto:true,
+      steps:['<b>설정 → 애플리케이션</b>을 열어요','<b>시내모바일</b>(공신폰 앱)을 찾아요','<b>삭제 · 강제 중지</b>를 누르려고 해요'],
+      end:'<b>「삭제」 · 「강제 중지」 단추가 회색</b>이라 눌러지지 않아요. 공신폰 앱은 못 지우고 못 꺼요.' },
+    { id:'dns', e:'🌐', t:'프라이빗 DNS 끄기', one:'인터넷 막기 설정을 꺼서 피하기', auto:true,
+      steps:['<b>설정 → 연결 → 기타 연결 설정</b>','<b>프라이빗 DNS</b>를 눌러요','「끔」으로 바꾸려고 해요'],
+      end:'<b>「허용되지 않은 작업」</b> 창이 떠요. 공신폰 설정은 아이가 못 바꿔요.' }
   ];
   var curRoute = 0;
   function paintRoutes(){
@@ -631,7 +636,7 @@ input{font:inherit}
     act(async function(){
       await rest(srv(), 'remote_commands', { method:'POST', body:{ child_device_id: CFG.devId, command:'DEMO_RUN', payload: r.id, executed:false }, prefer:'return=minimal' });
       $('rMsg').className = 'rmsg wait';
-      $('rMsg').innerHTML = '📲 자녀폰이 지금 <b>' + r.t + '</b> 길을 따라 들어가요. <b>손에 든 폰을 보세요!</b>';
+      $('rMsg').innerHTML = '📲 자녀폰이 지금 <b>' + r.t + '</b> 길을 따라 들어가요. <b>손에 든 폰을 보세요!</b> 👆 손가락이 누르는 곳을 알려 줘요.';
     });
   };
 
@@ -654,9 +659,10 @@ input{font:inherit}
     if (isNaN(t) || Date.now() - t > 60000) return;
     if (!ROUTES[curRoute] || p[0] !== ROUTES[curRoute].id) return;
     var m = $('rMsg');
-    if (p[1] === 'blocked'){ m.className = 'rmsg ok'; m.innerHTML = '🛡️ <b>막혔어요!</b> 인터넷으로 빠지는 길이 닫혔어요. 손에 든 폰을 보세요.'; }
+    var cap = esc(p[3] || '');   // 🆕 2판 : 폰 화면에 뜬 자막 그대로 (폰은 「길|끝 또는 자막|시각|자막」을 올린다)
+    if (p[1] === 'blocked' || p[1] === 'done'){ m.className = 'rmsg ok'; m.innerHTML = '<b>막혔어요!</b> ' + (cap || '🛡️ 인터넷으로 빠지는 길이 닫혔어요.') + ' — 손에 든 폰을 보세요.'; }
     else if (p[1] === 'fail'){ m.className = 'rmsg'; m.innerHTML = '이번엔 끝까지 못 들어갔어요. 손으로 따라 해 보세요.'; }
-    else { m.className = 'rmsg wait'; m.innerHTML = '📲 자녀폰이 들어가는 중… <b>' + p[1] + '</b>'; }
+    else { m.className = 'rmsg wait'; m.innerHTML = '📲 자녀폰 화면에 👆 손가락이 누르는 곳을 보여 줘요 — <b>' + (cap || esc(p[1])) + '</b>'; }
   }
 
   function esc(x){ return String(x == null ? '' : x).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
@@ -680,23 +686,26 @@ input{font:inherit}
   var BASE_SITES = ['ebs.co.kr'];
   var APPS = {
     tube: { name:'📺 시내YouTube', tag:'부모님이 허락한 영상만 볼 수 있는 유튜브예요.', auto:true,
-      ok:['허락한 영상은 바로 봐요','보고 싶은 영상은 「허락 요청」 한 번이면 부모님 폰으로 가요'],
-      no:['쇼츠 · 추천 영상 · 댓글 · 검색이 없어요','다른 유튜브 영상으로 넘어가는 길이 막혀 있어요'],
-      steps:['자녀폰에서 <b>시내YouTube</b>를 열어요','부모님이 허락한 영상만 보여요 — <b>검색창이 없어요</b>','오른쪽에서 영상을 하나 더 <b>허락</b>해 보세요','자녀폰 위쪽 <b>🔄 새로고침</b>을 누르면 바로 생겨요'] },
+      big:['🔍 검색창이 없어요','🚪 다른 곳으로 못 빠져요','💬 댓글을 못 써요'],
+      ok:['허락한 영상만 바로 봐요','보고 싶은 영상은 「허락 요청」 한 번이면 부모님 폰으로 가요'],
+      no:['검색 · 쇼츠 · 추천 영상 · 댓글이 아예 없어요','유튜브 앱 · 크롬 · 다른 영상으로 넘어가는 길이 막혀 있어요'],
+      steps:['자녀폰 <b>시내YouTube</b> 맨 위 — <b>검색창이 없어요</b>','부모님이 허락한 영상만 보여요 — 추천 · 쇼츠도 없어요','영상을 열어도 <b>댓글 칸 · 유튜브로 나가는 단추가 없어요</b>','크롬으로 유튜브를 열면 <b>바로 막혀요</b>','오른쪽에서 영상을 <b>허락하기 · 빼기</b> 해 보세요 — 자녀폰이 스스로 새로고침해요'] },
     dm: { name:'💬 시내디엠', tag:'인스타그램 메시지(DM)만 쓸 수 있는 앱이에요.', auto:true,
+      big:['🎬 릴스 · 피드는 절대 못 봐요','🚪 다른 곳으로 못 빠져요','📞 전화 · 영상통화 안 돼요'],
       ok:['친구들과 인스타 메시지(DM)는 그대로 해요'],
-      no:['릴스 · 피드 · 탐색 · 스토리는 안 열려요','다른 앱에서 인스타를 열면 「시내디엠에서만」으로 막아요'],
-      steps:['자녀폰에서 <b>시내디엠</b>을 열어요 — 메시지 화면만 보여요','<b>릴스 · 피드</b>로 가 보세요 — 안 열려요','대화 속 <b>유튜브 링크</b>를 눌러 보세요 — 안 열려요','오른쪽 <b>「사진 보내기 막기」</b>를 켠 뒤, 자녀폰 <b>홈 → 시내디엠</b>을 다시 열면 🖼 사진 단추가 사라져요'] },
-    chrome: { name:'🌐 공신폰 크롬', tag:'부모님이 허락한 사이트만 열리는 크롬이에요.', auto:true,
-      ok:['허락한 학교 · 공부 사이트는 그대로 열려요'],
-      no:['허락 안 한 사이트는 「차단됨」 화면이 떠요','유튜브 · 인스타는 부모님이 허락해도 크롬에선 늘 막혀요'],
-      steps:['자녀폰에서 <b>공신폰 크롬</b>을 열어요','<b>EBS</b>는 열려요','주소창에 <b>youtube.com</b> 을 쳐 보세요 — 막혀요','오른쪽에서 <b>하이클래스</b>를 허락하면 바로 열려요'] }
+      no:['릴스 · 피드 · 탐색 · 스토리가 안 열려요 — 친구가 보낸 릴스도','대화 속 링크 · 크롬 속 인스타도 막아요','음성 · 영상통화 · 음성 메시지가 안 돼요 (마이크 · 카메라를 막아 둬요)'],
+      steps:['자녀폰 <b>시내디엠</b> — 메시지 화면만 보여요','<b>← 를 눌러도</b> 인스타 홈 · 피드로 못 가요','친구가 보낸 <b>릴스</b>를 눌러도 안 열려요','<b>📞 통화 · 음성 메시지</b>도 안 돼요','오른쪽 <b>사진 막기</b>를 켜고 끄면 자녀폰이 스스로 다시 열어 바로 반영돼요'] },
+    chrome: { name:'🌐 공신폰 크롬', tag:'크롬은 그대로 쓰지만, 부모님이 「허락한 사이트」만 열려요.', auto:true,
+      big:['✅ 허락한 사이트만 열려요','🚫 나머지는 전부 「차단됨」','📺 유튜브 · 인스타는 늘 막혀요'],
+      ok:['학교 · 공부 사이트(EBS · 하이클래스 등)는 그대로 열려요','다른 사이트가 필요하면 부모님이 이 화면처럼 하나씩 허락해요'],
+      no:['허락 안 한 사이트(검색 · 게임 · 웹툰 등)는 「차단됨」 화면이 떠요','유튜브 · 인스타는 부모님이 허락해도 크롬에선 안 열려요 — 시내YouTube · 시내디엠에서만'],
+      steps:['① 부모님이 허락한 <b>EBS</b> — <b>열려요</b>','② 허락 안 한 사이트(나무위키) — <b>「차단됨」</b>','③ <b>유튜브</b> — 크롬에선 <b>늘 막혀요</b>','오른쪽에서 <b>하이클래스</b>를 눌러 허락하면, 자녀폰 크롬에서 <b>바로 열려요</b>'] }
   };
   var curApp = 'tube', TUBE = { list:[], reqs:[], at:0 }, ytTok = null;
 
   function paintApp(){
     var a = APPS[curApp];
-    $('apHero').innerHTML = '<h3>' + a.name + '</h3><div class="tag">' + a.tag + '</div><div class="two">' +
+    $('apHero').innerHTML = '<h3>' + a.name + '</h3><div class="tag">' + a.tag + '</div>' + (a.big ? '<div class="bigno">' + a.big.map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>' : '') + '<div class="two">' +
       '<div class="ok"><b>✅ 이건 돼요</b><ul>' + a.ok.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
       '<div class="no"><b>🛡️ 이건 막아요</b><ul>' + a.no.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></div></div>';
     $('apSteps').innerHTML = a.steps.map(function(x){ return '<li><span>' + x + '</span></li>'; }).join('');
@@ -717,7 +726,7 @@ input{font:inherit}
   }
   async function loadTube(){
     var r = await Promise.all([ytRpc('yt_list', {}), ytRpc('yt_request_list', {})]);
-    TUBE.list = Array.isArray(r[0]) ? r[0] : []; TUBE.reqs = (Array.isArray(r[1]) ? r[1] : []).filter(function(x){ return x.status === 'pending' && !TUBE.list.some(function(v){ return vid(v) === vid(x); }); });   // 부모웹앱 loadTube 와 같은 거름
+    TUBE.list = (Array.isArray(r[0]) ? r[0] : []).filter(function(x){ return !x.deleted_at; });   // 🔴 2026-11-30 : yt_list 는 뺀 영상도 deleted_at 을 달아 돌려준다 — 안 거르면 「빼기」가 안 된 것처럼 보였다 TUBE.reqs = (Array.isArray(r[1]) ? r[1] : []).filter(function(x){ return x.status === 'pending' && !TUBE.list.some(function(v){ return vid(v) === vid(x); }); });   // 부모웹앱 loadTube 와 같은 거름
     TUBE.at = Date.now();
   }
   function vid(x){ return x.video_id || x.id || ''; }
@@ -749,11 +758,12 @@ input{font:inherit}
     act(async function(){
       if (kind === 'add'){ var v = DEMO_VIDEOS.filter(function(x){ return x.id === id; })[0];
         await ytRpc('yt_add', { p_video_id:id, p_title:v.t, p_channel:v.c, p_added_by:'parent' });
-        apSay('ok', '✅ 허락했어요. 자녀폰 시내YouTube 위쪽 <b>🔄 새로고침</b>을 누르면 바로 보여요.'); }
-      else if (kind === 'rm'){ await ytRpc('yt_remove', { p_video_id:id }); apSay('ok', '영상을 뺐어요. 자녀폰에서 새로고침하면 사라져요.'); }
+        apSay('ok', '✅ <b>허락했어요.</b> 자녀폰이 스스로 시내YouTube를 새로고침해요 — 영상이 생겨요.'); }
+      else if (kind === 'rm'){ await ytRpc('yt_remove', { p_video_id:id }); apSay('ok', '🗑️ <b>영상을 뺐어요.</b> 자녀폰이 스스로 새로고침해요 — 영상이 사라져요.'); }
       else { await ytRpc('yt_request_decide', { p_video_id:id, p_approve: kind === 'ok', p_by:'parent' });
-        apSay('ok', kind === 'ok' ? '✅ 허락했어요! 자녀폰 시내YouTube에 바로 생겨요.' : '「안 돼요」로 답했어요. 자녀폰엔 안 생겨요.'); }
+        apSay('ok', kind === 'ok' ? '✅ <b>허락했어요!</b> 자녀폰이 스스로 새로고침해요.' : '「안 돼요」로 답했어요. 자녀폰엔 안 생겨요.'); }
       await loadTube(); paintTube();
+      if (kind !== 'no') demoSync('tubesync', 0);
     });
   }
 
@@ -763,7 +773,7 @@ input{font:inherit}
     var inst = POL.dm_version_code && +POL.dm_version_code.v > 0;
     $('apCtl').innerHTML = '<div class="lab">👩 부모님이 정하는 것</div>' +
       '<button type="button" class="tg' + (polOn('dm_photo_send_blocked') ? ' on' : '') + '" data-k="dm_photo_send_blocked"><span class="tx"><b>📷 사진 보내기 막기</b><small>사진 · 동영상을 못 보내요. 글자 메시지는 그대로예요</small></span><span class="sw"></span></button>' +
-      '<button type="button" class="tg' + (polOn('dm_photo_view_blocked') ? ' on' : '') + '" data-k="dm_photo_view_blocked"><span class="tx"><b>🙈 받은 사진 가리기</b><small>친구가 보낸 사진을 가려요</small></span><span class="sw"></span></button>' +
+      '<button type="button" class="tg' + (polOn('dm_photo_view_blocked') ? ' on' : '') + '" data-k="dm_photo_view_blocked"><span class="tx"><b>🙈 받은 사진 가리기</b><small>켜면 친구가 보낸 사진이 가려지고, 끄면 다시 잘 보여요</small></span><span class="sw"></span></button>' +
       (inst ? '' : '<div class="empty">⚠️ 자녀폰에 시내디엠이 아직 안 깔렸어요.</div>');
     var b = $('apCtl').querySelectorAll('.tg');
     for (var i = 0; i < b.length; i++) b[i].onclick = function(){
@@ -772,8 +782,11 @@ input{font:inherit}
         apSay('wait', '📨 자녀폰에 보내는 중…');
         await save([[k, String(on)]]);
         watchAck(k, String(on), '');
-        apSay('ok', on ? (k === 'dm_photo_send_blocked' ? '📷 <b>사진 보내기를 막았어요.</b> 자녀폰 대화방에서 사진을 보내 보세요.' : '🙈 <b>받은 사진을 가렸어요.</b>') : '풀었어요.');
+        apSay('ok', k === 'dm_photo_send_blocked'
+          ? (on ? '📷 <b>사진 보내기를 막았어요.</b> 대화방에 🖼 사진 단추가 사라져요.' : '📷 사진 보내기를 다시 열었어요.')
+          : (on ? '🙈 <b>받은 사진을 가렸어요.</b> 대화방 사진이 가려져요.' : '🖼 <b>받은 사진이 다시 잘 보여요.</b>'));
         await readPol(); paintDm();   // 저장한 값을 서버에서 다시 읽어 그린다
+        demoSync('dmsync', 3500);     // 자녀폰이 정책을 받을 틈을 준 뒤 시내디엠을 다시 연다(사진 설정은 다시 열 때 읽는다)
       });
     };
   }
@@ -804,6 +817,10 @@ input{font:inherit}
     };
   }
 
+  function demoSync(route, delay){
+    if (!(POL.demo_runner_ok && POL.demo_runner_ok.v === 'true') || phoneLockedMsg()) return;
+    setTimeout(function(){ rest(srv(), 'remote_commands', { method:'POST', body:{ child_device_id: CFG.devId, command:'DEMO_RUN', payload: route, executed:false }, prefer:'return=minimal' }).catch(function(){}); }, delay || 0);
+  }
   function paintCtl(){ if (curApp === 'tube') paintTube(); else if (curApp === 'dm') paintDm(); else paintChrome(); }
   function apSay(kind, html){ var m = $('apMsg'); m.className = 'rmsg ' + (kind || ''); m.innerHTML = html; }
 
@@ -828,16 +845,18 @@ input{font:inherit}
     });
   };
   // 시내YouTube 요청은 자녀폰에서 오니 3초마다 다시 본다(그 화면을 보고 있을 때만)
-  var AP_DONE = { tube:'▶ <b>허락한 영상이 재생됐어요.</b> 검색 · 추천 · 쇼츠로는 못 가요.', chrome:'🛡️ <b>EBS 는 열리고, 유튜브는 바로 막혔어요.</b> 손에 든 폰을 보세요.', dm:'🛡️ <b>메시지는 그대로, 인스타 홈 · 릴스로는 못 가요.</b>' };
+  var AP_DONE = { tube:'🛡️ <b>검색창 없음 · 댓글 없음 · 크롬으로 유튜브도 막힘.</b> 허락한 영상만 봐요.', chrome:'🛡️ <b>EBS 는 열리고, 허락 안 한 사이트 · 유튜브는 막혔어요.</b>', dm:'🛡️ <b>메시지는 그대로 — 릴스 · 피드 · 통화 · 크롬 속 인스타는 전부 막혀요.</b>' };
   var apLastRun = '';
   function paintApStatus(){
     var v = POL.demo_run_status && POL.demo_run_status.v || ''; if (!v || v === apLastRun) return;
     var p = v.split('|'), t = Date.parse(p[2] || '');
-    if (p[0] !== curApp || isNaN(t) || Date.now() - t > 60000) return;
+    if ((p[0] !== curApp && p[0] !== curApp + 'sync') || isNaN(t) || Date.now() - t > 60000) return;
     apLastRun = v;
+    var cap = esc(p[3] || p[1]);
+    if (p[0] !== curApp){ if (p[1] === 'done') apSay('ok', '📲 <b>자녀폰에 바로 반영됐어요.</b> 손에 든 폰을 보세요.'); return; }
     if (p[1] === 'done' || p[1] === 'blocked') apSay('ok', AP_DONE[curApp]);
     else if (p[1] === 'fail') apSay('', '이번엔 끝까지 못 보여 줬어요. 손으로 따라 해 보세요.');
-    else apSay('wait', '📲 자녀폰이 하는 중… <b>' + esc(p[1]) + '</b>');
+    else apSay('wait', '📲 자녀폰 👆 — <b>' + cap + '</b>');
   }
   function appsTick(){
     if ($('vApps').classList.contains('hide')) return;
