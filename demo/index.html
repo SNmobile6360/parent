@@ -626,6 +626,7 @@ input{font:inherit}
     $('rRun').textContent = !ok ? '▶ 폰이 알아서 보여 주기 (시연폰 전용판 필요)' : (r.auto ? '▶ 폰이 알아서 보여 주기' : '이 길은 직접 따라 해 주세요');
   }
   $('rRun').onclick = function(){
+    var lk = phoneLockedMsg(); if (lk){ $('rMsg').className = 'rmsg'; $('rMsg').innerHTML = lk; return; }
     var r = ROUTES[curRoute];
     act(async function(){
       await rest(srv(), 'remote_commands', { method:'POST', body:{ child_device_id: CFG.devId, command:'DEMO_RUN', payload: r.id, executed:false }, prefer:'return=minimal' });
@@ -651,6 +652,7 @@ input{font:inherit}
     if (!v) return;
     var p = v.split('|'), t = Date.parse(p[2] || '');
     if (isNaN(t) || Date.now() - t > 60000) return;
+    if (!ROUTES[curRoute] || p[0] !== ROUTES[curRoute].id) return;
     var m = $('rMsg');
     if (p[1] === 'blocked'){ m.className = 'rmsg ok'; m.innerHTML = '🛡️ <b>막혔어요!</b> 인터넷으로 빠지는 길이 닫혔어요. 손에 든 폰을 보세요.'; }
     else if (p[1] === 'fail'){ m.className = 'rmsg'; m.innerHTML = '이번엔 끝까지 못 들어갔어요. 손으로 따라 해 보세요.'; }
@@ -811,7 +813,15 @@ input{font:inherit}
     curApp = this.dataset.a; apSay('', ''); paintApp();
     if (curApp === 'tube') loadTube().then(paintTube).catch(function(){});
   };
+  // 🔴 2026-11-30 실측 : 자녀폰이 잠겨 있으면(지금 잠그기 · 사용 시간 끝) 자동 시연이 잠금 화면에 막혀 「실패」로 끝난다 → 먼저 알려 준다
+  function phoneLockedMsg(){
+    var fl = +(POL.force_lock_until && POL.force_lock_until.v || 0);
+    if (fl > Date.now()) return '🔒 자녀폰이 지금 잠겨 있어요. 먼저 <b>「👩 부모폰으로 해 보기」 → 🔑 풀어 주기</b>나 <b>↺ 처음으로</b>를 눌러 주세요.';
+    if (POL.daily_limit_enabled && POL.daily_limit_enabled.v === 'true') return '⏰ 자녀폰이 「사용 시간 끝」 상태예요. 먼저 <b>↺ 처음으로</b>를 눌러 주세요.';
+    return '';
+  }
   $('apRun').onclick = function(){
+    var lk = phoneLockedMsg(); if (lk){ apSay('', lk); return; }
     act(async function(){
       await rest(srv(), 'remote_commands', { method:'POST', body:{ child_device_id: CFG.devId, command:'DEMO_RUN', payload: curApp, executed:false }, prefer:'return=minimal' });
       apSay('wait', '📲 자녀폰이 지금 스스로 보여 주는 중이에요. <b>손에 든 폰을 보세요!</b>');
