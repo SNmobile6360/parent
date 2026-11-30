@@ -6504,8 +6504,9 @@ async function dtSheetSave(d){
 function openReq(){
   const list=ST.reqs||[];
   const body=list.length? list.map(r=>`<div class="item">
-      <div class="grow"><div class="nm">${esc(r.domain)}</div><div class="sm">${ago(r.requested_at)} 요청</div>${isTubeInstaHost(r.domain) ? '<div class="sm" style="color:#B54708;font-weight:700">📵 크롬에서는 허락해도 안 열려요 — 시내YouTube·시내디엠을 써 주세요</div>' : ''}</div>
-      ${/^[a-z0-9.-]+$/i.test(r.domain||'') ? `<button class="add" onclick="approveReq('${esc(r.domain)}')">허용</button>
+      <div class="grow"><div class="nm">${esc(r.domain)}</div><div class="sm">${ago(r.requested_at)} 요청</div>${isTubeInstaHost(r.domain) ? '<div class="sm" style="color:#B54708;font-weight:700">📵 크롬에서는 허락해도 안 열려요 — 시내YouTube·시내디엠을 써 주세요</div>' : ''}
+      ${String(r.domain||'').includes('/') ? '<div class="sm" style="color:#5B4FC4">🔗 이 주소와 그 아래 페이지만 열려요</div>' : ''}</div>
+      ${/^[a-z0-9.-]+(\/[A-Za-z0-9._~%\/@+=,!-]*)?$/i.test(r.domain||'') ? `<button class="add" onclick="approveReq('${esc(r.domain)}')">허용</button>
       <button class="x" onclick="rejectReq('${esc(r.domain)}')">거절</button>` : ''}</div>`).join('')
     : `<div class="empty">새로운 요청이 없습니다</div>`;
   openSub('자녀의 접속 요청', `
