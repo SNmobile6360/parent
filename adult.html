@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F6B4F">
+<title>시내모바일 지킴이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EAF0EB;--ink:#17201B;--mute:#5B685F;--scr:#F8FAF7;--card:#FFFFFF;--line:#DCE4DD;
+--g:#1F6B4F;--gbg:#E1F1E8;--gdk:#12432F;--w:#B83E0B;--wbg:#FFEFE4;--b:#1E4FD0;--bbg:#E9EFFF;--frame:#1C2420;--ka:#FEE500;--kat:#191600}
+@media(prefers-color-scheme:dark){:root{--bg:#111513;--ink:#E5ECE7;--mute:#9CAAA1;--scr:#181E1B;--card:#212925;--line:#303A34;
+--g:#74D3A3;--gbg:#173225;--gdk:#C3EED7;--w:#FF9F70;--wbg:#3A2216;--b:#93B6FF;--bbg:#1A2542;--frame:#040605}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.app{max-width:460px;margin:0 auto;min-height:100vh;background:var(--scr);display:flex;flex-direction:column;position:relative}
+.scr{flex:1;overflow-y:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.tabs{display:flex;border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;border:0;background:none;padding:11px 4px 13px;min-height:58px;font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs button i{font-size:19px}.tabs button.on{color:var(--g);font-weight:700}
+.hd{padding:18px 16px 2px;max-width:460px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hd .t{font-size:18px;font-weight:700}.hd .s{font-size:13px;color:var(--mute)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 16px;margin:0 0 12px}
+.c h3{font-size:15px;margin:0 0 6px;font-weight:700}.c p{margin:0;font-size:14px}
+.s{font-size:13px!important;color:var(--mute)}
+.gr{background:var(--gbg);border-color:transparent;color:var(--gdk);text-align:center}
+.gr .big{font-size:40px;font-weight:700;line-height:1.1;margin:2px 0}.gr .s{color:var(--gdk)!important;opacity:.85}
+.wa{background:var(--wbg);border-color:transparent;color:var(--w)}.wa .s{color:var(--w)!important}
+.bl{background:var(--bbg);border-color:transparent;color:var(--b)}.bl .s{color:var(--b)!important}
+.btn{display:block;width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:500;margin:10px 0 0;padding:11px;text-align:center;text-decoration:none}
+.btn.p{background:var(--g);border-color:var(--g);color:#fff}.btn.k{background:var(--ka);border-color:var(--ka);color:var(--kat)}.btn.soft{background:transparent}
+.li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.li:first-of-type{border-top:0}.li>span:first-child{flex:1}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--bg);color:var(--mute);white-space:nowrap;border:0}
+.tag.g{background:var(--gbg);color:var(--gdk)}.tag.w{background:var(--wbg);color:var(--w)}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px 15px;margin:0 0 9px;min-height:50px}
+.opt.on{border:2px solid var(--g);background:var(--gbg);color:var(--gdk)}.opt small{display:block;margin-top:2px}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--card);font-size:16px;min-height:96px;resize:vertical;line-height:1.5}
+.err{color:var(--w);font-size:13px;margin:7px 0 0;min-height:1em}
+.bars{display:flex;align-items:flex-end;gap:7px;height:78px;margin-top:10px}
+.bars i{flex:1;display:block;background:var(--mute);opacity:.4;border-radius:5px;min-height:4px}.bars i.hi{background:var(--w);opacity:1}
+.days{display:flex;gap:7px;font-size:11px;color:var(--mute);text-align:center;margin-top:4px}.days span{flex:1}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:14px}
+.tl div{position:relative;padding:0 0 14px;font-size:14px}
+.tl div::before{content:"";position:absolute;left:-21px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--mute)}
+.tl div.w::before{background:var(--w)}.tl div.k::before{background:var(--g)}
+.tl small{display:block;color:var(--mute);font-size:12px}.tl .ar{color:var(--mute);margin:0 4px}
+.cen{display:flex;flex-direction:column;justify-content:center;min-height:100vh;padding:28px 22px calc(28px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto}
+.cen h1{font-size:24px;margin:0 0 6px;font-weight:700}.cen .sub{color:var(--mute);font-size:14px;margin:0 0 22px;line-height:1.6}
+.in{width:100%;height:54px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:20px;text-align:center;letter-spacing:2px;font-weight:700;padding:0 12px}
+.dots{display:flex;justify-content:center;gap:14px;margin:8px 0 22px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--mute)}.dot.f{background:var(--g);border-color:var(--g)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad button{height:62px;border:1px solid var(--line);background:var(--card);border-radius:14px;font-size:22px;font-weight:500}
+.pad button.x{border:0;background:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));max-width:420px;width:90%;background:var(--ink);color:var(--scr);border-radius:14px;padding:12px 14px;font-size:14px;z-index:30;opacity:0;transition:.25s;pointer-events:none;text-align:center}
+.toast.on{opacity:1}
+.ld{position:fixed;inset:0;background:rgba(0,0,0,.25);display:none;align-items:center;justify-content:center;z-index:40}
+.ld.on{display:flex}.sp{width:34px;height:34px;border:3px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+a{color:var(--b)}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.hidden{display:none!important}
+</style></head><body>
+<div id="toast" class="toast" role="status"></div>
+<div id="ld" class="ld"><div class="sp"></div></div>
+
+<!-- 연결 화면 -->
+<section id="scConnect" class="cen">
+  <h1>시내모바일 지킴이</h1>
+  <p class="sub">공신폰을 쓰는 가족과 연결해요.<br>매장에서 받은 <b>연동코드 8자리</b>를 넣어 주세요.</p>
+  <input id="inCode" class="in" inputmode="latin" autocomplete="off" placeholder="예) 5TL3-6HCY" aria-label="연동코드">
+  <p class="s" style="margin:8px 2px 0">「○○님 연동코드 : 5TL3-6HCY」 문자를 통째로 붙여넣어도 돼요.</p>
+  <button class="btn p" id="btnConnect" style="margin-top:20px">연결하기</button>
+  <p class="err" id="connErr"></p>
+</section>
+
+<!-- PIN 화면 -->
+<section id="scPin" class="cen hidden">
+  <h1 style="font-size:20px">비밀번호</h1>
+  <p class="sub" id="pinMsg">비밀번호를 입력하세요</p>
+  <div class="dots">
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+  </div>
+  <div class="pad" id="pad"></div>
+  <button class="btn soft" id="pinBack" style="margin-top:16px">다른 코드로 연결</button>
+</section>
+
+<!-- 유형 고르기 -->
+<section id="scType" class="cen hidden">
+  <p class="s" id="typeWho" style="margin:0 0 6px"></p>
+  <h1 style="font-size:22px">어떤 일로 공신폰을 쓰시나요?</h1>
+  <p class="sub">고르신 것에 맞춰 알려 드릴 내용과 상담 안내가 바뀌어요. 나중에 홈에서 바꿀 수 있어요.</p>
+  <div id="typeList"></div>
+  <p class="s" style="margin-top:12px">이 선택은 본인 폰에 보이지 않아요.</p>
+</section>
+
+<!-- 메인 -->
+<section id="scMain" class="app hidden">
+  <div class="hd"><div><div class="t" id="mHd"></div><div class="s" id="mSub"></div></div><span class="tag g" id="mType"></span></div>
+  <div class="scr" id="scr"></div>
+  <nav class="tabs" id="tabs"></nav>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+{
+const SERVERS=[
+{label:'A',url:'https://ngdaggjxchjswiopbkbq.supabase.co',key:'sb_publishable_VO0HKC0R8OSDY_3cqaHXVQ_sOh764Mg'},
+{label:'B',url:'https://fdptesnbqwpjrhofibin.supabase.co',key:'sb_publishable_Fb2j6ePib88Pr5P8aodTog_hzW0aAbJ'},
+{label:'C',url:'https://zbfdrntqxbhawopvnasr.supabase.co',key:'sb_publishable_y1tr9s_FIxVJdOZihtfwUQ_BsOuDZw2'},
+{label:'D',url:'https://wsmdqifdacmvcqalwsyw.supabase.co',key:'sb_publishable_VdExDmRdFC5W0JMTRUvV7w_HZLdP2tj'},
+{label:'E',url:'https://fqsgutvfgddaempdcgyc.supabase.co',key:'sb_publishable_0CLQsA120LD4Rei7LO9cvA_7rcPvW_g'},
+{label:'F',url:'https://yugqwxcvfwuxjrsgrpdi.supabase.co',key:'sb_publishable_TcMBJ7XjWNGmVDfx42rKAQ_t_mVGmgs'},
+{label:'G',url:'https://cdqzokgxtlxsncxqbupx.supabase.co',key:'sb_publishable_LUiqVrMg-39vpD7QfiM9Dw_hNvPClZ-'},
+{label:'H',url:'https://qiwjuhpyufjjnowvmhzt.supabase.co',key:'sb_publishable_MaqlPqAYlhCLBZj5Xbt0Gg_xf9liWck'},
+{label:'I',url:'https://qlkfchffprtccnhisudp.supabase.co',key:'sb_publishable_OXJYNVLSedN89hBKlVABcw_5WiTXgsH'},
+{label:'J',url:'https://wydblpvphhuaoqprcmoj.supabase.co',key:'sb_publishable_xtD35V8vys32qdHA-p2_ag_pEVNQQwY'},
+{label:'K',url:'https://rrbnteoclxxpxdocedsu.supabase.co',key:'sb_publishable_FUutGhREZbKNzI_uvzc1UQ_syS4NugO'},
+{label:'L',url:'https://yqrbkidxgwrxypojpato.supabase.co',key:'sb_publishable_xcbkqr_A55AewA2lyjLiaw_R7EH7CBZ'},
+{label:'M',url:'https://lmmqssjxfmiyeuyuihkd.supabase.co',key:'sb_publishable_Id-eGFsSYfYkCtBeqCiouA_Fiu_-3HX'},
+{label:'O',url:'https://vejvndazhzhhtgcbcbho.supabase.co',key:'sb_publishable_VMibKUYU6fYIWi4HrhX8kA_-gypW6bF'},
+{label:'N',url:'https://nywnomnhhzieetckrnwm.supabase.co',key:'sb_publishable_aXiwUD5ebe1ntKFRVr63zQ_iXSFqdpI'}];
+const srv=l=>SERVERS.find(x=>x.label===l)||SERVERS[0];
+const H=3600e3,D=24*H,MS='시내모바일 1호점',TEL='050714483488',TELD='0507-1448-3488';
+const TYPES={
+gamble:{label:'도박·코인',pick:'도박이나 코인을 끊으려고요',help:{t:'한국도박문제예방치유원',sub:'24시간 · 무료',tel:'1336',ex:'문자 상담은 #1336 으로 보내면 돼요'},
+ checkT:'돈 새는 길, 같이 막았나요?',checkS:'이 셋은 폰으로 못 막아서 같이 챙겨요',check:['통신사 소액결제 차단','은행 지연이체 설정','1336 상담 한 번 받아 보기']},
+money:{label:'금융·과소비',pick:'쇼핑이나 대출을 줄이려고요',help:{t:'서민금융콜센터',sub:'빚·연체·고금리 대출 · 평일 9~18시',tel:'1397',ex:'채무 조정 상담은 1375(신용회복위원회)로도 돼요'},
+ checkT:'돈 새는 길, 같이 막았나요?',checkS:'이 셋은 폰으로 못 막아서 같이 챙겨요',check:['통신사 소액결제 차단','카드 한도 낮추기','1397 상담 한 번 받아 보기']},
+detox:{label:'디지털 디톡스',pick:'폰 보는 시간을 줄이려고요',help:{t:'스마트쉼센터',sub:'스마트폰 과의존 상담 · 무료',tel:'1599-0075',ex:'누리집 iapc.or.kr 에서 글로도 상담할 수 있어요'},
+ checkT:'폰 밖에서 같이 해 볼 것',checkS:'폰을 덜 보게 되는 건 결국 생활 습관이에요',check:['자기 전엔 폰을 거실에 두기','안 쓰는 앱 알림 끄기','주말에 한 번 같이 산책하기']},
+exam:{label:'공부·수험',pick:'시험 준비에 집중하려고요',help:{t:'정신건강 위기상담',sub:'24시간 · 무료',tel:'1577-0199',ex:'마음이 많이 힘들 땐 109 로도 걸 수 있어요'},
+ checkT:'폰 밖에서 같이 해 볼 것',checkS:'잔소리보다 같이 정한 약속이 오래가요',check:['공부 시간표 같이 정하기','자기 전엔 폰을 거실에 두기','일주일에 한 번 같이 돌아보기']}};
+const KINDS=[['more','이것도 막아 주세요','새로 생긴 사이트·앱을 알려 줘요'],['less','이건 풀어 주세요','꼭 필요한 앱·사이트가 막혔을 때'],['etc','그 밖의 문의','폰이 이상하거나 궁금한 게 있을 때']];
+const SYS=/^(com\.android\.|com\.samsung\.|com\.google\.android\.(gms|gsf|setupwizard|packageinstaller)|com\.sec\.|android$)/;
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2800)}
+function loading(b){$('ld').classList.toggle('on',b)}
+function show(id){['scConnect','scPin','scType','scMain'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function api(server,path){const s=srv(server);const r=await fetch(s.url+'/rest/v1/'+path,{headers:{apikey:s.key,Authorization:'Bearer '+s.key}});if(!r.ok)throw new Error('서버 오류 '+r.status);return r.json()}
+async function rpc(server,fn,body){const s=srv(server);const r=await fetch(s.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:s.key,Authorization:'Bearer '+s.key,'Content-Type':'application/json'},body:JSON.stringify(body)});const t=await r.text();if(!r.ok){const e=new Error(t||('HTTP '+r.status));e.status=r.status;throw e}try{return JSON.parse(t)}catch(_){return t}}
+function normCode(v){return String(v||'').toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/I/g,'1').slice(0,8).replace(/^(.{4})(.{1,4}).*$/,'$1-$2')}
+function dkey(d){const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)}
+function hm(t){const d=new Date(t);return `${d.getHours()<12?'오전':'오후'} ${d.getHours()%12||12}:${pad(d.getMinutes())}`}
+function when(t){const d=new Date(t),n=new Date(),y=new Date(Date.now()-D);
+ return (dkey(d)===dkey(n)?'오늘 ':dkey(d)===dkey(y)?'어제 ':`${d.getMonth()+1}월 ${d.getDate()}일 `)+hm(t)}
+const mm=m=>m>=60?`${Math.floor(m/60)}시간${m%60?' '+(m%60)+'분':''}`:(m||0)+'분';
+function ago(t){const m=Math.round((Date.now()-new Date(t).getTime())/6e4);return m<1?'방금':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전'}
+
+// ── 저장 ──
+const DEVK='sn_adult_dev';
+function getDev(){try{return JSON.parse(localStorage.getItem(DEVK)||'null')}catch(e){return null}}
+function setDev(d){try{localStorage.setItem(DEVK,JSON.stringify(d))}catch(e){}}
+function typeOf(code){try{return localStorage.getItem('sn_adult_type_'+code)||''}catch(e){return ''}}
+function setType(code,t){try{localStorage.setItem('sn_adult_type_'+code,t)}catch(e){}}
+function checkOf(code){try{return JSON.parse(localStorage.getItem('sn_adult_chk_'+code)||'[]')}catch(e){return[]}}
+function setCheck(code,a){try{localStorage.setItem('sn_adult_chk_'+code,JSON.stringify(a))}catch(e){}}
+
+// ── PIN 잠금 ──
+const FK='sn_adult_fails',UK='sn_adult_lock';
+function lockLeft(){try{const u=parseInt(localStorage.getItem(UK)||'0',10);return Math.max(0,Math.ceil((u-Date.now())/1000))}catch(e){return 0}}
+function recFail(){let n=(parseInt(localStorage.getItem(FK)||'0',10)||0)+1;try{if(n>=5){localStorage.setItem(UK,String(Date.now()+6e5));localStorage.setItem(FK,'0');return true}localStorage.setItem(FK,String(n))}catch(e){}return false}
+function resetFail(){try{localStorage.removeItem(FK);localStorage.removeItem(UK)}catch(e){}}
+function lockMsg(){const s=lockLeft(),m=Math.floor(s/60),r=s%60;return `너무 여러 번 틀렸어요 · ${m>0?m+'분 ':''}${r}초 뒤에 다시`}
+
+// ── 연결 ──
+$('btnConnect').onclick=doConnect;
+$('inCode').addEventListener('input',e=>{const p=e.target.value;const n=normCode(p);if(n!==p)e.target.value=n;$('connErr').textContent=''});
+$('inCode').addEventListener('keydown',e=>{if(e.key==='Enter')doConnect()});
+async function doConnect(){
+ const code=normCode($('inCode').value);
+ if(code.replace('-','').length!==8){$('connErr').textContent='코드 8자리를 정확히 넣어 주세요';return}
+ loading(true);$('connErr').textContent='';
+ try{
+  let found=null;
+  for(const s of SERVERS){
+   try{const d=await api(s.label,`child_devices?device_code=eq.${encodeURIComponent(code)}&select=device_code,child_name,last_seen_at,created_at`);
+       if(d&&d[0]){found={server:s.label,dev:d[0]};break}}catch(e){}
+  }
+  loading(false);
+  if(!found){$('connErr').textContent='그런 코드의 폰을 찾지 못했어요. 매장에 문의해 주세요';return}
+  startPin(code,found.server,found.dev);
+ }catch(e){loading(false);$('connErr').textContent='연결 실패 : '+e.message}
+}
+
+// ── PIN ──
+let pinBuf='',pinBusy=false,pinCtx=null,pinTick=null;
+function buildPad(){$('pad').innerHTML=[1,2,3,4,5,6,7,8,9,'x',0,'<'].map(n=>n==='x'?'<button class="x" disabled></button>':n==='<'?'<button data-k="del" aria-label="지우기"><i class="ti"></i>⌫</button>':`<button data-k="${n}">${n}</button>`).join('')}
+$('pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='del')pinDel();else if(b.dataset.k)pinTap(b.dataset.k)}
+$('pinBack').onclick=()=>{pinCtx=null;pinBuf='';show('scConnect')}
+function drawDots(){document.querySelectorAll('#scPin .dot').forEach((d,i)=>d.classList.toggle('f',i<pinBuf.length))}
+function startPin(code,server,dev){
+ pinCtx={code,server,dev};pinBuf='';buildPad();drawDots();
+ $('pinMsg').textContent=lockLeft()>0?lockMsg():'비밀번호를 입력하세요';
+ show('scPin');startTick();
+}
+function startTick(){clearInterval(pinTick);pinTick=setInterval(()=>{const el=$('pinMsg');if(!el)return;if(lockLeft()>0)el.textContent=lockMsg();else{clearInterval(pinTick);pinTick=null;el.textContent='비밀번호를 입력하세요'}},1000)}
+function pinDel(){if(pinBusy)return;pinBuf=pinBuf.slice(0,-1);drawDots()}
+function pinTap(n){if(pinBusy||pinBuf.length>=6)return;if(lockLeft()>0){$('pinMsg').textContent=lockMsg();return}pinBuf+=n;drawDots();if(pinBuf.length===6)verifyPin()}
+async function verifyPin(){
+ if(lockLeft()>0){pinBuf='';drawDots();return}
+ pinBusy=true;loading(true);
+ try{
+  const h=await sha256(pinBuf),k=pinCtx;let ok=false;
+  try{const res=await rpc(k.server,'sn_parent_unlock',{p_device:k.code,p_pin_hash:h});
+      if(res==='OK')ok=true;else if(res==='LOCKED')throw new Error('비밀번호를 너무 여러 번 틀려 10분 잠겼어요');else ok=false}
+  catch(e){if(e.status===404){const p=await api(k.server,`policies?device_code=eq.${encodeURIComponent(k.code)}&key=eq.pin_hash&select=value`);ok=(p||[]).some(r=>r.value===h)}else throw e}
+  loading(false);pinBusy=false;
+  if(ok){resetFail();setDev({code:k.code,server:k.server,name:k.dev.child_name||'가족'});
+    try{sessionStorage.setItem('sn_adult_auth',k.code)}catch(e){}
+    afterAuth(k);return}
+  pinBuf='';drawDots();
+  const locked=recFail();
+  $('pinMsg').textContent=locked?lockMsg():'비밀번호가 맞지 않아요';
+  if(locked)startTick();
+ }catch(e){loading(false);pinBusy=false;pinBuf='';drawDots();$('pinMsg').textContent=e.message||'잠깐 오류가 났어요. 다시 해 주세요'}
+}
+function afterAuth(k){
+ if(!typeOf(k.code)){drawTypePick(k.code,k.dev.child_name||'가족');show('scType');return}
+ openMain();
+}
+
+// ── 유형 고르기 ──
+function drawTypePick(code,name){
+ $('typeWho').textContent=name+'님과 연결됐어요';
+ $('typeList').innerHTML=Object.entries(TYPES).map(([k,v])=>`<button class="opt" data-pk="${k}"><b style="font-weight:500">${v.pick}</b><small class="s">${v.label}</small></button>`).join('');
+ $('typeList').onclick=e=>{const b=e.target.closest('[data-pk]');if(!b)return;setType(code,b.dataset.pk);openMain()}
+}
+
+// ── 메인 ──
+let ST=null,DATA=null,tab='home';
+async function openMain(){
+ const d=getDev();if(!d){show('scConnect');return}
+ ST=d;tab='home';show('scMain');
+ $('mHd').textContent=d.name+'님';
+ renderTabs();$('scr').innerHTML='<div class="c"><p class="s">불러오는 중…</p></div>';
+ await loadData();render();
+}
+function renderTabs(){
+ const T=[['home','홈','ti-home'],['rec','기록','ti-list-check'],['ask','매장에 연락','ti-message-circle']];
+ $('tabs').innerHTML=T.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('');
+ $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;renderTabs();render();$('scr').scrollTop=0}
+}
+async function loadData(){
+ const k=ST,wk=dkey(new Date(Date.now()-6*D));
+ try{
+  const [dev,usage,apps,pol,acc]=await Promise.all([
+   api(k.server,`child_devices?device_code=eq.${encodeURIComponent(k.code)}&select=child_name,last_seen_at,created_at`),
+   api(k.server,`usage_history?device_code=eq.${encodeURIComponent(k.code)}&date=gte.${wk}&select=date,total_minutes&order=date.asc`),
+   api(k.server,`installed_apps?device_code=eq.${encodeURIComponent(k.code)}&select=app_name,app_package,first_install_at`),
+   api(k.server,`policies?device_code=eq.${encodeURIComponent(k.code)}&select=key,value`),
+   api(k.server,`access_requests?device_code=eq.${encodeURIComponent(k.code)}&select=domain,requested_at&order=requested_at.desc&limit=25`)
+  ]);
+  const P={};(pol||[]).forEach(r=>P[r.key]=r.value);
+  DATA={dev:(dev&&dev[0])||{},usage:usage||[],apps:apps||[],P,acc:acc||[]};
+ }catch(e){DATA={err:e.message||'불러오기 실패'}}
+}
+function weekBars(){
+ const map={};(DATA.usage||[]).forEach(u=>map[u.date]=u.total_minutes||0);
+ const out=[];for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*D);out.push({day:'일월화수목금토'[d.getDay()],min:map[dkey(d)]||0})}
+ return out;
+}
+function signal(){
+ const P=DATA.P||{},dev=DATA.dev||{};
+ const now=Date.now();
+ // 오래 연결 없음
+ if(dev.last_seen_at){const gap=now-new Date(dev.last_seen_at).getTime();if(gap>14*H)return '폰이 '+Math.floor(gap/H)+'시간째 연결이 없어요. 꺼져 있거나 다른 폰을 쓰고 있을 수도 있어요.'}
+ // 우회 앱 발견
+ if(P.web_apps_found&&P.web_apps_found!=='[]'&&P.web_apps_found!=='')return '아무 주소나 여는 앱이 발견됐어요 (브라우저처럼 쓰는 앱). 자동으로 막아 뒀어요.';
+ // 취침 중 화면
+ const dz=parseInt(P.downtime_screen_min_today||'0',10);if(dz>=20)return `어젯밤 취침 시간에 화면을 ${dz}분 켜 뒀어요. 평소보다 많아요.`;
+ // 새 앱
+ const na=(DATA.apps||[]).filter(a=>a.first_install_at&&(now-new Date(a.first_install_at).getTime())<3*D&&!SYS.test(a.app_package||'')).map(a=>a.app_name).filter(Boolean);
+ if(na.length)return '새로 깔린 앱이 있어요 : '+na.slice(0,3).join(' · ')+'.';
+ // 사용 급증
+ const w=weekBars(),today=w[6].min,past=w.slice(0,6).map(x=>x.min).filter(x=>x>0);
+ if(today>0&&past.length>=3){const avg=past.reduce((a,b)=>a+b,0)/past.length;if(today>avg*1.6)return `오늘 화면 켠 시간이 ${mm(today)}이에요. 평소보다 많아요.`}
+ return null;
+}
+function home(){
+ if(DATA.err)return `<div class="c wa"><h3>잠깐 못 불러왔어요</h3><p class="s">${esc(DATA.err)}</p><button class="btn" onclick="window._reload()">다시 시도</button></div>`;
+ const tp=TYPES[typeOf(ST.code)]||TYPES.gamble,h=tp.help,dev=DATA.dev||{};
+ const days=dev.created_at?Math.max(1,Math.floor((Date.now()-new Date(dev.created_at).getTime())/D)):null;
+ const w=weekBars(),mx=Math.max(...w.map(x=>x.min),1),avg=Math.round(w.reduce((a,b)=>a+b.min,0)/7);
+ const sig=signal(),chk=checkOf(ST.code);
+ return `
+ ${days?`<div class="c gr"><p class="s">${esc(dev.child_name||ST.name)}님이 공신폰과 함께한 지</p><p class="big">${days}일째</p><p class="s">잘 지내고 있어요 · 오늘도 응원해 주세요</p></div>`:''}
+ ${sig?`<div class="c wa"><h3>오늘 연락 한 번 해 보세요</h3><p>${esc(sig)}</p><p class="s" style="margin-top:4px">그냥 안부만 물어봐도 좋아요</p></div>`
+      :`<div class="c gr" style="text-align:left"><h3 style="color:var(--gdk)">특별한 신호는 없어요</h3><p class="s">평소처럼 지내고 있어요. 가끔 안부만 전해도 충분해요.</p></div>`}
+ <div class="c"><h3>이번 주 화면 켠 시간</h3><p class="s">하루 평균 ${mm(avg)}</p>
+  <div class="bars">${w.map(x=>`<i class="${x.min>avg*1.5&&avg>0?'hi':''}" style="height:${Math.round(x.min/mx*100)}%" title="${mm(x.min)}"></i>`).join('')}</div>
+  <div class="days">${w.map(x=>`<span>${x.day}</span>`).join('')}</div>
+  <p class="s" style="margin-top:8px">평소보다 훨씬 많이 쓴 날은 주황색으로 보여요</p></div>
+ <div class="c"><h3>${tp.checkT}</h3>${tp.check.map((t,i)=>`<div class="li"><span>${t}</span><button class="sw" data-chk="${i}" style="width:46px;height:28px;border-radius:999px;position:relative;flex:none;border:0;background:${chk[i]?'var(--g)':'var(--line)'}"><span style="position:absolute;top:3px;left:${chk[i]?'21px':'3px'};width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s"></span></button></div>`).join('')}<p class="s" style="margin-top:6px">${tp.checkS}</p></div>
+ <div class="c"><h3>${esc(dev.child_name||ST.name)}님이 힘들어 보일 때</h3><p class="s">${h.t} · ${h.sub}</p><a class="btn" style="color:var(--g);padding-top:13px" href="tel:${h.tel}">상담 전화 ${h.tel}</a><p class="s" style="margin-top:8px">${h.ex}</p></div>
+ <div class="c bl"><p class="s"><i class="ti"></i>📍 위치는 매장에서 켜 드려요. 켜 두면 여기에 지금 어디쯤인지 보여요.</p></div>
+ <div class="c"><h3>${tp.label} 설정으로 보고 있어요</h3><p class="s">바꾸면 알려 드릴 내용과 상담 안내가 같이 바뀌어요</p>
+  <button class="btn soft" onclick="window._retype()">다른 유형으로 바꾸기</button>
+  <button class="btn soft" onclick="window._unlink()" style="color:var(--mute)">이 폰 연결 해제</button></div>`;
+}
+function rec(){
+ if(DATA.err)return `<div class="c wa"><p class="s">${esc(DATA.err)}</p></div>`;
+ const acc=DATA.acc||[],na=(DATA.apps||[]).filter(a=>a.first_install_at&&(Date.now()-new Date(a.first_install_at).getTime())<7*D&&!SYS.test(a.app_package||''));
+ const items=[...acc.map(a=>({at:a.requested_at,k:'try',d:a.domain})),...na.map(a=>({at:a.first_install_at,k:'app',t:'새로 깔린 앱 : '+(a.app_name||a.app_package)}))].filter(x=>x.at).sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,40);
+ return `<div class="c bl"><p class="s">막힌 접속·새 앱이 시간순으로 보여요.</p><p class="s">위치는 아예 볼 수 없어요.</p></div>
+ <div class="c gr" style="text-align:left"><p>최근 막아 준 접속 <b>${acc.length}번</b></p><p class="s">${esc(ST.name)}님이 막힌 사이트를 열려고 했던 기록이에요</p></div>
+ ${items.length?`<div class="tl">${items.map(e=>e.k==='try'?`<div class="w">${esc(e.d)} <span class="tag g">차단됨</span><small>${when(e.at)}</small></div>`:`<div>${esc(e.t)}<small>${when(e.at)}</small></div>`).join('')}</div>`
+  :`<div class="c"><p class="s">아직 기록이 없어요. 막힌 접속이나 새 앱이 생기면 여기 쌓여요.</p></div>`}`;
+}
+let askKind='more',askMsg='';
+function ask(){
+ return `<div class="c bl"><p>막거나 풀어야 할 일이 생기면 매장에 연락 주세요.</p><p class="s" style="margin-top:4px">카톡이 가장 빨라요. 매장이 확인하고 원격으로 바꿔 드려요.</p></div>
+ <h3 style="font-size:15px;margin:4px 0 8px">어떤 요청인가요?</h3>
+ ${KINDS.map(([k,l,d])=>`<button class="opt ${askKind===k?'on':''}" data-kind="${k}">${l}<small class="s">${d}</small></button>`).join('')}
+ <h3 style="font-size:15px;margin:12px 0 8px">내용</h3>
+ <textarea id="askMsg" maxlength="200" placeholder="예) 회사 결재 사이트가 안 열린대요">${esc(askMsg)}</textarea>
+ <button class="btn k" onclick="window._kakao()">카카오톡으로 보내기</button>
+ <button class="btn" onclick="window._copy()">내용 복사하기</button>
+ <a class="btn" href="tel:${TEL}" style="padding-top:13px">매장에 전화 (${TELD})</a>
+ <div class="c" style="margin-top:14px"><p class="s">누르면 카카오톡 채널 「${MS}」이 열리고, 위에 적은 내용이 붙여 넣어져요. ${esc(ST.name)}님 폰에는 아무것도 안 떠요.</p></div>`;
+}
+function render(){
+ $('mSub').textContent=DATA&&DATA.dev&&DATA.dev.last_seen_at?('마지막 연결 '+ago(DATA.dev.last_seen_at)):'';
+ const tp=TYPES[typeOf(ST.code)];$('mType').textContent=tp?tp.label:'';
+ $('scr').innerHTML={home,rec,ask}[tab]();
+ if(tab==='home'){
+  $('scr').querySelectorAll('[data-chk]').forEach(b=>b.onclick=()=>{const i=+b.dataset.chk,c=checkOf(ST.code);c[i]=!c[i];setCheck(ST.code,c);render()});
+ }
+ if(tab==='ask'){
+  $('scr').querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{askKind=b.dataset.kind;render()});
+  const ta=$('askMsg');if(ta)ta.oninput=()=>{askMsg=ta.value};
+ }
+}
+function msgText(){const kl=KINDS.find(x=>x[0]===askKind)[1];return `[${MS}]\n${ST.name}님 폰 · 지킴이\n요청 : ${kl}\n내용 : ${askMsg.trim()||'(여기에 적어 주세요)'}`}
+window._reload=()=>openMain();
+window._retype=()=>{drawTypePick(ST.code,ST.name);show('scType')};
+window._unlink=()=>{if(confirm('이 폰 연결을 해제할까요? 다시 보려면 연동코드와 비밀번호가 필요해요.')){try{localStorage.removeItem(DEVK)}catch(e){}show('scConnect')}};
+window._kakao=()=>{if(!askMsg.trim()){toast('내용을 한 줄 적어 주세요');return}
+ try{navigator.clipboard&&navigator.clipboard.writeText(msgText())}catch(e){}
+ toast('카톡 채널을 열어요. 붙여넣기(길게 눌러 붙여넣기) 해 주세요');
+ setTimeout(()=>{location.href='https://pf.kakao.com/_xnDXAX'},700)};
+window._copy=()=>{if(!askMsg.trim()){toast('내용을 한 줄 적어 주세요');return}
+ if(navigator.clipboard)navigator.clipboard.writeText(msgText()).then(()=>toast('복사했어요. 카톡이나 문자에 붙여 넣으세요')).catch(()=>toast('복사가 안 돼요. 내용을 길게 눌러 복사해 주세요'));
+ else toast('내용을 길게 눌러 복사해 주세요')};
+
+// ── 시작 ──
+(function init(){
+ const d=getDev();
+ let authed=false;try{authed=sessionStorage.getItem('sn_adult_auth')===(d&&d.code)}catch(e){}
+ if(d&&authed){openMain();return}
+ if(d){ // 저장된 기기 있으나 세션 인증 필요 → 코드 채우고 PIN 으로
+  startPin(d.code,d.server,{child_name:d.name});return;
+ }
+ show('scConnect');
+})();
+}
+</script>
+</body></html>
