@@ -6190,12 +6190,12 @@ async function actFetch(days){
     sb.from('installed_apps').select('app_package,app_name,first_install_at').eq('device_code',ST.code).gte('first_install_at',from).limit(200)
   ]);
   // 🔴 error 를 꼭 본다(3-10) — 표가 없는 서버(404)는 「준비 안 됨」, 그 밖의 오류는 던진다
-  const noTable = !!(a.error && /activity_log|PGRST205|schema cache/i.test(String(a.error.message||'') + String(a.error.code||'')));
+  const noTable = !!(a.error && (a.error.code === 'PGRST205' || /schema cache/i.test(String(a.error.message||''))));   // 표 없음만(권한 오류 등은 던진다)
   if(a.error && !noTable) throw a.error;
   const items = (a.data||[]).map(r => Object.assign({}, r));
   if(!n.error) (n.data||[]).forEach(r => { if(r.first_install_at) items.push({ at:r.first_install_at, kind:'newapp', target:r.app_name||r.app_package }); });
   items.sort((x,y) => new Date(y.at) - new Date(x.at));
-  return { items, noTable };
+  return { items, noTable, more: (a.data||[]).length >= 500 };
 }
 function groupNewApps(items){
   // 새로 셋팅한 날처럼 하루에 앱이 많이 깔리면 한 줄로 묶는다
@@ -6244,7 +6244,7 @@ function paintActivity(){
   const todayBlocked = ACT_CACHE.items.filter(r => ACT_F.blocked(r) && new Date(r.at) >= t0).reduce((t,r) => t + (Number(r.n)||1), 0);
   const list = groupNewApps(ACT_CACHE.items).filter(ACT_F[ACT_FILTER] || ACT_F.all);
   const ver = parseInt(ST.pol?.app_version_code||'0',10) || 0;
-  const dsMin = Number(ST.pol?.downtime_screen_min_today) || 0;
+  const dsMin = ST.usage ? (Number(ST.pol?.downtime_screen_min_today) || 0) : 0;   // 오늘 기록이 올라온 뒤에만(자정 직후 어제 값 방지)
   const chip = (k,l) => '<button class="actChip ' + (ACT_FILTER===k ? 'on' : '') + '" onclick="setActFilter(\'' + k + '\')">' + l + '</button>';
   let head = '<div class="stBox navy"><div class="stH">오늘 막아 준 접속 ' + todayBlocked + '번</div>'
     + '<div class="stD">어느 앱에서 어디로 가려다 막혔는지 보여요. 혼내기보다는 <b>같이 이야기 나눌 때</b> 써 주세요 🙂</div>'
@@ -6254,15 +6254,19 @@ function paintActivity(){
   el.innerHTML = head
     + '<div class="actChips">' + chip('all','모두') + chip('blocked','막힌 것') + chip('lock','잠김·풀림') + chip('setting','바꾼 설정') + chip('newapp','새 앱') + '</div>'
     + (list.length ? '<div class="card actList">' + list.map(actRow).join('') + '</div>' : '<div class="empty">이 기간에 남은 기록이 없어요</div>')
-    + '<div class="note" style="margin-top:12px">새 기록은 <b>1분쯤 뒤</b>에 올라와요 · 30일이 지나면 저절로 지워져요 · 매장에서 바꾼 설정은 여기 안 보여요</div>'
+    + (ACT_CACHE.more ? '<div class="note">기록이 많아서 <b>최근 500개</b>까지만 보여요</div>' : '')
+    + '<div class="note" style="margin-top:12px">새 기록은 <b>1분쯤 뒤</b>에 올라와요 · 30일이 지나면 저절로 지워져요<br>'
+    + '「바꾼 설정」에는 부모님 폰에서 바꾼 <b>보너스 · 지금 바로 잠그기 · 앱 설정 · 하루 시간</b>만 남아요(매장에서 바꾼 것은 안 보여요)</div>'
     + '<button class="btn btn-g" onclick="closeSub()">닫기</button>';
 }
 async function paintActCard(){
   const $v = document.getElementById('vAct'); if(!$v || !ST.code) return;
+  const code = ST.code;
   try{
     const { data, error } = await clientFor(ST.server).from('activity_log').select('at,kind,src_name,target,n')
-      .eq('device_code',ST.code).gte('at',_dayStartIso(0)).in('kind',['link','site','app','tamper'])
+      .eq('device_code',code).gte('at',_dayStartIso(0)).in('kind',['link','site','app','tamper'])
       .order('at',{ascending:false}).limit(200);
+    if(ST.code !== code) return;   // 그 사이 다른 자녀로 바꿨으면 그리지 않는다
     if(error){ $v.textContent = '막힌 접속 · 잠김 · 바꾼 설정 기록'; return; }
     const n = (data||[]).reduce((t,r) => t + (Number(r.n)||1), 0);
     if(!n){ $v.textContent = '오늘은 막힌 접속이 없어요'; return; }
