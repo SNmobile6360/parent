@@ -5294,7 +5294,8 @@ function appsCalcHtml(){
     '<span class="tot">하루 최대<br><b>1시간</b></span></div>' +
     '<div class="eqs">· 유튜브를 본 시간도 <b>하루 1시간에서 같이 빠져요</b><br>' +
     '· 유튜브 30분을 다 쓰면, 하루 시간이 남아 있어도 <b>유튜브만</b> 잠겨요<br>' +
-    '· 하루 1시간을 다 쓰면, 유튜브를 하나도 안 봤어도 <b>전부</b> 잠겨요</div></div>' +
+    '· 하루 1시간을 다 쓰면, 유튜브를 하나도 안 봤어도 <b>전부</b> 잠겨요<br>' +
+    '· 🎁 「오늘만 이 앱 보너스」로 유튜브 +30분을 주면, 하루 1시간이 끝나도 <b>유튜브만 30분</b> 더 열려요</div></div>' +
     '<div class="xmode">' +
     '<div><b>⛔ 아예 차단</b><span>하루 한도와 상관없이 <b>늘</b> 막혀요</span></div>' +
     '<div><b>⏱ 요일마다 몇 분</b><span>하루 한도 <b>안에서</b> 그 앱만 더 짧게 쓰게 해요</span></div>' +
@@ -6526,7 +6527,7 @@ function appBonusCard(pkg){
   if(!s.bonusOk) return '';
   return `<div class="card">
     <div class="ttl">🎁 오늘만 이 앱 보너스</div>
-    <div class="val" style="margin:3px 0 6px">${s.ab>0 ? `오늘 이 앱에 준 보너스 <b>${minLabel(s.ab)}</b>` : '이 앱에만 오늘 하루 시간을 더 줘요. 내일이면 저절로 원래대로 돌아가요.'}</div>
+    <div class="val" style="margin:3px 0 6px">${s.ab>0 ? `오늘 이 앱에 준 보너스 <b>${minLabel(s.ab)}</b>` : '이 앱에만 오늘 하루 시간을 더 줘요. 내일이면 저절로 원래대로 돌아가요.'}${(ST.pol.daily_limit_enabled==='true' && limitStrict()) ? '<br><span style="font-size:13px;color:#475467">하루 시간을 다 쓴 뒤에도 <b>이 앱만</b> 준 만큼 더 열려요 (다른 앱은 잠긴 채로)</span>' : ''}</div>
     ${bnStepHtml('abnPick', ABN_PICK)}
     <div class="bnBtns">
       <button class="btn btn-p" onclick="appGiveBonus('${esc(pkg)}', ABN_PICK)">이 앱 시간 더 주기</button>
