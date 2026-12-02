@@ -1303,6 +1303,15 @@
   .actT{font-size:14.5px;font-weight:700;color:#1D2939;line-height:1.45;word-break:keep-all}
   .actS{font-size:12.5px;color:#667085;margin-top:2px;font-weight:600}
   .actTag{display:inline-block;font-size:11.5px;font-weight:800;color:#B42318;background:#FEE4E2;border-radius:999px;padding:1px 8px;margin-left:3px;vertical-align:1px}
+  /* 🆕 35차 */
+  .actTag.why{color:#93370D;background:#FEF0C7}.actTag.ok{color:#067647;background:#DCFAE6}.actTag.gray{color:#475467;background:#F2F4F7}
+  .actWho{display:flex;align-items:center;gap:8px;background:#F9FAFB;border:1px solid #EAECF0;border-radius:14px;padding:10px 13px;margin:0 0 10px;font-size:13.5px;font-weight:700;color:#344054}
+  .actMap{display:inline-block;margin-top:6px;border:1.5px solid #B2CCFF;background:#fff;color:#1B3A8F;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:800;cursor:pointer}
+  .poffDays{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
+  .poffDay{width:40px;height:40px;border-radius:12px;border:1.5px solid #D0D5DD;background:#fff;font-size:14.5px;font-weight:800;color:#344054;cursor:pointer}
+  .poffDay.on{background:#1B3A8F;border-color:#1B3A8F;color:#fff}
+  .poffTime{display:flex;align-items:center;gap:8px;margin:4px 0 10px;font-size:14px;font-weight:700;color:#344054}
+  .poffTime input{font-size:16px;padding:8px 10px;border:1.5px solid #D0D5DD;border-radius:10px;font-weight:700}
 </style>
 </head>
 <body>
@@ -2256,7 +2265,7 @@ async function enterMain(){
 //   ※ PIN 통과 후에만 기록한다 (코드만 아는 사람이 연동 표시를 남기지 못하게)
 const WEB_VER = '1.0';
 // 🆕 배포할 때마다 여기만 고치면 전산 표시가 바뀝니다. (부모앱 VERSION_LABEL 과 같은 역할)
-const WEB_LABEL = '12월2일 보너스 더하기·회수 · 기록';
+const WEB_LABEL = '12월2일 끌 수 있는 시간 · 전원·위치 기록';
 // 🆕 2026-10-06 : 기록이 실패했는지 기억한다. 실패했으면 다음에 앱으로 돌아올 때 다시 시도한다.
 //   ※ 예전에는 실패를 조용히 삼켜서(아래 catch), 한 번 실패하면 전산에 **영원히 「미연동」**으로 남았다.
 //      부모님은 멀쩡히 쓰고 계신데 매장에만 안 뜨는 상태가 된다. 실제로 그런 문의가 있었다.
@@ -2836,7 +2845,7 @@ async function refreshAll(manual){
     const [polR,devR,useR,reqR,appR] = await Promise.all([
       sb.from('policies').select('key,value').eq('device_code',ST.code),
       // 📺 yt_token — 시내YouTube 서버 함수를 부를 때 쓴다 (없으면 그 서버에 SQL 미설치)
-      sb.from('child_devices').select('child_name,last_seen_at,yt_token').eq('device_code',ST.code).maybeSingle(),
+      sb.from('child_devices').select('child_name,last_seen_at,yt_token,device_name').eq('device_code',ST.code).maybeSingle(),   // 🆕 35차 device_name = 기록 화면 「어느 폰」
       sb.from('usage_history').select('total_minutes,total_seconds,updated_at').eq('device_code',ST.code).eq('date',today).maybeSingle(),
       sb.from('access_requests').select('domain,requested_at').eq('device_code',ST.code),
       sb.from('installed_apps').select('app_package,app_name').eq('device_code',ST.code)
@@ -4044,6 +4053,41 @@ async function studySet(min){
   }catch(e){ loading(false); toast('실패: ' + e.message); }
 }
 
+// 🔍 2026-12-02 시내YouTube 「하루 5번 찾기」 (tube7) — 키 tube_search_enabled = 'true' 일 때만 켜짐
+//   횟수 5번·요청 10개는 서버가 센다(부모도 못 늘림 · 대표점장 결정) · 전산 setTubeSearch 와 같은 키
+function searchOn(){ return String(ST.pol?.tube_search_enabled || '').toLowerCase() === 'true'; }
+function searchCardHtml(){
+  const on = searchOn();
+  const tv = Number(ST.pol?.tube_version_code || 0) || 0;
+  return `<div class="card">
+    <div style="font-weight:800;font-size:15.5px;margin-bottom:6px">🔍 하루 5번 찾기 <span style="font-weight:700;color:#667085;font-size:13px">· 아이가 직접 영상 찾기</span></div>
+    <div style="font-size:13px;line-height:1.65;color:#475467">
+      켜 주시면 아이가 시내YouTube 에서 <b>하루 5번</b> 공부 영상을 찾아볼 수 있어요 🙂<br>
+      찾은 영상은 <b>바로 볼 수 없고</b>, 마음에 드는 영상을 <b>부모님께 요청</b>만 할 수 있어요 (하루 10개).
+      <details style="margin-top:4px"><summary style="cursor:pointer;color:#2563EB;font-weight:700">이상한 걸 찾으면요?</summary>
+      · 성·폭력·욕·도박·공포 같은 말은 앱이 걸러서 결과를 보여 주지 않아요 (그래도 1번은 줄어요)<br>
+      · 쇼츠·라이브·아주 짧은 영상은 나오지 않아요<br>
+      · 요청은 아래 「아이가 보고 싶다고 한 영상」에 쌓여요 — 허락하신 것만 볼 수 있어요<br>
+      · 5번·10개는 서버가 세요 (앱을 지웠다 깔아도 안 늘어나요)</details>
+    </div>
+    ${on
+      ? `<div class="note" style="margin:10px 0 8px;background:#ECFDF3;border-color:#ABEFC6;color:#067647">🟢 켜져 있어요 — 아이가 하루 5번 찾아볼 수 있어요</div>
+         <button class="btn btn-g" style="margin:0" onclick="searchSet(false)">끄기</button>`
+      : `<div class="note" style="margin:10px 0 8px">⚪ 꺼져 있어요 — 부모님이 허락한 영상만 보여요</div>
+         <button class="btn btn-p" style="margin:0" onclick="searchSet(true)">🔍 찾기 켜기</button>`}
+    ${tv > 0 && tv < 7 ? `<div class="kkhint" style="color:#B54708">⚠️ 아이 폰의 시내YouTube 가 아직 예전 버전이에요 — <b>자동 업데이트가 깔리면</b> 🔍 가 생겨요</div>` : ''}
+  </div>`;
+}
+async function searchSet(on){
+  loading(true);
+  try{
+    await savePol([{ key:'tube_search_enabled', value: on ? 'true' : 'false' }]);
+    loading(false);
+    toast(on ? '🔍 찾기를 켰어요 — 아이가 시내YouTube 를 다시 열면 보여요' : '찾기를 껐어요');
+    openTube();
+  }catch(e){ loading(false); toast('실패: ' + e.message); }
+}
+
 function openTube(){
   const reqs = (TUBE.reqs||[]).filter(r => tubeIdOk(r.video_id));
   // 최근에 넣은 것이 위로 (📖 공부 시간에 들어온 영상을 바로 볼 수 있게)
@@ -4073,6 +4117,7 @@ function openTube(){
       <div class="kkhint">🔗 링크를 누르면 부모님 폰에서 먼저 열어 보실 수 있어요</div></div>
     <div class="sec">📖 공부 시간</div>
     ${studyCardHtml()}
+    ${searchCardHtml()}
     <div class="sec">영상 직접 추가</div>
     <div class="card"><div class="field"><label>유튜브 주소</label>
       <input id="tubeUrl" type="text" placeholder="https://youtu.be/..." autocapitalize="none" spellcheck="false"></div>
@@ -6204,27 +6249,52 @@ function groupNewApps(items){
 function actRow(r){
   const nm = s => esc(String(s||''));
   const n = Number(r.n)||1, tm = actTime(r.at) + (n>1 ? ' · ' + n + '번' : '');
-  let ico='•', cls='', title=nm(r.target), sub=tm, tag='';
+  let ico='•', cls='', title=nm(r.target), sub=tm, tag='', tagCls='';
   switch(r.kind){
     case 'link':   ico='🔗'; cls='red';   title=(nm(r.src_name)||'앱') + ' → ' + nm(r.target); tag='막혔어요'; sub='접속 시도 · ' + tm; break;
     case 'site':   ico='🌐'; cls='red';   title='크롬 → ' + nm(r.target); tag='막혔어요'; sub='접속 시도 · ' + tm; break;
-    case 'app':    ico='📵'; cls='amber'; title=nm(r.target) + ' 열려다 막혔어요'; sub=(r.detail ? nm(r.detail) + ' · ' : '') + tm; break;
+    case 'app':    ico='📵'; cls='amber'; title=nm(r.target) + ' 열려다 막혔어요'; tag=r.detail ? nm(String(r.detail).replace(/ \(.*\)$/,'')) : '막혔어요'; tagCls=r.detail ? 'why' : ''; sub=(r.detail && /\(/.test(r.detail) ? nm(String(r.detail).replace(/^.*\(|\)$/g,'')) + ' · ' : '') + tm; break;
     case 'tamper': ico='🛡'; cls='amber'; title=nm(r.target) + ' 화면에 들어가려다 막혔어요'; sub='설정 바꾸기 시도 · ' + tm; break;
     case 'lock':   ico='🔒'; cls='navy'; break;
     case 'unlock': ico='🔓'; cls='green'; break;
     case 'setting':ico='⚙️'; cls='blue'; sub=(r.src==='parent' ? '부모님 폰에서 · ' : '') + tm; break;
     case 'newapp': ico='📲'; title='새로 깔린 앱 : ' + nm(r.target); break;
+    // 🆕 35차 (자녀앱 v92+) — 꺼짐·켜짐 · 전원 끄기 시도 · 위치 확인
+    case 'power': {
+      const t = String(r.target||'');
+      ico = t.startsWith('켜짐') ? '🔆' : (t.includes('시도') ? '✋' : '📴');
+      cls = t.startsWith('켜짐') ? 'green' : (t.includes('시도') ? 'amber' : 'navy');
+      if(t.includes('시도')){ title='전원을 끄려고 했어요'; tag='막았어요'; tagCls='ok'; }
+      else if(t.startsWith('켜짐')){ title='폰이 켜졌어요'; }
+      else if(t.includes('배터리 방전')){ title='폰이 꺼졌어요'; tag='배터리 방전·강제 재시작'; tagCls='gray'; }
+      else if(t.includes('배터리 부족')){ title='폰이 꺼졌어요'; tag='배터리 부족'; tagCls='gray'; }
+      else { title='폰이 꺼졌어요'; }
+      sub = (r.detail ? nm(r.detail) + ' · ' : '') + tm; break; }
+    case 'loc':
+      ico='📍'; cls='blue'; title=nm(r.target);
+      sub = (r.detail ? nm(r.detail) + '<br>' : '') + tm
+          + '<br><button class="actMap" onclick="openLoc()">🗺 지도에서 보기</button>'; break;
   }
   return '<div class="actRow"><div class="actIco ' + cls + '">' + ico + '</div><div class="actTx"><div class="actT">' + title
-    + (tag ? ' <span class="actTag">' + tag + '</span>' : '') + '</div><div class="actS">' + sub + '</div></div></div>';
+    + (tag ? ' <span class="actTag' + (tagCls ? ' ' + tagCls : '') + '">' + tag + '</span>' : '') + '</div><div class="actS">' + sub + '</div></div></div>';
 }
 const ACT_F = {
   all:     () => true,
   blocked: r => ['link','site','app','tamper'].includes(r.kind),
   lock:    r => r.kind==='lock' || r.kind==='unlock',
   setting: r => r.kind==='setting',
-  newapp:  r => r.kind==='newapp'
+  newapp:  r => r.kind==='newapp',
+  power:   r => r.kind==='power',   // 🆕 35차
+  loc:     r => r.kind==='loc'      // 🆕 35차
 };
+/** 🆕 35차 : 기록 화면 맨 위 「어느 폰」 — 자녀 이름 · 기종(모델명은 알기 쉬운 이름으로) */
+const PHONE_NM = { 'SM-A175N':'갤럭시 A17', 'SM-A165N':'갤럭시 A16', 'SM-M156S':'갤럭시 버디4', 'SM-A166S':'갤럭시 A16', 'SM-A536N':'갤럭시 A53', 'SM-A546S':'갤럭시 A54', 'SM-S911N':'갤럭시 S23', 'SM-S918N':'갤럭시 S23 울트라', 'SM-S901N':'갤럭시 S22', 'SM-G991N':'갤럭시 S21', 'SM-F721N':'갤럭시 Z플립4', 'SM-T500':'갤럭시 탭 A7' };
+function actWhoHtml(){
+  const nm = esc(ST.dev?.child_name || ST.name || '자녀');
+  const raw = String(ST.dev?.device_name || '').replace(/^Samsung\s+/i,'');
+  const model = raw ? esc(PHONE_NM[raw] ? PHONE_NM[raw] + ' (' + raw + ')' : raw) : '';
+  return '<div class="actWho">📱 <span><b>' + nm + '</b> 폰의 기록이에요' + (model ? ' · ' + model : '') + '</span></div>';
+}
 async function openActivity(){
   ACT_FILTER = 'all';
   openSub('오늘 있었던 일 · 최근 7일', '<div id="actBody"><div class="empty">불러오는 중이에요…</div></div>');
@@ -6246,12 +6316,14 @@ function paintActivity(){
     + (dsMin > 0 ? '<div class="stTip">🌙 오늘 취침 시간에 화면을 <b>' + fmtMin(dsMin) + '</b> 켜 뒀어요</div>' : '') + '</div>';
   if(ver > 0 && ver < 91) head += '<div class="note warn">자녀폰 앱이 <b>v' + ver + '</b> 이에요. 막힌 접속·잠김 기록은 <b>v91 이상</b>부터 남아요(폰을 켜 두시면 저절로 올라가요). 지금은 부모님이 바꾼 설정·새로 깔린 앱만 보여요.</div>';
   if(ACT_CACHE.noTable) head += '<div class="note warn">이 서버는 아직 기록을 받을 준비가 안 됐어요. 매장에 알려 주세요.</div>';
-  el.innerHTML = head
-    + '<div class="actChips">' + chip('all','모두') + chip('blocked','막힌 것') + chip('lock','잠김·풀림') + chip('setting','바꾼 설정') + chip('newapp','새 앱') + '</div>'
+  if(ver > 0 && ver < 92 && (ACT_FILTER==='power' || ACT_FILTER==='loc')) head += '<div class="note warn">꺼짐·켜짐과 위치 확인 기록은 자녀폰 앱 <b>v92 이상</b>부터 남아요(폰을 켜 두시면 저절로 올라가요).</div>';
+  el.innerHTML = actWhoHtml() + head
+    + '<div class="actChips">' + chip('all','모두') + chip('blocked','막힌 것') + chip('lock','잠김·풀림') + chip('power','전원') + chip('loc','위치') + chip('setting','바꾼 설정') + chip('newapp','새 앱') + '</div>'
     + (list.length ? '<div class="card actList">' + list.map(actRow).join('') + '</div>' : '<div class="empty">이 기간에 남은 기록이 없어요</div>')
     + (ACT_CACHE.more ? '<div class="note">기록이 많아서 <b>최근 500개</b>까지만 보여요</div>' : '')
     + '<div class="note" style="margin-top:12px">새 기록은 <b>1분쯤 뒤</b>에 올라와요 · 30일이 지나면 저절로 지워져요<br>'
-    + '「바꾼 설정」에는 부모님 폰에서 바꾼 <b>보너스 · 지금 바로 잠그기 · 앱 설정 · 하루 시간</b>만 남아요(매장에서 바꾼 것은 안 보여요)</div>'
+    + '「바꾼 설정」에는 부모님 폰에서 바꾼 <b>보너스 · 지금 바로 잠그기 · 앱 설정 · 하루 시간 · 끌 수 있는 시간</b>만 남아요(매장에서 바꾼 것은 안 보여요)<br>'
+    + '「꺼졌어요 · 배터리 방전·강제 재시작」은 꺼지기 전에 아무 신호가 없었다는 뜻이에요. 배터리가 다 됐을 때도 이렇게 적혀요.</div>'
     + '<button class="btn btn-g" onclick="closeSub()">닫기</button>';
 }
 async function paintActCard(){
@@ -10046,8 +10118,71 @@ function locPowerHtml(){
        '</div></div><label class="sw' + (ready ? '' : ' dis') + '"><input type="checkbox" ' + (on ? 'checked ' : '') + (ready ? '' : 'disabled ') +
        'onchange="locTogglePower(this.checked)"><i></i></label></div></div>';
   if (!ready) h += '<div class="note">🛠 <b>다음 자녀앱 업데이트에 들어가요.</b> 지금 아이 폰은 이 기능을 아직 몰라요. 업데이트가 끝나면 이 스위치를 켤 수 있어요.</div>';
+  if (ready) h += poffOkHtml();
   return h;
 }
+// ══════════ 🏫 35차 (2026-12-02) 「끌 수 있는 시간」 — 전원 끄기 막기를 켜 둬도 이 시간엔 끌 수 있어요 ══════════
+//  박무일 고객 : 「학교에서 폰을 꺼서 제출해야 해서 학기 중엔 전원 끄기 막기를 못 쓴다」
+//  키 : poff_ok_day_1~7 = "HH:MM|HH:MM" 또는 "미설정" · 요일 번호는 취침 시간(dt_day)과 같다(1=일요일 … 7=토요일)
+//  자녀앱 v92 부터 읽는다(LockClock.powerOffAllowedNow · 학원 시간과 같은 계산 · 자정 넘김 포함) → 그 전 폰엔 칸을 안 연다(3-28d)
+//  폰은 이 키를 **받기만** 한다(되올리지 않는다) — 저장한 값이 폰 값에 덮이지 않는다(3-43)
+const POFF_OK_MIN_VER = 92;
+const POFF_DAYN = ['', '일', '월', '화', '수', '목', '금', '토'];
+let POFF_SEL = null, POFF_SEL_CODE = '';   // 화면에서 고른 요일(1~7) — 처음 열 때(자녀가 바뀌면 다시) 저장된 값에서 채운다
+function poffVals(){ const p = ST.pol || {}, o = {}; for (let d = 1; d <= 7; d++){ const v = String(p['poff_ok_day_' + d] || '미설정'); o[d] = /^\d{1,2}:\d{2}\|\d{1,2}:\d{2}$/.test(v) ? v : ''; } return o; }
+function poffSummary(){
+  const o = poffVals(), groups = {};
+  for (const d of [2,3,4,5,6,7,1]) if (o[d]) (groups[o[d]] = groups[o[d]] || []).push(POFF_DAYN[d]);
+  const keys = Object.keys(groups);
+  if (!keys.length) return ST.pol?.power_off_blocked === 'true' ? '아직 없어요 — 지금은 언제든 전원을 끌 수 없어요' : '아직 없어요 (전원 끄기 막기가 꺼져 있어 지금은 언제든 끌 수 있어요)';
+  return keys.map(v => groups[v].join('·') + ' ' + v.replace('|', ' ~ ')).join('<br>');
+}
+function poffOkHtml(){
+  const ver = Number(ST.pol?.app_version_code || 0);
+  if (ver < POFF_OK_MIN_VER)
+    return '<div class="card"><div class="ttl">🏫 끌 수 있는 시간 (학교 등)</div><div class="val">아이 폰 앱이 업데이트되면 쓸 수 있어요(v' + POFF_OK_MIN_VER + ' 이상) · 폰을 켜 두시면 저절로 업데이트돼요</div></div>';
+  const o = poffVals();
+  if (POFF_SEL_CODE !== ST.code){ POFF_SEL = null; POFF_SEL_CODE = ST.code; }
+  if (!POFF_SEL){ POFF_SEL = new Set(); for (let d = 1; d <= 7; d++) if (o[d]) POFF_SEL.add(d); if (!POFF_SEL.size) [2,3,4,5,6].forEach(d => POFF_SEL.add(d)); }
+  const first = Object.values(o).find(Boolean) || '08:30|16:00';
+  const [s0, e0] = first.split('|');
+  const days = [2,3,4,5,6,7,1].map(d => '<button class="poffDay' + (POFF_SEL.has(d) ? ' on' : '') + '" onclick="poffToggleDay(' + d + ',this)">' + POFF_DAYN[d] + '</button>').join('');
+  return '<div class="card" style="padding:14px 16px">' +
+    '<div class="ttl">🏫 끌 수 있는 시간 (학교 등)</div>' +
+    '<div class="val">전원 끄기 막기를 켜 둬도 <b>이 시간엔 아이가 전원을 끌 수 있어요.</b> 학교에서 폰을 꺼서 내야 할 때 좋아요.</div>' +
+    '<div class="note" style="margin:10px 0 0">지금 : <b>' + poffSummary() + '</b></div>' +
+    '<div class="poffDays">' + days + '</div>' +
+    '<div class="poffTime"><input type="time" id="poffS" value="' + esc(s0.padStart(5,'0')) + '"> ~ <input type="time" id="poffE" value="' + esc(e0.padStart(5,'0')) + '"></div>' +
+    '<button class="btn" onclick="poffSave()">고른 요일에 저장하기</button>' +
+    '<button class="btn btn-g" style="margin-top:8px" onclick="poffClear()">끌 수 있는 시간 모두 지우기</button>' +
+    '<div class="note" style="margin-top:8px">안 고른 요일은 하루 종일 전원을 끌 수 없어요 · 저장하면 1분 안에 아이 폰에 들어가요 · 전원 끄기 막기가 꺼져 있으면 이 시간과 상관없이 언제든 끌 수 있어요</div>' +
+    '</div>';
+}
+// 🔴 다시 그리지 않는다 — openLoc 을 부르면 넣어 둔 시각이 저장된 값으로 되돌아가고 화면이 맨 위로 튄다(점검)
+function poffToggleDay(d, el){ if (!POFF_SEL) POFF_SEL = new Set(); if (POFF_SEL.has(d)) POFF_SEL.delete(d); else POFF_SEL.add(d); if (el) el.classList.toggle('on', POFF_SEL.has(d)); }
+async function poffWrite(map, logText){
+  if (Number(ST.pol?.app_version_code || 0) < POFF_OK_MIN_VER){ toast('자녀앱 업데이트 뒤에 쓸 수 있어요'); return; }
+  loading(true);
+  try{
+    const rows = []; for (let d = 1; d <= 7; d++) rows.push({ key:'poff_ok_day_' + d, value: map[d] || '미설정' });
+    await savePol(rows); loading(false);
+    if (!Object.keys(map).length) POFF_SEL = null;   // 모두 지웠으면 다음에 그릴 때 월~금 기본으로
+    logSetting(logText);
+    toast('저장했어요 — 1분 안에 아이 폰에 들어가요');
+    openLoc(LOC.day);
+  }catch(e){ loading(false); toast('저장 실패: ' + e.message); }
+}
+function poffSave(){
+  const s = (document.getElementById('poffS') || {}).value || '', e = (document.getElementById('poffE') || {}).value || '';
+  if (!/^\d{2}:\d{2}$/.test(s) || !/^\d{2}:\d{2}$/.test(e)){ toast('시작·끝 시각을 넣어 주세요'); return; }
+  if (s === e){ toast('시작과 끝이 같아요 — 다르게 넣어 주세요'); return; }
+  if (!POFF_SEL || !POFF_SEL.size){ toast('요일을 하나 이상 골라 주세요'); return; }
+  const map = {}; POFF_SEL.forEach(d => map[d] = s + '|' + e);
+  const dn = [2,3,4,5,6,7,1].filter(d => POFF_SEL.has(d)).map(d => POFF_DAYN[d]).join('·');
+  poffWrite(map, '끌 수 있는 시간 : ' + dn + ' ' + s + ' ~ ' + e);
+}
+function poffClear(){ poffWrite({}, '끌 수 있는 시간 모두 지움'); }
+
 async function locTogglePower(on){
   if (Number(ST.pol?.app_version_code || 0) < POWER_OFF_MIN_VER){ toast('자녀앱 업데이트 뒤에 켤 수 있어요'); openLoc(LOC.day); return; }
   loading(true);
