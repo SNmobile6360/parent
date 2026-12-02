@@ -4807,7 +4807,7 @@ const FEATURES = [
         '맨 위 막대는 <b>화면을 켠 시간</b>이에요. 「한도 제외」 앱과 (스위치가 꺼져 있으면) <b>앱 없이 켜 둔 시간</b>은 하루 한도를 안 깎아요.'],
   when:['「오늘 왜 벌써 다 썼지?」가 궁금할 때요.'],
   note:['<b>「앱 없이 켜 둔 시간」</b>은 홈 화면만 보거나 알림창을 내렸을 때처럼, 특정 앱이 아닌 시간이에요. 한도에서 깎을지는 그 칸의 <b>스위치</b>로 정해요 (기본 : 안 깎음).',
-        '<b>「한도 안 깎음」</b> 배지가 붙은 앱은 시간이 깎이지 않은 앱이에요 (제외앱이거나 앱별 시간이 따로 걸린 앱).'],
+        '<b>「한도 안 깎음」</b> 배지가 붙은 앱은 시간이 깎이지 않은 앱이에요 (한도 제외 앱 · 시간 무제한 앱). 앱별 시간을 정해 둔 앱은 <b>하루 한도도 같이 깎여요</b>.'],
   art:{ kind:'bar', t1:'월요일 — 1시간 12분', t2:'화요일 — 2시간', lc:'날짜별로', rc:'앱별로 봐요', alt:'사용기록' } },
 
 { k:'pin', t:'🔢 비밀번호 변경', sub:'비밀번호 변경',
@@ -5277,18 +5277,34 @@ function gaPair(l, r, lc, rc, rok, alt){
 }
 
 /** 🧮 앱별 시간 + 하루 한도 계산법 — XP.apps 의 「실제 모습」 자리
- *  🔴 근거 : 하루 한도는 **앱별 시간이 남은 앱을 면제**하고(CLAUDE.md 3-15 · 120+90=210분 정상),
- *     그 앱 시간은 한도에서 안 깎는다(사용기록의 「한도 안 깎음」 배지). 동작을 바꾸면 이 글도 같이 고쳐라. */
+ *  🔴 근거 (2026-12-02 고침) : 앱별 시간을 쓴 만큼 **하루 한도도 같이 깎인다**(자녀앱 countsTowardDeviceLimit — 예전 글
+ *     「하루 한도에서 안 깎여요」는 **원래부터 틀렸었다**). 「한도 안 깎음」 배지는 무제한·한도 제외 앱에만 붙는다.
+ *   · 새 폰(limitStrict) : 하루 한도가 끝나면 앱별 시간이 남은 앱도 잠긴다 → 하루 최대 = 하루 한도
+ *   · 옛 폰 : 하루 한도가 끝나도 앱별 시간이 남은 앱은 남은 만큼 더 열린다(v92 까지)
+ *   동작을 바꾸면 이 글도 같이 고쳐라. */
 function appsCalcHtml(){
+  if (limitStrict()) return '<div class="eqw" style="margin-top:0"><div class="eqt">🧮 예) 하루 한도 1시간 + 유튜브만 30분</div>' +
+    '<div class="eqr"><span>하루 한도<br><b>1시간</b></span><i>중</i><span>유튜브는<br><b>30분까지</b></span><i>=</i>' +
+    '<span class="tot">하루 최대<br><b>1시간</b></span></div>' +
+    '<div class="eqs">· 유튜브를 본 시간도 <b>하루 1시간에서 같이 빠져요</b><br>' +
+    '· 유튜브 30분을 다 쓰면, 하루 시간이 남아 있어도 <b>유튜브만</b> 잠겨요<br>' +
+    '· 하루 1시간을 다 쓰면, 유튜브를 하나도 안 봤어도 <b>전부</b> 잠겨요</div></div>' +
+    '<div class="xmode">' +
+    '<div><b>⛔ 아예 차단</b><span>하루 한도와 상관없이 <b>늘</b> 막혀요</span></div>' +
+    '<div><b>⏱ 요일마다 몇 분</b><span>하루 한도 <b>안에서</b> 그 앱만 더 짧게 쓰게 해요</span></div>' +
+    '<div><b>♾️ 시간 무제한</b><span>하루 한도를 다 써도 열리고, 한도도 <b>안 깎아요</b></span></div></div>' +
+    '<div class="xcap">하루 전체를 줄이시려면 <b>하루 한도</b>를, 그 앱만 줄이시려면 <b>그 앱의 시간</b>을 줄여 주세요 🙂</div>';
+  // ── 옛 폰 (공신폰 앱 업데이트 전) ──
   return '<div class="eqw" style="margin-top:0"><div class="eqt">🧮 예) 하루 한도 1시간 + 유튜브만 30분</div>' +
     '<div class="eqr"><span>하루 한도<br><b>1시간</b></span><i>+</i><span>유튜브만<br><b>30분</b></span><i>=</i>' +
     '<span class="tot">하루 최대<br><b>1시간 30분</b></span></div>' +
-    '<div class="eqs">· 유튜브를 쓰는 시간은 <b>하루 한도에서 안 깎여요</b> — 유튜브 30분은 따로 세요<br>' +
-    '· 하루 한도 1시간을 다 써도, 유튜브 시간이 남아 있으면 <b>유튜브만</b> 열려요<br>' +
-    '· 유튜브 30분을 다 쓰면, 하루 한도가 남아 있어도 <b>유튜브는</b> 잠겨요</div></div>' +
+    '<div class="eqs">· 유튜브를 본 시간도 <b>하루 한도에서 같이 빠져요</b><br>' +
+    '· 하루 한도 1시간을 다 써도, 유튜브 시간이 남아 있으면 <b>유튜브만</b> 남은 만큼 더 열려요<br>' +
+    '· 유튜브 30분을 다 쓰면, 하루 한도가 남아 있어도 <b>유튜브는</b> 잠겨요<br>' +
+    '· 공신폰 앱을 업데이트하면 하루 한도가 끝날 때 <b>유튜브도 같이</b> 잠겨요</div></div>' +
     '<div class="xmode">' +
     '<div><b>⛔ 아예 차단</b><span>하루 한도와 상관없이 <b>늘</b> 막혀요</span></div>' +
-    '<div><b>⏱ 요일마다 몇 분</b><span>그 앱만 <b>따로</b> 세요 · 하루 한도는 안 깎아요</span></div>' +
+    '<div><b>⏱ 요일마다 몇 분</b><span>그 앱만 <b>따로</b> 더 세요 · 하루 한도도 같이 깎여요</span></div>' +
     '<div><b>♾️ 시간 무제한</b><span>하루 한도를 다 써도 열리고, 한도도 <b>안 깎아요</b></span></div></div>' +
     '<div class="xcap">하루 전체를 더 줄이고 싶으시면 <b>그 앱의 시간을 줄여</b> 주세요 🙂</div>';
 }
@@ -6145,7 +6161,7 @@ function appStatusHtml(pkg){
       + `<div class="stEq">${day}요일 ${minLabel(s.t)}${s.ab ? ` + 오늘 보너스 ${minLabel(s.ab)} = <b>${minLabel(s.total)}</b>` : ''}</div>`
       + `<div class="abar" style="height:10px;margin:8px 0 6px"><i style="width:${pct}%;background:${s.left>0?'linear-gradient(90deg,#2563EB,#1B3A8F)':'linear-gradient(90deg,#F97316,#B42318)'}"></i></div>`
       + `<div class="stBig">${s.left > 0 ? fmtMin(s.left) + ' 남았어요' : '오늘은 다 썼어요 — 이 앱만 잠겨요'}</div>`
-      + `<div class="stD">${fmtMin(s.used)} 썼어요 · 내일 0시에 원래대로${ST.pol.daily_limit_enabled==='true' ? ' · <b>하루 시간을 다 써도 이 앱은 남은 만큼 더 열려요</b>' : ''}</div></div>`;
+      + `<div class="stD">${fmtMin(s.used)} 썼어요 · 내일 0시에 원래대로${ST.pol.daily_limit_enabled==='true' ? (limitStrict() ? ' · 이 앱 시간도 하루 시간에서 같이 빠져요 · <b>하루 시간을 다 쓰면 이 앱도 같이 잠겨요</b>' : ' · <b>하루 시간을 다 써도 이 앱은 남은 만큼 더 열려요</b>') : ''}</div></div>`;
   }
   if(s.m.mode === 'WEEKLY' && s.t < 0)
     return box('gray', `오늘(${day})은 이 앱만의 시간을 정하지 않았어요`,
@@ -6194,9 +6210,11 @@ function todayStatusHtml(){
   const { timed, free } = liveAppSets();
   const nm = k => esc((ST.apps.find(a=>a.app_package===k)||{}).app_name || k);
   const extra = [];
-  if(timed.length) extra.push('⏱ ' + timed.slice(0,3).map(t=>'<b>'+nm(t.pkg)+'</b> '+fmtMin(t.min)).join(' · ') + (timed.length>3?' 외 '+(timed.length-3)+'개':'') + '은 따로 시간을 줘서 하루 시간을 다 써도 <b>그만큼 더 열려요</b>');
+  if(timed.length) extra.push('⏱ ' + timed.slice(0,3).map(t=>'<b>'+nm(t.pkg)+'</b> '+fmtMin(t.min)).join(' · ') + (timed.length>3?' 외 '+(timed.length-3)+'개':'') + (limitStrict()
+      ? '은 하루 시간 <b>안에서</b> 그 앱만 더 짧게 쓰게 해 뒀어요 — 하루 시간을 다 쓰면 <b>같이 잠겨요</b>'
+      : '은 따로 시간을 줘서 하루 시간을 다 써도 <b>그만큼 더 열려요</b>'));
   if(free.length) extra.push('♾️ ' + free.slice(0,3).map(k=>'<b>'+nm(k)+'</b>').join(' · ') + (free.length>3?' 외 '+(free.length-3)+'개':'') + '은 <b>시간 상관없이</b> 계속 열려요');
-  if(st.over > 0) extra.push('📞 시간이 끝난 뒤에도 전화·따로 시간을 준 앱으로 <b>' + fmtMin(st.over) + '</b>을 더 썼어요 — 보너스를 주면 이만큼 먼저 채워서 <b>지금부터</b> 쓸 수 있게 드려요');
+  if(st.over > 0) extra.push('📞 시간이 끝난 뒤에도 ' + (limitStrict() ? '전화 등으로' : '전화·따로 시간을 준 앱으로') + ' <b>' + fmtMin(st.over) + '</b>을 더 썼어요 — 보너스를 주면 이만큼 먼저 채워서 <b>지금부터</b> 쓸 수 있게 드려요');
   return `<div class="stBox navy"><div class="stH">오늘(${day}) 지금 상태</div>`
     + `<div class="stEq">${day}요일 한도 ${minLabel(st.base)}${st.bonus ? ` + 오늘 보너스 ${minLabel(st.bonus)} = <b>${minLabel(st.total)}</b>` : ''}</div>`
     + `<div class="abar" style="height:12px;margin:8px 0 6px"><i style="width:${pct}%;background:${st.left>0?'linear-gradient(90deg,#2563EB,#1B3A8F)':'linear-gradient(90deg,#F97316,#B42318)'}"></i></div>`
@@ -7838,6 +7856,13 @@ function paintStealthVal(){
  *   · limit_noapp_counts = "true" 일 때만 깎는다. 없거나 "false" 면 안 깎는다.
  *   🔴 화면 문구는 전부 이 두 함수를 본다 — 따로 판단하면 설명과 폰이 어긋난다(3-25b). */
 function noAppSwitchOk(p){ p = p || ST.pol || {}; return p.noapp_switch_ok === 'true'; }
+
+/** ⏱ 2026-12-02 대표점장 「하루 한도가 끝나면 유튜브를 0분 썼어도 못 쓰게」 — 이 폰이 그 규칙으로 도나
+ *   · limit_strict_ok = "true" (새 자녀앱이 올린다) → 하루 한도가 끝나면 **앱별 시간이 남은 앱도 잠긴다** · 하루 최대 = 하루 한도
+ *   · 없으면 옛 폰 → 하루 한도를 다 써도 **앱별 시간이 남은 앱은 남은 만큼 더 열린다**(v92 까지 · CLAUDE.md 3-15)
+ *   · 자녀를 아직 안 골랐으면(정책 없음) 새 규칙으로 설명한다 — 앞으로 모든 폰이 그쪽이다.
+ *   🔴 「더 열려요 · 최대 N분」 문구는 전부 이 함수를 본다(3-25b). */
+function limitStrict(p){ p = p || ST.pol || {}; return !Object.keys(p).length || p.limit_strict_ok === 'true'; }
 function noAppCounted(p){ p = p || ST.pol || {}; return !noAppSwitchOk(p) || p.limit_noapp_counts === 'true'; }
 async function setNoAppCounted(on){
   loading(true);
@@ -8247,8 +8272,9 @@ function paintLive(){
       + ' <b>' + fmtMin(exemptGap) + '</b>은 빼고 셌어요 <span style="color:#98A2B3">(화면을 켠 시간은 모두 ' + fmtMin(screenMin) + ')</span>');
   if (lim > 0 && timed.length)
     tips.push('⏱ <b>따로 시간을 준 앱</b>(' + timed.slice(0,3).map(t => '<b>' + esc(appNm(t.pkg)) + '</b> ' + fmtMin(t.min)).join(' · ') + (timed.length > 3 ? ' 외 ' + (timed.length - 3) + '개' : '')
-      + ')은 하루 시간을 다 써도 그만큼 더 열려요 → 오늘 <b>최대 ' + fmtMin(maxToday) + '</b>까지 쓸 수 있어요'
-      + (free.length ? ' (아래 「시간 상관없이 쓰게 한 앱」은 이 최대에도 안 들어가요)' : ''));   // 🔴 무제한 앱은 더할 수가 없다 — 빼면 「최대」가 거짓이 된다(설계안 E · 3-19)
+      + (limitStrict() ? ')도 하루 시간 <b>안에서</b> 세요 — 하루 시간을 다 쓰면 <b>같이 잠겨요</b> · 그 앱만 더 짧게 쓰게 하는 거예요' : '')
+      + (limitStrict() ? '' : ')은 하루 시간을 다 써도 그만큼 더 열려요 → 오늘 <b>최대 ' + fmtMin(maxToday) + '</b>까지 쓸 수 있어요'
+      + (free.length ? ' (아래 「시간 상관없이 쓰게 한 앱」은 이 최대에도 안 들어가요)' : '')));   // 🆕 12-02 : 새 폰(limitStrict)은 「최대 = 하루 한도」라 더하지 않는다   // 🔴 무제한 앱은 더할 수가 없다 — 빼면 「최대」가 거짓이 된다(설계안 E · 3-19)
   if (lim > 0 && free.length)
     tips.push('♾️ <b>시간 상관없이 쓰게 한 앱</b>(' + fmtList(free, 3) + ')은 하루 시간을 다 써도 <b>계속 열려요</b>');
   const tipBox = tips.length
