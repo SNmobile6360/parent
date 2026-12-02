@@ -4049,6 +4049,41 @@ async function studySet(min){
   }catch(e){ loading(false); toast('실패: ' + e.message); }
 }
 
+// 🔍 2026-12-02 시내YouTube 「하루 5번 찾기」 (tube7) — 키 tube_search_enabled = 'true' 일 때만 켜짐
+//   횟수 5번·요청 10개는 서버가 센다(부모도 못 늘림 · 대표점장 결정) · 전산 setTubeSearch 와 같은 키
+function searchOn(){ return String(ST.pol?.tube_search_enabled || '').toLowerCase() === 'true'; }
+function searchCardHtml(){
+  const on = searchOn();
+  const tv = Number(ST.pol?.tube_version_code || 0) || 0;
+  return `<div class="card">
+    <div style="font-weight:800;font-size:15.5px;margin-bottom:6px">🔍 하루 5번 찾기 <span style="font-weight:700;color:#667085;font-size:13px">· 아이가 직접 영상 찾기</span></div>
+    <div style="font-size:13px;line-height:1.65;color:#475467">
+      켜 주시면 아이가 시내YouTube 에서 <b>하루 5번</b> 공부 영상을 찾아볼 수 있어요 🙂<br>
+      찾은 영상은 <b>바로 볼 수 없고</b>, 마음에 드는 영상을 <b>부모님께 요청</b>만 할 수 있어요 (하루 10개).
+      <details style="margin-top:4px"><summary style="cursor:pointer;color:#2563EB;font-weight:700">이상한 걸 찾으면요?</summary>
+      · 성·폭력·욕·도박·공포 같은 말은 앱이 걸러서 결과를 보여 주지 않아요 (그래도 1번은 줄어요)<br>
+      · 쇼츠·라이브·아주 짧은 영상은 나오지 않아요<br>
+      · 요청은 아래 「아이가 보고 싶다고 한 영상」에 쌓여요 — 허락하신 것만 볼 수 있어요<br>
+      · 5번·10개는 서버가 세요 (앱을 지웠다 깔아도 안 늘어나요)</details>
+    </div>
+    ${on
+      ? `<div class="note" style="margin:10px 0 8px;background:#ECFDF3;border-color:#ABEFC6;color:#067647">🟢 켜져 있어요 — 아이가 하루 5번 찾아볼 수 있어요</div>
+         <button class="btn btn-g" style="margin:0" onclick="searchSet(false)">끄기</button>`
+      : `<div class="note" style="margin:10px 0 8px">⚪ 꺼져 있어요 — 부모님이 허락한 영상만 보여요</div>
+         <button class="btn btn-p" style="margin:0" onclick="searchSet(true)">🔍 찾기 켜기</button>`}
+    ${tv > 0 && tv < 7 ? `<div class="kkhint" style="color:#B54708">⚠️ 아이 폰의 시내YouTube 가 아직 예전 버전이에요 — <b>자동 업데이트가 깔리면</b> 🔍 가 생겨요</div>` : ''}
+  </div>`;
+}
+async function searchSet(on){
+  loading(true);
+  try{
+    await savePol([{ key:'tube_search_enabled', value: on ? 'true' : 'false' }]);
+    loading(false);
+    toast(on ? '🔍 찾기를 켰어요 — 아이가 시내YouTube 를 다시 열면 보여요' : '찾기를 껐어요');
+    openTube();
+  }catch(e){ loading(false); toast('실패: ' + e.message); }
+}
+
 function openTube(){
   const reqs = (TUBE.reqs||[]).filter(r => tubeIdOk(r.video_id));
   // 최근에 넣은 것이 위로 (📖 공부 시간에 들어온 영상을 바로 볼 수 있게)
@@ -4078,6 +4113,7 @@ function openTube(){
       <div class="kkhint">🔗 링크를 누르면 부모님 폰에서 먼저 열어 보실 수 있어요</div></div>
     <div class="sec">📖 공부 시간</div>
     ${studyCardHtml()}
+    ${searchCardHtml()}
     <div class="sec">영상 직접 추가</div>
     <div class="card"><div class="field"><label>유튜브 주소</label>
       <input id="tubeUrl" type="text" placeholder="https://youtu.be/..." autocapitalize="none" spellcheck="false"></div>
