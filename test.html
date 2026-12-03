@@ -2924,8 +2924,8 @@ function paintMain(){
   const _lv = liveSummary();
   const $lv = document.getElementById('vLive');
   if($lv) $lv.innerHTML = '<b style="color:'+(_lv.lock?'#B42318':'#027A48')+'">'+_lv.txt+'</b>';
-  paintActCard();     // 🧾 34차
-  paintNewsCard();    // 🆕 42차 : 새로 좋아진 점 — 가장 새 소식 한 줄 · 안 읽었으면 NEW : 오늘 막힌 접속 몇 번 · 마지막 한 줄
+  paintActCard();     // 🧾 34차 : 오늘 막힌 접속 몇 번 · 마지막 한 줄
+  paintNewsCard();    // 🆕 42차 : 새로 좋아진 점 — 가장 새 소식 한 줄 · 안 읽었으면 NEW
 
   // 📍 2026-11-05 : 위치 확인 — 꺼져 있으면 「켜 보세요」, 켜져 있으면 **자녀폰이 준비됐나**를 적는다.
   //   🔴 「켜짐」만 적으면 안 된다 — 권한이 없으면 켜져 있어도 **한 건도 안 올라온다**(3-11 의 모양).
