@@ -1284,6 +1284,12 @@
   .actK{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;border-radius:7px;padding:1px 7px;margin-right:6px;vertical-align:1px;background:#98A2B3}
   .actK.blk{background:#12B76A}.actK.lock{background:#444CE7}.actK.free{background:#0BA5EC}.actK.on{background:#2E90FA}
   .actK.off{background:#667085}.actK.set{background:#7A5AF8}.actK.new{background:#F79009}.actK.loc{background:#EE46BC}
+  /* 🆕 2026-12-04 매장 DNS 기본 차단(넣어도 안 열리는 사이트) — 빨간 줄 · 빨간 칩 · 노란 카톡 버튼 */
+  .actRow.dns{border-left-color:#F04438;background:#FFF6F5;border-radius:0 12px 12px 0}
+  .actK.dns{background:#F04438}
+  .dnsAsk{display:inline-block;margin-top:6px;background:#FEE500;color:#191600 !important;font-size:12px;font-weight:800;border-radius:8px;padding:4px 9px;text-decoration:none}
+  .item.dnsBad{background:#FFF6F5;border-radius:14px;margin:4px -6px;padding:11px 8px;outline:2px solid #FECDCA;border-bottom:0}
+  .dnsChip{display:inline-block;background:#F04438;color:#fff;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 7px;margin-left:6px;vertical-align:1px}
   /* 실시간 제한 상태 : 사유·조건·시간표·앱별 묶음을 색으로 */
   .lvx.lock .lvWhy{color:#B42318}.lvx.free .lvWhy{color:#05603A}
   .lvx.free .d b{color:#05603A}
@@ -5757,6 +5763,10 @@ function actRow(r){
         if(t.includes('배터리 방전')){ tag='배터리 방전·강제 재시작'; tagCls='gray'; }
         else if(t.includes('배터리 부족')){ tag='배터리 부족'; tagCls='gray'; } }
       sub = (r.detail ? nm(r.detail) + ' · ' : '') + tm; break; }
+    case 'dnsblk':   // 🆕 2026-12-04 매장 DNS 기본 차단 — 열어 준 사이트에 넣어도 안 열리는 곳을 아이가 열어 봄
+      k='기본 차단'; kc='dns'; title='기본 차단 사이트 접속 시도';
+      sub = nm(r.target) + (r.detail && r.detail !== r.target ? ' (' + nm(r.detail) + ')' : '') + ' · 넣어도 안 열리는 곳 · ' + tm
+          + '<br><a class="dnsAsk" href="' + KAKAO_CHAT_URL + '" target="_blank" rel="noopener noreferrer">💬 꼭 필요하면 매장에 문의</a>'; break;
     case 'loc':
       k='위치'; kc='loc'; title=nm(r.target);
       sub = (r.detail ? nm(r.detail) + '<br>' : '') + tm
@@ -5767,7 +5777,7 @@ function actRow(r){
 }
 const ACT_F = {
   all:     () => true,
-  blocked: r => ['link','site','app','tamper'].includes(r.kind),
+  blocked: r => ['link','site','app','tamper','dnsblk'].includes(r.kind),
   lock:    r => r.kind==='lock' || r.kind==='unlock',
   setting: r => r.kind==='setting',
   newapp:  r => r.kind==='newapp',
@@ -5837,7 +5847,7 @@ async function paintActCard(){
     const wk = ' · 최근 7일 <b>' + w + '건</b>' + (all.length >= 500 ? '+' : '');   // 🆕 44차 : 짧게
     if(!n){ $v.innerHTML = '오늘 차단 0건' + (w ? wk : ''); return; }
     const r = today[0];
-    const what = r.kind==='site' ? '크롬 → ' + esc(r.target) : (r.kind==='app' || r.kind==='tamper') ? esc(r.target) : esc(r.src_name||'앱') + ' → ' + esc(r.target);
+    const what = r.kind==='dnsblk' ? '크롬 → ' + esc(r.target) + ' (기본 차단)' : r.kind==='site' ? '크롬 → ' + esc(r.target) : (r.kind==='app' || r.kind==='tamper') ? esc(r.target) : esc(r.src_name||'앱') + ' → ' + esc(r.target);
     $v.innerHTML = '오늘 차단 <b>' + n + '건</b>' + wk + '<br>최근 ' + actTime(r.at).replace('오늘 ','') + ' ' + what;
   }catch(e){}
 }
@@ -6558,14 +6568,28 @@ function openAllow(){
   //     ③꺼져 있으면 그 자리에서 「크롬 켜기 신청」 버튼 — 매장 전화 대신.
   const allow = J(ST.pol.chrome_allowed_domains,[]);
   const chromeOn = ST.pol.chrome_enabled === 'true';
+  // 🆕 2026-12-04 자녀폰이 아이 폰 DNS 로 확인해 올린 「넣어도 안 열리는 줄」(chrome_dns_blocked · 폰만 쓴다)
+  const dnsBad = new Set(J(ST.pol.chrome_dns_blocked, []));
+  const justAdded = d => (ALLOW_CHECK[d] || 0) > Date.now() - 45000;
+  const mineRow = d => dnsBad.has(d)
+    ? `<div class="item dnsBad"><div class="grow"><div class="nm" style="white-space:normal">${esc(d)}<span class="dnsChip">기본 차단</span></div>
+        <div class="sm" style="color:#B42318;margin-top:3px;white-space:normal;line-height:1.5">매장 기본 차단 사이트라 <b>넣어도 안 열림</b></div>
+        <a class="dnsAsk" href="${KAKAO_CHAT_URL}" target="_blank" rel="noopener noreferrer">💬 매장에 문의</a></div>
+        <button class="x" onclick="delAllow('${esc(d)}')">삭제</button></div>`
+    : (justAdded(d) && chromeOn
+      ? `<div class="item"><div class="grow"><div class="nm">${esc(d)}</div><div class="sm">🔎 자녀폰에서 열리는지 확인 중…</div></div>
+          <button class="x" onclick="delAllow('${esc(d)}')">삭제</button></div>`
+      : row(d));
   const row = d => `<div class="item"><div class="grow"><div class="nm">${esc(d)}</div>${isTubeInstaHost(d) ? '<div class="sm" style="color:#B54708;font-weight:700">📵 크롬에서는 열리지 않아요 — 빼 주셔도 돼요 (시내YouTube·시내디엠을 써 주세요)</div>' : ''}</div>
       <button class="x" onclick="delAllow('${esc(d)}')">삭제</button></div>`;
 
   const mine = allow.filter(d => !presetGroupOf(d));
   const folders = PRESET_GROUPS.map(g => ({ g, items: allow.filter(d => g.list.includes(d)) }))
                                .filter(x => x.items.length);
+  const badMine = mine.filter(d => dnsBad.has(d));
   const mineBox = mine.length
-    ? `<div class="card">${mine.map(row).join('')}</div>`
+    ? (badMine.length ? `<div class="note" style="background:#FEF3F2;border-color:#FECDCA;color:#7A271A">🚫 <b>넣어도 안 열리는 사이트 ${badMine.length}개</b> — 매장 기본 차단에 걸려 있어요. 꼭 필요하면 매장에 문의해 주세요.</div>` : '')
+      + `<div class="card">${mine.map(mineRow).join('')}</div>`
     : `<div class="card"><div class="empty">아직 직접 넣으신 사이트가 없어요</div></div>`;
   const folderBox = folders.map(({g, items}) => `
     <details style="background:#fff;border:1px solid #E7EAF0;border-radius:14px;margin-bottom:10px;overflow:hidden">
@@ -6760,8 +6784,23 @@ async function addAllow(){
     const allow=J(ST.pol.chrome_allowed_domains,[]);
     if(allow.includes(d)){ loading(false); toast('이미 허용된 사이트입니다'); return; }
     allow.push(d); await savePol([{key:'chrome_allowed_domains', value:JSON.stringify(allow)}]);
+    ALLOW_CHECK[d] = Date.now();
     loading(false); toast(d+' 추가했습니다'); openAllow();
+    allowRecheck();
   }catch(e){ loading(false); toast('실패: '+e.message); }
+}
+// 🆕 2026-12-04 넣은 주소를 자녀폰이 DNS 로 확인해 올리면(보통 몇 초) 「열어 준 사이트」를 다시 그린다
+const ALLOW_CHECK = {};
+function allowRecheck(){
+  const code = ST.code;
+  [7000, 15000, 30000].forEach(ms => setTimeout(async () => {
+    try{
+      const onAllow = () => !document.getElementById('scSub').classList.contains('hide') && document.getElementById('sTitle').textContent === '열어 준 사이트';
+      if (ST.code !== code || !onAllow()) return;
+      await liveReload();
+      if (ST.code === code && onAllow()) openAllow();
+    }catch(e){}
+  }, ms));
 }
 async function delAllow(d){
   // 🔴 2026-10-10 : 매장이 넣어 둔 주소는 지우기 전에 한 번 묻는다.
