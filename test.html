@@ -1267,13 +1267,36 @@
   .poffTime input{font-size:16px;padding:8px 10px;border:1.5px solid #D0D5DD;border-radius:10px;font-weight:700}
 </style>
 <style>
-  /* 🆕 2026-12-03 (44차) 대표점장 「아이콘들 때문에 거슬려 · 집중이 안 돼 — 없애거나 눈에 안 띄게」
-     → 앱 전체의 카드 아이콘(이모지·3D 그림)을 작고 흐린 회색으로. 설명 상자 그림도 작게.
-     🔴 맨 끝에 두어야 앞의 .ic · .ic.has3d · 인라인 배경색을 이긴다(!important) */
-  .ic, .ic.has3d{width:24px !important;height:24px !important;font-size:14px !important;background:transparent !important;border-radius:0 !important;filter:grayscale(1);opacity:.4}
-  .ic .ic3d, .ic img{width:24px !important;height:24px !important;filter:none}
-  .xbox .xi, .xbox .xi img{width:40px !important;height:40px !important}
-  .xbox .xi{filter:grayscale(1);opacity:.45}
+  /* 🆕 2026-12-03 (44차) 대표점장 「아이콘들 때문에 거슬려 · 집중이 안 돼」 → 44차에 회색·흐리게 했다가
+     🆕 (45차) 대표점장 「아이콘 색깔까지 다 지우면 어떻게 해 · 너무 밋밋하잖아」 → **색은 원래대로**, 덜 튀게 **크기만 줄였다**
+       · 카드 아이콘 42px → 34px(색 칸·이모지 색 그대로) · 3D 그림 52px → 40px · 설명 상자 그림 76px → 52px
+     🔴 맨 끝에 두어야 앞의 .ic · .ic.has3d 를 이긴다(!important) · 🔴 회색(grayscale)·흐림(opacity) 다시 넣지 마라 */
+  .ic{width:34px !important;height:34px !important;font-size:18px !important;border-radius:10px !important}
+  .ic.has3d{width:40px !important;height:40px !important;background:transparent !important;border-radius:0 !important}
+  .ic .ic3d, .ic img{width:40px !important;height:40px !important}
+  .xbox .xi, .xbox .xi img{width:52px !important;height:52px !important}
+  /* 🆕 45차 대표점장 「강조할 부분은 색으로 기존처럼 · 뭐가 뭔지 한눈에」 — 아이콘 대신 색 칩 · 색 줄 · 색 글씨 */
+  /* 폰 사용기록 : 줄 맨 앞 색 칩 + 왼쪽 색 줄 */
+  .actRow{border-left:4px solid #EAECF0;padding-left:10px !important;margin-left:-4px}
+  .actRow.blk{border-left-color:#12B76A}.actRow.lock{border-left-color:#444CE7}.actRow.free{border-left-color:#0BA5EC}
+  .actRow.on{border-left-color:#2E90FA}.actRow.off{border-left-color:#98A2B3}.actRow.set{border-left-color:#7A5AF8}
+  .actRow.new{border-left-color:#F79009}.actRow.loc{border-left-color:#EE46BC}
+  .actK{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;border-radius:7px;padding:1px 7px;margin-right:6px;vertical-align:1px;background:#98A2B3}
+  .actK.blk{background:#12B76A}.actK.lock{background:#444CE7}.actK.free{background:#0BA5EC}.actK.on{background:#2E90FA}
+  .actK.off{background:#667085}.actK.set{background:#7A5AF8}.actK.new{background:#F79009}.actK.loc{background:#EE46BC}
+  /* 실시간 제한 상태 : 사유·조건·시간표·앱별 묶음을 색으로 */
+  .lvx.lock .lvWhy{color:#B42318}.lvx.free .lvWhy{color:#05603A}
+  .lvx.free .d b{color:#05603A}
+  .why4 > div.on span{background:#DCFAE6;color:#067647}
+  .lvK.dt{color:#6941C6}.lvK.ac{color:#C4320A}
+  .lvGk.blk{color:#B42318}.lvGk.tm{color:#1B3A8F}.lvGk.unl{color:#1D4ED8}
+  /* 앱 막기 4가지 : 카드 왼쪽 색 줄 + 제목 색 */
+  .amode{border-left:5px solid #D0D5DD !important}
+  .amode.blk{border-left-color:#F04438 !important}.amode.blk .ttl{color:#B42318}
+  .amode.hid{border-left-color:#475467 !important}.amode.hid .ttl{color:#344054}
+  .amode.unl{border-left-color:#2E90FA !important}.amode.unl .ttl{color:#1D4ED8}
+  .amode.tm{border-left-color:#F79009 !important}.amode.tm .ttl{color:#B54708}
+  .amode.none{border-left-color:#12B76A !important}
   /* 폰 사용기록 : 아이콘 칸 대신 작은 색 점 */
   .actDot{flex:0 0 7px;width:7px;height:7px;border-radius:50%;margin-top:8px;background:#D0D5DD}
   .actDot.red{background:#F04438}.actDot.amber{background:#F79009}.actDot.navy{background:#444CE7}.actDot.green{background:#12B76A}.actDot.blue{background:#2E90FA}
@@ -2242,7 +2265,7 @@ async function enterMain(){
 //   ※ PIN 통과 후에만 기록한다 (코드만 아는 사람이 연동 표시를 남기지 못하게)
 const WEB_VER = '1.0';
 // 🆕 배포할 때마다 여기만 고치면 전산 표시가 바뀝니다. (부모앱 VERSION_LABEL 과 같은 역할)
-const WEB_LABEL = '12월3일 44차 테스트판 · 기록·실시간 제한 상태 짧게 · 아이콘 흐리게';
+const WEB_LABEL = '12월3일 45차 테스트판 · 아이콘 색 되살림 · 강조는 색으로';
 // 🆕 2026-10-06 : 기록이 실패했는지 기억한다. 실패했으면 다음에 앱으로 돌아올 때 다시 시도한다.
 //   ※ 예전에는 실패를 조용히 삼켜서(아래 catch), 한 번 실패하면 전산에 **영원히 「미연동」**으로 남았다.
 //      부모님은 멀쩡히 쓰고 계신데 매장에만 안 뜨는 상태가 된다. 실제로 그런 문의가 있었다.
@@ -5709,36 +5732,37 @@ function actInner(s){
 }
 // 🆕 44차 : 아이콘 칸(이모지)을 빼고 작은 색 점 하나만 · 문구는 명사형 · 「✅ 잘 막혔어요」 → 「차단」
 function actRow(r){
+  // 🆕 45차 대표점장 「강조할 부분은 색으로 기존처럼 · 뭐가 뭔지 한눈에」 → 줄 맨 앞에 **색 칩**으로 종류를 적는다
+  //   차단(초록 · 36차 「지켜졌다」 색) · 잠금(남색) · 해제(하늘) · 전원 켜짐(파랑) · 전원 꺼짐(회색) · 설정(보라) · 새 앱(주황) · 위치(분홍)
   const nm = s => esc(String(s||''));
   const n = Number(r.n)||1, tm = actTime(r.at) + (n>1 ? ' · ' + n + '회' : '');
-  let cls='', title=nm(r.target), sub=tm, tag='', tagCls='';
+  let k='', kc='', title=nm(r.target), sub=tm, tag='', tagCls='';
   switch(r.kind){
-    case 'link':   cls='red';   title=(nm(r.src_name)||'앱') + ' → ' + nm(r.target); tag='차단'; tagCls='safe'; sub=(r.detail ? actPathHtml(r.detail, r.target) : '') + '접속 시도 · ' + tm; break;
-    case 'site':   cls='red';   title='크롬 → ' + nm(r.target); tag='차단'; tagCls='safe'; sub=(r.detail ? actPathHtml(r.detail, r.target) : '') + '접속 시도 · ' + tm; break;
-    case 'app':    cls='amber'; title=nm(r.target) + ' 실행 시도' + (r.detail ? ' <span class="actTag why">' + nm(actCutParen(r.detail)) + '</span>' : ''); tag='차단'; tagCls='safe';
+    case 'link':   k='차단'; kc='blk'; title=(nm(r.src_name)||'앱') + ' → ' + nm(r.target); sub=(r.detail ? actPathHtml(r.detail, r.target) : '') + '접속 시도 · ' + tm; break;
+    case 'site':   k='차단'; kc='blk'; title='크롬 → ' + nm(r.target); sub=(r.detail ? actPathHtml(r.detail, r.target) : '') + '접속 시도 · ' + tm; break;
+    case 'app':    k='차단'; kc='blk'; title=nm(r.target) + ' 실행 시도'; if(r.detail){ tag=nm(actCutParen(r.detail)); tagCls='why'; }
       { const inner = r.detail ? actInner(r.detail) : '';
         sub = (inner.includes(' → ') ? actPathHtml(inner, r.target) : (inner ? nm(inner) + ' · ' : '')) + tm; } break;
-    case 'tamper': cls='amber'; title=nm(r.target) + ' 화면 진입 시도'; tag='차단'; tagCls='safe';
+    case 'tamper': k='차단'; kc='blk'; title=nm(r.target) + ' 화면 진입 시도';
       sub=(r.detail ? actPathHtml(r.detail, '') : '') + '설정 변경 시도 · ' + tm; break;
-    case 'lock':   cls='navy'; break;
-    case 'unlock': cls='green'; break;
-    case 'setting':cls='blue'; title=nm(terseLog(r.target)); sub=(r.src==='parent' ? '부모님 폰 · ' : '') + tm; break;
-    case 'newapp': title='새 앱 설치 : ' + nm(r.target); break;
+    case 'lock':   k='잠금'; kc='lock'; break;
+    case 'unlock': k='해제'; kc='free'; break;
+    case 'setting':k='설정'; kc='set'; title=nm(terseLog(r.target)); sub=(r.src==='parent' ? '부모님 폰 · ' : '') + tm; break;
+    case 'newapp': k='새 앱'; kc='new'; title=nm(r.target) + ' 설치'; break;
     case 'power': {
       const t = String(r.target||'');
-      cls = t.startsWith('켜짐') ? 'green' : (t.includes('시도') ? 'amber' : 'navy');
-      if(t.includes('시도')){ title='전원 끄기 시도'; tag='차단'; tagCls='safe'; }
-      else if(t.startsWith('켜짐')){ title='폰 전원 켜짐'; }
-      else if(t.includes('배터리 방전')){ title='폰 전원 꺼짐'; tag='배터리 방전·강제 재시작'; tagCls='gray'; }
-      else if(t.includes('배터리 부족')){ title='폰 전원 꺼짐'; tag='배터리 부족'; tagCls='gray'; }
-      else { title='폰 전원 꺼짐'; }
+      if(t.includes('시도')){ k='차단'; kc='blk'; title='전원 끄기 시도'; }
+      else if(t.startsWith('켜짐')){ k='전원'; kc='on'; title='폰 전원 켜짐'; }
+      else { k='전원'; kc='off'; title='폰 전원 꺼짐';
+        if(t.includes('배터리 방전')){ tag='배터리 방전·강제 재시작'; tagCls='gray'; }
+        else if(t.includes('배터리 부족')){ tag='배터리 부족'; tagCls='gray'; } }
       sub = (r.detail ? nm(r.detail) + ' · ' : '') + tm; break; }
     case 'loc':
-      cls='blue'; title=nm(r.target);
+      k='위치'; kc='loc'; title=nm(r.target);
       sub = (r.detail ? nm(r.detail) + '<br>' : '') + tm
           + '<br><button class="actMap" onclick="openLoc()">지도 보기</button>'; break;
   }
-  return '<div class="actRow"><i class="actDot ' + cls + '"></i><div class="actTx"><div class="actT">' + title
+  return '<div class="actRow ' + kc + '"><div class="actTx"><div class="actT">' + (k ? '<span class="actK ' + kc + '">' + k + '</span>' : '') + title
     + (tag ? ' <span class="actTag' + (tagCls ? ' ' + tagCls : '') + '">' + tag + '</span>' : '') + '</div><div class="actS">' + sub + '</div></div></div>';
 }
 const ACT_F = {
@@ -6835,29 +6859,29 @@ function openAppMode(pkg){
     <div id="appStatus">${appStatusHtml(pkg)}</div>
     <div class="note">하나 선택</div>
     <!-- 🆕 44차 : 아이콘 칸 빼고 설명 짧게(대표점장 「아이콘 거슬려 · 설명 간단 심플 · ~요 쓰지 말고」) -->
-    <div class="card tap" onclick="setAppMode('${esc(pkg)}','NONE')">
+    <div class="card tap amode none" onclick="setAppMode('${esc(pkg)}','NONE')">
       <div class="row">
       <div class="grow"><div class="ttl">제한 없음</div>
       <div class="val">따로 막지 않음 · 하루 한도 소진 시 같이 잠김</div></div>
       ${(m.mode==='NONE'&&!isWl&&!isBl&&!stA.auto)?'<span class="badge b-on">현재</span>':'<div class="chev">›</div>'}</div></div>
-    <div class="card tap" onclick="setAppMode('${esc(pkg)}','BLOCK')">
+    <div class="card tap amode blk" onclick="setAppMode('${esc(pkg)}','BLOCK')">
       <div class="row">
       <div class="grow"><div class="ttl">즉시 차단</div>
       <div class="val">시간이 남아도 항상 차단 · 아이콘 회색</div></div>
       ${(isBl&&!isHid)?'<span class="badge b-on">현재</span>':'<div class="chev">›</div>'}</div></div>
     <!-- 🆕 v52 🅓 차단 + 아이콘 숨기기 -->
-    <div class="card tap" onclick="setAppMode('${esc(pkg)}','BLOCK_HIDE')" style="${hideWhy?'opacity:.55':''}">
+    <div class="card tap amode hid" onclick="setAppMode('${esc(pkg)}','BLOCK_HIDE')" style="${hideWhy?'opacity:.55':''}">
       <div class="row">
       <div class="grow"><div class="ttl">즉시 차단 + 앱 아이콘 숨기기</div>
       <div class="val">${hideWhy ? esc(hideWhy) : '항상 차단 · 아이콘 숨김<br>해제 시 아이콘은 홈 화면 맨 뒤에 생김'}</div></div>
       ${isHid?'<span class="badge b-on">현재</span>':'<div class="chev">›</div>'}</div></div>
-    <div class="card tap" onclick="setAppMode('${esc(pkg)}','UNLIMITED')">
+    <div class="card tap amode unl" onclick="setAppMode('${esc(pkg)}','UNLIMITED')">
       <div class="row">
       <div class="grow"><div class="ttl">일일한도 중 무제한</div>
       <div class="val">하루 한도 소진 후에도 사용 · 한도 미차감<br>(취침시간엔 잠김)</div></div>
       ${isWl?'<span class="badge b-on">현재</span>':'<div class="chev">›</div>'}</div></div>
     <div class="sec">시간 제한 ${(m.mode==='WEEKLY'&&!isBl&&!isWl)?'<span class="badge b-on">현재</span>':''}</div>
-    <div class="card tap" onclick="openAppTime('${esc(pkg)}','mode')">
+    <div class="card tap amode tm" onclick="openAppTime('${esc(pkg)}','mode')">
       <div class="row">
       <div class="grow"><div class="ttl">요일별 사용시간</div>
       <div class="val">${appWeekSummary(m)}</div></div>
@@ -7760,14 +7784,14 @@ function dayBandHtml(){
   const dtNow = liveDowntime(), dtNx = liveNextDowntime(), acNow = liveAcademy();
   const rngTxt = raw => { const v = String(raw || '미설정'); return v.indexOf('|') < 0 ? '' : v.replace('|', ' ~ '); };
   let dtLine = '';
-  if (p.dt_enabled !== 'true') dtLine = '취침시간 : 꺼짐';
-  else if (dtNow) dtLine = '취침시간 : <b>' + dtNow.s + ' ~ ' + dtNow.e + '</b> · <b style="color:#B42318">지금 잠김</b>';
-  else if (dtNx && dtNx.s !== dtNx.e) dtLine = '취침시간 : <b>' + dtNx.s + ' ~ ' + dtNx.e + '</b> · ' + fmtMin(dtNx.inMin) + ' 뒤 시작';
-  else dtLine = rngTxt(p['dt_day_' + td]) ? '취침시간 : <b>' + rngTxt(p['dt_day_' + td]) + '</b>' : '취침시간 : 오늘 미설정';
+  if (p.dt_enabled !== 'true') dtLine = '<b class="lvK dt">취침시간</b> : 꺼짐';
+  else if (dtNow) dtLine = '<b class="lvK dt">취침시간</b> : <b>' + dtNow.s + ' ~ ' + dtNow.e + '</b> · <b style="color:#B42318">지금 잠김</b>';
+  else if (dtNx && dtNx.s !== dtNx.e) dtLine = '<b class="lvK dt">취침시간</b> : <b>' + dtNx.s + ' ~ ' + dtNx.e + '</b> · ' + fmtMin(dtNx.inMin) + ' 뒤 시작';
+  else dtLine = rngTxt(p['dt_day_' + td]) ? '<b class="lvK dt">취침시간</b> : <b>' + rngTxt(p['dt_day_' + td]) + '</b>' : '<b class="lvK dt">취침시간</b> : 오늘 미설정';
   let acLine = '';
   if (p.dt2_enabled === 'true'){
-    if (acNow) acLine = '학원시간 : <b>' + acNow.s + ' ~ ' + acNow.e + '</b> · <b style="color:#B42318">지금 잠김</b>';
-    else acLine = rngTxt(p['dt2_day_' + td]) ? '학원시간 : <b>' + rngTxt(p['dt2_day_' + td]) + '</b>' : '학원시간 : 오늘 미설정';
+    if (acNow) acLine = '<b class="lvK ac">학원시간</b> : <b>' + acNow.s + ' ~ ' + acNow.e + '</b> · <b style="color:#B42318">지금 잠김</b>';
+    else acLine = rngTxt(p['dt2_day_' + td]) ? '<b class="lvK ac">학원시간</b> : <b>' + rngTxt(p['dt2_day_' + td]) + '</b>' : '<b class="lvK ac">학원시간</b> : 오늘 미설정';
   }
   return '<div class="sec">오늘 잠금 시간표</div><div class="card">' +
     // ⏰ 2026-11-10 (6차) : 「지금」 말풍선은 띠 위에 크게 · 양 끝에서 잘리지 않게 안쪽으로 붙인다
@@ -7809,7 +7833,7 @@ function why4Html(){
   return '<div class="sec">잠기는 조건</div><div class="why4">' +
     it.map(([k, t, on]) => {
       const lbl = act === k ? '적용 중' : (on === null ? '수동' : (on ? '사용' : '미사용'));
-      return '<div class="' + (act === k ? 'act' : (on === false ? 'off' : '')) + '">' + t + '<br><span>' + lbl + '</span></div>';
+      return '<div class="' + (act === k ? 'act' : (on === false ? 'off' : (on ? 'on' : ''))) + '">' + t + '<br><span>' + lbl + '</span></div>';
     }).join('') + '</div>';
 }
 function paintLive(){
@@ -7877,11 +7901,11 @@ function paintLive(){
   // ── ① 큰 상태 카드 — 「지금 잠김 / 지금 사용 가능」 + 사유 + 해제 ──
   //   🔴 판정 순서는 liveSummary 와 똑같이 둔다(3-25b).
   let why='', when='';
-  if(_fl.on){ why='사유 : 부모님 즉시 잠금'; when=_fl.txt ? '해제 : <b>'+esc(_fl.txt === '풀 때까지 계속' ? _fl.txt : flShort(_fl.txt))+'</b>' : '해제 : 「지금 바로 폰 잠그기」에서 직접'; }
-  else if(dt){ why='사유 : 취침시간'; when='해제 : <b>'+dt.e+'</b> 자동'; }
-  else if(_ac){ why='사유 : 학원시간'; when='해제 : <b>'+_ac.e+'</b> 자동'; }
-  else if(lim===0){ why='사유 : 오늘 사용 불가 요일'; when='해제 : <b>내일 0시</b> 자동'; }
-  else if(lim>0 && lim-used<=0){ why='사유 : 오늘 사용시간 소진'; when='해제 : <b>내일 0시</b> 자동'; }
+  if(_fl.on){ why='사유 : <b class="lvWhy">부모님 즉시 잠금</b>'; when=_fl.txt ? '해제 : <b>'+esc(_fl.txt === '풀 때까지 계속' ? _fl.txt : flShort(_fl.txt))+'</b>' : '해제 : 「지금 바로 폰 잠그기」에서 직접'; }
+  else if(dt){ why='사유 : <b class="lvWhy">취침시간</b>'; when='해제 : <b>'+dt.e+'</b> 자동'; }
+  else if(_ac){ why='사유 : <b class="lvWhy">학원시간</b>'; when='해제 : <b>'+_ac.e+'</b> 자동'; }
+  else if(lim===0){ why='사유 : <b class="lvWhy">오늘 사용 불가 요일</b>'; when='해제 : <b>내일 0시</b> 자동'; }
+  else if(lim>0 && lim-used<=0){ why='사유 : <b class="lvWhy">오늘 사용시간 소진</b>'; when='해제 : <b>내일 0시</b> 자동'; }
   const hero = '<div class="lvx '+(sum.lock?'lock':'free')+'">'
     + '<div style="min-width:0"><div class="t">'+(sum.lock?'지금 잠김':'지금 사용 가능')+'</div>'
     + (why ? '<div class="d">'+why+'<br>'+when+'</div>'
@@ -7938,9 +7962,9 @@ function paintLive(){
     const grp = (first, head, sub, inner) => '<div style="padding:11px 0;border-top:'+(first?'0':'1px solid #F2F4F7')+'">'
       + '<div class="lvGh">' + head + '</div><div class="lvGs">' + sub + '</div>' + inner + '</div>';
     let first = true;
-    if(blocked.length){ appBox += grp(first, '차단 앱 ' + blocked.length + '개', '시간과 관계없이 항상 차단',
+    if(blocked.length){ appBox += grp(first, '<b class="lvGk blk">차단 앱 ' + blocked.length + '개</b>', '시간과 관계없이 항상 차단',
       '<div class="achips">'+blocked.map(x=>'<span class="achip">'+appIcoHtml(x)+esc(appNm(x))+'</span>').join('')+'</div>'); first = false; }
-    if(timed.length){ appBox += grp(first, '시간 제한 앱 ' + timed.length + '개', '정한 시간 소진 시 해당 앱만 잠김',
+    if(timed.length){ appBox += grp(first, '<b class="lvGk tm">시간 제한 앱 ' + timed.length + '개</b>', '정한 시간 소진 시 해당 앱만 잠김',
       timed.map(t=>{
         const u = Number(LIVE_APPUSE[t.pkg])||0;          // 오늘 이 앱을 쓴 분
         const left = Math.max(0, t.min - u);
@@ -7956,7 +7980,7 @@ function paintLive(){
           + '<div style="margin-top:5px;font-size:12.5px;color:var(--muted);font-weight:600">'
           + '오늘 '+fmtMin(t.min)+' 중 '+fmtMin(u)+' 사용</div></div>';
       }).join('')); first = false; }
-    if(free.length){ appBox += grp(first, '일일한도 중 무제한 앱 ' + free.length + '개', '하루 사용시간 미차감 · 소진 후에도 사용 (취침·학원 시간은 별도)',
+    if(free.length){ appBox += grp(first, '<b class="lvGk unl">일일한도 중 무제한 앱 ' + free.length + '개</b>', '하루 사용시간 미차감 · 소진 후에도 사용 (취침·학원 시간은 별도)',
       '<div class="achips">'+free.map(x=>'<span class="achip">'+appIcoHtml(x)+esc(appNm(x))+'</span>').join('')+'</div>'); }
   }
   appBox += '<div style="padding-top:10px;border-top:1px solid #F2F4F7;margin-top:4px"><a class="xl" style="font-weight:800;cursor:pointer" onclick="openApps()">앱마다 막기 · 시간 정하기 ›</a></div></div>';
