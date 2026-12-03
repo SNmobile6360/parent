@@ -1,0 +1,18 @@
+{
+  "id": "./adult.html",
+  "name": "공신폰 지킴이",
+  "short_name": "공신폰 지킴이",
+  "description": "시내모바일 어른 공신폰 - 가족이 보는 지킴이 페이지",
+  "start_url": "./adult.html",
+  "scope": "./adult.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EEF3EF",
+  "theme_color": "#1F6B4F",
+  "icons": [
+    { "src": "adult-icon-192.png",          "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "adult-icon-512.png",          "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "adult-icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "adult-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

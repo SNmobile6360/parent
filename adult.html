@@ -2,108 +2,253 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1F6B4F">
-<title>시내모바일 지킴이</title>
+<title>공신폰 지킴이</title>
+<link rel="manifest" href="adult-manifest.json">
+<link rel="icon" href="adult-icon-192.png">
+<link rel="apple-touch-icon" href="adult-icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="공신폰 지킴이">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<!--
+  ════════════════════════════════════════════════════════════════════
+  공신폰 지킴이 (어른 공신폰 전용 · 가족이 보는 화면) — 2026-12-03 2차
+  ▸ 자녀앱(본인 폰)은 학생 고객과 똑같다. 이 화면은 「보기만」 한다(풀기·더 막기·설정 바꾸기 없음).
+  ▸ 막거나 풀 일은 매장에 카톡·전화로. 위치는 매장에서만, 본인과 같이 켠다.
+  ▸ 기록 = activity_log(자녀앱 v91+) · 새 앱 = installed_apps.first_install_at · 요청 = access_requests
+  ▸ 지문 잠금·홈 화면 설치는 부모웹앱(index.html) 방식을 그대로 옮겼다(열쇠 이름은 따로 : sn_adult_bio)
+  🔴 고객 부모웹앱 index.html · manifest.json · sw.js 와 파일을 섞지 않는다(adult-* 만 쓴다)
+  ════════════════════════════════════════════════════════════════════
+-->
 <style>
-:root{--bg:#EAF0EB;--ink:#17201B;--mute:#5B685F;--scr:#F8FAF7;--card:#FFFFFF;--line:#DCE4DD;
---g:#1F6B4F;--gbg:#E1F1E8;--gdk:#12432F;--w:#B83E0B;--wbg:#FFEFE4;--b:#1E4FD0;--bbg:#E9EFFF;--frame:#1C2420;--ka:#FEE500;--kat:#191600}
-@media(prefers-color-scheme:dark){:root{--bg:#111513;--ink:#E5ECE7;--mute:#9CAAA1;--scr:#181E1B;--card:#212925;--line:#303A34;
---g:#74D3A3;--gbg:#173225;--gdk:#C3EED7;--w:#FF9F70;--wbg:#3A2216;--b:#93B6FF;--bbg:#1A2542;--frame:#040605}}
+:root{--bg:#E7EEE9;--ink:#16211B;--mute:#5E6B63;--scr:#F4F7F4;--card:#FFFFFF;--line:#E0E7E2;
+--g:#1F6B4F;--g2:#2E8C67;--gbg:#E1F2E8;--gdk:#12432F;--w:#B4520F;--wbg:#FFF1E5;--r:#C0392B;--rbg:#FDECEA;
+--b:#2457C5;--bbg:#EAF0FF;--navy:#34407A;--nbg:#ECEEF8;--ka:#FEE500;--kat:#191600;
+--sh:0 2px 10px rgba(22,50,35,.07),0 1px 2px rgba(22,50,35,.05)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-tap-highlight-color:transparent}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
-.app{max-width:460px;margin:0 auto;min-height:100vh;background:var(--scr);display:flex;flex-direction:column;position:relative}
-.scr{flex:1;overflow-y:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
-.tabs{display:flex;border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{flex:1;border:0;background:none;padding:11px 4px 13px;min-height:58px;font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px}
-.tabs button i{font-size:19px}.tabs button.on{color:var(--g);font-weight:700}
-.hd{padding:18px 16px 2px;max-width:460px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.hd .t{font-size:18px;font-weight:700}.hd .s{font-size:13px;color:var(--mute)}
-.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 16px;margin:0 0 12px}
-.c h3{font-size:15px;margin:0 0 6px;font-weight:700}.c p{margin:0;font-size:14px}
-.s{font-size:13px!important;color:var(--mute)}
-.gr{background:var(--gbg);border-color:transparent;color:var(--gdk);text-align:center}
-.gr .big{font-size:40px;font-weight:700;line-height:1.1;margin:2px 0}.gr .s{color:var(--gdk)!important;opacity:.85}
-.wa{background:var(--wbg);border-color:transparent;color:var(--w)}.wa .s{color:var(--w)!important}
-.bl{background:var(--bbg);border-color:transparent;color:var(--b)}.bl .s{color:var(--b)!important}
-.btn{display:block;width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:500;margin:10px 0 0;padding:11px;text-align:center;text-decoration:none}
-.btn.p{background:var(--g);border-color:var(--g);color:#fff}.btn.k{background:var(--ka);border-color:var(--ka);color:var(--kat)}.btn.soft{background:transparent}
-.li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
-.li:first-of-type{border-top:0}.li>span:first-child{flex:1}
-.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--bg);color:var(--mute);white-space:nowrap;border:0}
-.tag.g{background:var(--gbg);color:var(--gdk)}.tag.w{background:var(--wbg);color:var(--w)}
-.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px 15px;margin:0 0 9px;min-height:50px}
-.opt.on{border:2px solid var(--g);background:var(--gbg);color:var(--gdk)}.opt small{display:block;margin-top:2px}
-textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--card);font-size:16px;min-height:96px;resize:vertical;line-height:1.5}
-.err{color:var(--w);font-size:13px;margin:7px 0 0;min-height:1em}
-.bars{display:flex;align-items:flex-end;gap:7px;height:78px;margin-top:10px}
-.bars i{flex:1;display:block;background:var(--mute);opacity:.4;border-radius:5px;min-height:4px}.bars i.hi{background:var(--w);opacity:1}
-.days{display:flex;gap:7px;font-size:11px;color:var(--mute);text-align:center;margin-top:4px}.days span{flex:1}
-.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:14px}
-.tl div{position:relative;padding:0 0 14px;font-size:14px}
-.tl div::before{content:"";position:absolute;left:-21px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--mute)}
-.tl div.w::before{background:var(--w)}.tl div.k::before{background:var(--g)}
-.tl small{display:block;color:var(--mute);font-size:12px}.tl .ar{color:var(--mute);margin:0 4px}
-.cen{display:flex;flex-direction:column;justify-content:center;min-height:100vh;padding:28px 22px calc(28px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto}
-.cen h1{font-size:24px;margin:0 0 6px;font-weight:700}.cen .sub{color:var(--mute);font-size:14px;margin:0 0 22px;line-height:1.6}
-.in{width:100%;height:54px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:20px;text-align:center;letter-spacing:2px;font-weight:700;padding:0 12px}
-.dots{display:flex;justify-content:center;gap:14px;margin:8px 0 22px}
-.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--mute)}.dot.f{background:var(--g);border-color:var(--g)}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.pad button{height:62px;border:1px solid var(--line);background:var(--card);border-radius:14px;font-size:22px;font-weight:500}
-.pad button.x{border:0;background:none}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));max-width:420px;width:90%;background:var(--ink);color:var(--scr);border-radius:14px;padding:12px 14px;font-size:14px;z-index:30;opacity:0;transition:.25s;pointer-events:none;text-align:center}
-.toast.on{opacity:1}
-.ld{position:fixed;inset:0;background:rgba(0,0,0,.25);display:none;align-items:center;justify-content:center;z-index:40}
-.ld.on{display:flex}.sp{width:34px;height:34px;border:3px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp 1s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
 a{color:var(--b)}
 :focus-visible{outline:3px solid var(--b);outline-offset:2px}
 .hidden{display:none!important}
+
+/* ── 앱 틀 ── */
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--scr);display:flex;flex-direction:column;position:relative}
+.top{background:linear-gradient(150deg,#2E8C67 0%,#1F6B4F 55%,#164E3A 100%);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.07)}
+.top .row{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.ava{width:50px;height:50px;border-radius:16px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex:none}
+.top .nm{font-size:19px;font-weight:800;line-height:1.25}
+.top .md{font-size:13px;opacity:.85}
+.top .tp{margin-left:auto;font-size:12px;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin-top:12px;background:rgba(0,0,0,.16);padding:5px 11px;border-radius:999px;position:relative;z-index:1}
+.live i{width:8px;height:8px;border-radius:50%;background:#7CF0B5;box-shadow:0 0 0 3px rgba(124,240,181,.25)}
+.live.off i{background:#FFC58A;box-shadow:0 0 0 3px rgba(255,197,138,.25)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.13);border-radius:16px;padding:10px 8px 9px;text-align:center}
+.stat b{display:block;font-size:19px;font-weight:800;line-height:1.2}
+.stat span{font-size:11.5px;opacity:.88}
+.scr{flex:1;overflow-y:auto;padding:16px 15px calc(18px + env(safe-area-inset-bottom))}
+.tabs{position:sticky;bottom:0;display:flex;border-top:1px solid var(--line);background:rgba(255,255,255,.97);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs button{flex:1;border:0;background:none;padding:9px 2px 10px;min-height:60px;font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs button em{font-style:normal;font-size:21px;filter:grayscale(1);opacity:.6}
+.tabs button.on{color:var(--g);font-weight:700}.tabs button.on em{filter:none;opacity:1}
+
+/* ── 카드 ── */
+.c{background:var(--card);border-radius:20px;padding:16px;margin:0 0 13px;box-shadow:var(--sh)}
+.ch{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.ci{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none;background:var(--gbg)}
+.ci.w{background:var(--wbg)}.ci.b{background:var(--bbg)}.ci.n{background:var(--nbg)}.ci.r{background:var(--rbg)}
+.ch h3{margin:0;font-size:16px;font-weight:700;line-height:1.3}
+.ch small{display:block;font-size:12.5px;color:var(--mute);font-weight:400}
+.ch .more{margin-left:auto;border:0;background:var(--gbg);color:var(--gdk);font-size:12.5px;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.s{font-size:13px;color:var(--mute)}
+p{margin:0}
+.btn{display:block;width:100%;min-height:50px;border-radius:15px;border:1px solid var(--line);background:var(--card);font-weight:700;margin:10px 0 0;padding:12px;text-align:center;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--g);border-color:var(--g);color:#fff}
+.btn.k{background:var(--ka);border-color:var(--ka);color:var(--kat)}
+.btn.soft{background:var(--scr);border-color:transparent}
+.btn.ghost{background:none;border:0;color:var(--mute);font-weight:500;min-height:40px}
+.note{font-size:12.5px;color:var(--mute);line-height:1.6;padding:2px 4px}
+.note.warn{background:var(--wbg);color:var(--w);border-radius:14px;padding:10px 12px;margin:0 0 10px}
+
+/* 눈에 띄는 것 */
+.sig{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.sig:first-of-type{border-top:0;padding-top:2px}
+.sig em{font-style:normal;font-size:18px;line-height:1.3}
+.calm{display:flex;gap:12px;align-items:center;background:var(--gbg);border-radius:16px;padding:12px 14px;color:var(--gdk);font-size:14.5px}
+.calm em{font-style:normal;font-size:26px}
+
+/* 지켜 준 순간 (홈) */
+.guard{display:flex;align-items:baseline;gap:8px;margin:2px 0 6px}
+.guard b{font-size:34px;font-weight:800;color:var(--g);line-height:1}
+.guard span{font-size:14px;color:var(--mute)}
+.mini{background:var(--scr);border-radius:14px;padding:4px 12px;margin-top:8px}
+
+/* 폰 쓴 시간 */
+.today{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:2px 0 4px}
+.today b{font-size:30px;font-weight:800;line-height:1.1}
+.cmp{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--scr);color:var(--mute);white-space:nowrap}
+.cmp.up{background:var(--wbg);color:var(--w)}.cmp.dn{background:var(--gbg);color:var(--gdk)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:150px;margin:14px 0 0;padding-bottom:2px;border-bottom:1px solid var(--line);position:relative}
+.chart .avg{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(94,107,99,.45);pointer-events:none}
+.chart .avg span{position:absolute;right:0;top:-17px;font-size:10.5px;color:var(--mute);background:var(--card);padding:0 3px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;border:0;background:none;padding:0;gap:4px}
+.bar .v{font-size:10.5px;color:var(--mute);line-height:1.15;text-align:center;white-space:nowrap}
+.bar i{display:block;width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background:#C9DCD1;min-height:4px;transition:background .2s}
+.bar.today i{background:var(--g2)}
+.bar.sel i{background:var(--g);box-shadow:0 0 0 3px rgba(31,107,79,.18)}
+.bar.sel .v{color:var(--g);font-weight:700}
+.dlab{display:flex;gap:6px;margin-top:5px}
+.dlab span{flex:1;text-align:center;font-size:11px;color:var(--mute);line-height:1.25}
+.dlab span.sel{color:var(--g);font-weight:700}
+.dlab span b{display:block;font-weight:inherit;font-size:12px}
+.day{background:var(--scr);border-radius:16px;padding:12px 13px;margin-top:14px}
+.day h4{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;gap:6px}
+.app1{display:flex;align-items:center;gap:10px;padding:6px 0}
+.app1 img,.app1 .noi{width:30px;height:30px;border-radius:9px;flex:none;background:#DDE5E0;display:flex;align-items:center;justify-content:center;font-size:15px}
+.app1 .an{flex:1;font-size:14px}
+.app1 .an small{display:block;height:5px;border-radius:3px;background:var(--g2);opacity:.55;margin-top:4px}
+.app1 .am{font-size:13px;color:var(--mute);white-space:nowrap}
+
+/* 위치 · 상담 */
+.loc{background:linear-gradient(135deg,#EAF0FF,#F3F6FF)}
+.loc p{font-size:14.5px;line-height:1.65}
+.help{display:flex;align-items:center;gap:12px;background:var(--scr);border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);margin-top:4px}
+.help b{font-size:20px;color:var(--g)}
+.help .go{margin-left:auto;background:var(--g);color:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;white-space:nowrap}
+
+/* 기록 */
+.per{display:flex;background:var(--card);border-radius:14px;padding:4px;box-shadow:var(--sh);margin:0 0 12px}
+.per button{flex:1;border:0;background:none;border-radius:11px;padding:9px;font-weight:700;color:var(--mute)}
+.per button.on{background:var(--g);color:#fff}
+.who{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--mute);margin:0 2px 10px}
+.sum{background:linear-gradient(135deg,#E1F2E8,#F0F8F3);border-radius:20px;padding:15px 16px;margin:0 0 12px}
+.sum h3{margin:0 0 3px;font-size:17px;color:var(--gdk)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:13px;color:var(--mute)}
+.chips button.on{background:var(--gdk);border-color:var(--gdk);color:#fff;font-weight:700}
+.dayh{font-size:12.5px;font-weight:700;color:var(--mute);margin:14px 4px 6px}
+.list{background:var(--card);border-radius:20px;padding:2px 14px;box-shadow:var(--sh)}
+.row{display:flex;gap:11px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.ri{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none;background:var(--scr)}
+.ri.red{background:var(--rbg)}.ri.amber{background:var(--wbg)}.ri.navy{background:var(--nbg)}.ri.green{background:var(--gbg)}.ri.blue{background:var(--bbg)}
+.rt{font-size:14.5px;line-height:1.45;word-break:break-all}
+.rs{font-size:12.5px;color:var(--mute);margin-top:2px;line-height:1.5}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--scr);color:var(--mute);white-space:nowrap;vertical-align:1px;font-weight:500}
+.tag.safe{background:var(--gbg);color:var(--gdk)}.tag.why{background:var(--wbg);color:var(--w)}.tag.req{background:var(--bbg);color:var(--b)}
+.path{background:var(--scr);border-radius:10px;padding:6px 9px;margin:5px 0 4px;font-size:12px;color:var(--ink);line-height:1.6}
+.path .ar{color:var(--mute);margin:0 3px}
+.empty{text-align:center;color:var(--mute);font-size:14px;padding:30px 10px;line-height:1.7}
+
+/* 매장 연락 */
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;margin:0 0 9px;min-height:56px}
+.opt em{font-style:normal;font-size:20px}
+.opt b{display:block;font-weight:700;font-size:14.5px}.opt small{display:block;font-size:12.5px;color:var(--mute)}
+.opt.on{border-color:var(--g);background:var(--gbg)}
+.lbl{font-size:14px;font-weight:700;margin:14px 2px 8px}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--card);font-size:16px;min-height:96px;resize:vertical;line-height:1.5}
+textarea:focus{border-color:var(--g);outline:0}
+.pre{background:#FFFBE0;border:1px dashed #E5D46B;border-radius:14px;padding:12px 14px;font-size:14px;white-space:pre-wrap;line-height:1.6;margin-top:12px}
+.pre .ph{font-size:12px;color:#8A7A10;display:block;margin-bottom:4px}
+
+/* 설정 */
+.set{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.set:first-of-type{border-top:0}
+.set .tx{flex:1;font-size:14.5px}.set .tx small{display:block;font-size:12.5px;color:var(--mute)}
+.sw{width:50px;height:30px;border-radius:999px;position:relative;flex:none;border:0;background:#CBD5CF;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .2s}
+.sw.on{background:var(--g)}.sw.on::after{left:23px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0}
+.kv span:first-child{color:var(--mute)}
+
+/* 처음 화면들 */
+.cen{display:flex;flex-direction:column;justify-content:center;min-height:100vh;padding:28px 22px calc(28px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto}
+.logo{width:76px;height:76px;border-radius:24px;margin:0 0 18px;box-shadow:0 8px 22px rgba(31,107,79,.28)}
+.cen h1{font-size:25px;margin:0 0 6px;font-weight:800}.cen .sub{color:var(--mute);font-size:14.5px;margin:0 0 22px;line-height:1.65}
+.in{width:100%;height:58px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);font-size:21px;text-align:center;letter-spacing:3px;font-weight:800;padding:0 12px}
+.in:focus{border-color:var(--g);outline:0}
+.err{color:var(--r);font-size:13.5px;margin:8px 0 0;min-height:1.2em;text-align:center}
+.dots{display:flex;justify-content:center;gap:14px;margin:10px 0 24px}
+.dot{width:15px;height:15px;border-radius:50%;border:2px solid #A9B8AF;transition:.15s}.dot.f{background:var(--g);border-color:var(--g);transform:scale(1.08)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad button{height:64px;border:0;background:var(--card);border-radius:18px;font-size:24px;font-weight:700;box-shadow:var(--sh)}
+.pad button:active{background:var(--gbg)}
+.pad button.x{background:none;box-shadow:none}
+.bio{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--gbg);color:var(--gdk);font-weight:800;margin-top:16px;font-size:16px}
+.typ{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:15px 16px;margin:0 0 10px;box-shadow:var(--sh)}
+.typ em{font-style:normal;font-size:28px;width:46px;height:46px;border-radius:14px;background:var(--gbg);display:flex;align-items:center;justify-content:center;flex:none}
+.typ b{display:block;font-size:15.5px}.typ small{display:block;font-size:12.5px;color:var(--mute)}
+
+/* 홈 화면 설치 */
+.inst{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FFF6D8,#FFF0C2);border-radius:18px;padding:12px 14px;margin:0 0 13px;box-shadow:var(--sh)}
+.inst em{font-style:normal;font-size:26px}
+.inst .tx{flex:1;font-size:13.5px;line-height:1.5}.inst .tx b{display:block;font-size:14.5px}
+.inst button.go{border:0;background:var(--g);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;white-space:nowrap}
+.inst button.x{border:0;background:none;color:var(--mute);font-size:18px;padding:4px}
+.sheet{position:fixed;inset:0;background:rgba(10,20,15,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sheet .bd{background:var(--card);width:100%;max-width:480px;border-radius:26px 26px 0 0;padding:10px 22px calc(22px + env(safe-area-inset-bottom));text-align:center;max-height:92vh;overflow-y:auto}
+.grip{width:42px;height:5px;border-radius:3px;background:#D6DDD8;margin:0 auto 14px}
+.sheet .ico{font-size:44px;line-height:1;margin:4px 0 8px}
+.sheet h3{margin:0 0 8px;font-size:19px;line-height:1.4}
+.sheet .tx{font-size:14px;color:var(--mute);line-height:1.6}
+.good{background:var(--gbg);color:var(--gdk);border-radius:14px;padding:11px 14px;text-align:left;font-size:13.5px;line-height:1.75;margin:12px 0 4px}
+.steps{text-align:left;margin:12px 0 6px;padding:0 0 0 22px;font-size:14px;line-height:1.7}
+.steps li{margin:0 0 6px}.steps small{display:block;color:var(--mute);font-size:12.5px}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));max-width:420px;width:90%;background:#1D2A23;color:#fff;border-radius:16px;padding:12px 14px;font-size:14px;z-index:60;opacity:0;transition:.25s;pointer-events:none;text-align:center}
+.toast.on{opacity:1}
+.ld{position:fixed;inset:0;background:rgba(0,0,0,.22);display:none;align-items:center;justify-content:center;z-index:55}
+.ld.on{display:flex}.sp{width:36px;height:36px;border:3px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 </style></head><body>
 <div id="toast" class="toast" role="status"></div>
 <div id="ld" class="ld"><div class="sp"></div></div>
+<div id="instPop" class="sheet hidden"><div class="bd" id="instBody"></div></div>
 
 <!-- 연결 화면 -->
-<section id="scConnect" class="cen">
-  <h1>시내모바일 지킴이</h1>
+<section id="scConnect" class="cen hidden">
+  <img class="logo" src="adult-icon-192.png" alt="">
+  <h1>공신폰 지킴이</h1>
   <p class="sub">공신폰을 쓰는 가족과 연결해요.<br>매장에서 받은 <b>연동코드 8자리</b>를 넣어 주세요.</p>
   <input id="inCode" class="in" inputmode="latin" autocomplete="off" placeholder="예) 5TL3-6HCY" aria-label="연동코드">
-  <p class="s" style="margin:8px 2px 0">「○○님 연동코드 : 5TL3-6HCY」 문자를 통째로 붙여넣어도 돼요.</p>
+  <p class="s" style="margin:8px 2px 0;text-align:center">「○○님 연동코드 : 5TL3-6HCY」 문자를 통째로 붙여넣어도 돼요</p>
   <button class="btn p" id="btnConnect" style="margin-top:20px">연결하기</button>
   <p class="err" id="connErr"></p>
 </section>
 
-<!-- PIN 화면 -->
+<!-- 비밀번호 화면 -->
 <section id="scPin" class="cen hidden">
-  <h1 style="font-size:20px">비밀번호</h1>
-  <p class="sub" id="pinMsg">비밀번호를 입력하세요</p>
+  <img class="logo" src="adult-icon-192.png" alt="" style="width:60px;height:60px;border-radius:18px;margin:0 auto 14px">
+  <h1 style="font-size:21px;text-align:center" id="pinWho">비밀번호</h1>
+  <p class="sub" id="pinMsg" style="text-align:center;margin-bottom:6px">비밀번호 6자리를 눌러 주세요</p>
   <div class="dots">
     <span class="dot"></span><span class="dot"></span><span class="dot"></span>
     <span class="dot"></span><span class="dot"></span><span class="dot"></span>
   </div>
   <div class="pad" id="pad"></div>
-  <button class="btn soft" id="pinBack" style="margin-top:16px">다른 코드로 연결</button>
+  <button class="bio hidden" id="bioBtn">👆 지문으로 열기</button>
+  <button class="btn ghost" id="pinBack" style="margin-top:10px">다른 코드로 연결</button>
 </section>
 
 <!-- 유형 고르기 -->
 <section id="scType" class="cen hidden">
   <p class="s" id="typeWho" style="margin:0 0 6px"></p>
   <h1 style="font-size:22px">어떤 일로 공신폰을 쓰시나요?</h1>
-  <p class="sub">고르신 것에 맞춰 알려 드릴 내용과 상담 안내가 바뀌어요. 나중에 홈에서 바꿀 수 있어요.</p>
+  <p class="sub">고르신 것에 맞춰 상담 안내가 바뀌어요. 나중에 「설정」에서 바꿀 수 있어요.</p>
   <div id="typeList"></div>
-  <p class="s" style="margin-top:12px">이 선택은 본인 폰에 보이지 않아요.</p>
+  <p class="s" style="margin-top:8px;text-align:center">🔒 이 선택은 본인 폰에 보이지 않아요</p>
 </section>
 
 <!-- 메인 -->
 <section id="scMain" class="app hidden">
-  <div class="hd"><div><div class="t" id="mHd"></div><div class="s" id="mSub"></div></div><span class="tag g" id="mType"></span></div>
+  <header class="top" id="top"></header>
   <div class="scr" id="scr"></div>
   <nav class="tabs" id="tabs"></nav>
 </section>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 {
 const SERVERS=[
@@ -123,83 +268,195 @@ const SERVERS=[
 {label:'O',url:'https://vejvndazhzhhtgcbcbho.supabase.co',key:'sb_publishable_VMibKUYU6fYIWi4HrhX8kA_-gypW6bF'},
 {label:'N',url:'https://nywnomnhhzieetckrnwm.supabase.co',key:'sb_publishable_aXiwUD5ebe1ntKFRVr63zQ_iXSFqdpI'}];
 const srv=l=>SERVERS.find(x=>x.label===l)||SERVERS[0];
-const H=3600e3,D=24*H,MS='시내모바일 1호점',TEL='050714483488',TELD='0507-1448-3488';
+const H=3600e3,D=24*H,TEL='050714483488',TELD='0507-1448-3488',KAKAO='https://pf.kakao.com/_xnDXAX';
 const TYPES={
-gamble:{label:'도박·코인',pick:'도박이나 코인을 끊으려고요',help:{t:'한국도박문제예방치유원',sub:'24시간 · 무료',tel:'1336',ex:'문자 상담은 #1336 으로 보내면 돼요'},
- checkT:'돈 새는 길, 같이 막았나요?',checkS:'이 셋은 폰으로 못 막아서 같이 챙겨요',check:['통신사 소액결제 차단','은행 지연이체 설정','1336 상담 한 번 받아 보기']},
-money:{label:'금융·과소비',pick:'쇼핑이나 대출을 줄이려고요',help:{t:'서민금융콜센터',sub:'빚·연체·고금리 대출 · 평일 9~18시',tel:'1397',ex:'채무 조정 상담은 1375(신용회복위원회)로도 돼요'},
- checkT:'돈 새는 길, 같이 막았나요?',checkS:'이 셋은 폰으로 못 막아서 같이 챙겨요',check:['통신사 소액결제 차단','카드 한도 낮추기','1397 상담 한 번 받아 보기']},
-detox:{label:'디지털 디톡스',pick:'폰 보는 시간을 줄이려고요',help:{t:'스마트쉼센터',sub:'스마트폰 과의존 상담 · 무료',tel:'1599-0075',ex:'누리집 iapc.or.kr 에서 글로도 상담할 수 있어요'},
- checkT:'폰 밖에서 같이 해 볼 것',checkS:'폰을 덜 보게 되는 건 결국 생활 습관이에요',check:['자기 전엔 폰을 거실에 두기','안 쓰는 앱 알림 끄기','주말에 한 번 같이 산책하기']},
-exam:{label:'공부·수험',pick:'시험 준비에 집중하려고요',help:{t:'정신건강 위기상담',sub:'24시간 · 무료',tel:'1577-0199',ex:'마음이 많이 힘들 땐 109 로도 걸 수 있어요'},
- checkT:'폰 밖에서 같이 해 볼 것',checkS:'잔소리보다 같이 정한 약속이 오래가요',check:['공부 시간표 같이 정하기','자기 전엔 폰을 거실에 두기','일주일에 한 번 같이 돌아보기']}};
-const KINDS=[['more','이것도 막아 주세요','새로 생긴 사이트·앱을 알려 줘요'],['less','이건 풀어 주세요','꼭 필요한 앱·사이트가 막혔을 때'],['etc','그 밖의 문의','폰이 이상하거나 궁금한 게 있을 때']];
+ gamble:{ico:'🎲',label:'도박·코인',pick:'도박이나 코인을 끊으려고요',help:{t:'한국도박문제예방치유원',sub:'24시간 · 무료 · 비밀 보장',tel:'1336',ex:'문자 상담은 #1336 으로 보내면 돼요'}},
+ money:{ico:'💳',label:'금융·과소비',pick:'쇼핑이나 대출을 줄이려고요',help:{t:'서민금융콜센터',sub:'빚·연체·고금리 대출 · 평일 9~18시',tel:'1397',ex:'채무 조정 상담은 1375(신용회복위원회)로도 돼요'}},
+ detox:{ico:'🌿',label:'디지털 디톡스',pick:'폰 보는 시간을 줄이려고요',help:{t:'스마트쉼센터',sub:'스마트폰 과의존 상담 · 무료',tel:'1599-0075',ex:'누리집 iapc.or.kr 에서 글로도 상담할 수 있어요'}},
+ exam:{ico:'📚',label:'공부·수험',pick:'시험 준비에 집중하려고요',help:{t:'정신건강 위기상담',sub:'24시간 · 무료',tel:'1577-0199',ex:'마음이 많이 힘들 땐 109 로도 걸 수 있어요'}}};
+const KINDS=[
+ ['more','🚫','이것도 막아 주세요','새로 생긴 사이트·앱을 알려 줘요'],
+ ['less','🔓','이건 풀어 주세요','꼭 필요한 앱·사이트가 막혔을 때'],
+ ['loc','📍','위치를 켜 주세요','매장에서 본인과 같이 켜요'],
+ ['etc','💬','그 밖의 문의','폰이 이상하거나 궁금한 게 있을 때']];
 const SYS=/^(com\.android\.|com\.samsung\.|com\.google\.android\.(gms|gsf|setupwizard|packageinstaller)|com\.sec\.|android$)/;
+const PHONE_NM={'SM-A175N':'갤럭시 A17','SM-A165N':'갤럭시 A16','SM-M156S':'갤럭시 버디4','SM-A166S':'갤럭시 A16','SM-A536N':'갤럭시 A53','SM-A546S':'갤럭시 A54','SM-S911N':'갤럭시 S23','SM-S918N':'갤럭시 S23 울트라','SM-S901N':'갤럭시 S22','SM-G991N':'갤럭시 S21','SM-F721N':'갤럭시 Z플립4','SM-T500':'갤럭시 탭 A7'};
 const $=id=>document.getElementById(id);
-const pad=n=>String(n).padStart(2,'0');
+const pad2=n=>String(n).padStart(2,'0');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2800)}
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3000)}
 function loading(b){$('ld').classList.toggle('on',b)}
 function show(id){['scConnect','scPin','scType','scMain'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
 async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function api(server,path){const s=srv(server);const r=await fetch(s.url+'/rest/v1/'+path,{headers:{apikey:s.key,Authorization:'Bearer '+s.key}});if(!r.ok)throw new Error('서버 오류 '+r.status);return r.json()}
+async function api(server,path){const s=srv(server);const r=await fetch(s.url+'/rest/v1/'+path,{headers:{apikey:s.key,Authorization:'Bearer '+s.key}});
+ if(!r.ok){const t=await r.text().catch(()=>'');const e=new Error('서버 오류 '+r.status);e.status=r.status;e.body=t;throw e}return r.json()}
 async function rpc(server,fn,body){const s=srv(server);const r=await fetch(s.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:s.key,Authorization:'Bearer '+s.key,'Content-Type':'application/json'},body:JSON.stringify(body)});const t=await r.text();if(!r.ok){const e=new Error(t||('HTTP '+r.status));e.status=r.status;throw e}try{return JSON.parse(t)}catch(_){return t}}
-function normCode(v){return String(v||'').toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/I/g,'1').slice(0,8).replace(/^(.{4})(.{1,4}).*$/,'$1-$2')}
+function normCode(v){let s=String(v||'').toUpperCase();const m=s.match(/[0-9A-Z]{4}-[0-9A-Z]{4}/g);if(m&&m.length)s=m[m.length-1];return s.replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/I/g,'1').slice(0,8).replace(/^(.{4})(.{1,4}).*$/,'$1-$2')}
 function dkey(d){const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)}
-function hm(t){const d=new Date(t);return `${d.getHours()<12?'오전':'오후'} ${d.getHours()%12||12}:${pad(d.getMinutes())}`}
+function dayStartIso(ago){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-ago);return d.toISOString()}
+function hm(t){const d=new Date(t);return (d.getHours()<12?'오전':'오후')+' '+(d.getHours()%12||12)+':'+pad2(d.getMinutes())}
 function when(t){const d=new Date(t),n=new Date(),y=new Date(Date.now()-D);
- return (dkey(d)===dkey(n)?'오늘 ':dkey(d)===dkey(y)?'어제 ':`${d.getMonth()+1}월 ${d.getDate()}일 `)+hm(t)}
-const mm=m=>m>=60?`${Math.floor(m/60)}시간${m%60?' '+(m%60)+'분':''}`:(m||0)+'분';
+ return (dkey(d)===dkey(n)?'오늘 ':dkey(d)===dkey(y)?'어제 ':(d.getMonth()+1)+'월 '+d.getDate()+'일 ')+hm(t)}
+function dayName(d){const n=new Date(),y=new Date(Date.now()-D);if(dkey(d)===dkey(n))return '오늘';if(dkey(d)===dkey(y))return '어제';return (d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')'}
+const fmt=m=>{m=Math.round(m||0);if(m<60)return m+'분';const h=Math.floor(m/60),r=m%60;return r?h+'시간 '+r+'분':h+'시간'};
 function ago(t){const m=Math.round((Date.now()-new Date(t).getTime())/6e4);return m<1?'방금':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전'}
 
 // ── 저장 ──
-const DEVK='sn_adult_dev';
+const DEVK='sn_adult_dev',AUTHK='sn_adult_auth';
 function getDev(){try{return JSON.parse(localStorage.getItem(DEVK)||'null')}catch(e){return null}}
 function setDev(d){try{localStorage.setItem(DEVK,JSON.stringify(d))}catch(e){}}
 function typeOf(code){try{return localStorage.getItem('sn_adult_type_'+code)||''}catch(e){return ''}}
 function setType(code,t){try{localStorage.setItem('sn_adult_type_'+code,t)}catch(e){}}
-function checkOf(code){try{return JSON.parse(localStorage.getItem('sn_adult_chk_'+code)||'[]')}catch(e){return[]}}
-function setCheck(code,a){try{localStorage.setItem('sn_adult_chk_'+code,JSON.stringify(a))}catch(e){}}
+function setAuthed(code){try{sessionStorage.setItem(AUTHK,code)}catch(e){}}
 
-// ── PIN 잠금 ──
+// ── 비밀번호 잠금(5번 틀리면 10분) ──
 const FK='sn_adult_fails',UK='sn_adult_lock';
 function lockLeft(){try{const u=parseInt(localStorage.getItem(UK)||'0',10);return Math.max(0,Math.ceil((u-Date.now())/1000))}catch(e){return 0}}
 function recFail(){let n=(parseInt(localStorage.getItem(FK)||'0',10)||0)+1;try{if(n>=5){localStorage.setItem(UK,String(Date.now()+6e5));localStorage.setItem(FK,'0');return true}localStorage.setItem(FK,String(n))}catch(e){}return false}
 function resetFail(){try{localStorage.removeItem(FK);localStorage.removeItem(UK)}catch(e){}}
-function lockMsg(){const s=lockLeft(),m=Math.floor(s/60),r=s%60;return `너무 여러 번 틀렸어요 · ${m>0?m+'분 ':''}${r}초 뒤에 다시`}
+function lockMsg(){const s=lockLeft(),m=Math.floor(s/60),r=s%60;return '너무 여러 번 틀렸어요 · '+(m>0?m+'분 ':'')+r+'초 뒤에 다시 해 주세요'}
+
+// ══════════ 👆 지문·Face ID (부모웹앱 bio* 와 같은 방식 · 열쇠 이름만 따로) ══════════
+//   이 폰 안에서만 확인한다 — 「한 번 비밀번호를 맞힌 폰」에서만 켤 수 있다. 비밀번호는 늘 예비로 남는다.
+const BIO_KEY='sn_adult_bio';
+function bioSaved(){try{const v=JSON.parse(localStorage.getItem(BIO_KEY)||'null');return v&&v.id?v:null}catch(e){return null}}
+async function bioAvailable(){try{return !!(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return false}}
+function bioB64(buf){let s='';new Uint8Array(buf).forEach(b=>{s+=String.fromCharCode(b)});return btoa(s).split('+').join('-').split('/').join('_').split('=').join('')}
+function bioUnB64(s){s=String(s).split('-').join('+').split('_').join('/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer}
+function bioName(){return /iPhone|iPad|Macintosh/.test(navigator.userAgent||'')?'Face ID':'지문'}
+async function bioEnable(){
+ if(!(await bioAvailable())){toast('이 폰(브라우저)에서는 '+bioName()+' 잠금을 쓸 수 없어요. 폰 설정에 지문·얼굴이 등록돼 있는지 봐 주세요');return false}
+ try{
+  const cred=await navigator.credentials.create({publicKey:{
+   challenge:crypto.getRandomValues(new Uint8Array(32)),
+   rp:{name:'공신폰 지킴이'},
+   user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'guardian',displayName:'가족'},
+   pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+   authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},
+   timeout:60000,attestation:'none'}});
+  if(!cred)throw new Error('취소');
+  localStorage.setItem(BIO_KEY,JSON.stringify({id:bioB64(cred.rawId),at:Date.now()}));
+  return true;
+ }catch(e){toast(e&&e.name==='NotAllowedError'?'취소했어요':'설정하지 못했어요 ('+(e&&e.name||'')+')');return false}
+}
+async function bioCheck(){
+ const s=bioSaved();if(!s)return false;
+ try{const a=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),
+   allowCredentials:[{type:'public-key',id:bioUnB64(s.id),transports:['internal']}],userVerification:'required',timeout:60000}});
+   return !!a}catch(e){return false}
+}
+let BIO_BUSY=false;
+async function bioUnlock(auto){
+ if(BIO_BUSY||!bioSaved()||!pinCtx)return;
+ if(lockLeft()>0){if(!auto)toast(lockMsg());return}
+ BIO_BUSY=true;const ok=await bioCheck();BIO_BUSY=false;
+ if(!ok){if(!auto)toast('확인되지 않았어요 — 비밀번호로 열어 주세요');return}
+ resetFail();setAuthed(pinCtx.code);afterAuth(pinCtx);
+}
+function paintBioBtn(){const b=$('bioBtn');const on=!!bioSaved();b.classList.toggle('hidden',!on);b.textContent=bioName()==='Face ID'?'🙂 Face ID 로 열기':'👆 지문으로 열기'}
+$('bioBtn').onclick=()=>bioUnlock(false);
+
+// ══════════ 📲 홈 화면 설치 (부모웹앱 instPop 과 같은 흐름) ══════════
+//   카톡 안 → 갤럭시는 크롬(intent://), 아이폰은 사파리(kakaotalk://web/openExternal) 로 내보내고 주소에 inst=1
+//   크롬 → 설치 창(beforeinstallprompt) · 못 받으면 ⋮ 메뉴 안내 / 사파리 → 공유 → 홈 화면에 추가
+let instEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(!$('instPop').classList.contains('hidden'))showInstPop()});
+window.addEventListener('appinstalled',()=>{instEvt=null;closeInstPop();toast('홈 화면에 설치됐어요 📲 이제 아이콘으로 열어 주세요')});
+function isStandalone(){try{return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+function isIosDev(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)}
+function isAndroidDev(){return /android/i.test(navigator.userAgent||'')}
+function inAppName(){const u=navigator.userAgent||'';if(/KAKAOTALK/i.test(u))return '카톡';if(/Instagram/i.test(u))return '인스타그램';if(/NAVER\(inapp/i.test(u))return '네이버 앱';if(/FBAN|FBAV/i.test(u))return '페이스북';if(/ Line[/]/i.test(u))return '라인';if(/DaumApps/i.test(u))return '다음 앱';return ''}
+function instUrl(){try{const u=new URL(location.href);u.searchParams.set('inst','1');u.hash='';return u.toString()}catch(e){return location.href}}
+function goInstallBrowser(){
+ const inApp=inAppName(),url=instUrl();
+ if(isAndroidDev()){
+  location.href='intent://'+url.replace(/^https?:[/][/]/i,'')+'#Intent;scheme=https;package=com.android.chrome;end';
+  if(inApp==='카톡')setTimeout(()=>{if(document.visibilityState==='visible')location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url)},1500);
+  return;
+ }
+ if(inApp==='카톡'){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url);return}
+ copyText(location.href.split('#')[0]).then(()=>toast('주소를 복사했어요. 사파리에 붙여넣어 주세요'));
+}
+function closeInstPop(){$('instPop').classList.add('hidden')}
+async function instDoPrompt(){if(!instEvt){showInstPop();return}const ev=instEvt;instEvt=null;try{ev.prompt();const r=await ev.userChoice;if(r&&r.outcome==='accepted')closeInstPop();else showInstPop()}catch(e){showInstPop()}}
+const INST_GOOD='<div class="good">홈 화면 아이콘으로 열면<br>✅ 카톡 대화방을 찾아 들어올 필요가 없어요<br>✅ 지문(Face ID)으로 바로 열 수 있어요<br>✅ 앱처럼 화면이 꽉 차게 보여요</div>';
+function showInstPop(){
+ const inApp=inAppName(),ios=isIosDev();let h='<div class="grip"></div>';
+ if(isStandalone()){h+='<div class="ico">✅</div><h3>이미 홈 화면 앱으로 열려 있어요</h3><button class="btn soft" onclick="window._closeInst()">확인</button>'}
+ else if(inApp){
+  const canJump=!ios||inApp==='카톡';
+  h+='<div class="ico">📲</div><h3>'+(ios?'사파리에서 홈 화면에<br>추가해 주세요':'크롬으로 홈 화면에<br>설치해 주세요')+'</h3>'
+   +'<div class="tx">지금은 <b>'+inApp+' 안</b>에서 열려 있어서<br>홈 화면에 추가가 안 돼요.</div>'+INST_GOOD
+   +(canJump?'<button class="btn p" onclick="window._goInst()">'+(ios?'🧭 사파리로 열어서 홈 화면에 추가':'🌐 크롬으로 열어서 홈 화면에 설치')+'</button><div class="tx" style="font-size:12.5px;margin-top:6px">'+(ios?'사파리가':'크롬이')+' 열리면 설치 방법을 바로 알려 드릴게요</div>'
+     :'<button class="btn p" onclick="window._goInst()">📋 주소 복사하기</button><div class="tx" style="font-size:12.5px;margin-top:6px">사파리를 열고 주소창에 붙여넣어 주세요</div>')
+   +'<button class="btn ghost" onclick="window._instLater()">다음에 할게요</button>';
+ }else if(ios){
+  h+='<div class="ico">🏠</div><h3>홈 화면에 추가만<br>하시면 돼요</h3><div class="tx">아이폰은 버튼으로 바로 설치가 안 돼서<br>아래 순서대로 눌러 주세요 😊</div>'
+   +'<ol class="steps"><li>화면 아래 <b>공유 버튼 ⬆️</b> 을 눌러요<small>안 보이면 아래쪽 <b>⋯</b> 버튼 → 공유</small></li><li>목록을 내려서 <b>「홈 화면에 추가」</b> 를 눌러요</li><li>오른쪽 위 <b>「추가」</b> 를 누르면 끝!</li></ol>'
+   +'<div class="tx" style="font-size:12.5px">그다음부터는 홈 화면의 <b>「공신폰 지킴이」</b> 아이콘으로 열어 주세요</div><button class="btn soft" onclick="window._closeInst()">확인했어요</button>';
+ }else{
+  const samsung=/samsungbrowser/i.test(navigator.userAgent||'');
+  h+='<div class="ico">🏠</div><h3>홈 화면에 설치할게요</h3>'+INST_GOOD
+   +(instEvt?'<button class="btn p" onclick="window._doInst()">📲 지금 설치하기</button><div class="tx" style="font-size:12.5px;margin-top:6px">뜨는 창에서 <b>「설치」</b> 를 눌러 주세요</div>'
+    :'<ol class="steps">'+(samsung?'<li>아래쪽 <b>≡</b> 메뉴를 눌러요</li><li><b>「현재 페이지 추가」</b> → <b>「홈 화면」</b></li>'
+      :'<li>오른쪽 위 <b>⋮</b> 를 눌러요</li><li><b>「홈 화면에 추가」</b> 또는 <b>「설치 및 바로가기 만들기」</b></li><li><b>「설치」</b> (또는 「바로가기 만들기」) 를 누르면 끝!</li>')+'</ol>')
+   +'<button class="btn ghost" onclick="window._closeInst()">'+(instEvt?'다음에 할게요':'확인했어요')+'</button>';
+ }
+ $('instBody').innerHTML=h;$('instPop').classList.remove('hidden');
+}
+$('instPop').addEventListener('click',e=>{if(e.target.id==='instPop')closeInstPop()});
+window._goInst=goInstallBrowser;window._doInst=instDoPrompt;window._closeInst=closeInstPop;window._showInst=showInstPop;
+window._instLater=()=>{try{sessionStorage.setItem('sn_adult_inst_later','1')}catch(e){}closeInstPop()};
+function instBannerOn(){
+ if(isStandalone()||(!isIosDev()&&!isAndroidDev()))return false;
+ try{if(localStorage.getItem('sn_adult_inst_hide')==='1')return false}catch(e){}
+ return true;
+}
+function initInstall(){
+ try{
+  if(isStandalone()||(!isIosDev()&&!isAndroidDev()))return;
+  if(inAppName()){let later='';try{later=sessionStorage.getItem('sn_adult_inst_later')||''}catch(e){}if(later!=='1')setTimeout(showInstPop,500);return}
+  if(new URLSearchParams(location.search).get('inst')==='1'){
+   try{const u=new URL(location.href);u.searchParams.delete('inst');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}catch(e){}
+   setTimeout(showInstPop,700);
+  }
+ }catch(e){}
+}
+function copyText(t){
+ if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).then(()=>true).catch(()=>fallbackCopy(t));
+ return Promise.resolve(fallbackCopy(t));
+}
+function fallbackCopy(t){try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
 
 // ── 연결 ──
 $('btnConnect').onclick=doConnect;
 $('inCode').addEventListener('input',e=>{const p=e.target.value;const n=normCode(p);if(n!==p)e.target.value=n;$('connErr').textContent=''});
 $('inCode').addEventListener('keydown',e=>{if(e.key==='Enter')doConnect()});
 async function doConnect(){
- const code=normCode($('inCode').value);
+ const code=normCode($('inCode').value);$('inCode').value=code;
  if(code.replace('-','').length!==8){$('connErr').textContent='코드 8자리를 정확히 넣어 주세요';return}
  loading(true);$('connErr').textContent='';
- try{
-  let found=null;
-  for(const s of SERVERS){
-   try{const d=await api(s.label,`child_devices?device_code=eq.${encodeURIComponent(code)}&select=device_code,child_name,last_seen_at,created_at`);
-       if(d&&d[0]){found={server:s.label,dev:d[0]};break}}catch(e){}
-  }
-  loading(false);
-  if(!found){$('connErr').textContent='그런 코드의 폰을 찾지 못했어요. 매장에 문의해 주세요';return}
-  startPin(code,found.server,found.dev);
- }catch(e){loading(false);$('connErr').textContent='연결 실패 : '+e.message}
+ const hits=await Promise.all(SERVERS.map(s=>api(s.label,'child_devices?device_code=eq.'+encodeURIComponent(code)+'&select=device_code,child_name').then(d=>d&&d[0]?{server:s.label,dev:d[0]}:null).catch(()=>null)));
+ loading(false);
+ const found=hits.find(Boolean);
+ if(!found){$('connErr').textContent='그런 코드의 폰을 찾지 못했어요. 매장에 문의해 주세요';return}
+ startPin(code,found.server,found.dev);
 }
 
-// ── PIN ──
+// ── 비밀번호 ──
 let pinBuf='',pinBusy=false,pinCtx=null,pinTick=null;
-function buildPad(){$('pad').innerHTML=[1,2,3,4,5,6,7,8,9,'x',0,'<'].map(n=>n==='x'?'<button class="x" disabled></button>':n==='<'?'<button data-k="del" aria-label="지우기"><i class="ti"></i>⌫</button>':`<button data-k="${n}">${n}</button>`).join('')}
-$('pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='del')pinDel();else if(b.dataset.k)pinTap(b.dataset.k)}
-$('pinBack').onclick=()=>{pinCtx=null;pinBuf='';show('scConnect')}
+function buildPad(){$('pad').innerHTML=[1,2,3,4,5,6,7,8,9,'x',0,'<'].map(n=>n==='x'?'<button class="x" disabled aria-hidden="true"></button>':n==='<'?'<button data-k="del" aria-label="지우기">⌫</button>':'<button data-k="'+n+'">'+n+'</button>').join('')}
+$('pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='del')pinDel();else if(b.dataset.k)pinTap(b.dataset.k)};
+$('pinBack').onclick=()=>{pinCtx=null;pinBuf='';show('scConnect')};
 function drawDots(){document.querySelectorAll('#scPin .dot').forEach((d,i)=>d.classList.toggle('f',i<pinBuf.length))}
-function startPin(code,server,dev){
+function startPin(code,server,dev,autoBio){
  pinCtx={code,server,dev};pinBuf='';buildPad();drawDots();
- $('pinMsg').textContent=lockLeft()>0?lockMsg():'비밀번호를 입력하세요';
- show('scPin');startTick();
+ $('pinWho').textContent=(dev&&dev.child_name?dev.child_name+'님 폰':'비밀번호');
+ $('pinMsg').textContent=lockLeft()>0?lockMsg():'매장에서 정한 비밀번호 6자리를 눌러 주세요';
+ paintBioBtn();show('scPin');startTick();
+ if(autoBio&&bioSaved())setTimeout(()=>bioUnlock(true),350);
 }
-function startTick(){clearInterval(pinTick);pinTick=setInterval(()=>{const el=$('pinMsg');if(!el)return;if(lockLeft()>0)el.textContent=lockMsg();else{clearInterval(pinTick);pinTick=null;el.textContent='비밀번호를 입력하세요'}},1000)}
+function startTick(){clearInterval(pinTick);pinTick=setInterval(()=>{const el=$('pinMsg');if(lockLeft()>0)el.textContent=lockMsg();else{clearInterval(pinTick);pinTick=null;if(/틀렸어요/.test(el.textContent))el.textContent='비밀번호 6자리를 눌러 주세요'}},1000)}
 function pinDel(){if(pinBusy)return;pinBuf=pinBuf.slice(0,-1);drawDots()}
 function pinTap(n){if(pinBusy||pinBuf.length>=6)return;if(lockLeft()>0){$('pinMsg').textContent=lockMsg();return}pinBuf+=n;drawDots();if(pinBuf.length===6)verifyPin()}
 async function verifyPin(){
@@ -209,153 +466,309 @@ async function verifyPin(){
   const h=await sha256(pinBuf),k=pinCtx;let ok=false;
   try{const res=await rpc(k.server,'sn_parent_unlock',{p_device:k.code,p_pin_hash:h});
       if(res==='OK')ok=true;else if(res==='LOCKED')throw new Error('비밀번호를 너무 여러 번 틀려 10분 잠겼어요');else ok=false}
-  catch(e){if(e.status===404){const p=await api(k.server,`policies?device_code=eq.${encodeURIComponent(k.code)}&key=eq.pin_hash&select=value`);ok=(p||[]).some(r=>r.value===h)}else throw e}
+  catch(e){if(e.status===404){const p=await api(k.server,'policies?device_code=eq.'+encodeURIComponent(k.code)+'&key=eq.pin_hash&select=value');ok=(p||[]).some(r=>r.value===h)}else throw e}
   loading(false);pinBusy=false;
-  if(ok){resetFail();setDev({code:k.code,server:k.server,name:k.dev.child_name||'가족'});
-    try{sessionStorage.setItem('sn_adult_auth',k.code)}catch(e){}
-    afterAuth(k);return}
+  if(ok){resetFail();const prev=getDev();if(prev&&prev.code!==k.code){try{localStorage.removeItem(BIO_KEY)}catch(e){}}
+    setDev({code:k.code,server:k.server,name:(k.dev&&k.dev.child_name)||'가족'});setAuthed(k.code);afterAuth(k);return}
   pinBuf='';drawDots();
   const locked=recFail();
-  $('pinMsg').textContent=locked?lockMsg():'비밀번호가 맞지 않아요';
+  $('pinMsg').textContent=locked?lockMsg():'비밀번호가 맞지 않아요. 다시 눌러 주세요';
   if(locked)startTick();
- }catch(e){loading(false);pinBusy=false;pinBuf='';drawDots();$('pinMsg').textContent=e.message||'잠깐 오류가 났어요. 다시 해 주세요'}
+ }catch(e){loading(false);pinBusy=false;pinBuf='';drawDots();$('pinMsg').textContent=(e&&e.message&&!/^[{[]/.test(e.message))?e.message:'잠깐 연결이 안 됐어요. 다시 해 주세요'}
 }
 function afterAuth(k){
- if(!typeOf(k.code)){drawTypePick(k.code,k.dev.child_name||'가족');show('scType');return}
+ if(!typeOf(k.code)){drawTypePick(k.code,(k.dev&&k.dev.child_name)||'가족');show('scType');return}
  openMain();
 }
 
 // ── 유형 고르기 ──
 function drawTypePick(code,name){
- $('typeWho').textContent=name+'님과 연결됐어요';
- $('typeList').innerHTML=Object.entries(TYPES).map(([k,v])=>`<button class="opt" data-pk="${k}"><b style="font-weight:500">${v.pick}</b><small class="s">${v.label}</small></button>`).join('');
- $('typeList').onclick=e=>{const b=e.target.closest('[data-pk]');if(!b)return;setType(code,b.dataset.pk);openMain()}
+ $('typeWho').textContent='✅ '+name+'님 폰과 연결됐어요';
+ $('typeList').innerHTML=Object.entries(TYPES).map(([k,v])=>'<button class="typ" data-pk="'+k+'"><em>'+v.ico+'</em><span><b>'+v.pick+'</b><small>'+v.label+'</small></span></button>').join('');
+ $('typeList').onclick=e=>{const b=e.target.closest('[data-pk]');if(!b)return;setType(code,b.dataset.pk);openMain()};
 }
 
-// ── 메인 ──
-let ST=null,DATA=null,tab='home';
+// ══════════ 메인 ══════════
+let ST=null,DATA=null,tab='home',selDay=null,actDays=1,actFilter='all',lastLoad=0;
 async function openMain(){
  const d=getDev();if(!d){show('scConnect');return}
- ST=d;tab='home';show('scMain');
- $('mHd').textContent=d.name+'님';
- renderTabs();$('scr').innerHTML='<div class="c"><p class="s">불러오는 중…</p></div>';
- await loadData();render();
+ ST=d;show('scMain');selDay=dkey(new Date());DATA=null;
+ renderTabs();$('top').innerHTML=topHtml();$('scr').innerHTML='<div class="empty">불러오는 중이에요…</div>';
+ lastLoad=Date.now();await loadData();render();
 }
 function renderTabs(){
- const T=[['home','홈','ti-home'],['rec','기록','ti-list-check'],['ask','매장에 연락','ti-message-circle']];
- $('tabs').innerHTML=T.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('');
- $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;renderTabs();render();$('scr').scrollTop=0}
+ const T=[['home','🏠','홈'],['rec','🧾','기록'],['ask','💬','매장 연락'],['set','⚙️','설정']];
+ $('tabs').innerHTML=T.map(([k,i,l])=>'<button data-tab="'+k+'" class="'+(tab===k?'on':'')+'"><em>'+i+'</em>'+l+'</button>').join('');
+ $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;goTab(b.dataset.tab)};
 }
+function goTab(k){tab=k;renderTabs();render();window.scrollTo(0,0);$('scr').scrollTop=0}
+
 async function loadData(){
- const k=ST,wk=dkey(new Date(Date.now()-6*D));
+ const k=ST,c=encodeURIComponent(k.code),wk=dkey(new Date(Date.now()-6*D)),from=encodeURIComponent(dayStartIso(6));
+ const opt=p=>api(k.server,p).catch(e=>({__err:e}));
  try{
-  const [dev,usage,apps,pol,acc]=await Promise.all([
-   api(k.server,`child_devices?device_code=eq.${encodeURIComponent(k.code)}&select=child_name,last_seen_at,created_at`),
-   api(k.server,`usage_history?device_code=eq.${encodeURIComponent(k.code)}&date=gte.${wk}&select=date,total_minutes&order=date.asc`),
-   api(k.server,`installed_apps?device_code=eq.${encodeURIComponent(k.code)}&select=app_name,app_package,first_install_at`),
-   api(k.server,`policies?device_code=eq.${encodeURIComponent(k.code)}&select=key,value`),
-   api(k.server,`access_requests?device_code=eq.${encodeURIComponent(k.code)}&select=domain,requested_at&order=requested_at.desc&limit=25`)
+  const [dev,usage,appU,apps,pol,acc,act,ph]=await Promise.all([
+   api(k.server,'child_devices?device_code=eq.'+c+'&select=child_name,last_seen_at,created_at,device_name'),
+   opt('usage_history?device_code=eq.'+c+'&date=gte.'+wk+'&select=date,total_minutes,total_seconds'),
+   opt('app_usage_history?device_code=eq.'+c+'&date=gte.'+wk+'&select=date,app_package,app_name,minutes'),
+   opt('installed_apps?device_code=eq.'+c+'&select=app_name,app_package,first_install_at'),
+   opt('policies?device_code=eq.'+c+'&select=key,value'),
+   opt('access_requests?device_code=eq.'+c+'&select=domain,requested_at&order=requested_at.desc&limit=50'),
+   opt('activity_log?device_code=eq.'+c+'&at=gte.'+from+'&select=at,kind,src,src_name,target,detail,n&order=at.desc&limit=500'),
+   opt('child_devices?device_code=eq.'+c+'&select=child_phone')   // 본인 번호 — 칸이 없는 서버도 있어 따로
   ]);
-  const P={};(pol||[]).forEach(r=>P[r.key]=r.value);
-  DATA={dev:(dev&&dev[0])||{},usage:usage||[],apps:apps||[],P,acc:acc||[]};
- }catch(e){DATA={err:e.message||'불러오기 실패'}}
+  const ok=x=>Array.isArray(x)?x:[];
+  const P={};ok(pol).forEach(r=>P[r.key]=r.value);
+  const devRow=(dev&&dev[0])||{};
+  const phone=String((ok(ph)[0]||{}).child_phone||'');
+  const noTable=!!(act&&act.__err&&(act.__err.status===404||/PGRST205|schema cache/i.test(act.__err.body||'')));
+  const totals={};ok(usage).forEach(u=>{totals[u.date]=Number(u.total_seconds||0)/60||Number(u.total_minutes||0)});
+  const byDay={};ok(appU).forEach(r=>{if(!(Number(r.minutes)>0))return;(byDay[r.date]=byDay[r.date]||[]).push({p:r.app_package,n:r.app_name||r.app_package,m:Number(r.minutes)})});
+  Object.values(byDay).forEach(l=>l.sort((a,b)=>b.m-a.m));
+  DATA={dev:devRow,phone,totals,byDay,icons:{},apps:ok(apps),P,acc:ok(acc),act:ok(act),actMore:ok(act).length>=500,noTable,appsOk:!(appU&&appU.__err)};
+  if(devRow.child_name&&devRow.child_name!==ST.name){ST.name=devRow.child_name;setDev(ST)}
+  // 앱 아이콘 — 날마다 많이 쓴 앱들만
+  const top=[...new Set(Object.values(byDay).flatMap(l=>l.slice(0,6).map(x=>x.p)))].slice(0,40);
+  if(top.length){try{const ic=await api(k.server,'app_icons?app_package=in.('+top.map(encodeURIComponent).join(',')+')&select=app_package,icon_base64');(ic||[]).forEach(r=>{if(r.icon_base64)DATA.icons[r.app_package]=r.icon_base64})}catch(e){}}
+ }catch(e){DATA={err:'잠깐 연결이 안 됐어요 ('+(e.message||'')+')'}}
 }
-function weekBars(){
- const map={};(DATA.usage||[]).forEach(u=>map[u.date]=u.total_minutes||0);
- const out=[];for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*D);out.push({day:'일월화수목금토'[d.getDay()],min:map[dkey(d)]||0})}
+
+// ── 공통 계산 ──
+const BLOCKED=['link','site','app','tamper'];
+const cntN=arr=>arr.reduce((t,r)=>t+(Number(r.n)||1),0);
+function blockedToday(){const t0=new Date(dayStartIso(0));return (DATA.act||[]).filter(r=>BLOCKED.includes(r.kind)&&new Date(r.at)>=t0)}
+function newApps(days){const now=Date.now();return (DATA.apps||[]).filter(a=>a.first_install_at&&(now-new Date(a.first_install_at).getTime())<days*D&&!SYS.test(a.app_package||''))}
+function week(){const out=[];for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*D);const k=dkey(d);out.push({k,d,min:Math.round((DATA&&DATA.totals&&DATA.totals[k])||0)})}return out}
+function avgPast(){const p=week().slice(0,6).map(x=>x.min).filter(x=>x>0);return p.length?Math.round(p.reduce((a,b)=>a+b,0)/p.length):0}
+function modelName(){const raw=String((DATA&&DATA.dev&&DATA.dev.device_name)||'').replace(/^Samsung\s+/i,'');return raw?(PHONE_NM[raw]||raw):''}
+
+function topHtml(){
+ const nm=(ST&&ST.name)||'가족',tp=TYPES[typeOf(ST.code)];
+ const head=md=>'<div class="row"><div class="ava">'+esc(nm.slice(0,1))+'</div><div><div class="nm">'+esc(nm)+'님 폰</div><div class="md">'+md+'</div></div>'+(tp?'<span class="tp">'+tp.ico+' '+tp.label+'</span>':'')+'</div>';
+ if(!DATA||DATA.err)return head(DATA?'잠깐 연결이 안 됐어요':'불러오는 중이에요');
+ const dev=DATA.dev||{},seen=dev.last_seen_at?Date.now()-new Date(dev.last_seen_at).getTime():null;
+ const live=seen!=null&&seen<30*6e4;
+ const today=week()[6].min,blk=cntN(blockedToday()),na=newApps(7).length;
+ return head(esc(modelName()||'공신폰'))
+  +'<div class="live'+(live?'':' off')+'"><i></i>'+(live?'지금 연결돼 있어요':seen!=null?'마지막 연결 '+ago(dev.last_seen_at):'연결 기록이 없어요')+'</div>'
+  +'<div class="stats"><div class="stat"><b>'+fmt(today)+'</b><span>오늘 폰 쓴 시간</span></div>'
+  +'<div class="stat"><b>'+blk+'번</b><span>오늘 막아 준 접속</span></div>'
+  +'<div class="stat"><b>'+na+'개</b><span>새로 깔린 앱(7일)</span></div></div>';
+}
+
+// ── 눈에 띄는 것 (훈계·지시 없이 사실만) ──
+function signals(){
+ const P=DATA.P||{},dev=DATA.dev||{},now=Date.now(),out=[];
+ if(dev.last_seen_at){const gap=now-new Date(dev.last_seen_at).getTime();if(gap>14*H)out.push(['📴','폰이 <b>'+Math.floor(gap/H)+'시간째</b> 연결이 없어요. 꺼져 있거나 인터넷이 끊겨 있을 수 있어요.'])}
+ const wa=String(P.web_apps_found||'').trim();if(wa&&wa!=='[]'&&wa!=='null')out.push(['🧩','브라우저처럼 아무 주소나 여는 앱이 깔려 있어요. 공신폰이 <b>자동으로 막아 두고</b> 있어요.']);
+ const w=week(),today=w[6].min,avg=avgPast();
+ const dz=parseInt(P.downtime_screen_min_today||'0',10);if(today>0&&dz>=20)out.push(['🌙','오늘 취침 시간에 화면을 <b>'+fmt(dz)+'</b> 켜 뒀어요.']);
+ const na=newApps(3).map(a=>a.app_name).filter(Boolean);if(na.length)out.push(['📲','최근 3일 사이 새로 깔린 앱 : <b>'+na.slice(0,3).map(esc).join(' · ')+'</b>'+(na.length>3?' 외 '+(na.length-3)+'개':'')]);
+ if(today>0&&avg>0&&today>avg*1.6&&today-avg>=30)out.push(['⏱','오늘 폰 쓴 시간이 <b>'+fmt(today)+'</b>로, 평소('+fmt(avg)+')보다 많아요.']);
+ const t0=new Date(dayStartIso(0)),bt=cntN(blockedToday()),bw=cntN((DATA.act||[]).filter(r=>BLOCKED.includes(r.kind)&&new Date(r.at)<t0));
+ if(bt>=10&&bt>(bw/6)*2)out.push(['🛡','오늘 막힌 접속이 <b>'+bt+'번</b>으로 평소보다 많아요. 「기록」에서 어디였는지 볼 수 있어요.']);
  return out;
 }
-function signal(){
- const P=DATA.P||{},dev=DATA.dev||{};
- const now=Date.now();
- // 오래 연결 없음
- if(dev.last_seen_at){const gap=now-new Date(dev.last_seen_at).getTime();if(gap>14*H)return '폰이 '+Math.floor(gap/H)+'시간째 연결이 없어요. 꺼져 있거나 다른 폰을 쓰고 있을 수도 있어요.'}
- // 우회 앱 발견
- if(P.web_apps_found&&P.web_apps_found!=='[]'&&P.web_apps_found!=='')return '아무 주소나 여는 앱이 발견됐어요 (브라우저처럼 쓰는 앱). 자동으로 막아 뒀어요.';
- // 취침 중 화면
- const dz=parseInt(P.downtime_screen_min_today||'0',10);if(dz>=20)return `어젯밤 취침 시간에 화면을 ${dz}분 켜 뒀어요. 평소보다 많아요.`;
- // 새 앱
- const na=(DATA.apps||[]).filter(a=>a.first_install_at&&(now-new Date(a.first_install_at).getTime())<3*D&&!SYS.test(a.app_package||'')).map(a=>a.app_name).filter(Boolean);
- if(na.length)return '새로 깔린 앱이 있어요 : '+na.slice(0,3).join(' · ')+'.';
- // 사용 급증
- const w=weekBars(),today=w[6].min,past=w.slice(0,6).map(x=>x.min).filter(x=>x>0);
- if(today>0&&past.length>=3){const avg=past.reduce((a,b)=>a+b,0)/past.length;if(today>avg*1.6)return `오늘 화면 켠 시간이 ${mm(today)}이에요. 평소보다 많아요.`}
- return null;
-}
+
+// ── 홈 ──
 function home(){
- if(DATA.err)return `<div class="c wa"><h3>잠깐 못 불러왔어요</h3><p class="s">${esc(DATA.err)}</p><button class="btn" onclick="window._reload()">다시 시도</button></div>`;
- const tp=TYPES[typeOf(ST.code)]||TYPES.gamble,h=tp.help,dev=DATA.dev||{};
- const days=dev.created_at?Math.max(1,Math.floor((Date.now()-new Date(dev.created_at).getTime())/D)):null;
- const w=weekBars(),mx=Math.max(...w.map(x=>x.min),1),avg=Math.round(w.reduce((a,b)=>a+b.min,0)/7);
- const sig=signal(),chk=checkOf(ST.code);
- return `
- ${days?`<div class="c gr"><p class="s">${esc(dev.child_name||ST.name)}님이 공신폰과 함께한 지</p><p class="big">${days}일째</p><p class="s">잘 지내고 있어요 · 오늘도 응원해 주세요</p></div>`:''}
- ${sig?`<div class="c wa"><h3>오늘 연락 한 번 해 보세요</h3><p>${esc(sig)}</p><p class="s" style="margin-top:4px">그냥 안부만 물어봐도 좋아요</p></div>`
-      :`<div class="c gr" style="text-align:left"><h3 style="color:var(--gdk)">특별한 신호는 없어요</h3><p class="s">평소처럼 지내고 있어요. 가끔 안부만 전해도 충분해요.</p></div>`}
- <div class="c"><h3>이번 주 화면 켠 시간</h3><p class="s">하루 평균 ${mm(avg)}</p>
-  <div class="bars">${w.map(x=>`<i class="${x.min>avg*1.5&&avg>0?'hi':''}" style="height:${Math.round(x.min/mx*100)}%" title="${mm(x.min)}"></i>`).join('')}</div>
-  <div class="days">${w.map(x=>`<span>${x.day}</span>`).join('')}</div>
-  <p class="s" style="margin-top:8px">평소보다 훨씬 많이 쓴 날은 주황색으로 보여요</p></div>
- <div class="c"><h3>${tp.checkT}</h3>${tp.check.map((t,i)=>`<div class="li"><span>${t}</span><button class="sw" data-chk="${i}" style="width:46px;height:28px;border-radius:999px;position:relative;flex:none;border:0;background:${chk[i]?'var(--g)':'var(--line)'}"><span style="position:absolute;top:3px;left:${chk[i]?'21px':'3px'};width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s"></span></button></div>`).join('')}<p class="s" style="margin-top:6px">${tp.checkS}</p></div>
- <div class="c"><h3>${esc(dev.child_name||ST.name)}님이 힘들어 보일 때</h3><p class="s">${h.t} · ${h.sub}</p><a class="btn" style="color:var(--g);padding-top:13px" href="tel:${h.tel}">상담 전화 ${h.tel}</a><p class="s" style="margin-top:8px">${h.ex}</p></div>
- <div class="c bl"><p class="s"><i class="ti"></i>📍 위치는 매장에서 켜 드려요. 켜 두면 여기에 지금 어디쯤인지 보여요.</p></div>
- <div class="c"><h3>${tp.label} 설정으로 보고 있어요</h3><p class="s">바꾸면 알려 드릴 내용과 상담 안내가 같이 바뀌어요</p>
-  <button class="btn soft" onclick="window._retype()">다른 유형으로 바꾸기</button>
-  <button class="btn soft" onclick="window._unlink()" style="color:var(--mute)">이 폰 연결 해제</button></div>`;
+ if(DATA.err)return '<div class="c"><div class="ch"><div class="ci w">⚠️</div><h3>잠깐 못 불러왔어요<small>'+esc(DATA.err)+'</small></h3></div><button class="btn p" onclick="window._reload()">다시 불러오기</button></div>';
+ const tp=TYPES[typeOf(ST.code)]||TYPES.gamble,h=tp.help,nm=esc(ST.name);
+ let s='';
+ if(instBannerOn())s+='<div class="inst"><em>📲</em><div class="tx"><b>홈 화면에 설치해 두세요</b>아이콘을 누르면 바로 열리고, 지문으로 잠글 수 있어요</div><button class="go" onclick="window._showInst()">설치</button><button class="x" aria-label="닫기" onclick="window._hideInst()">✕</button></div>';
+ const sg=signals();
+ s+='<div class="c"><div class="ch"><div class="ci n">🔎</div><h3>요즘 눈에 띄는 것<small>폰이 올려 준 정보로 정리했어요</small></h3></div>'
+  +(sg.length?sg.map(([i,t])=>'<div class="sig"><em>'+i+'</em><span>'+t+'</span></div>').join('')
+   :'<div class="calm"><em>🙂</em><span>특별히 달라진 건 없어요<br><span class="s">평소처럼 잘 쓰고 있어요</span></span></div>')+'</div>';
+ const bt=blockedToday(),bn=cntN(bt),bw=cntN((DATA.act||[]).filter(r=>BLOCKED.includes(r.kind)));
+ s+='<div class="c"><div class="ch"><div class="ci">🛡</div><h3>오늘 지켜 준 순간<small>막힌 사이트·앱·설정 화면</small></h3><button class="more" data-go="blocked">기록 보기 ›</button></div>';
+ if(DATA.noTable)s+='<p class="s">이 서버는 아직 기록을 받을 준비가 안 됐어요. 매장에 알려 주세요.</p>';
+ else{
+  s+='<div class="guard"><b>'+bn+'번</b><span>오늘 · 최근 7일 '+bw+'번</span></div>';
+  s+=bt.length?'<div class="mini">'+bt.slice(0,3).map(actRow).join('')+'</div>':'<p class="s">오늘은 막힌 접속이 없어요 🙂</p>';
+ }
+ s+='</div>';
+ s+=usageCard();
+ s+='<div class="c loc"><div class="ch"><div class="ci b">📍</div><h3>위치</h3></div>'
+  +'<p>위치는 <b>매장에서만</b> 켜 드릴 수 있어요. 연락 주세요.<br>'+nm+'님에게는 위치 조회 보고가 가지 않습니다.</p>'
+  +'<button class="btn" style="background:#fff" data-askloc="1">💬 매장에 연락하기</button></div>';
+ s+='<div class="c"><div class="ch"><div class="ci w">☎️</div><h3>'+nm+'님이 힘들어 보일 때<small>'+esc(h.t)+' · '+esc(h.sub)+'</small></h3></div>'
+  +'<a class="help" href="tel:'+h.tel+'"><span>상담 전화</span><b>'+h.tel+'</b><span class="go">전화 걸기</span></a>'
+  +'<p class="s" style="margin-top:8px">'+esc(h.ex)+'</p></div>';
+ s+='<button class="btn soft" onclick="window._reload()">🔄 새로 불러오기</button>';
+ return s;
+}
+function usageCard(){
+ const w=week(),avg=avgPast(),today=w[6].min,mx=Math.max(...w.map(x=>x.min),avg,1);
+ const sel=w.find(x=>x.k===selDay)||w[6];
+ let cmp='';
+ if(avg>0){const d=today-avg;cmp=d>=10?'<span class="cmp up">벌써 평소보다 '+fmt(d)+' 더 썼어요</span>':'<span class="cmp">평소 하루 '+fmt(avg)+'</span>'}   // 오늘은 아직 안 끝났다 — 「적어요」는 쓰지 않는다
+ let s='<div class="c"><div class="ch"><div class="ci">⏱</div><h3>폰 쓴 시간<small>화면이 켜져 있던 시간 · 막대를 누르면 그날 쓴 앱이 보여요</small></h3></div>'
+  +'<div class="today"><div><span class="s">오늘</span><br><b>'+fmt(today)+'</b></div>'+cmp+'</div>';
+ s+='<div class="chart">'+(avg>0?'<div class="avg" style="bottom:'+Math.round(avg/mx*112+2)+'px"></div>':'')
+  +w.map(x=>{const hpx=Math.max(4,Math.round(x.min/mx*112));const v=x.min?(x.min<60?x.min+'분':Math.floor(x.min/60)+'시간'+(x.min%60?'<br>'+x.min%60+'분':'')):'';
+   return '<button class="bar'+(x.k===w[6].k?' today':'')+(x.k===sel.k?' sel':'')+'" data-day="'+x.k+'" aria-label="'+dayName(x.d)+' '+fmt(x.min)+'"><span class="v">'+v+'</span><i style="height:'+hpx+'px"></i></button>'}).join('')+'</div>';
+ s+='<div class="dlab">'+w.map(x=>'<span class="'+(x.k===sel.k?'sel':'')+'"><b>'+(x.k===w[6].k?'오늘':'일월화수목금토'[x.d.getDay()])+'</b>'+(x.d.getMonth()+1)+'/'+x.d.getDate()+'</span>').join('')+'</div>';
+ if(avg>0)s+='<p class="note" style="margin-top:6px">┄ 점선 = 평소(지난 6일 평균) 하루 '+fmt(avg)+'</p>';
+ const list=(DATA.byDay[sel.k]||[]),amx=list.length?list[0].m:1;
+ s+='<div class="day"><h4><span>'+dayName(sel.d)+' 많이 쓴 앱</span><span style="color:var(--g)">'+fmt(sel.min)+'</span></h4>';
+ if(!DATA.appsOk)s+='<p class="s">앱별 시간을 불러오지 못했어요</p>';
+ else if(!list.length)s+='<p class="s">'+(sel.min?'앱별 기록이 아직 안 올라왔어요':'이날은 폰을 거의 안 썼어요')+'</p>';
+ else{
+  s+=list.slice(0,6).map(a=>{const ic=DATA.icons[a.p];return '<div class="app1">'+(ic?'<img src="data:image/png;base64,'+ic+'" alt="">':'<span class="noi">📱</span>')
+   +'<span class="an">'+esc(a.n)+'<small style="width:'+Math.max(6,Math.round(a.m/amx*100))+'%"></small></span><span class="am">'+fmt(a.m)+'</span></div>'}).join('');
+  if(list.length>6){const rest=list.slice(6).reduce((t,a)=>t+a.m,0);s+='<p class="s" style="margin-top:4px">그 밖의 앱 '+(list.length-6)+'개 · '+fmt(rest)+'</p>'}
+ }
+ s+='</div><p class="note" style="margin-top:8px">앱별 시간을 더해도 위 시간과 딱 맞지 않을 수 있어요 — 1분 안 된 앱과 두 앱을 같이 띄운 시간 때문이에요. 숫자는 5분마다 올라와요.</p></div>';
+ return s;
+}
+
+// ══════════ 🧾 기록 (부모웹앱 「지켜 준 순간」 과 같은 판정 · 어른용 말투) ══════════
+function pathHtml(path,end){
+ const parts=String(path||'').split(' → ').map(x=>x.trim()).filter(Boolean);
+ if(end){const e=String(end).trim();if(e&&parts[parts.length-1]!==e)parts.push(e)}
+ if(parts.length<2)return '';
+ return '<div class="path">🧭 '+parts.filter((p,i)=>i===0||p!==parts[i-1]).map(p=>'<b>'+esc(p)+'</b>').join(' <span class="ar">→</span> ')+' <span class="ar">→</span> 🚫 막힘</div>';
+}
+function actRow(r){
+ const nm=x=>esc(String(x||''));
+ const n=Number(r.n)||1,tm=when(r.at)+(n>1?' · '+n+'번':'');
+ let ico='•',cls='',title=nm(r.target),sub=tm,tag='',tc='';
+ switch(r.kind){
+  case 'link':ico='🔗';cls='red';title=(nm(r.src_name)||'앱')+' → '+nm(r.target);tag='✅ 막혔어요';tc='safe';sub=(r.detail?pathHtml(r.detail,r.target):'')+'접속 시도 · '+tm;break;
+  case 'site':ico='🌐';cls='red';title='크롬 → '+nm(r.target);tag='✅ 막혔어요';tc='safe';sub=(r.detail?pathHtml(r.detail,r.target):'')+'접속 시도 · '+tm;break;
+  case 'app':{ico='📵';cls='amber';title=nm(r.target)+' 열려다 막혔어요'+(r.detail?' <span class="tag why">'+nm(String(r.detail).replace(/ [(].*[)]$/,''))+'</span>':'');tag='✅ 막혔어요';tc='safe';
+   const inner=(r.detail&&/[(]/.test(r.detail))?String(r.detail).replace(/^.*[(]|[)]$/g,''):'';sub=(inner.includes(' → ')?pathHtml(inner,r.target):(inner?nm(inner)+' · ':''))+tm;break}
+  case 'tamper':ico='🛡';cls='amber';title=nm(r.target)+' 화면에 들어가려다 막혔어요';tag='✅ 막혔어요';tc='safe';sub=(r.detail?pathHtml(r.detail,''):'')+'설정 바꾸기 시도 · '+tm;break;
+  case 'lock':ico='🔒';cls='navy';title=title.split('부모님이').join('가족이').split('부모님').join('가족');break;   // 본인 폰 문구는 학생용이라 「부모님」 → 「가족」
+  case 'unlock':ico='🔓';cls='green';title=title.split('부모님이').join('가족이').split('부모님').join('가족');break;
+  case 'setting':ico='⚙️';cls='blue';sub=(r.src==='parent'?'가족 폰에서 · ':'')+tm;break;
+  case 'newapp':ico='📲';title='새로 깔린 앱 : '+nm(r.target);break;
+  case 'req':ico='🙋';cls='blue';title=nm(r.target)+' 열어 달라고 요청했어요';tag='요청';tc='req';break;
+  case 'power':{const t=String(r.target||'');ico=t.startsWith('켜짐')?'🔆':(t.includes('시도')?'✋':'📴');cls=t.startsWith('켜짐')?'green':(t.includes('시도')?'amber':'navy');
+   if(t.includes('시도')){title='전원을 끄려고 했어요';tag='✅ 막혔어요';tc='safe'}
+   else if(t.startsWith('켜짐'))title='폰이 켜졌어요';
+   else if(t.includes('배터리 방전')){title='폰이 꺼졌어요';tag='배터리 방전·강제 재시작'}
+   else if(t.includes('배터리 부족')){title='폰이 꺼졌어요';tag='배터리 부족'}
+   else title='폰이 꺼졌어요';
+   sub=(r.detail?nm(r.detail)+' · ':'')+tm;break}
+  case 'loc':ico='📍';cls='blue';title=nm(r.target);sub=(r.detail?nm(r.detail)+' · ':'')+tm;break;
+ }
+ return '<div class="row"><div class="ri '+cls+'">'+ico+'</div><div><div class="rt">'+title+(tag?' <span class="tag'+(tc?' '+tc:'')+'">'+tag+'</span>':'')+'</div><div class="rs">'+sub+'</div></div></div>';
+}
+const ACT_F={all:()=>true,blocked:r=>BLOCKED.includes(r.kind),req:r=>r.kind==='req',lock:r=>r.kind==='lock'||r.kind==='unlock',power:r=>r.kind==='power',newapp:r=>r.kind==='newapp',etc:r=>r.kind==='setting'||r.kind==='loc'};
+function allItems(){
+ const since=new Date(dayStartIso(6));
+ const items=(DATA.act||[]).map(r=>Object.assign({},r));
+ (DATA.acc||[]).forEach(a=>{if(a.requested_at&&new Date(a.requested_at)>=since)items.push({at:a.requested_at,kind:'req',target:a.domain})});
+ const byDay={};(DATA.apps||[]).forEach(a=>{if(!a.first_install_at||new Date(a.first_install_at)<since)return;const k=dkey(new Date(a.first_install_at));(byDay[k]=byDay[k]||[]).push({at:a.first_install_at,kind:'newapp',target:a.app_name||a.app_package})});
+ Object.values(byDay).forEach(arr=>{if(arr.length<=4)arr.forEach(x=>items.push(x));else{arr.sort((a,b)=>new Date(b.at)-new Date(a.at));items.push({at:arr[0].at,kind:'newapp',target:arr.slice(0,3).map(x=>x.target).join(' · ')+' 외 '+(arr.length-3)+'개'})}});
+ return items.sort((a,b)=>new Date(b.at)-new Date(a.at));
 }
 function rec(){
- if(DATA.err)return `<div class="c wa"><p class="s">${esc(DATA.err)}</p></div>`;
- const acc=DATA.acc||[],na=(DATA.apps||[]).filter(a=>a.first_install_at&&(Date.now()-new Date(a.first_install_at).getTime())<7*D&&!SYS.test(a.app_package||''));
- const items=[...acc.map(a=>({at:a.requested_at,k:'try',d:a.domain})),...na.map(a=>({at:a.first_install_at,k:'app',t:'새로 깔린 앱 : '+(a.app_name||a.app_package)}))].filter(x=>x.at).sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,40);
- return `<div class="c bl"><p class="s">막힌 접속·새 앱이 시간순으로 보여요.</p><p class="s">위치는 아예 볼 수 없어요.</p></div>
- <div class="c gr" style="text-align:left"><p>최근 막아 준 접속 <b>${acc.length}번</b></p><p class="s">${esc(ST.name)}님이 막힌 사이트를 열려고 했던 기록이에요</p></div>
- ${items.length?`<div class="tl">${items.map(e=>e.k==='try'?`<div class="w">${esc(e.d)} <span class="tag g">차단됨</span><small>${when(e.at)}</small></div>`:`<div>${esc(e.t)}<small>${when(e.at)}</small></div>`).join('')}</div>`
-  :`<div class="c"><p class="s">아직 기록이 없어요. 막힌 접속이나 새 앱이 생기면 여기 쌓여요.</p></div>`}`;
+ if(DATA.err)return '<div class="c"><p class="s">'+esc(DATA.err)+'</p><button class="btn p" onclick="window._reload()">다시 불러오기</button></div>';
+ const t0=new Date(dayStartIso(0)),all=allItems();
+ const per=actDays===7?all:all.filter(r=>new Date(r.at)>=t0);
+ const list=per.filter(ACT_F[actFilter]||ACT_F.all);
+ const bN=cntN(per.filter(ACT_F.blocked));
+ const ver=parseInt((DATA.P||{}).app_version_code||'0',10)||0;
+ const chip=(k,l)=>'<button class="'+(actFilter===k?'on':'')+'" data-f="'+k+'">'+l+'</button>';
+ let s='<div class="per"><button class="'+(actDays===1?'on':'')+'" data-d="1">오늘</button><button class="'+(actDays===7?'on':'')+'" data-d="7">최근 7일</button></div>';
+ s+='<div class="who">📱 <span><b>'+esc(ST.name)+'</b>님 폰의 기록이에요'+(modelName()?' · '+esc(modelName()):'')+'</span></div>';
+ s+='<div class="sum"><h3>'+(actDays===7?'최근 7일 동안':'오늘')+' 막아 준 접속 '+bN+'번</h3><p class="s">어느 앱에서 어디로 가려다 막혔는지, 언제 잠기고 풀렸는지 시간순으로 보여요.</p></div>';
+ if(ver>0&&ver<91)s+='<div class="note warn">본인 폰 앱이 <b>v'+ver+'</b> 이에요. 막힌 접속·잠김 기록은 <b>v91 이상</b>부터 남아요(폰을 켜 두면 저절로 올라가요).</div>';
+ if(DATA.noTable)s+='<div class="note warn">이 서버는 아직 기록을 받을 준비가 안 됐어요. 매장에 알려 주세요.</div>';
+ s+='<div class="chips">'+chip('all','모두')+chip('blocked','막힌 것')+chip('req','열어 달라는 요청')+chip('lock','잠김·풀림')+chip('power','전원')+chip('newapp','새 앱')+chip('etc','그 밖')+'</div>';
+ if(!list.length)s+='<div class="empty">'+(actDays===1?'오늘은 아직 남은 기록이 없어요 🙂<br>「최근 7일」을 눌러 지난 기록도 볼 수 있어요':'최근 7일 동안 남은 기록이 없어요')+'</div>';
+ else{
+  const groups=[];list.forEach(r=>{const k=dkey(new Date(r.at));let g=groups[groups.length-1];if(!g||g.k!==k){g={k,d:new Date(r.at),rows:[]};groups.push(g)}g.rows.push(r)});
+  s+=groups.map(g=>'<div class="dayh">'+dayName(g.d)+' · '+g.rows.length+'개</div><div class="list">'+g.rows.map(actRow).join('')+'</div>').join('');
+ }
+ if(DATA.actMore)s+='<p class="note" style="margin-top:10px">기록이 많아서 <b>최근 500개</b>까지만 보여요</p>';
+ s+='<p class="note" style="margin-top:12px">새 기록은 <b>1분쯤 뒤</b>에 올라와요 · 30일이 지나면 저절로 지워져요<br>「꺼졌어요 · 배터리 방전·강제 재시작」은 꺼지기 전에 아무 신호가 없었다는 뜻이에요. 배터리가 다 됐을 때도 이렇게 적혀요.<br>'+esc(ST.name)+'님 폰에는 이 기록을 본다는 표시가 뜨지 않아요.</p>';
+ return s;
 }
+
+// ══════════ 💬 매장 연락 ══════════
 let askKind='more',askMsg='';
+function phoneFmt(){const p=String((DATA&&DATA.phone)||'').replace(/[^0-9]/g,'');if(!p)return '';const m=p.match(/^(01[0-9])([0-9]{3,4})([0-9]{4})$/);return m?m[1]+'-'+m[2]+'-'+m[3]:p}
+function msgText(){
+ const kl=(KINDS.find(x=>x[0]===askKind)||KINDS[0])[2],ph=phoneFmt();
+ return ST.name+'님'+(ph?' / '+ph:'')+'\n요청 : '+kl+'\n내용 : '+(askMsg.trim()||'(여기에 적어 주세요)');
+}
 function ask(){
- return `<div class="c bl"><p>막거나 풀어야 할 일이 생기면 매장에 연락 주세요.</p><p class="s" style="margin-top:4px">카톡이 가장 빨라요. 매장이 확인하고 원격으로 바꿔 드려요.</p></div>
- <h3 style="font-size:15px;margin:4px 0 8px">어떤 요청인가요?</h3>
- ${KINDS.map(([k,l,d])=>`<button class="opt ${askKind===k?'on':''}" data-kind="${k}">${l}<small class="s">${d}</small></button>`).join('')}
- <h3 style="font-size:15px;margin:12px 0 8px">내용</h3>
- <textarea id="askMsg" maxlength="200" placeholder="예) 회사 결재 사이트가 안 열린대요">${esc(askMsg)}</textarea>
- <button class="btn k" onclick="window._kakao()">카카오톡으로 보내기</button>
- <button class="btn" onclick="window._copy()">내용 복사하기</button>
- <a class="btn" href="tel:${TEL}" style="padding-top:13px">매장에 전화 (${TELD})</a>
- <div class="c" style="margin-top:14px"><p class="s">누르면 카카오톡 채널 「${MS}」이 열리고, 위에 적은 내용이 붙여 넣어져요. ${esc(ST.name)}님 폰에는 아무것도 안 떠요.</p></div>`;
+ let s='<div class="c" style="background:linear-gradient(135deg,#E1F2E8,#F3FAF6)"><div class="ch"><div class="ci">🏪</div><h3>막거나 풀 일이 생기면 연락 주세요<small>카톡이 가장 빨라요 · 매장이 확인하고 원격으로 바꿔 드려요</small></h3></div></div>';
+ s+='<div class="lbl">어떤 요청인가요?</div>'+KINDS.map(([k,i,l,d])=>'<button class="opt '+(askKind===k?'on':'')+'" data-kind="'+k+'"><em>'+i+'</em><span><b>'+l+'</b><small>'+d+'</small></span></button>').join('');
+ s+='<div class="lbl">내용</div><textarea id="askMsg" maxlength="300" placeholder="'+(askKind==='loc'?'예) 이번 주에 매장에 같이 갈게요':askKind==='less'?'예) 회사 결재 사이트가 안 열려요':askKind==='more'?'예) ○○ 사이트도 막아 주세요':'예) 폰이 자꾸 꺼져요')+'">'+esc(askMsg)+'</textarea>';
+ s+='<div class="pre" id="askPre"><span class="ph">이렇게 보내져요</span>'+esc(msgText())+'</div>';
+ s+='<button class="btn k" id="btnKakao">💬 카카오톡으로 보내기</button>';
+ s+='<button class="btn" id="btnCopy">📋 내용 복사하기</button>';
+ s+='<a class="btn" href="tel:'+TEL+'">📞 매장에 전화 ('+TELD+')</a>';
+ s+='<p class="note" style="margin-top:12px">카카오톡으로 보내기를 누르면 내용이 복사되고 매장 카카오톡 채널이 열려요. 채팅창에 <b>길게 눌러 붙여넣기</b> 해 주세요.<br>'+esc(ST.name)+'님 폰에는 아무것도 뜨지 않아요.</p>';
+ return s;
 }
+
+// ══════════ ⚙️ 설정 ══════════
+let BIO_CAN=null;
+function setTab(){
+ const tp=TYPES[typeOf(ST.code)],dev=(DATA&&DATA.dev)||{},saved=!!bioSaved(),nm=bioName();
+ if(BIO_CAN===null)bioAvailable().then(v=>{BIO_CAN=v;if(tab==='set')render()});
+ const cd=dev.created_at?new Date(dev.created_at):null;
+ let s='<div class="c"><div class="ch"><div class="ci">📱</div><h3>연결된 폰</h3></div>'
+  +'<div class="kv"><span>이름</span><span>'+esc(ST.name)+'</span></div>'
+  +(modelName()?'<div class="kv"><span>기종</span><span>'+esc(modelName())+'</span></div>':'')
+  +'<div class="kv"><span>연동코드</span><span>'+esc(ST.code)+'</span></div>'
+  +(cd?'<div class="kv"><span>공신폰 셋팅한 날</span><span>'+cd.getFullYear()+'년 '+(cd.getMonth()+1)+'월 '+cd.getDate()+'일</span></div>':'')+'</div>';
+ s+='<div class="c"><div class="ch"><div class="ci n">🔐</div><h3>잠금 방식<small>이 화면을 열 때 무엇으로 확인할지</small></h3></div>'
+  +'<div class="set"><div class="tx">'+(nm==='Face ID'?'🙂 Face ID 로 열기':'👆 지문으로 열기')+'<small>'+(BIO_CAN===false&&!saved?'이 폰(브라우저)에서는 쓸 수 없어요':saved?'켜져 있어요 · 비밀번호도 그대로 쓸 수 있어요':'켜면 비밀번호 대신 '+nm+'으로 열려요')+'</small></div>'
+  +'<button class="sw'+(saved?' on':'')+'" id="bioSw" aria-label="'+nm+' 잠금"'+(BIO_CAN===false&&!saved?' disabled style="opacity:.5"':'')+'></button></div>'
+  +'<p class="note" style="margin-top:4px">폰에 따라 지문 대신 폰 잠금 화면 비밀번호·패턴을 물어볼 수 있어요.</p></div>';
+ const sa=isStandalone();
+ s+='<div class="c"><div class="ch"><div class="ci w">📲</div><h3>홈 화면에 설치<small>'+(sa?'✅ 지금 홈 화면 앱으로 열려 있어요':'아이콘을 누르면 바로 열려요')+'</small></h3>'+(sa?'':'<button class="more" data-inst="1">설치하기</button>')+'</div></div>';
+ s+='<div class="c"><div class="ch"><div class="ci">'+(tp?tp.ico:'🧭')+'</div><h3>공신폰 쓰는 이유<small>'+(tp?'「'+tp.label+'」로 골라 두셨어요 · 상담 안내가 여기에 맞춰져요':'아직 안 고르셨어요')+'</small></h3><button class="more" data-retype="1">바꾸기</button></div></div>';
+ s+='<button class="btn" data-lock="1">🔒 지금 잠그기</button>';
+ s+='<button class="btn ghost" data-unlink="1">이 폰 연결 해제</button>';
+ s+='<p class="note" style="text-align:center;margin-top:6px">공신폰 지킴이 · 시내모바일</p>';
+ return s;
+}
+
 function render(){
- $('mSub').textContent=DATA&&DATA.dev&&DATA.dev.last_seen_at?('마지막 연결 '+ago(DATA.dev.last_seen_at)):'';
- const tp=TYPES[typeOf(ST.code)];$('mType').textContent=tp?tp.label:'';
- $('scr').innerHTML={home,rec,ask}[tab]();
- if(tab==='home'){
-  $('scr').querySelectorAll('[data-chk]').forEach(b=>b.onclick=()=>{const i=+b.dataset.chk,c=checkOf(ST.code);c[i]=!c[i];setCheck(ST.code,c);render()});
- }
- if(tab==='ask'){
-  $('scr').querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{askKind=b.dataset.kind;render()});
-  const ta=$('askMsg');if(ta)ta.oninput=()=>{askMsg=ta.value};
- }
+ $('top').innerHTML=topHtml();
+ $('scr').innerHTML=({home,rec,ask,set:setTab})[tab]();
+ const sc=$('scr');
+ sc.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selDay=b.dataset.day;render()});
+ sc.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{actFilter=b.dataset.go;actDays=1;goTab('rec')});
+ sc.querySelectorAll('[data-askloc]').forEach(b=>b.onclick=()=>{askKind='loc';goTab('ask')});
+ sc.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{actDays=+b.dataset.d;render()});
+ sc.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{actFilter=b.dataset.f;render()});
+ sc.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{askKind=b.dataset.kind;render()});
+ sc.querySelectorAll('[data-inst]').forEach(b=>b.onclick=showInstPop);
+ sc.querySelectorAll('[data-retype]').forEach(b=>b.onclick=()=>{drawTypePick(ST.code,ST.name);show('scType')});
+ sc.querySelectorAll('[data-lock]').forEach(b=>b.onclick=()=>{try{sessionStorage.removeItem(AUTHK)}catch(e){}startPin(ST.code,ST.server,{child_name:ST.name},false)});
+ sc.querySelectorAll('[data-unlink]').forEach(b=>b.onclick=()=>{if(confirm('이 폰 연결을 해제할까요? 다시 보려면 연동코드와 비밀번호가 필요해요.')){try{localStorage.removeItem(DEVK);localStorage.removeItem(BIO_KEY);sessionStorage.removeItem(AUTHK)}catch(e){}$('inCode').value='';tab='home';show('scConnect')}});
+ const ta=$('askMsg');if(ta)ta.oninput=()=>{askMsg=ta.value;const p=$('askPre');if(p)p.innerHTML='<span class="ph">이렇게 보내져요</span>'+esc(msgText())};
+ const bk=$('btnKakao');if(bk)bk.onclick=()=>{if(!askMsg.trim()){toast('내용을 한 줄 적어 주세요');ta&&ta.focus();return}
+  copyText(msgText()).then(ok=>{toast(ok?'내용을 복사했어요 · 카톡 채팅창에 길게 눌러 붙여넣어 주세요':'카톡 채널을 열어요 · 내용을 적어 보내 주세요');setTimeout(()=>{location.href=KAKAO},900)})};
+ const bc=$('btnCopy');if(bc)bc.onclick=()=>{if(!askMsg.trim()){toast('내용을 한 줄 적어 주세요');return}
+  copyText(msgText()).then(ok=>toast(ok?'복사했어요 · 카톡이나 문자에 붙여넣어 주세요':'복사가 안 돼요 · 위 내용을 길게 눌러 복사해 주세요'))};
+ const sw=$('bioSw');if(sw)sw.onclick=async()=>{
+  if(bioSaved()){try{localStorage.removeItem(BIO_KEY)}catch(e){}toast(bioName()+' 잠금을 껐어요');render();return}
+  if(await bioEnable()){toast(bioName()+' 잠금을 켰어요 · 다음부터 '+bioName()+'으로 열려요');render()}
+ };
 }
-function msgText(){const kl=KINDS.find(x=>x[0]===askKind)[1];return `[${MS}]\n${ST.name}님 폰 · 지킴이\n요청 : ${kl}\n내용 : ${askMsg.trim()||'(여기에 적어 주세요)'}`}
 window._reload=()=>openMain();
-window._retype=()=>{drawTypePick(ST.code,ST.name);show('scType')};
-window._unlink=()=>{if(confirm('이 폰 연결을 해제할까요? 다시 보려면 연동코드와 비밀번호가 필요해요.')){try{localStorage.removeItem(DEVK)}catch(e){}show('scConnect')}};
-window._kakao=()=>{if(!askMsg.trim()){toast('내용을 한 줄 적어 주세요');return}
- try{navigator.clipboard&&navigator.clipboard.writeText(msgText())}catch(e){}
- toast('카톡 채널을 열어요. 붙여넣기(길게 눌러 붙여넣기) 해 주세요');
- setTimeout(()=>{location.href='https://pf.kakao.com/_xnDXAX'},700)};
-window._copy=()=>{if(!askMsg.trim()){toast('내용을 한 줄 적어 주세요');return}
- if(navigator.clipboard)navigator.clipboard.writeText(msgText()).then(()=>toast('복사했어요. 카톡이나 문자에 붙여 넣으세요')).catch(()=>toast('복사가 안 돼요. 내용을 길게 눌러 복사해 주세요'));
- else toast('내용을 길게 눌러 복사해 주세요')};
+window._hideInst=()=>{try{localStorage.setItem('sn_adult_inst_hide','1')}catch(e){}render();toast('「설정」에서 언제든 설치할 수 있어요')};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ST&&!$('scMain').classList.contains('hidden')&&DATA&&!DATA.err&&Date.now()-lastLoad>5*6e4){lastLoad=Date.now();loadData().then(render)}});
 
 // ── 시작 ──
 (function init(){
+ initInstall();
+ const q=new URLSearchParams(location.search).get('add');
  const d=getDev();
- let authed=false;try{authed=sessionStorage.getItem('sn_adult_auth')===(d&&d.code)}catch(e){}
+ if(q&&(!d||normCode(q)!==d.code)){$('inCode').value=normCode(q);show('scConnect');return}
+ let authed=false;try{authed=sessionStorage.getItem(AUTHK)===(d&&d.code)}catch(e){}
  if(d&&authed){openMain();return}
- if(d){ // 저장된 기기 있으나 세션 인증 필요 → 코드 채우고 PIN 으로
-  startPin(d.code,d.server,{child_name:d.name});return;
- }
+ if(d){startPin(d.code,d.server,{child_name:d.name},true);return}
  show('scConnect');
 })();
 }
