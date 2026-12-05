@@ -1213,6 +1213,26 @@
   .afCard .afT{color:#fff}
   .afCard .afT .betabadge{background:#FDE047;border-color:#FDE047;color:#713F12}
   .afS{font-size:13.4px;color:#475467;margin-top:3px}
+  /* ⭐ 2026-12-05 대표점장 「맨 위 3개 = 중요·편리한 기능 느낌 · 크기 똑같이」 — 기능 모아보기 · 오늘 쓴 시간(절반 크기) · 매장에 부탁하기 */
+  #pane_home .afCard{min-height:118px;box-sizing:border-box;margin:0 0 10px}
+  .afCard.skrUse{background:linear-gradient(135deg,#3B82F6 0%,#2563EB 50%,#1B3A8F 100%);box-shadow:0 8px 22px rgba(37,99,235,.30);animation:none}
+  .afCard.skrUse .afS{color:#DCE6FF}
+  .skrUse .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+  .skrBig{font-size:24px;font-weight:900;letter-spacing:-.02em;color:#fff;white-space:nowrap;margin:3px 0 1px;line-height:1.2}
+  .afCard.skrUse .afS{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .afCard.skrAsk{background:linear-gradient(135deg,#FEE500 0%,#FFD43B 55%,#FFB703 100%);color:#191600;box-shadow:0 8px 22px rgba(234,179,8,.30);animation:none}
+  .afCard.skrAsk .afT,.afCard.skrAsk .afArw{color:#191600}
+  .afCard.skrAsk .afS{color:#4A3F00}
+  .skrOpt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid #E4E7EC;background:#fff;border-radius:16px;padding:12px 14px;margin:0 0 9px;min-height:56px;font-family:inherit;cursor:pointer}
+  .skrOpt em{font-style:normal;font-size:21px}
+  .skrOpt b{display:block;font-weight:800;font-size:15px;color:#101828}.skrOpt small{display:block;font-size:12.5px;color:#667085}
+  .skrOpt.on{border:2.5px solid #EAB308;background:#FFFBEB}
+  .skrLbl{font-size:14.5px;font-weight:800;margin:14px 2px 8px;color:#101828}
+  .skrTa{width:100%;box-sizing:border-box;border:1.5px solid #D0D5DD;border-radius:14px;padding:12px;background:#fff;font-size:16px;min-height:110px;resize:vertical;line-height:1.55;font-family:inherit}
+  .skrTa:focus{border-color:#EAB308;outline:0}
+  .skrErr{min-height:18px;font-size:13.5px;font-weight:700;color:#B42318;margin:6px 2px 0}
+  .skrPre{background:#FFFBE0;border:1px dashed #E5D46B;border-radius:14px;padding:12px 14px;font-size:14.5px;white-space:pre-wrap;line-height:1.65;margin-top:10px;color:#1D2939;word-break:break-all}
+  .skrPre .skrPh{font-size:12.5px;font-weight:800;color:#8A7A10;display:block;margin-bottom:4px}
   .afCard .afS{color:#FFF1F5}
   .afCard .afS b{color:#fff}
   .afN{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
@@ -1470,17 +1490,20 @@
     <!-- 🎛️ 2026-11-24 (26차) 기능 모아보기 — 홈 맨 위 (afPaintCards) -->
     <div id="afCardHome"></div>
     <!-- 🗑️ 2026-11-25 (30차) 대표점장 「무엇을 하고 싶으세요? 싹 지워줘 · 기능 모아보기면 충분」 → 지웠다(글씨 크게는 더보기로) -->
-    <div class="hero" onclick="openHistory()" style="cursor:pointer">
-      <img class="hico" src="img/i-today.webp?v=20261110" alt="" onerror="this.remove()">
-      <div class="lbl">오늘 아이가 폰을 쓴 시간</div>
-      <div class="big" id="hUse">-</div>
-      <!-- 🎨 2026-11-10 (3차) : 「이 숫자가 뭔지」와 「누르면 뭐가 나오는지」를 글로 적는다 -->
-      <div class="hexp">화면을 켜 둔 시간을 모두 더했어요 · 매일 밤 12시에 0분부터 다시 세요</div>
-      <div class="hero-cta">📊 앱별로 몇 분 썼는지 보기<span class="arw">›</span></div>
-      <div class="meta">
-        <span class="dot" id="hDot" style="background:#98A2B3"></span>
-        <span id="hStat">-</span> · <span id="hCode">-</span>
-      </div>
+    <!-- ⭐ 2026-12-05 대표점장 : 「오늘 아이가 폰을 쓴 시간」 크기 절반 · 기능 모아보기와 같은 크기 · id(hUse·hDot·hStat·hCode)는 paintMain 이 그대로 채운다 -->
+    <div class="afCard skrUse" onclick="openHistory()">
+      <div class="afIco">⏱️</div>
+      <div class="grow"><div class="afT">오늘 아이가 폰을 쓴 시간</div>
+        <div class="skrBig" id="hUse">-</div>
+        <div class="afS"><span class="dot" id="hDot" style="background:#98A2B3"></span><span id="hStat">-</span> · <span id="hCode">-</span></div></div>
+      <div class="afArw">›</div>
+    </div>
+    <!-- 💬 2026-12-05 신메뉴 「매장에 부탁하기」 — 성인판(adult.html) 「매장 연락」을 본떴다 -->
+    <div class="afCard skrAsk" onclick="openStoreAsk()">
+      <div class="afIco">💬</div>
+      <div class="grow"><div class="afT">매장에 부탁하기</div>
+        <div class="afS">막기 · 풀기 · 고장 · 카톡으로 바로</div></div>
+      <div class="afArw">›</div>
     </div>
 
     <!-- 🙋 2026-10-21 : 자녀가 「더 쓰고 싶다」고 누르면 여기에 뜬다 (평소엔 비어 있다) -->
@@ -10745,6 +10768,58 @@ function docUrl(f){ return new URL(f, location.href).href; }
 //    전산 「설치신청」 탭 3개에 뜬다(tube_install_requested · dm_install_requested · chrome_requested).
 // 🔴 **크롬은 「설치」가 아니라 「켜기」다** — 폰에 이미 깔려 있다. 문구를 따로 쓴다.
 const KAKAO_CHAT_URL = 'https://pf.kakao.com/_xnDXAX/chat';
+
+// ══════════ 💬 매장에 부탁하기 (2026-12-05 신메뉴 · 대표점장) ══════════
+//  적은 내용을 「이렇게 보내져요」로 미리 보여 주고 → 카카오톡으로 보내기 = 내용 복사 + 매장 채널 채팅 열기
+//  🔴 카카오톡 채널 채팅은 주소로 글을 미리 채워 줄 수 없다(카카오가 그런 기능을 안 연다) → 붙여넣기는 부모님이 한 번 길게 눌러서
+//  연동코드를 같이 적는다 — 매장이 전산에서 그 폰을 바로 찾게
+const SKR_KINDS = [
+  ['block', '🚫', '더 막아 주세요', '앱 · 사이트 · 게임'],
+  ['open',  '🔓', '열어 주세요', '학교 · 학원에 필요한 앱 · 사이트'],
+  ['fix',   '🛠', '폰이 이상해요', '안 열림 · 꺼짐 · 느림'],
+  ['etc',   '💬', '그 밖에', '무엇이든']
+];
+let SKR = { kind:'', msg:'' };
+function skrText(){
+  const k = SKR_KINDS.find(x => x[0] === SKR.kind);
+  return (ST.name || '자녀') + '님' + (ST.code ? ' (연동코드 ' + ST.code + ')' : '') +
+    (k ? '\n요청 : ' + k[2] : '') + '\n내용 : ' + (SKR.msg.trim() || '(여기에 적어 주세요)');
+}
+function skrPaintPre(){ const p = document.getElementById('skrPreTx'); if (p) p.textContent = skrText(); }
+function openStoreAsk(){
+  SKR = { kind:'', msg:'' };
+  openSub('매장에 부탁하기', `
+    <div class="xd" style="margin:2px 2px 6px">적어 주시면 매장이 확인하고 <b>원격으로 바꿔 드려요.</b> 카톡이 가장 빨라요.</div>
+    <div class="skrLbl">어떤 부탁인가요?</div>
+    <div id="skrKinds">${skrKindsHtml()}</div>
+    <div class="skrLbl">내용</div>
+    <textarea class="skrTa" id="skrMsg" maxlength="400" placeholder="예) 학원 숙제 사이트가 안 열려요" oninput="SKR.msg=this.value;skrPaintPre();skrErr('')"></textarea>
+    <div class="skrErr" id="skrErr"></div>
+    <div class="skrPre"><span class="skrPh">이렇게 보내져요</span><span id="skrPreTx">${esc(skrText())}</span></div>
+    <button class="btn btn-kakao" style="margin-top:12px" onclick="skrSendKakao()">💬 카카오톡으로 보내기</button>
+    <button class="btn btn-g" onclick="skrCopy()">📋 내용만 복사하기</button>
+    <a class="btn btn-g" href="tel:050714483488" style="text-decoration:none;display:flex;align-items:center;justify-content:center">📞 매장에 전화 (0507-1448-3488)</a>
+    <div class="xd" style="margin:10px 2px 0">카카오톡으로 보내기를 누르면 <b>내용이 복사되고</b> 매장 카카오톡 채팅이 열려요. 채팅창을 <b>길게 눌러 붙여넣기</b> 한 뒤 보내 주세요.<br>아이 폰에는 아무것도 뜨지 않아요.</div>`);
+}
+function skrKindsHtml(){
+  return SKR_KINDS.map(([k,i,l,d]) => `<button class="skrOpt${SKR.kind === k ? ' on' : ''}" onclick="skrPick('${k}')"><em>${i}</em><span><b>${l}</b><small>${d}</small></span></button>`).join('');
+}
+function skrPick(k){ SKR.kind = k; const b = document.getElementById('skrKinds'); if (b) b.innerHTML = skrKindsHtml(); skrPaintPre(); skrErr(''); }
+function skrErr(t){ const e = document.getElementById('skrErr'); if (e) e.textContent = t; }
+function skrCopyThen(after){
+  const t = skrText();
+  const done = () => { if (after) after(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, () => fallbackCopy(t, done));
+  else fallbackCopy(t, done);
+}
+function skrCopy(){
+  if (!SKR.msg.trim()) { skrErr('내용을 적어 주세요'); return; }
+  skrCopyThen(() => toast('복사했어요 · 카톡 채팅창에 붙여넣기 해 주세요'));
+}
+function skrSendKakao(){
+  if (!SKR.msg.trim()) { skrErr('내용을 적어 주세요'); const m = document.getElementById('skrMsg'); if (m) m.focus(); return; }
+  skrCopyThen(() => { toast('복사했어요 · 채팅창을 길게 눌러 붙여넣기'); setTimeout(() => { location.href = KAKAO_CHAT_URL; }, 350); });
+}
 const REQ_META = {
   tube_install_requested: { t:'시내YouTube', msg:'시내유튜브 설치 요청',
     d:'부모님이 허락한 영상만 보는 유튜브예요.' },
