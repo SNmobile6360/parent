@@ -326,7 +326,10 @@
   .lmdPop h3{font-size:20px;font-weight:800;line-height:1.4;margin-bottom:6px}
   .lmdPop .lmdNow{font-size:14px;color:#475467;margin-bottom:12px}
   .lmdOpt{border:1.5px solid #D0D5DD;border-radius:14px;padding:12px 13px;margin-bottom:9px;cursor:pointer;background:#fff}
-  .lmdOpt.on{border:2.5px solid #2563EB;background:#F0F6FF}
+  .lmdOpt.on{border:3px solid var(--oc,#2563EB);background:#fff;box-shadow:0 6px 18px rgba(16,24,40,.14)}
+  .lmdOpt.lmdOff{opacity:.45}
+  .lmdOpt .lmdPick{margin-left:auto;flex:none;background:var(--oc,#2563EB);color:#fff;font-size:12.5px;font-weight:900;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .lmdNowPick{display:inline-block;color:#fff;font-size:13.5px;font-weight:900;border-radius:999px;padding:3px 11px}
   /* 🆕 48차 시간측정 방식 — 상황별 결과 색 칩 */
   .lmdX{font-size:13.5px;font-weight:800;color:#344054;margin:8px 0 6px}
   .lmdK{display:inline-block;border-radius:7px;padding:1px 7px;font-weight:800;font-size:13.5px;white-space:nowrap}
@@ -336,7 +339,7 @@
   .lmdMax{font-size:14.5px;font-weight:800;margin-top:8px;text-align:right}
   .lmdOpt .lmdH{display:flex;align-items:center;gap:8px;font-size:15.5px}
   .lmdOpt .lmdR{width:18px;height:18px;border-radius:50%;border:2px solid #98A2B3;flex:none}
-  .lmdOpt.on .lmdR{border:5px solid #2563EB}
+  .lmdOpt.on .lmdR{border:0;width:22px;height:22px;background:var(--oc,#2563EB);color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
   .lmdOpt .lmdEq{font-size:14px;color:#1E3A5F;background:#F8FAFC;border-radius:9px;padding:7px 9px;margin:8px 0 6px}
   .lmdOpt .lmdL{font-size:13.5px;line-height:1.7;color:#475467}
   .lmdErr{min-height:18px;font-size:13.5px;font-weight:700;color:#B42318;margin:2px 0 6px}
@@ -2337,7 +2340,7 @@ async function enterMain(){
 //   ※ PIN 통과 후에만 기록한다 (코드만 아는 사람이 연동 표시를 남기지 못하게)
 const WEB_VER = '1.0';
 // 🆕 배포할 때마다 여기만 고치면 전산 표시가 바뀝니다. (부모앱 VERSION_LABEL 과 같은 역할)
-const WEB_LABEL = '12월5일 메뉴 정리 · 매장에 부탁하기 · 실제 화면 설명';
+const WEB_LABEL = '12월5일 시간측정 방식 선택 표시';
 // 🆕 2026-10-06 : 기록이 실패했는지 기억한다. 실패했으면 다음에 앱으로 돌아올 때 다시 시도한다.
 //   ※ 예전에는 실패를 조용히 삼켜서(아래 catch), 한 번 실패하면 전산에 **영원히 「미연동」**으로 남았다.
 //      부모님은 멀쩡히 쓰고 계신데 매장에만 안 뜨는 상태가 된다. 실제로 그런 문의가 있었다.
@@ -4484,7 +4487,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 50;
+const PW_REV = 51;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -7800,8 +7803,9 @@ function limitModeChoicesHtml(sel, fn){
   const BL = ['#DBEAFE', '#1D4ED8'], KK = ['#FEF08A', '#713F12'];
   const R = { lock:['#FEE2E2', '#B91C1C'], ok:['#DCFCE7', '#15803D'], half:['#FFEDD5', '#C2410C'] };
   const row = (use, res, rc) => '<div class="lmdS"><div class="lmdSu">' + use + '</div><div class="lmdRes" style="background:' + R[rc][0] + ';color:' + R[rc][1] + '">' + res + '</div></div>';
-  const opt = (v, ttl, col, rows, max) => `<div class="lmdOpt${sel === v ? ' on' : ''}" onclick="${fn}('${v}')" style="border-left:6px solid ${col}">
-      <div class="lmdH"><span class="lmdR"></span><b style="color:${col}">${ttl}</b></div>
+  // 🆕 2026-12-05 (51차) 대표점장 「뭐가 체크돼 있는지 색 때문에 헷갈려 · 1번인지 2번인지 티 나게」 → 고른 칸 : 굵은 제 색 테두리 + 「✔ 선택됨」 칩 + 색 동그라미 체크 · 안 고른 칸 : 흐리게
+  const opt = (v, ttl, col, rows, max) => `<div class="lmdOpt${sel === v ? ' on' : ''}${sel && sel !== v ? ' lmdOff' : ''}" onclick="${fn}('${v}')" style="--oc:${col};border-left:6px solid ${col}">
+      <div class="lmdH"><span class="lmdR">${sel === v ? '✔' : ''}</span><b style="color:${col}">${ttl}</b>${sel === v ? '<span class="lmdPick">✔ 선택됨</span>' : ''}</div>
       <div class="lmdX">설정 : ${T('하루 1시간', BL)} + ${T('카카오톡 30분', KK)}</div>
       ${rows}
       <div class="lmdMax" style="color:${col}">하루 최대 ${max}</div></div>`;
@@ -7868,7 +7872,7 @@ function limitModeCard(){
   if (!limitModeOk()) return '';
   const cur = limitAppMode();
   return `<div class="card" id="lmdCard"><div class="ttl">일일한도 시간측정 방식 설정</div>
-    <div class="val" style="margin:3px 0 8px">${cur ? '현재 <b>' + cur + '번</b>' : '<b style="color:#B42318">아직 안 고름</b> · 지금은 1번으로 동작'}</div>
+    <div class="val" style="margin:5px 0 9px">${cur ? '<span class="lmdNowPick" style="background:' + (cur === '2' ? '#0EA5E9' : '#7C3AED') + '">현재 선택 : ' + cur + '번</span>' : '<b style="color:#B42318">아직 안 고름</b> · 지금은 1번으로 동작'}</div>
     ${limitModeChoicesHtml(cur, 'limitModeSetCard')}
     ${limitModeReal() ? '' : '<div class="lmdPrev">매장 폰 미리보기 · 실제 동작은 공신폰 앱 v99부터</div>'}</div>`;
 }
