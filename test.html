@@ -3828,6 +3828,8 @@ function closeSub(){ navBack(); }
 //  ▸ 안 읽은 표시 : localStorage 'news_seen' = 마지막으로 본 가장 새 날짜. 저장이 막힌 브라우저면 NEW 가 늘 보일 뿐이다.
 // ══════════════════════════════════════════════════════════════════
 const NEWS = [
+  {d:'2026-12-06', tag:'자녀폰', t:'자녀폰 부모 화면에 「🧩 시간 · 잠금 더 보기」 추가',
+   b:'자녀폰에서 부모 PIN 으로 즉시 잠금 · 오늘만 보너스 · QR 학업 영상 허용 · 강력 모드 · 전화/문자 끄기 · 전원 끄기 막기 · 모르는 번호 막기 설정 가능\n바꾼 값은 부모웹앱에도 바로 반영'},
   {d:'2026-12-06', tag:'부모 앱', t:'「갑자기 많이 쓴 앱」 표시 추가',
    b:'평소보다 사용 시간이 크게 늘어난 앱이 있으면 홈에 표시\n누르기 → 그 앱 시간 설정 · 카카오톡으로 매장에 검토 요청'},
   {d:'2026-12-06', tag:'부모 앱', t:'「QR 학업 영상」 허용 시간 선택',
@@ -4660,7 +4662,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 61;
+const PW_REV = 62;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
