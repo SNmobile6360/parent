@@ -1210,9 +1210,23 @@
   @media (prefers-reduced-motion:reduce){.afCard{animation:none}}
   .afCard:active{transform:scale(.99)}
   /* 🔠 29차 글씨 크게 (30차 : 「무엇을 하고 싶으세요?」 상자는 지웠다) */
-  body.bigtxt{zoom:1.17}
+  body.bigtxt{zoom:var(--tz,1.17)}
   /* 지도는 글씨 크게에서 빼 둔다 — CSS zoom 안에서는 지도를 누르고 끄는 좌표가 어긋날 수 있다(29차 점검) */
-  body.bigtxt .leaflet-container{zoom:calc(1 / 1.17)}
+  body.bigtxt .leaflet-container{zoom:calc(1 / var(--tz,1.17))}
+  /* 🆕 46차 글씨 크기 고르기 (tzOpen) */
+  .tzOpt{display:flex;align-items:center;justify-content:space-between;width:100%;border:1.5px solid #E4E7EC;background:#fff;border-radius:14px;padding:12px 14px;margin:0 0 8px;font-family:inherit;cursor:pointer;color:#101828}
+  .tzOpt.on{border:2.5px solid #2563EB;background:#F0F6FF}
+  .tzOpt b{font-weight:800}
+  .tzOpt small{font-size:12.5px;color:#667085;font-weight:700}
+  /* 🆕 46차 신호등 (열어 줘도 안 열리는 사이트) */
+  .sigLt{width:16px;height:16px;border-radius:50%;flex:none;margin-top:3px}
+  .sigG{background:#12B76A;box-shadow:0 0 0 4px #D1FADF}
+  .sigR{background:#F04438;box-shadow:0 0 0 4px #FEE4E2}
+  .noRow{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;border-top:1px solid #F2F4F7}
+  .noRow:first-of-type{border-top:0}
+  .noRow .nm{font-size:15px;font-weight:800;color:#101828}
+  .noRow .sm{font-size:13.5px;color:#475467;line-height:1.55;margin-top:2px;white-space:normal}
+  .noRow.red .nm{color:#B42318}
   .afIco{width:48px;height:48px;border-radius:15px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;flex:0 0 auto;box-shadow:0 2px 8px rgba(16,24,40,.18)}
   .afT{font-size:17px;font-weight:800;color:#1D2939}
   .afCard .afT{color:#fff}
@@ -1506,7 +1520,7 @@
     <!-- 💬 2026-12-05 신메뉴 「매장에 부탁하기」 — 성인판(adult.html) 「매장 연락」을 본떴다 -->
     <div class="afCard skrAsk" onclick="openStoreAsk()">
       <div class="afIco">💬</div>
-      <div class="grow"><div class="afT">매장에 부탁하기</div>
+      <div class="grow"><div class="afT" data-newrev="46">매장에 부탁하기</div>
         <div class="afS">막기 · 풀기 · 고장 · 카톡으로 바로</div></div>
       <div class="afArw">›</div>
     </div>
@@ -1541,7 +1555,7 @@
     <div class="sec">어디 있나요</div>
     <div class="card tap" onclick="openLoc()">
       <div class="row"><div class="ic" style="background:#ECFDF3">📍</div>
-        <div class="grow"><div class="ttl">아이 위치 보기 · 자주 가는 장소 <span class="betabadge">새 기능</span></div>
+        <div class="grow"><div class="ttl">아이 위치 보기 · 자주 가는 장소</div>
           <div class="val" id="vLoc">-</div></div><div class="chev">›</div></div>
       <!-- 🗺 2026-11-10 : 홈에서 바로 보이는 작은 지도 (homeLocPreview) -->
       <div class="hloc hide" id="hloc"><div id="hlmap"></div><div class="hlc" id="hlc"></div></div>
@@ -1567,7 +1581,7 @@
     <div class="card tap" onclick="openLimit()">
       <div class="row">
         <div class="ic">⏱️</div>
-        <div class="grow"><div class="ttl">하루에 폰 쓸 수 있는 시간</div><div class="val" id="vLimit">-</div></div>
+        <div class="grow"><div class="ttl">일일 시간 한도 · 앱별 시간 제한</div><div class="val" id="vLimit">-</div></div>
         <div class="chev">›</div>
       </div>
     </div>
@@ -1581,14 +1595,14 @@
     <div class="card tap" onclick="openAcademy()">
       <div class="row">
         <div class="ic" style="background:#E6F6EF">📚</div>
-        <div class="grow"><div class="ttl">학원 시간</div><div class="val" id="vDt2">-</div></div>
+        <div class="grow"><div class="ttl">학원 시간 (오후에 활용)</div><div class="val" id="vDt2">-</div></div>
         <div class="chev">›</div>
       </div>
     </div>
     <div class="card tap" onclick="openForceLock()">
       <div class="row">
         <div class="ic" style="background:#FEE4E2">🔒</div>
-        <div class="grow"><div class="ttl">지금 바로 폰 잠그기</div><div class="val" id="vForce">-</div></div>
+        <div class="grow"><div class="ttl">폰 즉시 잠금</div><div class="val" id="vForce">-</div></div>
         <div class="chev">›</div>
       </div>
     </div>
@@ -1597,7 +1611,7 @@
     <div class="card tap" onclick="openApps()">
       <div class="row">
         <div class="ic" style="background:#FEF3F2">📵</div>
-        <div class="grow"><div class="ttl">앱마다 막기 · 시간 정하기</div><div class="val" id="vApps">-</div></div>
+        <div class="grow"><div class="ttl">앱 사용 차단 설정</div><div class="val" id="vApps">-</div></div>
         <div class="chev">›</div>
       </div>
     </div>
@@ -1689,9 +1703,9 @@
       <div class="row"><div class="ic" style="background:#EFF4FF">🆕</div>
         <div class="grow"><div class="ttl">업데이트 사항 <span class="newsdot hide" id="newsDot2">NEW</span></div><div class="val">공신폰 기능 개선 · 오류 수정 내역</div></div><div class="chev">›</div></div>
     </div>
-    <div class="card tap" onclick="bigTxtToggle()">
+    <div class="card tap" onclick="tzOpen()">
       <div class="row"><div class="ic" style="background:#FEF3C7">🔠</div>
-        <div class="grow"><div class="ttl">글씨 크게 보기</div><div class="val" id="bigTxtBtn">-</div></div><div class="chev">›</div></div>
+        <div class="grow"><div class="ttl">글씨 크기</div><div class="val" id="bigTxtBtn">-</div></div><div class="chev">›</div></div>
     </div>
     <div class="card tap" onclick="openPinChange()">
       <div class="row"><div class="ic" style="background:#F2F4F7">🔢</div>
@@ -1700,7 +1714,7 @@
     <!-- 👆 2026-11-12 : 잠금 방식 (비밀번호 / 지문 · 얼굴) — 카카오톡 화면잠금처럼 고른다 -->
     <div class="card tap" onclick="openLockType()">
       <div class="row"><div class="ic" style="background:#EFF4FF">👆</div>
-        <div class="grow"><div class="ttl">잠금 방식 <span class="betabadge">새 기능</span></div><div class="val">비밀번호 대신 지문 · 얼굴로 열 수 있어요</div></div><div class="chev">›</div></div>
+        <div class="grow"><div class="ttl">잠금 방식</div><div class="val">비밀번호 대신 지문 · 얼굴로 열 수 있어요</div></div><div class="chev">›</div></div>
     </div>
     <div class="card tap" onclick="openList()">
       <div class="row">
@@ -2961,7 +2975,7 @@ function paintMain(){
         ' ' + (acD.length? acD.length+'개 요일 설정됨':'요일 미설정') + extra;
     } }
 
-  // 🔒 2026-10-09 : 지금 바로 폰 잠그기 상태 — 부모가 눌렀는지 안 눌렀는지 보여야 한다.
+  // 🔒 2026-10-09 : 폰 즉시 잠금 상태 — 부모가 눌렀는지 안 눌렀는지 보여야 한다.
   //   없으면 「눌렀나?」 하고 또 누르게 된다(대표영상 카운트다운 때와 같은 이유).
   const _fl = forceLockLeft();
   const $fl = document.getElementById('vForce');
@@ -3025,6 +3039,7 @@ function paintMain(){
   }
   afPaintCards();        // 🎛️ 2026-11-24 기능 모아보기 카드 (켜짐 N · 꺼짐 M)
   paintHomeExtras();     // 🆕 2026-11-10 : 📲 더 넣기 상자 + 🗺 작은 지도
+  paintNewBadges();      // 🆕 46차 : 「새 기능」 표시는 2차수까지만
   limitModeAsk();        // 🆕 2026-12-05 : 하루 한도 1번·2번 강제 선택 창(새 폰 · 아직 안 고름)
 }
 
@@ -3709,7 +3724,7 @@ function closeSub(){ navBack(); }
 //  ▸ 안 읽은 표시 : localStorage 'news_seen' = 마지막으로 본 가장 새 날짜. 저장이 막힌 브라우저면 NEW 가 늘 보일 뿐이다.
 // ══════════════════════════════════════════════════════════════════
 const NEWS = [
-  {d:'2026-12-03', tag:'부모 앱', t:'앱마다 막기 메뉴 개선',
+  {d:'2026-12-03', tag:'부모 앱', t:'앱 사용 차단 설정 메뉴 개선',
    b:'막기 방식 이름 4가지로 정리 : 제한 없음 · 즉시 차단 · 즉시 차단 + 앱 아이콘 숨기기 · 일일한도 중 무제한\n앱 목록 「⏱ 시간 제한」 버튼으로 그 앱 시간 바로 설정'},
   {d:'2026-12-03', tag:'부모 앱', t:'공신폰 크롬 메뉴 개선',
    b:'메뉴 이름 변경 : 「열어 준 사이트」 · 「아이가 열어 달라는 사이트」\n신규 메뉴 「열어 줘도 안 열리는 사이트」 : 열어 준 사이트가 안 열리는 이유 표시'},
@@ -3827,7 +3842,7 @@ const CARD_EXP = {
 function cardExpText(fn){
   if (CARD_EXP[fn]) return CARD_EXP[fn];
   // F_OPEN 은 {키:'함수명'} 이라 뒤집어 찾는다. 같은 함수를 여러 키가 쓰면
-  // **FEATURES 에 먼저 나오는 쪽**이 대표다 (apps→'앱마다 막기 · 시간 정하기', sound→'소리 변경').
+  // **FEATURES 에 먼저 나오는 쪽**이 대표다 (apps→'앱 사용 차단 설정', sound→'소리 변경').
   const k = Object.keys(F_OPEN).find(x => F_OPEN[x] === fn);
   return (k && F_BY_K[k]) ? F_BY_K[k].one : '';
 }
@@ -4072,7 +4087,7 @@ const FEATURES = [
         r:{ emo:'🏠', txt:'집', sub:'16:20 도착', bg:'#EFF6FF', fg:'#1D4ED8' },
         lc:'학교에 도착하면', rc:'집에 오면', rok:true, alt:'학교·집 도착 기록' } },
 
-{ k:'limit', t:'⏱️ 하루에 폰 쓸 수 있는 시간', sub:'하루에 폰 쓸 수 있는 시간',
+{ k:'limit', t:'⏱️ 일일 시간 한도 · 앱별 시간 제한', sub:'일일 시간 한도 · 앱별 시간 제한',
   one:'하루에 폰을 쓸 수 있는 시간을 정해요. 다 쓰면 앱이 잠겨요.',
   what:['요일마다 다르게 정할 수 있어요. 평일은 1시간, 주말은 2시간처럼요.',
         '<b>화면이 켜져 있는 시간</b>을 셉니다. 어떤 앱을 쓰든 줄어들어요. <b>홈 화면만 보던 시간</b>(앱 없이 켜 둔 시간)은 최신 공신폰 앱부터 <b>기본으로 안 깎아요</b> — 사용기록 맨 아래에서 바꿀 수 있어요.',
@@ -4093,7 +4108,7 @@ const FEATURES = [
         r:{ emo:'🌙', txt:'22:00 — 취침 시간', sub:'이제 쉬는 시간이에요', bg:'#F3EEFC', fg:'#6D4AAE' },
         lc:'21시 40분', rc:'22시가 되면', alt:'취침시간 잠금' } },
 
-{ k:'academy', t:'📚 학원 시간', sub:'학원 시간',
+{ k:'academy', t:'📚 학원 시간 (오후에 활용)', sub:'학원 시간 (오후에 활용)',
   one:'학원·독서실에 있는 시간에만 폰을 잠가요.',
   what:['취침시간과 <b>똑같은 방식</b>인데, 낮 시간용으로 하나 더 있는 거예요.',
         '요일마다 다르게 정할 수 있어요 — 화·목 17시~20시처럼요.'],
@@ -4104,7 +4119,7 @@ const FEATURES = [
         r:{ emo:'📚', txt:'학원 시간이에요', sub:'20시에 풀려요', bg:'#EAF7F0', fg:'#2B8A5A' },
         lc:'학원 전', rc:'학원 시간', rok:true, alt:'학원시간 잠금' } },
 
-{ k:'force', t:'🔒 지금 바로 폰 잠그기', sub:'지금 바로 폰 잠그기',
+{ k:'force', t:'🔒 폰 즉시 잠금', sub:'폰 즉시 잠금',
   one:'지금 당장 자녀폰을 잠가요. 시간을 정해서 잠글 수도 있어요.',
   what:['버튼을 누르면 <b>바로</b> 자녀폰이 잠겨요. 30분·1시간처럼 시간을 정하거나, 직접 풀 때까지 계속 잠가둘 수도 있어요.',
         '자녀폰이 꺼져 있으면 <b>켜지는 순간</b> 잠겨요.'],
@@ -4146,7 +4161,7 @@ const FEATURES = [
   art:{ kind:'list', rows:[{ ok:true, w:52 },{ ok:true, w:40 },{ ok:false, w:58 },{ ok:false, w:34 },{ ok:true, w:46 }],
         lc:'넣은 주소만 열려요', alt:'허용 사이트 목록' } },
 
-{ k:'apps', t:'📵 앱마다 막기 · 시간 정하기', sub:'앱마다 막기 · 시간 정하기',
+{ k:'apps', t:'📵 앱 사용 차단 설정', sub:'앱 사용 차단 설정',
   one:'앱마다 다르게 정해요. 바로 막거나, 요일마다 몇 분만 쓰게 할 수 있어요.',
   what:['앱 이름 옆 <b>「⏱ 시간 제한」</b>은 요일마다 몇 분, <b>「설정」</b>은 <b>즉시 차단 · 일일한도 중 무제한</b>을 정해요.',
         '「즉시 차단 + 앱 아이콘 숨기기」를 고르면 <b>아이콘 자체가 사라져요</b> — 앱이 있는 줄도 모르게 돼요.'],
@@ -4339,7 +4354,7 @@ const afRng = raw => { const d = dtParse(raw); if (!d) return '';   // 자정을
   return p2(d.sh) + ':' + p2(d.sm) + ' ~ ' + (over ? '내일 ' : '') + p2(d.eh) + ':' + p2(d.em); };
 const AF = [
  { g:'⏰ 시간 정하기' },
- { k:'limit', ico:'⏱️', t:'하루에 폰 쓸 수 있는 시간', kind:'sw', key:'daily_limit_enabled', open:'openLimit',
+ { k:'limit', ico:'⏱️', t:'일일 시간 한도 · 앱별 시간 제한', kind:'sw', key:'daily_limit_enabled', open:'openLimit',
    st:p => { const v = parseInt(p['limit_day_' + afTodayIdx()] ?? '-1', 10), has = !isNaN(v) && v >= 0;
      const today = !has ? '' : (v === 0 ? '오늘은 쓰지 않는 날' : '오늘 하루 ' + minLabel(v) + '까지');
      if (p.daily_limit_enabled !== 'true') return '꺼져 있어요 — 시간 제한 없이 쓸 수 있어요' + (has ? ' (켜면 ' + today + ')' : '');
@@ -4352,7 +4367,7 @@ const AF = [
      return r ? '오늘 ' + r + ' 에 잠겨요' : '오늘 요일은 취침시간을 안 정했어요'; },
    need:p => afDtHas(p, 'dt_day_') ? '' : '잠자는 시간을 먼저 정해 주세요',
    lockNow:p => afInDt(p, 'dt_day_') },
- { k:'academy', ico:'📚', t:'학원 시간', kind:'sw', key:'dt2_enabled', open:'openAcademy',
+ { k:'academy', ico:'📚', t:'학원 시간 (오후에 활용)', kind:'sw', key:'dt2_enabled', open:'openAcademy',
    st:p => { const r = afRng(p['dt2_day_' + afTodayIdx()]);
      if (p.dt2_enabled !== 'true') return '꺼져 있어요 — 학원 시간으로는 안 잠겨요' + (r ? ' (켜면 오늘 ' + r + ')' : '');
      if ((p.dt2_skip_today || '').trim() === _acToday()) return '오늘은 학원 쉬는 날로 해 두셨어요';
@@ -4360,7 +4375,7 @@ const AF = [
    gate:p => afVer(p) && afVer(p) < ACADEMY_MIN_VER ? '아이 폰 앱이 업데이트되면 쓸 수 있어요' : '',
    need:p => afDtHas(p, 'dt2_day_') ? '' : '학원 가는 시간을 먼저 정해 주세요',
    lockNow:p => afInDt(p, 'dt2_day_') },
- { k:'force', ico:'🔒', t:'지금 바로 폰 잠그기', kind:'go', open:'openForceLock',
+ { k:'force', ico:'🔒', t:'폰 즉시 잠금', kind:'go', open:'openForceLock',
    st:() => { const f = forceLockLeft(); return f.on ? '잠가 두셨어요' + (f.txt ? ' · ' + f.txt : '') : '안 잠가 두셨어요 — 누르면 바로 잠글 수 있어요'; } },
 
  { k:'bonus', ico:'🎁', t:'오늘만 시간 더 주기', kind:'go', open:'openLimit',
@@ -4369,7 +4384,7 @@ const AF = [
    st:p => { const n = J(p.ignore_dt_apps, []).length; return n ? n + '개 앱은 취침시간에도 쓸 수 있어요' : '없어요 — 취침시간엔 모든 앱이 잠겨요 (걸려 오는 전화는 받을 수 있어요)'; } },
 
  { g:'📱 앱 · 인터넷' },
- { k:'apps', ico:'📵', t:'앱마다 막기 · 시간 정하기', kind:'go', open:'openApps',
+ { k:'apps', ico:'📵', t:'앱 사용 차단 설정', kind:'go', open:'openApps',
    st:p => { const A = liveAppSets(); const b = A.blocked.length, t = A.timed.length, f = A.free.length;
      if (!b && !t && !f) return '아직 앱마다 정한 게 없어요 — 모든 앱을 하루 시간 안에서 똑같이 써요';
      return [b ? '아예 막은 앱 ' + b + '개' : '', t ? '시간 정한 앱 ' + t + '개' : '', f ? '시간 상관없는 앱 ' + f + '개' : ''].filter(Boolean).join(' · '); } },
@@ -4424,7 +4439,39 @@ const AF = [
 ];
 
 /** 🔠 29차 : 글씨 크게 — 이 폰에만 기억한다(localStorage). 서버·아이 폰과 상관없다. */
-function bigTxtPaint(){ const on = document.body.classList.contains('bigtxt'); const b = document.getElementById('bigTxtBtn'); if (b) b.textContent = on ? '켜져 있어요 — 누르면 원래 크기로 돌아가요' : '글씨가 작으면 눌러서 크게 볼 수 있어요 (이 폰에만 적용)'; }
+// 🆕 2026-12-05 (46차) 대표점장 「글씨 크게 보기 — 조절할 수 있게」 → 4단계 고르기 · 이 폰에만(localStorage 'big_text' = 배율 · 옛 값 '1' 은 1.17)
+const TZ_LEVELS = [[1, '보통'], [1.1, '조금 크게'], [1.2, '크게'], [1.35, '아주 크게']];
+function tzGet(){ let v = ''; try{ v = localStorage.getItem('big_text') || ''; }catch(e){} if (v === '1') return 1.17; const n = Number(v); return (n > 1 && n < 2) ? n : 1; }
+function tzApply(z){ const on = z > 1.001; document.body.classList.toggle('bigtxt', on); if (on) document.body.style.setProperty('--tz', String(z)); else document.body.style.removeProperty('--tz'); }
+function tzName(z){ let best = TZ_LEVELS[0]; TZ_LEVELS.forEach(l => { if (Math.abs(l[0] - z) < Math.abs(best[0] - z)) best = l; }); return best[1]; }
+function bigTxtPaint(){ const b = document.getElementById('bigTxtBtn'); if (b) b.textContent = '현재 : ' + tzName(tzGet()) + ' · 이 폰에만 적용'; }
+function tzOpen(){
+  const cur = tzGet();
+  openSheet('<div class="grip"></div><h3>글씨 크기</h3>' +
+    '<div style="font-size:13.5px;color:#667085;margin:-2px 2px 12px">누르면 바로 적용 · 이 폰에만</div>' +
+    TZ_LEVELS.map(l => '<button class="tzOpt' + (Math.abs(l[0] - cur) < 0.06 ? ' on' : '') + '" onclick="tzSet(' + l[0] + ')">' +
+      '<b style="font-size:' + Math.round(15 * l[0]) + 'px">' + l[1] + ' 가나다</b><small>' + Math.round(l[0] * 100) + '%</small></button>').join('') +
+    '<div class="btns"><button class="btn btn-p" onclick="closeSheet()">완료</button></div>');
+}
+function tzSet(z){
+  tzApply(z);
+  try{ localStorage.setItem('big_text', z > 1.001 ? String(z) : '0'); }catch(e){}   // 🔴 보통을 '1' 로 적으면 옛 값(=크게 1.17)으로 읽힌다
+  bigTxtPaint(); tzOpen();
+}
+// 🆕 46차 대표점장 「새 기능은 오래 띄워 놓지 마 · 2단계 업데이트 되면 없애줘 · 항상」 (v1 표기 → v3 지우기)
+//   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
+//   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
+//   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
+const PW_REV = 46;
+function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
+function paintNewBadges(){
+  try{ document.querySelectorAll('[data-newrev]').forEach(el => {
+    const show = (PW_REV - Number(el.getAttribute('data-newrev'))) < 2;
+    let b = el.querySelector('.betabadge');
+    if (show && !b) el.insertAdjacentHTML('beforeend', newBadge(Number(el.getAttribute('data-newrev'))));
+    if (!show && b) b.remove();
+  }); }catch(e){}
+}
 function bigTxtToggle(){
   const on = !document.body.classList.contains('bigtxt');
   document.body.classList.toggle('bigtxt', on);
@@ -4441,7 +4488,7 @@ function afCardHtml(){
   const on = sws.filter(it => afIsOn(it, p)).length;
   return '<div class="afCard" onclick="afOpen()">' +
     '<div class="afIco">🎛️</div>' +
-    '<div class="grow"><div class="afT">기능 모아보기 <span class="betabadge">새 기능</span></div>' +
+    '<div class="grow"><div class="afT">기능 모아보기' + newBadge(26) + '</div>' +
     '<div class="afS">모든 기능을 <b>한 화면에서 켜고 꺼요</b></div>' +
     '<div class="afN"><span class="afOn">켜짐 ' + on + '</span><span class="afOff">꺼짐 ' + (sws.length - on) + '</span></div></div>' +
     '<div class="afArw">›</div></div>';
@@ -4903,7 +4950,7 @@ function recentAppsHtml(){
       ? '<div class="card">' + list.map(a => '<div class="item">' + appIcoHtml(a.app_package) +
           '<div class="grow"><div class="nm">' + esc(a.app_name || a.app_package) + '</div><div class="sm">' + appAgeTag(a.app_package) + '</div></div></div>').join('') + '</div>'
       : '<div class="card"><div class="empty">최근 한 달 동안 새로 깔린 앱이 없어요 🙂</div></div>') +
-    '<div class="xcap">한 달이 지난 앱은 여기서 빠져요. 막고 싶은 앱은 <a class="xl" onclick="openApps()">앱마다 막기 · 시간 정하기 ›</a></div>';
+    '<div class="xcap">한 달이 지난 앱은 여기서 빠져요. 막고 싶은 앱은 <a class="xl" onclick="openApps()">앱 사용 차단 설정 ›</a></div>';
 }
 
 // ── 📍 위치 확인 동의 — 5가지를 하나씩 체크해야 켤 수 있다 (대표점장 「4~5개 동의 체크해야 쓸 수 있게」) ──
@@ -4944,7 +4991,7 @@ function locAgreePaint(){
 
 // ══════════════════════════════════════════════════════════════════
 //  📱 2026-11-10 (6차) 대표점장 : 「"아이 폰에서는 이렇게 돼요" 이미지 설명이 별로 — 퀄리티 높여 줘」
-//     (하루에 폰 쓸 수 있는 시간 · 취침시간 "도중"에도 쓰게 할 앱 · 앱 못 지우게 하기)
+//     (일일 시간 한도 · 앱별 시간 제한 · 취침시간 "도중"에도 쓰게 할 앱 · 앱 못 지우게 하기)
 //  ▸ 네모 6칸 그림(gaDraw) 대신 **진짜 폰 화면처럼** 그린다 — 앱 이름 · 시각 · 막대 · 잠금 · 안내 · 길게 누른 메뉴.
 //  ▸ HTML/CSS 로 그린다(글자가 선명하고 그림 파일이 필요 없다 · 카톡 안 브라우저에서도 같다).
 //  🔴 그림 속 안내 글자는 **예시**다 — 실제 문구는 폰마다 조금 다르다. 그래서 아래에 「그림이에요」를 적는다.
@@ -4976,7 +5023,7 @@ function mkBar(used, limit, full){
   return '<div class="wid">⏱ 오늘 쓴 시간<br><b' + (full ? ' style="color:#D92D20"' : '') + '>' + used + '</b> / ' + limit +
     '<div class="pbar"><i class="' + (full ? 'full' : '') + '" style="width:' + (full ? 100 : 66) + '%"></i></div></div>';
 }
-/** ⏱ 하루에 폰 쓸 수 있는 시간 */
+/** ⏱ 일일 시간 한도 · 앱별 시간 제한 */
 function mockLimitHtml(){
   const six = st => [['kakao', st], ['tube', st], ['game', st], ['photo', st], ['call', st, st === 'lock' ? '받기 OK' : ''], ['sms', st]];
   return mkPair(
@@ -5562,7 +5609,7 @@ async function giveBonus(m, after){
     logSetting('오늘만 보너스 +' + minLabel(m) + ' 줬어요');   // 🧾 34차
     toast((got < m ? `상한(${minLabel(BONUS_MAX)})이라 ${minLabel(got)}만 줬어요` : (fill > 0 ? `지금부터 ${minLabel(m)} 더 쓸 수 있게 줬어요` : `+${minLabel(m)} 줬어요`))
       + (fill > 0 ? ` (넘겨 쓴 ${fmtMin(fill)}까지 채움)` : '') + ` · 오늘 보너스 ${minLabel(next)}`);
-    if(st.fl.on) setTimeout(()=>toast('지금은 「지금 바로 폰 잠그기」로 잠겨 있어요 — 그 잠금을 풀어야 쓸 수 있어요'), 2600);
+    if(st.fl.on) setTimeout(()=>toast('지금은 「폰 즉시 잠금」으로 잠겨 있어요 — 그 잠금을 풀어야 쓸 수 있어요'), 2600);
     (after || openLimit)();
   }catch(e){ loading(false); toast('실패: '+e.message); }
 }
@@ -5580,7 +5627,7 @@ async function takeBonus(m){
     openLimit();
   }catch(e){ loading(false); toast('실패: '+e.message); }
 }
-/** 오늘은 여기까지 — 남은 시간을 한 번에 거둔다 = 자정까지 「지금 바로 폰 잠그기」. 한도는 안 건드린다. */
+/** 오늘은 여기까지 — 남은 시간을 한 번에 거둔다 = 자정까지 「폰 즉시 잠금」. 한도는 안 건드린다. */
 async function endTodayLock(){
   const ver = Number(ST.pol?.app_version_code || 0) || 0;
   // 🔴 v87 이하 폰은 강력 모드가 꺼져 있으면 잠글 때 깜빡이고 풀 때 안 풀린다(v88 에서 고침) → v88 부터만
@@ -5588,7 +5635,7 @@ async function endTodayLock(){
   const d0 = new Date(); d0.setHours(24,0,0,0);
   const cur = forceLockLeft();
   if(cur.on && cur.until >= d0.getTime()){ toast('이미 더 길게 잠겨 있어요 — ' + cur.txt); return; }   // 더 긴 잠금을 자정으로 줄이지 않는다
-  if(!confirm('오늘 남은 시간을 거두고 밤 12시까지 폰을 잠글까요?\n\n· 내일 0시에 저절로 풀려요\n· 그 전에 풀려면 「지금 바로 폰 잠그기」에서 「지금 풀기」\n· 긴급전화는 그대로 돼요')) return;
+  if(!confirm('오늘 남은 시간을 거두고 밤 12시까지 폰을 잠글까요?\n\n· 내일 0시에 저절로 풀려요\n· 그 전에 풀려면 「폰 즉시 잠금」에서 「지금 풀기」\n· 긴급전화는 그대로 돼요')) return;
   const d = new Date(); d.setHours(24,0,0,0);
   loading(true);
   try{
@@ -5673,7 +5720,7 @@ async function appGiveBonus(pkg, m){
     await savePol([{key:'app_bonus_today', value:`${_todayYmd()}|${JSON.stringify(cur)}`}]);
     loading(false); toast((got < m ? `상한이라 ${minLabel(got)}만 줬어요` : `이 앱만 +${minLabel(m)} 줬어요`) + ` · 오늘 이 앱 보너스 ${minLabel(next)}`);
     logSetting(_appNm(pkg) + ' 오늘만 보너스 +' + minLabel(m) + ' 줬어요');   // 🧾 34차
-    openAppMode(pkg);
+    appWeekReopen(pkg);   // 🆕 46차 : 보너스는 시간 제한 화면에 있다
   }catch(e){ loading(false); toast('실패: '+e.message); }
 }
 async function appTakeBonus(pkg, m){
@@ -5686,13 +5733,13 @@ async function appTakeBonus(pkg, m){
     await savePol([{key:'app_bonus_today', value:`${_todayYmd()}|${JSON.stringify(cur)}`}]);
     loading(false); toast(next > 0 ? `${minLabel(take)} 회수했어요 · 남은 보너스 ${minLabel(next)}` : `이 앱 보너스 ${minLabel(take)}를 모두 회수했어요`);
     logSetting(_appNm(pkg) + ' 보너스 ' + minLabel(take) + ' 회수했어요');   // 🧾 34차
-    openAppMode(pkg);
+    appWeekReopen(pkg);
   }catch(e){ loading(false); toast('실패: '+e.message); }
 }
-/** 「하루에 폰 쓸 수 있는 시간」 맨 위 — 오늘 지금 상태 */
+/** 「일일 시간 한도 · 앱별 시간 제한」 맨 위 — 오늘 지금 상태 */
 function todayStatusHtml(){
   const st = limitState(), day = DAYS[_dayIdx()-1];
-  const warn = st.fl.on ? `<div class="stWarn">🔒 지금은 <b>「지금 바로 폰 잠그기」</b>로 잠겨 있어요${st.fl.txt ? ' (' + esc(st.fl.txt) + ')' : ''} — 보너스를 줘도 이 잠금이 풀려야 써요</div>` : '';
+  const warn = st.fl.on ? `<div class="stWarn">🔒 지금은 <b>「폰 즉시 잠금」</b>로 잠겨 있어요${st.fl.txt ? ' (' + esc(st.fl.txt) + ')' : ''} — 보너스를 줘도 이 잠금이 풀려야 써요</div>` : '';
   if(!st.on) return `<div class="stBox gray"><div class="stH">하루 한도가 꺼져 있어요</div><div class="stD">지금은 <b>사용시간으로는 안 잠겨요.</b> 그래서 보너스도 필요 없어요. 요일 시간을 정하면 저절로 켜져요.</div>${warn}</div>`;
   if(st.base < 0) return `<div class="stBox gray"><div class="stH">오늘(${day})은 「무제한」으로 정해 두셨어요</div><div class="stD">오늘은 <b>사용시간으로는 안 잠겨요.</b> 보너스도 필요 없어요.</div>${warn}</div>`;
   const pct = Math.min(100, Math.round(st.used / Math.max(1, st.total) * 100));
@@ -5912,7 +5959,7 @@ function refreshStatusIn(id, fn){
   });
 }
 // 화면에 끼워 넣을 카드 HTML
-// ══════════ 🔒 지금 바로 폰 잠그기 (🆕 2026-10-09) ══════════
+// ══════════ 🔒 폰 즉시 잠금 (🆕 2026-10-09) ══════════
 //   자녀앱 **v50 이상**에서만 동작한다(`force_lock_until` 수신 분기가 v50 에 들어갔다).
 //   값은 **해제 시각(epoch ms)** 하나. 0 이거나 과거면 꺼진 것이다.
 //   🔴 **한도를 건드리지 않는다.** 옛 전산 「즉시 잠금」은 7일치 한도를 0분으로 덮어써서
@@ -5974,7 +6021,7 @@ function openForceLock(){
   const ver = Number(ST.pol?.app_version_code || 0) || 0;
   const old = ver > 0 && ver < FORCE_LOCK_MIN_VER;
   const btn = (m, label) => `<button class="btn" style="flex:1;min-width:30%" onclick="applyForceLock(${m})"${old?' disabled':''}>${label}</button>`;
-  openSub('지금 바로 폰 잠그기', `
+  openSub('폰 즉시 잠금', `
     ${old ? `<div class="note warn">⛔ 이 자녀폰은 앱이 <b>v${ver}</b> 이라 아직 쓸 수 없어요.
       <b>v${FORCE_LOCK_MIN_VER} 이상</b>으로 업데이트되면 바로 됩니다. (폰을 켜 두시면 저절로 올라가요)</div>` : ''}
     ${st.on ? `<div class="note" style="border-color:#FDA29B;background:#FFFBFA">
@@ -6058,7 +6105,7 @@ function openLimit(){
       <div class="dn ${cls}">${DAYS[i-1]}</div>
       <div class="dv ${v<0?'off':''}">${minLabel(v)}</div><div class="chev">›</div></div>`;
   }
-  openSub('하루에 폰 쓸 수 있는 시간', `
+  openSub('일일 시간 한도 · 앱별 시간 제한', `
     <div id="limStatus">${todayStatusHtml()}</div>
     ${dscWrap(`<div class="xd" style="margin:0">
       · <b>화면이 켜져 있으면</b> 세요. ${noAppCounted() ? '홈 화면·전화·문자·설정까지요.' : '전화·문자·설정 같은 앱까지요. <b>홈 화면만 보던 시간은 안 깎아요.</b>'}<br>
@@ -6073,6 +6120,7 @@ function openLimit(){
         onchange="toggleFlag('daily_limit_enabled',this.checked,openLimit)"><i></i></label></div></div>
     <div class="card">${rows}</div>
     ${bonusCard()}
+    ${aptCardHtml()}
     ${limitModeCard()}
     ${lockModeCard('limit')}
     ${commsOffCard('limit')}
@@ -6268,7 +6316,7 @@ function openAcademy(){
   const skip=(p.dt2_skip_today||'').trim()===_acToday();
   const un=_acUnlockLeft();
 
-  openSub('학원 시간', `
+  openSub('학원 시간 (오후에 활용)', `
     ${old ? `<div class="card"><div class="note" style="margin:0;color:#B42318">
       자녀폰 앱이 <b>v${ver}</b> 이라 아직 학원 시간이 동작하지 않아요.
       <b>v${ACADEMY_MIN_VER} 이상</b>으로 업데이트되면 바로 됩니다. (폰을 켜 두시면 저절로 올라가요)</div></div>` : ''}
@@ -6772,23 +6820,29 @@ function openNoOpen(back){
     return '<div class="item"><div style="font-size:20px;width:28px;text-align:center;flex:none">' + ico + '</div>' +
       '<div class="grow"><div class="nm">' + name + '</div><div class="sm" style="white-space:normal;line-height:1.5">' + val + '</div></div></div>';
   };
+  // 🆕 2026-12-05 (46차) 대표점장 : 매장 셋팅 이름·날짜는 안 보여 준다 → 「무엇을 쓸 수 있는 상태」 + 신호등
   let mine;
   if (!k) {
-    mine = '<div class="card"><div class="empty" style="line-height:1.6">아직 아이 폰의 셋팅을 확인하지 못했어요 🙂<br>' +
-      '폰이 켜져 있으면 몇 시간 안에 저절로 확인돼요.</div></div>';
+    mine = '<div class="card"><div class="empty" style="line-height:1.6">아이 폰 셋팅 확인 전<br>폰이 켜져 있으면 몇 시간 안에 자동 확인</div></div>';
   } else {
+    const can = [k.chrome ? '공신폰 크롬' : '', k.insta ? '시내디엠' : '', k.tube ? '시내YouTube' : ''].filter(Boolean);
+    const hasInsta = (ST.apps || []).some(a => a.app_package === 'com.instagram.android');
+    const sig = function(ok, name, val){
+      return '<div class="noRow' + (ok ? '' : ' red') + '"><span class="sigLt ' + (ok ? 'sigG' : 'sigR') + '"></span>' +
+        '<div class="grow"><div class="nm">' + name + '</div><div class="sm">' + val + '</div></div></div>';
+    };
     mine = '<div class="card">' +
-      '<div style="font-size:16.5px;font-weight:800;color:#2B2840">🛡 ' + esc(k.name) + '</div>' +
-      '<div class="sm" style="color:#98A2B3;margin:3px 0 6px">매장 이름 : ' + esc(k.label) + (verTxt ? ' · ' + verTxt : '') + '</div>' +
-      line('🌐', '웹사이트', k.chrome
-        ? '「열어 준 사이트」에 넣은 곳만 열려요. 단, 아래 「막혀 있는 곳」은 넣어도 안 열려요.'
-        : '크롬을 안 쓰는 셋팅이라 <b>웹사이트 대부분이 막혀 있어요.</b>') +
-      line('📸', '인스타그램', k.insta
-        ? '시내디엠 같은 앱에서 쓸 수 있게 열어 뒀어요 · <b>크롬에서는 안 열려요</b>'
-        : '막혀 있어요') +
-      line('▶️', '유튜브', k.tube
-        ? '시내YouTube 같은 앱에서 볼 수 있게 열어 뒀어요 · <b>크롬에서는 안 열려요</b>'
-        : '막혀 있어요') +
+      '<div style="font-size:16.5px;font-weight:800;color:#2B2840;margin-bottom:6px">' +
+        (can.length ? esc(can.join(' + ')) + ' 사용 가능 상태' : '기본 셋팅 · 웹사이트 · 인스타그램 · 유튜브 사용 불가') + '</div>' +
+      sig(k.chrome, '웹사이트', k.chrome
+        ? '「공신폰 크롬」에서 <b>부모님이 허용한 사이트만</b> 사용 가능'
+        : '사용 불가 (크롬을 쓰지 않는 셋팅)') +
+      sig(k.insta, '인스타그램', k.insta
+        ? '<b>시내디엠</b>' + (hasInsta ? ' · <b>인스타그램 앱</b>' : '') + '에서 사용 가능 · 크롬에서는 불가'
+        : '사용 불가') +
+      sig(k.tube, '유튜브', k.tube
+        ? '<b>시내YouTube</b>에서만 사용 가능 · 크롬에서는 불가'
+        : '<b>어디서든 사용 불가</b> · 필요하면 매장에 문의') +
       '</div>';
   }
   const warn = noOpenMismatch(p)
@@ -6809,7 +6863,8 @@ function openNoOpen(back){
     '<div class="flow3"><div><b>📝</b>열어 준<br>사이트에 넣기</div><i>›</i>' +
       '<div><b>🛡</b>매장 차단에<br>걸리면</div><i>›</i><div><b>🚫</b>넣어도<br>안 열려요</div></div>' +
     warn +
-    '<div class="sec">우리 아이 폰은 이렇게 셋팅돼 있어요</div>' + mine +
+    '<div class="sec">우리 아이 폰 지금 상태</div>' + mine +
+    '<div class="note">「공신폰 크롬」에서도 사용 불가능한 사이트는 아래 참고</div>' +
     '<div class="sec">어떤 셋팅이든 막혀 있는 곳</div>' + noOpenRows(NOOPEN_ALL) +
     (extra ? '<div class="sec">우리 아이 셋팅에서 더 막혀 있는 곳</div>' + extra : '') +
     '<div class="sec">돌아서 들어가는 길(우회)도 막아요</div>' + noOpenRows(NOOPEN_BYPASS) +
@@ -6907,7 +6962,6 @@ function openApps(){
   const row=({a,f})=>`<div class="item">${appIcoHtml(a.app_package)}
       <div class="grow"><div class="nm">${esc(a.app_name||a.app_package)}</div>
       <div class="sm">${f.tag}</div></div>
-      <button class="add tm" onclick="openAppTime('${esc(a.app_package)}','list')">시간 제한</button>
       <button class="add" onclick="openAppMode('${esc(a.app_package)}')">설정</button></div>`;
 
   // 🔀 2026-11-10 (4차) 대표점장 : 「앱차단·앱별시간 — 1개월 안에 다운받은 앱 목록 표기 없애줘」
@@ -6918,7 +6972,7 @@ function openApps(){
     : (set.length ? `<div class="sec">설정된 앱 (${set.length}개)</div><div class="card">${set.map(row).join('')}</div>` : '')
       + `<div class="sec">설정 안 된 앱 (${unset.length}개)</div>`
       + (unset.length ? `<div class="card">${unset.map(row).join('')}</div>` : `<div class="card"><div class="empty">없습니다</div></div>`);
-  openSub('앱마다 막기 · 시간 정하기', `
+  openSub('앱 사용 차단 설정', `
     <div class="card"><input type="text" id="appQ" placeholder="앱 이름 검색" value="${esc(appQuery)}"
       oninput="appQuery=this.value; clearTimeout(window._aq); window._aq=setTimeout(openApps,250)"></div>
     ${body}
@@ -6929,7 +6983,7 @@ function openApps(){
   if (!ST.appMeta || ST.appMeta.code !== ST.code){
     loadAppMeta().then(() => {
       const t = document.getElementById('sTitle');
-      if (t && t.textContent === '앱마다 막기 · 시간 정하기') openApps();
+      if (t && t.textContent === '앱 사용 차단 설정') openApps();
     });
   }
 }
@@ -6969,13 +7023,8 @@ function openAppMode(pkg){
       <div class="grow"><div class="ttl">일일한도 중 무제한</div>
       <div class="val">하루 한도 소진 후에도 사용 · 한도 미차감<br>(취침시간엔 잠김)</div></div>
       ${isWl?'<span class="badge b-on">현재</span>':'<div class="chev">›</div>'}</div></div>
-    <div class="sec">시간 제한 ${(m.mode==='WEEKLY'&&!isBl&&!isWl)?'<span class="badge b-on">현재</span>':''}</div>
-    <div class="card tap amode tm" onclick="openAppTime('${esc(pkg)}','mode')">
-      <div class="row">
-      <div class="grow"><div class="ttl">요일별 사용시간</div>
-      <div class="val">${appWeekSummary(m)}</div></div>
-      <div class="chev">›</div></div></div>
-    ${appBonusCard(pkg)}
+    <!-- 🆕 2026-12-05 (46차) 대표점장 : 요일별 사용시간 · 오늘만 더 주기는 「일일 시간 한도 · 앱별 시간 제한」으로 옮겼다 -->
+    <div class="note">요일별 사용시간 · 오늘만 더 주기 → <a class="xl" style="font-weight:800;cursor:pointer" onclick="openAppTime('${esc(pkg)}','limit')">일일 시간 한도 · 앱별 시간 제한 ›</a>${m.mode==='WEEKLY'&&!isBl&&!isWl?'<br>현재 : ' + appWeekSummary(m):''}</div>
     <button class="btn btn-g" onclick="closeSub()">뒤로</button>`, openApps);
   refreshStatusIn('appStatus', () => appStatusHtml(pkg));   // 🆕 33차
 }
@@ -6996,6 +7045,38 @@ function appWeekShort(m){
  *  from = 'list'(앱 목록 버튼) 이면 뒤로가기가 목록으로, 'mode'(설정 화면) 면 설정 화면으로.
  *  🔴 제목이 「앱 이름 · 시간 제한」 — saveAppWeek 가 이 제목 끝을 보고 이 화면을 다시 그린다(appWeekReopen). */
 let APP_TIME_FROM = 'mode';
+// ══════════ ⏱ 앱별 시간 제한 — 「일일 시간 한도 · 앱별 시간 제한」 안 (2026-12-05 · 46차 대표점장 「합쳐 놔야겠어」) ══════════
+//  요일별 사용시간을 「앱 사용 차단 설정」에서 이리 옮겼다. 저장·화면은 원래 것(openAppTime · awSheet · rule_<pkg> WEEKLY) 그대로.
+function aptList(){
+  const p = ST.pol || {}, blSet = new Set(J(p.blocked_apps,[])), wl = J(p.whitelist_apps,[]);
+  return Object.keys(p).filter(k => k.startsWith('rule_')).map(k => ({ pkg:k.slice(5), m:parseRule(p[k]) }))
+    .filter(x => x.m.mode === 'WEEKLY' && x.m.week.some(v => v >= 0) && !blSet.has(x.pkg) && !wl.includes(x.pkg))
+    .map(x => ({ pkg:x.pkg, m:x.m, name:(ST.apps.find(a => a.app_package === x.pkg) || {}).app_name || x.pkg }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+}
+function aptCardHtml(){
+  const L = aptList();
+  return '<div class="sec">앱별 시간 제한 (요일별)</div><div class="card">' +
+    (L.length ? L.map(x => '<div class="item" style="cursor:pointer" onclick="openAppTime(\'' + esc(x.pkg) + '\',\'limit\')">' + appIcoHtml(x.pkg) +
+      '<div class="grow"><div class="nm">' + esc(x.name) + '</div><div class="sm">' + esc(appWeekSummary(x.m)) + '</div></div><div class="chev">›</div></div>').join('')
+      : '<div class="empty" style="padding:10px 0">앱별 시간 제한 없음</div>') +
+    '<button class="btn btn-p" style="margin-top:10px" onclick="openAptPick()">＋ 앱 시간 제한 추가</button></div>';
+}
+let APT_Q = '';
+function openAptPick(){
+  const q = APT_Q.toLowerCase(), have = new Set(aptList().map(x => x.pkg));
+  const list = (ST.apps || []).filter(a => !have.has(a.app_package) && (!q || (a.app_name||'').toLowerCase().includes(q) || a.app_package.toLowerCase().includes(q)))
+    .sort((a, b) => (a.app_name||'').localeCompare(b.app_name||'', 'ko'));
+  openSub('시간 제한할 앱 고르기', `
+    <div class="card"><input type="text" id="aptQ" placeholder="앱 이름 검색" value="${esc(APT_Q)}"
+      oninput="APT_Q=this.value; clearTimeout(window._apq); window._apq=setTimeout(openAptPick,250)"></div>
+    <div class="card">${list.length ? list.map(a => '<div class="item" style="cursor:pointer" onclick="openAppTime(\'' + esc(a.app_package) + '\',\'limit\')">' + appIcoHtml(a.app_package) +
+      '<div class="grow"><div class="nm">' + esc(a.app_name || a.app_package) + '</div><div class="sm">' + appStateOf(a.app_package).m.mode.replace('NONE','제한 없음').replace('BLOCK','즉시 차단').replace('WEEKLY','시간 제한') + '</div></div><div class="chev">›</div></div>').join('')
+      : '<div class="empty">앱 없음</div>'}</div>
+    <button class="btn btn-g" onclick="closeSub()">뒤로</button>`, openLimit);
+  const q2 = document.getElementById('aptQ'); if (q2 && APT_Q){ q2.focus(); q2.setSelectionRange(q2.value.length, q2.value.length); }
+}
+
 function openAppTime(pkg, from){
   if(from) APP_TIME_FROM = from;
   const app=(ST.apps||[]).find(a=>a.app_package===pkg)||{app_name:pkg, app_package:pkg};
@@ -7013,8 +7094,9 @@ function openAppTime(pkg, from){
     <div id="appStatus">${appStatusHtml(pkg)}</div>
     <div class="note">요일별 이 앱 사용시간 · 선택 즉시 저장<br>하루 한도 안에서 같이 차감${(stA.exempt||stA.essential)?' · <b>이 앱은 시간 제한 미적용 (위 안내)</b>':''}</div>
     <div class="card">${rows}</div>
+    ${appBonusCard(pkg)}
     <button class="btn btn-g" onclick="closeSub()">뒤로</button>`,
-    APP_TIME_FROM==='list' ? openApps : function(){ openAppMode(pkg); });
+    APP_TIME_FROM==='limit' ? openLimit : APP_TIME_FROM==='list' ? openApps : function(){ openAppMode(pkg); });
   refreshStatusIn('appStatus', () => appStatusHtml(pkg));
 }
 /** 시간을 저장한 뒤 — 시간 제한 화면에서 바꿨으면 그 화면을, 아니면 설정 화면을 다시 그린다 */
@@ -7390,7 +7472,7 @@ function openSecurity(){
          아이가 찾아도 · 검색해도 안 나오고, 폰이 수시로 다시 확인해서 다시 걸어요.</div>
          <span class="sbg">새 앱 설치 — 막혀 있어요</span></div>`
     : appBl ? `<div class="sbig on"><div class="sbt">🚫 지금 Play 스토어는 <b>「즉시 차단」</b>으로 막혀 있어요</div>
-         <div class="sbd">아래 초강력 차단 스위치는 꺼져 있지만, <b>앱마다 막기</b>에서 Play 스토어를 「즉시 차단」해 둬서 아이 폰엔 <b>회색 아이콘</b>으로 보이고 안 열려요.
+         <div class="sbd">아래 초강력 차단 스위치는 꺼져 있지만, <b>앱 사용 차단 설정</b>에서 Play 스토어를 「즉시 차단」해 둬서 아이 폰엔 <b>회색 아이콘</b>으로 보이고 안 열려요.
          이 스위치를 껐다 켜거나 폰을 껐다 켜도 <b>그대로예요.</b></div>
          <span class="sbg">새 앱 설치 — 막혀 있어요</span>
          <div style="margin-top:8px"><a class="xl" onclick="openAppMode(VENDING_PKG)">Play 스토어 앱 설정 보기 ›</a></div></div>`
@@ -7661,7 +7743,7 @@ function limitModeAsk(){
       <div id="lmdOpts">${limitModeChoicesHtml('', 'limitModePick')}</div>
       <div class="lmdErr" id="lmdErr"></div>
       <button class="instGo" onclick="limitModeSave()">이걸로 정하기</button>
-      <div class="lmdSmall">고르기 전에는 닫히지 않음 · 나중에 「하루에 폰 쓸 수 있는 시간」에서 변경 가능</div>
+      <div class="lmdSmall">고르기 전에는 닫히지 않음 · 나중에 「일일 시간 한도 · 앱별 시간 제한」에서 변경 가능</div>
       ${limitModeReal(p) ? '' : '<div class="lmdPrev">매장 폰 미리보기 · 실제 동작은 공신폰 앱 v99부터</div>'}
     </div>`;
     document.body.appendChild(d);
@@ -7691,7 +7773,7 @@ async function limitModeSet(v, fromPop){
     if (er) er.textContent = '저장 실패 : ' + (e && e.message || '다시 눌러 주세요'); else toast('저장 실패: ' + (e && e.message));
   }
 }
-/** 「하루에 폰 쓸 수 있는 시간」 화면의 칸 — 새 폰만 고를 수 있다 */
+/** 「일일 시간 한도 · 앱별 시간 제한」 화면의 칸 — 새 폰만 고를 수 있다 */
 function limitModeCard(){
   if (!limitModeOk()) return '';
   const cur = limitAppMode();
@@ -7720,7 +7802,7 @@ function appsCalcSepHtml(){
     '<div class="eqs">· 유튜브 사용 시간은 <b>하루 1시간과 따로</b> 계산<br>' +
     '· 하루 1시간 소진 시 다른 앱은 잠기고 <b>유튜브만</b> 남은 시간까지 사용<br>' +
     '· 유튜브 30분 소진 시 하루 시간이 남아도 <b>유튜브만</b> 잠김<br>' +
-    '· 「하루에 폰 쓸 수 있는 시간」에서 1번(전부 잠금)으로 변경 가능</div></div>' +
+    '· 「일일 시간 한도 · 앱별 시간 제한」에서 1번(전부 잠금)으로 변경 가능</div></div>' +
     '<div class="xmode">' +
     '<div><b>⛔ 즉시 차단</b><span>하루 한도와 상관없이 <b>늘</b> 막힘</span></div>' +
     '<div><b>⏱ 시간 제한</b><span>그 앱만 <b>따로</b> 계산 · 하루 한도 안 깎음</span></div>' +
@@ -8122,7 +8204,7 @@ function paintLive(){
   // ── ① 큰 상태 카드 — 「지금 잠김 / 지금 사용 가능」 + 사유 + 해제 ──
   //   🔴 판정 순서는 liveSummary 와 똑같이 둔다(3-25b).
   let why='', when='';
-  if(_fl.on){ why='사유 : <b class="lvWhy">부모님 즉시 잠금</b>'; when=_fl.txt ? '해제 : <b>'+esc(_fl.txt === '풀 때까지 계속' ? _fl.txt : flShort(_fl.txt))+'</b>' : '해제 : 「지금 바로 폰 잠그기」에서 직접'; }
+  if(_fl.on){ why='사유 : <b class="lvWhy">부모님 즉시 잠금</b>'; when=_fl.txt ? '해제 : <b>'+esc(_fl.txt === '풀 때까지 계속' ? _fl.txt : flShort(_fl.txt))+'</b>' : '해제 : 「폰 즉시 잠금」에서 직접'; }
   else if(dt){ why='사유 : <b class="lvWhy">취침시간</b>'; when='해제 : <b>'+dt.e+'</b> 자동'; }
   else if(_ac){ why='사유 : <b class="lvWhy">학원시간</b>'; when='해제 : <b>'+_ac.e+'</b> 자동'; }
   else if(lim===0){ why='사유 : <b class="lvWhy">오늘 사용 불가 요일</b>'; when='해제 : <b>내일 0시</b> 자동'; }
@@ -8153,7 +8235,7 @@ function paintLive(){
     tips.push('일일한도 중 무제한(' + fmtList(free, 3) + ') : 하루 시간 소진 후에도 사용');
   const tipBox = tips.length
     ? '<div class="lvTip"><div class="lvTipH">참고</div>' + tips.map(t => '<div class="lvTipR">' + t + '</div>').join('')
-      + ((lim > 0 && (timed.length || free.length)) ? '<div class="lvTipR"><a class="xl" style="color:#B54708;font-weight:800;cursor:pointer" onclick="openApps()">앱마다 막기 · 시간 정하기 ›</a></div>' : '')
+      + ((lim > 0 && (timed.length || free.length)) ? '<div class="lvTipR"><a class="xl" style="color:#B54708;font-weight:800;cursor:pointer" onclick="openApps()">앱 사용 차단 설정 ›</a></div>' : '')
       + '</div>'
     : '';
   let bar;
@@ -8206,7 +8288,7 @@ function paintLive(){
     if(free.length){ appBox += grp(first, '<b class="lvGk unl">일일한도 중 무제한 앱 ' + free.length + '개</b>', '하루 사용시간 미차감 · 소진 후에도 사용 (취침·학원 시간은 별도)',
       '<div class="achips">'+free.map(x=>'<span class="achip">'+appIcoHtml(x)+esc(appNm(x))+'</span>').join('')+'</div>'); }
   }
-  appBox += '<div style="padding-top:10px;border-top:1px solid #F2F4F7;margin-top:4px"><a class="xl" style="font-weight:800;cursor:pointer" onclick="openApps()">앱마다 막기 · 시간 정하기 ›</a></div></div>';
+  appBox += '<div style="padding-top:10px;border-top:1px solid #F2F4F7;margin-top:4px"><a class="xl" style="font-weight:800;cursor:pointer" onclick="openApps()">앱 사용 차단 설정 ›</a></div></div>';
 
   // ── ④ 인터넷 · 기타 차단 ──
   //   [이름, 막는 중?, 막을 때 설명, 안 막을 때 설명, 배지(막는 중), 배지(안 막음)] · 🆕 44차 : 그림·이모지 뺌
@@ -11097,7 +11179,7 @@ function handleAddLink(){
 })();
 
 // 🔠 29차 : 글씨 크게 되살리기 — 스크립트 맨 끝에 둔다(3-32)
-try{ if (localStorage.getItem('big_text') === '1') document.body.classList.add('bigtxt'); bigTxtPaint(); }catch(e){}
+try{ tzApply(tzGet()); bigTxtPaint(); }catch(e){}
 </script>
 </body>
 </html>
