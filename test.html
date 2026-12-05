@@ -4660,7 +4660,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 59;
+const PW_REV = 60;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -6945,20 +6945,49 @@ function approveReqAsk(d){
   if(!d.includes('/')) return approveReq(d);
   const host = d.split('/')[0];
   ST.reqPick = { req:d, host:host };
+  // 🆕 2026-12-06 (58차) 대표점장 「자녀폰 차단 화면처럼 부모도 보이게」 — 주소 칸 + 주황 설명 상자.
+  //   칸의 글자가 곧 허용 범위 : / 뒤까지 있으면 그 주소, x.com 처럼 남기면 사이트 전체.
   openSheet(`
-    <div style="font-weight:800;font-size:18px;margin:4px 0 6px">어디까지 열어 줄까요?</div>
-    <div class="sm" style="color:#6B6785;margin-bottom:14px;word-break:break-all">자녀가 요청한 주소<br><b style="color:#2B2840">${esc(d)}</b></div>
-    <button class="btn btn-p" style="width:100%;margin-bottom:10px;text-align:left;padding:14px 16px" onclick="approveReqPick('page')">
-      🔗 이 주소만 차단해제<div style="font-weight:500;font-size:13px;opacity:.9;margin-top:4px;word-break:break-all">${esc(d)} ${chromeExact() ? '이 주소 하나만 열립니다' : '와 그 아래 페이지만 열립니다'}</div></button>
-    <button class="btn btn-g" style="width:100%;margin-bottom:10px;text-align:left;padding:14px 16px" onclick="approveReqPick('site')">
-      🌐 ${esc(host)} 사이트 전체 차단해제<div style="font-weight:500;font-size:13px;color:#6B6785;margin-top:4px">${esc(host)} 의 모든 페이지가 열립니다</div></button>
-    <div class="sm" style="color:#6B6785;margin:4px 2px 12px">💡 잘 모르시겠으면 「이 주소만」이 안전합니다. 같은 사이트의 다른 페이지는 또 요청이 옵니다.</div>
-    <button class="btn btn-g" style="width:100%" onclick="closeSheet()">취소</button>`);
+    <div style="font-weight:800;font-size:18px;margin:4px 0 12px">어디까지 열어 줄까요?</div>
+    <div class="sm" style="color:#6B6785;margin-bottom:6px">허용할 주소 (자녀가 요청한 주소)</div>
+    <input id="reqAddr" type="text" value="${esc(d)}" autocapitalize="none" spellcheck="false" oninput="reqAddrNote()"
+      style="width:100%;box-sizing:border-box;font-size:16px;font-weight:800;padding:12px;border:1.5px solid #D0D5DD;border-radius:10px;margin-bottom:8px">
+    <div id="reqAddrNote" style="background:#FFF7E6;border:1.5px dashed #F79009;color:#93370D;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.6;margin-bottom:14px"></div>
+    <button class="btn btn-p" style="width:100%;margin-bottom:10px" onclick="approveReqPick('page')">✅ 이 주소 차단해제</button>
+    <button class="btn btn-g" style="width:100%;margin-bottom:10px" onclick="approveReqPick('site')">🌐 ${esc(host)} 사이트 전체 차단해제</button>
+    <div class="sm" style="color:#6B6785;margin:4px 2px 12px">💡 잘 모르시겠으면 「이 주소」 그대로가 안전합니다. 같은 사이트의 다른 페이지는 또 요청이 옵니다.</div>
+    <button class="btn btn-g" style="width:100%" onclick="closeSheet()">취소</button>`, reqAddrNote);
+}
+/** 주소 칸 아래 주황 설명 — 칸 글자에 따라 바로 바뀐다 */
+function reqAddrNote(){
+  const el = document.getElementById('reqAddr'), box = document.getElementById('reqAddrNote');
+  if(!el || !box) return;
+  const v = cleanReqAddr(el.value), host = v ? v.split('/')[0] : (ST.reqPick ? ST.reqPick.host : 'x.com');
+  box.innerHTML = !v
+    ? '⚠️ 주소를 다시 확인해 주세요.'
+    : v.includes('/')
+      ? (chromeExact() ? '<b>이 주소 하나만</b> 열립니다.' : '<b>이 주소와 그 아래 페이지만</b> 열립니다.')
+        + '<br>사이트 전체를 열려면 <b>' + esc(host) + '</b> 처럼 / 뒤를 지워 주세요.<br>⚠️ 글자가 하나라도 틀리면 안 열립니다.'
+      : '<b>' + esc(host) + ' 사이트 전체</b>(모든 페이지)가 열립니다.';
+}
+/** 허용 주소 정리 — 자녀앱 normalizeAllowAddress 와 같은 규칙(주소 앞 http·www 떼기 · ?·# 뒤 떼기 · 경로 대소문자 유지) */
+function cleanReqAddr(v){
+  let x = String(v||'').trim().replace(/^https?:[/][/]/i,'').split('?')[0].split('#')[0];
+  let host = x.split('/')[0].toLowerCase().replace(/^www[.]/,''), path = x.includes('/') ? x.slice(x.indexOf('/')).replace(/[/]+$/,'') : '';
+  if(!/^[a-z0-9.-]+$/.test(host) || !host.includes('.')) return '';
+  if(path && !/^[/][A-Za-z0-9._~%/@+=,!-]*$/.test(path)) return '';
+  return host + path;
 }
 function approveReqPick(mode){
   const p = ST.reqPick; if(!p) return;
+  let add = p.host;
+  if(mode !== 'site'){
+    const el = document.getElementById('reqAddr');
+    add = cleanReqAddr(el ? el.value : p.req);
+    if(!add){ toast('주소를 다시 확인해 주세요'); return; }
+  }
   closeSheet();
-  approveReq(p.req, mode==='site' ? p.host : p.req);
+  approveReq(p.req, add);
 }
 async function approveReq(d, allowAs){
   const add = allowAs || d;
