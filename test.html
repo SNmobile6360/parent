@@ -1612,6 +1612,11 @@
       <div class="row"><div class="ic" style="background:#ECFDF3">🛡</div>
         <div class="grow"><div class="ttl">폰 사용기록</div><div class="val" id="vAct">차단 · 잠금 · 전원 · 설정 변경 기록</div></div><div class="chev">›</div></div>
     </div>
+    <!-- 🆕 2026-12-06 (53차) : 갑자기 많이 쓴 앱 — 튄 앱이 있을 때만 보인다(paintSpikeCard) -->
+    <div class="card tap hide" id="cardSpike" onclick="openSpike()" style="border-left:5px solid #dc2626">
+      <div class="row"><div class="ic" style="background:#FEF2F2">📈</div>
+        <div class="grow"><div class="ttl" data-newrev="53">갑자기 많이 쓴 앱</div><div class="val" id="vSpike">-</div></div><div class="chev">›</div></div>
+    </div>
     <!-- 🔄 2026-11-11 : 「새로고침」을 더보기 → 홈으로 옮겼다 (대표점장) · id vSync 는 하나만 둔다 -->
     <div class="card tap" onclick="refreshAll(true)">
       <div class="row">
@@ -3016,6 +3021,7 @@ function paintMain(){
   const _lv = liveSummary();
   const $lv = document.getElementById('vLive');
   if($lv) $lv.innerHTML = '<b style="color:'+(_lv.lock?'#B42318':'#027A48')+'">'+_lv.txt+'</b>';
+  paintSpikeCard();   // 📈 53차 : 갑자기 많이 쓴 앱
   paintActCard();     // 🧾 34차 : 오늘 막힌 접속 몇 번 · 마지막 한 줄
   paintNewsCard();    // 🆕 42차 : 새로 좋아진 점 — 가장 새 소식 한 줄 · 안 읽었으면 NEW
 
@@ -4627,7 +4633,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 52;
+const PW_REV = 53;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -6116,6 +6122,61 @@ function paintActivity(){
     + '1분 안에 반영 · 30일 보관 · 줄을 누르면 자세한 내용</div></div>'
     + '<button class="btn btn-g" onclick="closeSub()">닫기</button>';
 }
+// ══════════ 📈 갑자기 많이 쓴 앱 (53차 · 2026-12-06) ══════════
+//   원유준 EQ64-JUXH : 파파고 웹번역으로 인터넷 — 11-20 부터 하루 150~230분인데 아무도 몰랐다.
+//   기준(전 서버 22일 57,567건으로 정함) : 그날 90분 이상 + 지난 14일 중앙값의 3배 이상(바닥 15분) + 지난 14일 중 기록 있는 날 5일 이상
+//   🔴 전산 12월6일본 spikeCalc() 와 기준·빼는 목록이 같아야 한다(한쪽만 고치지 마라 · 3-13)
+const SPIKE_SKIP = new Set(['com.kakao.talk','com.samsung.android.messaging','com.samsung.android.dialer','com.android.server.telecom','com.android.phone','com.samsung.android.incallui','com.sec.android.app.launcher','com.sec.android.app.clockpackage','com.spotify.music','com.iloen.melon','com.google.android.apps.youtube.music','com.google.android.youtube','com.android.chrome','com.instagram.android','com.sec.android.gallery3d','com.sec.android.app.camera','com.samsung.android.app.notes','com.isharing.isharing','com.android.settings','com.android.systemui','com.skt.prod.dialer','com.ktmusic.geniemusic','com.sec.android.app.music','com.samsung.android.app.music','com.nhn.android.vibe','kr.co.bugs.android.Bugs','com.dreamus.flo']);
+let SPIKE_LIST = [];
+function spikeCalc(rows, pol) {
+  const by = {}, names = {};
+  rows.forEach(r => { (by[r.date] ??= {}); by[r.date][r.app_package] = (by[r.date][r.app_package] || 0) + (r.minutes || 0); names[r.app_package] = r.app_name || r.app_package; });
+  const ds = t => new Date(t).toLocaleDateString('en-CA');
+  const med = a => { const b = [...a].sort((x, y) => x - y); return b.length ? b[Math.floor(b.length / 2)] : 0; };
+  const out = [], t0 = new Date(); t0.setHours(12, 0, 0, 0);
+  for (let i = 0; i < 7; i++) {
+    const d = ds(t0.getTime() - i * 864e5); if (!by[d]) continue;
+    const prev = []; for (let k = 1; k <= 14; k++) { const p = ds(t0.getTime() - (i + k) * 864e5); if (by[p]) prev.push(p); }
+    if (prev.length < 5) continue;
+    for (const [pkg, m] of Object.entries(by[d])) {
+      if (m < 90 || SPIKE_SKIP.has(pkg)) continue;
+      const rule = (pol && pol['rule_' + pkg]) || '';
+      if (rule.startsWith('1|') || rule.startsWith('2|')) continue;   // 이미 시간을 정한 앱
+      const base = med(prev.map(p => by[p][pkg] || 0));
+      if (m >= 3 * Math.max(base, 15)) out.push({ date: d, pkg, name: names[pkg], min: m, base });
+    }
+  }
+  return out.sort((a, b) => b.date.localeCompare(a.date) || b.min - a.min);
+}
+function spikeLine(s){
+  const md = s.date.slice(5).replace('-', '/').replace(/^0/, '');
+  const x = s.base > 0 ? (Math.round(s.min / s.base * 10) / 10) + '배' : '처음';
+  return '<b style="color:#B42318">' + esc(s.name) + '</b> <span style="background:#FEE4E2;color:#B42318;border-radius:6px;padding:0 6px;font-weight:800">' + md + ' ' + s.min + '분</span> <span style="color:#667085">평소 ' + s.base + '분 → ' + x + '</span>';
+}
+async function paintSpikeCard(){
+  const $c = document.getElementById('cardSpike'), $v = document.getElementById('vSpike');
+  if(!$c || !$v || !ST.code) return;
+  const code = ST.code;
+  try{
+    const from = new Date(Date.now() - 22 * 864e5).toLocaleDateString('en-CA');
+    const { data, error } = await clientFor(ST.server).from('app_usage_history').select('date,app_package,app_name,minutes')
+      .eq('device_code', code).gte('date', from).range(0, 2999);
+    if(ST.code !== code) return;
+    if(error) throw error;
+    SPIKE_LIST = spikeCalc(data || [], ST.pol);
+    $c.classList.toggle('hide', !SPIKE_LIST.length);
+    if(SPIKE_LIST.length) $v.innerHTML = spikeLine(SPIKE_LIST[0]) + (SPIKE_LIST.length > 1 ? ' 외 ' + (SPIKE_LIST.length - 1) + '건' : '');
+  }catch(e){ $c.classList.add('hide'); console.warn('갑자기 많이 쓴 앱 실패:', e && e.message); }
+}
+function openSpike(){
+  const rows = SPIKE_LIST.map(s => '<div class="card tap" onclick="openAppMode(\'' + esc(s.pkg).replace(/[^A-Za-z0-9._]/g,'') + '\')" style="border-left:5px solid #dc2626"><div class="row"><div class="grow"><div class="val" style="font-size:15px">' + spikeLine(s) + '</div></div><div class="chev">›</div></div></div>').join('');
+  openSub('갑자기 많이 쓴 앱', rows +
+    '<div class="note" style="line-height:1.7">최근 7일 · 하루 <span style="background:#DBEAFE;color:#1E40AF;border-radius:6px;padding:0 6px;font-weight:800">90분 이상</span> + 평소의 <span style="background:#FEF3C7;color:#92400E;border-radius:6px;padding:0 6px;font-weight:800">3배 이상</span><br>' +
+    '평소 안 쓰던 앱의 급증 → 앱 안 웹 화면으로 인터넷 우회 가능성<br>' +
+    '통화·카톡·메시지·음악 앱, 시간 제한 건 앱은 제외<br>' +
+    '앱을 누르면 → <b>시간 제한 · 차단</b> 설정</div>');
+}
+
 async function paintActCard(){
   const $v = document.getElementById('vAct'); if(!$v || !ST.code) return;
   const code = ST.code;
