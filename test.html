@@ -675,7 +675,12 @@
   .newsTag{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px}
   .newsD{font-size:12px;color:#98A2B3;font-weight:600}
   .newsT{font-size:15px;font-weight:800;color:#101828;line-height:1.45}
-  .newsB{font-size:13.5px;color:#475467;line-height:1.65;margin-top:4px;font-weight:500}
+  .newsIt{cursor:pointer}
+  .newsB{font-size:13.5px;color:#475467;line-height:1.7;margin-top:8px;font-weight:500;display:none;background:#F8FAFC;border-radius:10px;padding:9px 11px}
+  .newsIt.newsOpen .newsB{display:block}
+  .newsMore{font-size:12.5px;font-weight:800;color:#1D4ED8;margin-top:4px}
+  .newsMore::after{content:'자세히보기 ›'}
+  .newsIt.newsOpen .newsMore::after{content:'접기'}
   .newsEnd{font-size:12.5px;color:#7A8698;line-height:1.65;text-align:center;margin:18px 8px 6px}
   .betabadge{display:inline-block;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;
     font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:5px;vertical-align:2px}
@@ -1550,7 +1555,7 @@
     <div class="sec">📢 시내모바일 소식</div>
     <div class="card tap" onclick="openNews()">
       <div class="row"><div class="ic" style="background:#EFF4FF">🆕</div>
-        <div class="grow"><div class="ttl">새로 좋아진 점 <span class="newsdot hide" id="newsDot1">NEW</span></div><div class="val" id="vNews">-</div></div><div class="chev">›</div></div>
+        <div class="grow"><div class="ttl">업데이트 사항 <span class="newsdot hide" id="newsDot1">NEW</span></div><div class="val" id="vNews">-</div></div><div class="chev">›</div></div>
     </div>
 
     </div><!-- /pane_home -->
@@ -1682,7 +1687,7 @@
     <!-- 🆕 2026-12-03 (42차) : 새로 좋아진 점 (홈 맨 아래에도 있다) -->
     <div class="card tap" onclick="openNews()">
       <div class="row"><div class="ic" style="background:#EFF4FF">🆕</div>
-        <div class="grow"><div class="ttl">새로 좋아진 점 <span class="newsdot hide" id="newsDot2">NEW</span></div><div class="val">매장이 공신폰을 이렇게 더 좋게 만들었어요</div></div><div class="chev">›</div></div>
+        <div class="grow"><div class="ttl">업데이트 사항 <span class="newsdot hide" id="newsDot2">NEW</span></div><div class="val">공신폰 기능 개선 · 오류 수정 내역</div></div><div class="chev">›</div></div>
     </div>
     <div class="card tap" onclick="bigTxtToggle()">
       <div class="row"><div class="ic" style="background:#FEF3C7">🔠</div>
@@ -3695,7 +3700,8 @@ function openSub(title, html, backFn, act){
 function closeSub(){ navBack(); }
 
 // ══════════════════════════════════════════════════════════════════
-//  🆕 2026-12-03 (42차) 새로 좋아진 점 — 대표점장 「우리가 업데이트하는 상황을 부모님께 보고해 주고 싶다」
+//  🆕 2026-12-03 (42차) 새로 좋아진 점 → 2026-12-05 「업데이트 사항」으로 이름 변경 — 대표점장 「우리가 업데이트하는 상황을 부모님께 보고해 주고 싶다」
+//  ▸ 🔴 2026-12-05 대표점장 : **~요 말투 금지 · 간단 · 명료** — 제목은 「○○ 기능 개선 / ○○ 오류 수정 / ○○ 추가」, 자세한 내용(b)은 명사형 짧은 줄(\n = 줄바꿈) · 「자세히보기」를 눌러야 보인다
 //  ▸ 문구는 **NEWS 한 곳에만** 있다(3-13). 최신이 맨 위. d = 고객폰(또는 고객판 부모 앱)에 나간 날.
 //  ▸ 🔴 [규칙] 자녀폰·딸림앱·부모 앱 고객판에 부모님이 느낄 기능이 나가면 **그날 NEWS 맨 위에 한 줄** 넣는다.
 //    넣지 않는 것 : 선탑재 앱 자동 정리(대표점장 「우리만 알면 돼」) · 위치(신고 전) · 우회 방법을 알려 주는 자세한 말 ·
@@ -3703,54 +3709,54 @@ function closeSub(){ navBack(); }
 //  ▸ 안 읽은 표시 : localStorage 'news_seen' = 마지막으로 본 가장 새 날짜. 저장이 막힌 브라우저면 NEW 가 늘 보일 뿐이다.
 // ══════════════════════════════════════════════════════════════════
 const NEWS = [
-  {d:'2026-12-03', tag:'부모 앱', t:'「앱마다 막기」 이름을 알기 쉽게 바꿨어요',
-   b:'「제한 없음 · 즉시 차단 · 즉시 차단 + 앱 아이콘 숨기기 · 일일한도 중 무제한」 네 가지로 정리했어요. 앱 목록의 「⏱ 시간 제한」 버튼을 누르면 그 앱 시간을 바로 정할 수 있어요.'},
-  {d:'2026-12-03', tag:'부모 앱', t:'공신폰 크롬 메뉴를 정리했어요',
-   b:'「열어 준 사이트」 · 「아이가 열어 달라는 사이트」로 이름을 바꾸고, 「열어 줘도 안 열리는 사이트」 메뉴를 새로 만들었어요. 열어 줬는데 왜 안 열리는지 한눈에 보여요.'},
-  {d:'2026-12-02', tag:'부모 앱', t:'Play 스토어 상태를 정확하게 보여 드려요',
-   b:'앱 차단으로 막혀 있는 Play 스토어를 「열려 있어요」로 잘못 보여 주던 것을 고쳤어요.'},
-  {d:'2026-12-02', tag:'자녀폰', t:'하루 한도가 끝나면 폰 전체가 쉬어요',
-   b:'전에는 앱마다 정한 시간이 남은 앱은 하루 한도가 끝나도 계속 쓸 수 있었어요. 이제는 하루 한도가 끝나면 그 앱도 같이 잠겨요. 특정 앱만 더 쓰게 해 주고 싶으시면 그 앱에 「오늘만 더 주기」를 눌러 주세요.'},
-  {d:'2026-12-02', tag:'자녀폰', t:'강력 모드에서도 「오늘만 더 주기」가 잘 돼요',
-   b:'하루 한도가 끝나 잠금 화면이 뜬 폰에서, 앱 하나에 시간을 더 줘도 금방 다시 잠기던 것을 고쳤어요.'},
-  {d:'2026-12-02', tag:'부모 앱', t:'홈에서 「폰 사용기록」을 바로 봐요',   // 🆕 44차 : 화면 이름이 바뀌어 같이 고침
-   b:'오늘 무엇이 막혔는지 홈 화면에서 바로 보여요. 막힌 기록에는 아이가 어떤 화면을 거쳐 왔는지도 함께 적혀요.'},
-  {d:'2026-12-02', tag:'자녀폰', t:'「전원 끄기 막기」에 끌 수 있는 시간이 생겼어요',
-   b:'학교처럼 폰을 꺼야 하는 시간을 요일마다 정해 두면 그 시간에는 끌 수 있어요. 폰이 언제 꺼지고 켜졌는지도 기록에 남아요.'},
-  {d:'2026-12-02', tag:'시내YouTube', t:'두 번 톡 치면 5초 넘기기 · 「하루 5번 찾기」',
-   b:'영상 화면을 두 번 톡 치면 5초씩 넘겨 볼 수 있어요. 부모님이 켜 주시면 아이가 하루 5번까지 영상을 찾아보고, 보고 싶은 영상은 부모님께 허락을 요청해요. (처음엔 꺼져 있어요)'},
-  {d:'2026-12-01', tag:'부모 앱', t:'「기록」이 새로 생겼어요',
-   b:'아이 폰에서 막힌 접속 · 막힌 앱 · 잠김과 풀림 · 바뀐 설정이 1분 안에 기록으로 올라와요. 최근 30일까지 볼 수 있어요.'},
-  {d:'2026-12-01', tag:'자녀폰', t:'「지금 바로 잠그기」가 훨씬 빨라졌어요',
-   b:'누르면 바로 잠기고, 풀면 바로 풀려요. 막아 둔 앱은 안내 화면 없이 회색 아이콘으로만 조용히 보여요.'},
-  {d:'2026-12-01', tag:'자녀폰', t:'구글 드라이브 영상이 공신폰 크롬에서 재생돼요',
-   b:'학교 · 학원에서 보내 준 구글 드라이브 영상을 공신폰 크롬에서 볼 수 있어요. (공신폰 크롬을 쓰는 폰만)'},
-  {d:'2026-12-01', tag:'자녀폰', t:'막힌 사이트에서 바로 「열어 주세요」 요청',
-   b:'아이가 막힌 사이트를 열면 요청 창이 바로 떠요. 부모님은 「이 주소만」 또는 「사이트 전체」를 골라 열어 줄 수 있어요.'},
-  {d:'2026-12-01', tag:'시내디엠', t:'받은 사진 가리기를 고쳤어요',
-   b:'인스타그램 화면이 바뀌면서 받은 사진이 안 가려지던 것을 고쳤어요. 프로필 사진은 그대로 보여요.'},
-  {d:'2026-11-30', tag:'자녀폰', t:'「공신폰 크롬」 아이콘이 생겼어요',
-   b:'공신폰 크롬을 쓰는 폰에 전용 아이콘이 생기고, 첫 화면에 쓰는 법 안내가 나와요.'},
-  {d:'2026-11-30', tag:'자녀폰', t:'알림에 요일마다 한마디가 떠요',
-   b:'늘 떠 있던 「시스템 서비스 실행 중」 알림이 「🌱 새 한 주 시작!」처럼 요일마다 바뀌는 한마디로 바뀌었어요.'},
-  {d:'2026-11-29', tag:'시내디엠', t:'메시지 쓸 때 키보드가 닫히던 것을 고쳤어요',
-   b:'받는 사람을 고를 때 키보드가 저절로 닫혀 글자를 칠 수 없던 것을 고쳤어요.'},
-  {d:'2026-11-28', tag:'자녀폰', t:'밤마다 폰이 다시 켜지던 것을 없앴어요',
-   b:'업데이트 뒤 새벽에 폰이 저절로 다시 켜지면서 아침 알람이 기본 소리로 바뀌던 것을 고쳤어요. 「업데이트 확인 중」 알림도 이제 안 떠요.'},
-  {d:'2026-11-28', tag:'자녀폰', t:'「앱이 응답하지 않음」 창을 고쳤어요',
-   b:'지도처럼 큰 앱을 쓸 때 가끔 「시내모바일 앱이 응답하지 않음」 창이 뜨던 것을 고쳤어요.'},
-  {d:'2026-11-26', tag:'자녀폰', t:'다른 앱 속 유튜브 · 인스타그램도 막아요',
-   b:'다른 앱 안에 열린 웹 화면에서도 유튜브 · 인스타그램이 열리지 않게 막아요.'},
-  {d:'2026-11-25', tag:'자녀폰', t:'인터넷 우회 막기를 더 튼튼하게 했어요',
-   b:'인터넷 막기를 피해 가려는 앱과 사이트를 더 넓게 찾아서 막아요.'},
-  {d:'2026-11-25', tag:'부모 앱', t:'연동코드를 문장째 붙여넣어도 돼요',
-   b:'매장에서 받은 연동코드 안내 문장을 통째로 붙여넣어도 코드만 쏙 골라 넣어요.'},
-  {d:'2026-11-24', tag:'자녀폰', t:'카카오톡 광고를 눌러도 인터넷이 안 열려요',
-   b:'카카오톡 화면의 광고 배너나 소식 카드를 눌러도 인터넷이 열리지 않게 막았어요.'},
-  {d:'2026-11-23', tag:'자녀폰', t:'작은 창으로 쓴 앱 시간도 정확히 세요',
-   b:'작은 창(팝업)이나 화면 나누기로 쓴 앱 시간도 앱마다 정한 시간에 정확히 들어가요.'},
-  {d:'2026-11-20', tag:'자녀폰', t:'모르는 번호 전화 막기 · 카톡 「지금」 숏폼 막기',
-   b:'켜 두시면 연락처에 없는 번호의 전화를 막아요. 부모님 · SOS 번호는 언제나 연결돼요. 카카오톡 새 버전의 「지금」 숏폼 · 라이브쇼핑 · 게임도 막아요.'}
+  {d:'2026-12-03', tag:'부모 앱', t:'앱마다 막기 메뉴 개선',
+   b:'막기 방식 이름 4가지로 정리 : 제한 없음 · 즉시 차단 · 즉시 차단 + 앱 아이콘 숨기기 · 일일한도 중 무제한\n앱 목록 「⏱ 시간 제한」 버튼으로 그 앱 시간 바로 설정'},
+  {d:'2026-12-03', tag:'부모 앱', t:'공신폰 크롬 메뉴 개선',
+   b:'메뉴 이름 변경 : 「열어 준 사이트」 · 「아이가 열어 달라는 사이트」\n신규 메뉴 「열어 줘도 안 열리는 사이트」 : 열어 준 사이트가 안 열리는 이유 표시'},
+  {d:'2026-12-02', tag:'부모 앱', t:'Play 스토어 상태 표시 오류 수정',
+   b:'앱 차단으로 막힌 Play 스토어가 「열려 있음」으로 잘못 표시되던 문제 수정'},
+  {d:'2026-12-02', tag:'자녀폰', t:'하루 한도 기능 개선',
+   b:'하루 한도 소진 시 앱별 시간이 남은 앱도 같이 잠김\n(이전 : 앱별 시간이 남은 앱은 하루 한도 뒤에도 사용 가능)\n특정 앱만 더 쓰게 하려면 그 앱의 「오늘만 더 주기」 사용'},
+  {d:'2026-12-02', tag:'자녀폰', t:'강력 모드 「오늘만 더 주기」 오류 수정',
+   b:'하루 한도 잠금 화면이 뜬 폰에서 앱에 시간을 더 줘도 곧 다시 잠기던 문제 수정'},
+  {d:'2026-12-02', tag:'부모 앱', t:'홈 「폰 사용기록」 추가',   // 🆕 44차 : 화면 이름이 바뀌어 같이 고침
+   b:'오늘 막힌 내역을 홈에서 바로 확인\n막힌 기록에 아이가 거쳐 온 화면 경로 함께 표시'},
+  {d:'2026-12-02', tag:'자녀폰', t:'전원 끄기 막기 기능 개선',
+   b:'요일별 「끌 수 있는 시간」 설정 가능 (예 : 학교 수업 시간)\n폰 꺼짐 · 켜짐 시각 기록'},
+  {d:'2026-12-02', tag:'시내YouTube', t:'시내YouTube 기능 추가',
+   b:'영상 화면 두 번 톡 → 5초 넘기기\n「하루 5번 찾기」 : 부모님이 켜면 하루 5번까지 영상 검색 · 보고 싶은 영상은 부모님께 허락 요청 (기본 꺼짐)'},
+  {d:'2026-12-01', tag:'부모 앱', t:'「기록」 메뉴 추가',
+   b:'막힌 접속 · 막힌 앱 · 잠김과 풀림 · 설정 변경을 1분 안에 기록\n최근 30일까지 확인 가능'},
+  {d:'2026-12-01', tag:'자녀폰', t:'「지금 바로 잠그기」 속도 개선',
+   b:'누르면 즉시 잠김 · 풀면 즉시 풀림\n막아 둔 앱은 안내 화면 없이 회색 아이콘으로만 표시'},
+  {d:'2026-12-01', tag:'자녀폰', t:'공신폰 크롬 구글 드라이브 영상 재생',
+   b:'학교 · 학원이 보낸 구글 드라이브 영상을 공신폰 크롬에서 재생 가능 (공신폰 크롬 사용 폰만)'},
+  {d:'2026-12-01', tag:'자녀폰', t:'막힌 사이트 열기 요청 개선',
+   b:'막힌 사이트를 열면 요청 창 자동 표시\n부모님이 「이 주소만」 또는 「사이트 전체」 골라서 허용'},
+  {d:'2026-12-01', tag:'시내디엠', t:'받은 사진 가리기 오류 수정',
+   b:'인스타그램 화면 변경으로 받은 사진이 안 가려지던 문제 수정\n프로필 사진은 그대로 표시'},
+  {d:'2026-11-30', tag:'자녀폰', t:'「공신폰 크롬」 아이콘 추가',
+   b:'공신폰 크롬 사용 폰에 전용 아이콘 표시 · 첫 화면에 사용법 안내'},
+  {d:'2026-11-30', tag:'자녀폰', t:'상단 알림 문구 변경',
+   b:'「시스템 서비스 실행 중」 → 요일마다 바뀌는 한마디 (예 : 「🌱 새 한 주 시작!」)'},
+  {d:'2026-11-29', tag:'시내디엠', t:'메시지 키보드 오류 수정',
+   b:'받는 사람 고를 때 키보드가 저절로 닫혀 입력이 안 되던 문제 수정'},
+  {d:'2026-11-28', tag:'자녀폰', t:'새벽 자동 재시작 제거',
+   b:'업데이트 뒤 새벽에 폰이 다시 켜지며 아침 알람이 기본 소리로 바뀌던 문제 수정\n「업데이트 확인 중」 알림 표시 중단'},
+  {d:'2026-11-28', tag:'자녀폰', t:'「앱이 응답하지 않음」 오류 수정',
+   b:'지도처럼 큰 앱 사용 중 「시내모바일 앱이 응답하지 않음」 창이 뜨던 문제 수정'},
+  {d:'2026-11-26', tag:'자녀폰', t:'다른 앱 속 유튜브 · 인스타그램 차단',
+   b:'다른 앱 안의 웹 화면에서도 유튜브 · 인스타그램 차단'},
+  {d:'2026-11-25', tag:'자녀폰', t:'인터넷 우회 차단 강화',
+   b:'인터넷 차단을 피해 가려는 앱 · 사이트 감지 범위 확대'},
+  {d:'2026-11-25', tag:'부모 앱', t:'연동코드 입력 개선',
+   b:'매장 안내 문장을 통째로 붙여넣어도 연동코드만 자동 입력'},
+  {d:'2026-11-24', tag:'자녀폰', t:'카카오톡 광고 인터넷 차단',
+   b:'카카오톡 광고 배너 · 소식 카드를 눌러도 인터넷이 안 열리게 차단'},
+  {d:'2026-11-23', tag:'자녀폰', t:'작은 창 · 화면 나누기 시간 측정 개선',
+   b:'작은 창(팝업) · 화면 나누기로 쓴 시간도 앱별 시간에 정확히 반영'},
+  {d:'2026-11-20', tag:'자녀폰', t:'모르는 번호 전화 막기 · 카톡 숏폼 차단',
+   b:'켜면 연락처에 없는 번호의 전화 차단 (부모님 · SOS 번호는 항상 연결)\n카카오톡 새 버전 「지금」 숏폼 · 라이브쇼핑 · 게임 차단'}
 ];
 const NEWS_TAG = { '자녀폰':['#ECFDF3','#027A48'], '부모 앱':['#EFF4FF','#1D4ED8'], '시내YouTube':['#FEF3F2','#B42318'], '시내디엠':['#FCE7F6','#9E1F63'] };
 
@@ -3764,7 +3770,7 @@ function newsHasUnread(){ const l = newsLatest(); return !!l && newsSeen() < l; 
 function paintNewsCard(){
   const top = NEWS[0];
   const $v = document.getElementById('vNews');
-  if ($v) $v.textContent = top ? (newsMD(top.d) + ' · ' + top.t) : '아직 새 소식이 없어요';
+  if ($v) $v.textContent = top ? (newsMD(top.d) + ' · ' + top.t) : '업데이트 없음';
   const unread = newsHasUnread();
   ['newsDot1','newsDot2'].forEach(id => { const e = document.getElementById(id); if (e) e.classList.toggle('hide', !unread); });
 }
@@ -3773,21 +3779,21 @@ function openNews(){
   const seen = newsSeen(), latest = newsLatest();
   // 처음 여는 부모님은 「가장 새 날짜」만 NEW — 24개가 전부 NEW 면 아무것도 새것이 아니다
   const isNew = n => seen ? n.d > seen : n.d === latest;
-  let html = '<div class="newsTop">📱 <b>자녀폰은 저절로 업데이트돼요.</b><br>부모님이 따로 하실 건 없어요. 매장이 고친 것들이 자녀폰에 알아서 들어가요 😊</div>';
+  let html = '<div class="newsTop">📱 <b>자녀폰 자동 업데이트</b> · 부모님이 따로 할 일 없음<br>항목을 누르면 자세한 내용 표시</div>';
   let mon = '';
   NEWS.forEach(n => {
     const m = String(n.d).slice(0, 7);
     if (m !== mon){ mon = m; const p = m.split('-'); html += '<div class="newsMon">' + Number(p[0]) + '년 ' + Number(p[1]) + '월</div>'; }
     const c = NEWS_TAG[n.tag] || ['#F2F4F7','#475467'];
-    html += '<div class="newsIt' + (isNew(n) ? ' isnew' : '') + '"><div class="newsH">'
+    html += '<div class="newsIt' + (isNew(n) ? ' isnew' : '') + '" onclick="this.classList.toggle(\'newsOpen\')"><div class="newsH">'
       + '<span class="newsTag" style="background:' + c[0] + ';color:' + c[1] + '">' + esc(n.tag) + '</span>'
       + '<span class="newsD">' + esc(newsMD(n.d)) + '</span>'
       + (isNew(n) ? '<span class="newsdot">NEW</span>' : '')
-      + '</div><div class="newsT">' + esc(n.t) + '</div><div class="newsB">' + esc(n.b) + '</div></div>';
+      + '</div><div class="newsT">' + esc(n.t) + '</div><div class="newsMore"></div><div class="newsB">' + esc(n.b).split('\n').join('<br>') + '</div></div>';
   });
-  html += '<div class="newsEnd">더 바라시는 점이 있으면 더보기 → 「카카오톡으로 매장 문의하기」로 알려 주세요.<br>다음 업데이트에 담아 볼게요 🙌</div>';
+  html += '<div class="newsEnd">바라는 점은 홈 「매장에 부탁하기」로 전달 · 다음 업데이트에 반영 검토</div>';
   try{ if (latest) localStorage.setItem('news_seen', latest); }catch(e){}
-  openSub('새로 좋아진 점', html);
+  openSub('업데이트 사항', html);
   paintNewsCard();
 }
 
@@ -10798,7 +10804,7 @@ function openStoreAsk(){
     <div class="skrPre"><span class="skrPh">이렇게 보내져요</span><span id="skrPreTx">${esc(skrText())}</span></div>
     <button class="btn btn-kakao" style="margin-top:12px" onclick="skrSendKakao()">💬 카카오톡으로 보내기</button>
     <button class="btn btn-g" onclick="skrCopy()">📋 내용만 복사하기</button>
-    <a class="btn btn-g" href="tel:050714483488" style="text-decoration:none;display:flex;align-items:center;justify-content:center">📞 매장에 전화 (0507-1448-3488)</a>
+    <a class="btn btn-g" href="tel:01055443433" style="text-decoration:none;display:flex;align-items:center;justify-content:center">📞 매장에 전화 (010-5544-3433)</a>
     <div class="xd" style="margin:10px 2px 0">카카오톡으로 보내기를 누르면 <b>내용이 복사되고</b> 매장 카카오톡 채팅이 열려요. 채팅창을 <b>길게 눌러 붙여넣기</b> 한 뒤 보내 주세요.<br>아이 폰에는 아무것도 뜨지 않아요.</div>`);
 }
 function skrKindsHtml(){
