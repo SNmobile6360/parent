@@ -4476,7 +4476,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 48;
+const PW_REV = 49;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -6861,9 +6861,10 @@ function noOpenRedRows(list){
   }).join('') + '</div>';
 }
 /** 우회 — DNS(셋팅마다 조금씩 다름) + 자녀앱이 막는 것 */
+//   🆕 48차 : 대표 주소 — 8종 json 모두에 있는 규칙만(프록시 6개 · invidious). VPN·앱 속 링크·다른 인터넷 앱은 앱 쪽에서 막는 것이라 주소 없이 설명만
 const NOOPEN_BYPASS = [
-  ['🔀', '돌아서 들어가는 사이트', '프록시 · 우회 주소 · 번역기로 다른 사이트 열기'],
-  ['📺', '유튜브를 다른 주소로 보는 사이트', '유튜브 대체 사이트 · 영상 내려받기 사이트'],
+  ['🔀', '돌아서 들어가는 사이트', '프록시 · 우회 주소로 다른 사이트 열기', ['proxysite.com', 'croxy.com', 'proxyium.com', 'blockaway.net', 'kproxy.com']],
+  ['📺', '유튜브를 다른 주소로 보는 사이트', '유튜브 대체 사이트 · 영상 내려받기 사이트', ['주소에 「invidious」가 들어간 유튜브 대체 사이트']],
   ['🛡', 'VPN', 'VPN 사이트도, VPN 앱도 막혀요'],
   ['🔗', '앱 속 링크 · 광고', '카톡 · 토스 · 네이버사전 같은 앱 안에서 인터넷으로 빠져나가기'],
   ['🧭', '다른 인터넷 앱', '크롬 말고 다른 브라우저 · 아무 주소나 여는 앱']
@@ -6914,11 +6915,11 @@ function openNoOpen(back){
       '그래서 「열어 준 사이트」에 넣어도 <b>대부분 안 열릴 수 있어요.</b> 카톡으로 말씀해 주시면 매장에서 크롬용으로 바꿔 드려요.</div>'
     : '';
   const extra = !k ? '' : (k.chrome
-    ? noOpenRows([['📡', '인터넷 방송', '치지직 · 카카오TV 같은 방송 사이트'],
-                  ['☕', '다음 카페 · 인터넷 보관소', '다음 카페 · 옛날 웹페이지 보관 사이트'],
-                  ['🔎', '다른 검색 사이트 일부', '우회에 쓰이는 검색 사이트']])
-    : noOpenRows([['🌐', 'www. 로 시작하는 웹사이트 대부분', '크롬을 안 쓰는 셋팅이라 일부러 넓게 막아 뒀어요'],
-                  ['🔵', '다음(daum)', '']]));
+    ? noOpenRedRows([['📡', '인터넷 방송', '치지직 · 카카오TV 같은 방송 사이트', ['chzzk.naver.com', 'tv.kakao.com', 'kick.com', 'streamable.com']],
+                  ['☕', '다음 카페 · 인터넷 보관소', '다음 카페 · 옛날 웹페이지 보관 사이트', ['cafe.daum.net', 'archive.org']],
+                  ['🔎', '다른 검색 사이트 일부', '우회에 쓰이는 검색 사이트', ['www.startpage.com']]])
+    : noOpenRedRows([['🌐', 'www. 로 시작하는 웹사이트 대부분', '크롬을 안 쓰는 셋팅이라 일부러 넓게 막아 뒀어요'],
+                  ['🔵', '다음(daum)', '', ['www.daum.net', 'daum.net']]]));
   openSub('열어 줘도 안 열리는 사이트',
     '<div class="xbox"><div class="xi">' + icoImg('security', '') + '</div><div class="xt">' +
       '<div class="xh">공신폰 인터넷은 <b>자물쇠가 두 개</b>예요</div>' +
@@ -6931,7 +6932,7 @@ function openNoOpen(back){
     '<div class="note">「공신폰 크롬」에서도 사용 불가능한 사이트는 아래 참고</div>' +
     '<div class="sec">어떤 셋팅이든 막혀 있는 곳</div>' + noOpenRedRows(NOOPEN_ALL) +
     (extra ? '<div class="sec">우리 아이 셋팅에서 더 막혀 있는 곳</div>' + extra : '') +
-    '<div class="sec">돌아서 들어가는 길(우회)도 막아요</div>' + noOpenRows(NOOPEN_BYPASS) +
+    '<div class="sec">돌아서 들어가는 길(우회)도 막아요</div>' + noOpenRedRows(NOOPEN_BYPASS) +
     '<div class="note">📵 유튜브 · 인스타그램은 <b>크롬에서 허락해도 안 열려요.</b> 시내YouTube · 시내디엠을 써 주세요.</div>' +
     '<div class="sec">정말 필요한 사이트라면</div>' +
     '<div class="card" style="line-height:1.7;font-size:14px">' +
