@@ -319,6 +319,22 @@
   .btn.btn-y{width:auto;padding:12px 20px;font-size:15px;flex:0 0 auto}
 
   /* 📲 2026-11-10 : 카톡으로 들어온 분께 「홈 화면에 설치」 (대표점장 지시) — JS 는 showInstPop() */
+  .lmPop{position:fixed;inset:0;z-index:9600;display:flex;align-items:center;justify-content:center;
+         background:rgba(16,24,40,.62);padding:16px}
+  .lmPop .lmBox{background:#fff;width:100%;max-width:440px;border-radius:22px;padding:20px 18px 16px;max-height:94dvh;overflow-y:auto}
+  .lmPop .lmTag{display:inline-block;background:#FEF3F2;color:#B42318;font-size:13px;font-weight:800;border-radius:99px;padding:4px 10px;margin-bottom:8px}
+  .lmPop h3{font-size:20px;font-weight:800;line-height:1.4;margin-bottom:6px}
+  .lmPop .lmNow{font-size:14px;color:#475467;margin-bottom:12px}
+  .lmOpt{border:1.5px solid #D0D5DD;border-radius:14px;padding:12px 13px;margin-bottom:9px;cursor:pointer;background:#fff}
+  .lmOpt.on{border:2.5px solid #2563EB;background:#F0F6FF}
+  .lmOpt .lmH{display:flex;align-items:center;gap:8px;font-size:15.5px}
+  .lmOpt .lmR{width:18px;height:18px;border-radius:50%;border:2px solid #98A2B3;flex:none}
+  .lmOpt.on .lmR{border:5px solid #2563EB}
+  .lmOpt .lmEq{font-size:14px;color:#1E3A5F;background:#F8FAFC;border-radius:9px;padding:7px 9px;margin:8px 0 6px}
+  .lmOpt .lmL{font-size:13.5px;line-height:1.7;color:#475467}
+  .lmErr{min-height:18px;font-size:13.5px;font-weight:700;color:#B42318;margin:2px 0 6px}
+  .lmSmall{font-size:12.5px;color:#667085;text-align:center;margin-top:9px;line-height:1.6}
+  .lmPrev{font-size:12.5px;font-weight:700;color:#B54708;background:#FFFAEB;border-radius:9px;padding:6px 9px;margin-top:8px;text-align:center}
   .instPop{position:fixed;inset:0;z-index:9500;display:flex;align-items:flex-end;
            background:rgba(16,24,40,.5);animation:fade .18s}
   .instPop .ip{background:#fff;width:100%;max-width:520px;margin:0 auto;border-radius:24px 24px 0 0;
@@ -2981,6 +2997,7 @@ function paintMain(){
   }
   afPaintCards();        // 🎛️ 2026-11-24 기능 모아보기 카드 (켜짐 N · 꺼짐 M)
   paintHomeExtras();     // 🆕 2026-11-10 : 📲 더 넣기 상자 + 🗺 작은 지도
+  limitModeAsk();        // 🆕 2026-12-05 : 하루 한도 1번·2번 강제 선택 창(새 폰 · 아직 안 고름)
 }
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -4708,6 +4725,7 @@ function gaPair(l, r, lc, rc, rok, alt){
  *   · 옛 폰 : 하루 한도가 끝나도 앱별 시간이 남은 앱은 남은 만큼 더 열린다(v92 까지)
  *   동작을 바꾸면 이 글도 같이 고쳐라. */
 function appsCalcHtml(){
+  if (limitSep()) return appsCalcSepHtml();   // 🆕 2026-12-05 : 2번(앱별 시간 따로)
   if (limitStrict()) return '<div class="eqw" style="margin-top:0"><div class="eqt">🧮 예) 하루 한도 1시간 + 유튜브만 30분</div>' +
     '<div class="eqr"><span>하루 한도<br><b>1시간</b></span><i>중</i><span>유튜브는<br><b>30분까지</b></span><i>=</i>' +
     '<span class="tot">하루 최대<br><b>1시간</b></span></div>' +
@@ -5604,7 +5622,7 @@ function appStatusHtml(pkg){
       + `<div class="stEq">${day}요일 ${minLabel(s.t)}${s.ab ? ` + 오늘 보너스 ${minLabel(s.ab)} = <b>${minLabel(s.total)}</b>` : ''}</div>`
       + `<div class="abar" style="height:10px;margin:8px 0 6px"><i style="width:${pct}%;background:${s.left>0?'linear-gradient(90deg,#2563EB,#1B3A8F)':'linear-gradient(90deg,#F97316,#B42318)'}"></i></div>`
       + `<div class="stBig">${s.left > 0 ? fmtMin(s.left) + ' 남음' : '오늘 소진 · 이 앱만 잠김'}</div>`
-      + `<div class="stD">${fmtMin(s.used)} 사용 · 내일 0시 초기화${dlOn ? (limitStrict() ? (s.ab > 0 ? ' · 하루 시간에서 같이 차감 · 하루 시간 소진 후 <b>이 앱만 보너스만큼(최대 ' + minLabel(s.ab) + ') 더 사용</b>' : ' · 하루 시간에서 같이 차감 · <b>하루 시간 소진 시 같이 잠김</b>') : ' · <b>하루 시간 소진 후에도 남은 만큼 사용</b>') : ''}</div></div>`;
+      + `<div class="stD">${fmtMin(s.used)} 사용 · 내일 0시 초기화${dlOn ? (limitSep() ? ' · 하루 시간과 <b>따로</b> 계산 · 하루 시간 소진 후에도 <b>이 앱은 남은 만큼 사용</b>' : limitStrict() ? (s.ab > 0 ? ' · 하루 시간에서 같이 차감 · 하루 시간 소진 후 <b>이 앱만 보너스만큼(최대 ' + minLabel(s.ab) + ') 더 사용</b>' : ' · 하루 시간에서 같이 차감 · <b>하루 시간 소진 시 같이 잠김</b>') : ' · <b>하루 시간 소진 후에도 남은 만큼 사용</b>') : ''}</div></div>`;
   }
   const rest = dlOn ? '하루 시간 안에서 같이 차감 · <b>하루 시간 소진 시 같이 잠김</b>' : '하루 한도 꺼짐 · <b>제한 없음</b>';
   if(s.m.mode === 'WEEKLY' && s.t < 0)
@@ -5652,11 +5670,13 @@ function todayStatusHtml(){
   const { timed, free } = liveAppSets();
   const nm = k => esc((ST.apps.find(a=>a.app_package===k)||{}).app_name || k);
   const extra = [];
-  if(timed.length) extra.push('⏱ ' + timed.slice(0,3).map(t=>'<b>'+nm(t.pkg)+'</b> '+fmtMin(t.min)).join(' · ') + (timed.length>3?' 외 '+(timed.length-3)+'개':'') + (limitStrict()
+  if(timed.length) extra.push('⏱ ' + timed.slice(0,3).map(t=>'<b>'+nm(t.pkg)+'</b> '+fmtMin(t.min)).join(' · ') + (timed.length>3?' 외 '+(timed.length-3)+'개':'') + (limitSep()
+      ? '은 하루 시간과 <b>따로</b> 계산 — 하루 시간을 다 써도 <b>그 앱만 남은 만큼 더 열림</b> (2번)'
+      : limitStrict()
       ? '은 하루 시간 <b>안에서</b> 그 앱만 더 짧게 쓰게 해 뒀어요 — 하루 시간을 다 쓰면 <b>같이 잠겨요</b>'
       : '은 따로 시간을 줘서 하루 시간을 다 써도 <b>그만큼 더 열려요</b>'));
   if(free.length) extra.push('♾️ ' + free.slice(0,3).map(k=>'<b>'+nm(k)+'</b>').join(' · ') + (free.length>3?' 외 '+(free.length-3)+'개':'') + '은 <b>시간 상관없이</b> 계속 열려요');
-  if(st.over > 0) extra.push('📞 시간이 끝난 뒤에도 ' + (limitStrict() ? '전화 등으로' : '전화·따로 시간을 준 앱으로') + ' <b>' + fmtMin(st.over) + '</b>을 더 썼어요 — 보너스를 주면 이만큼 먼저 채워서 <b>지금부터</b> 쓸 수 있게 드려요');
+  if(st.over > 0) extra.push('📞 시간이 끝난 뒤에도 ' + ((limitStrict() && !limitSep()) ? '전화 등으로' : '전화·따로 시간을 준 앱으로') + ' <b>' + fmtMin(st.over) + '</b>을 더 썼어요 — 보너스를 주면 이만큼 먼저 채워서 <b>지금부터</b> 쓸 수 있게 드려요');
   return `<div class="stBox navy"><div class="stH">오늘(${day}) 지금 상태</div>`
     + `<div class="stEq">${day}요일 한도 ${minLabel(st.base)}${st.bonus ? ` + 오늘 보너스 ${minLabel(st.bonus)} = <b>${minLabel(st.total)}</b>` : ''}</div>`
     + `<div class="abar" style="height:12px;margin:8px 0 6px"><i style="width:${pct}%;background:${st.left>0?'linear-gradient(90deg,#2563EB,#1B3A8F)':'linear-gradient(90deg,#F97316,#B42318)'}"></i></div>`
@@ -5992,7 +6012,7 @@ function appBonusCard(pkg){
   if(!s.bonusOk) return '';
   return `<div class="card">
     <div class="ttl">오늘만 이 앱 보너스</div>
-    <div class="val" style="margin:3px 0 6px">${s.ab>0 ? `오늘 준 보너스 <b>${minLabel(s.ab)}</b>` : '오늘 하루 이 앱만 시간 추가 · 내일 자동 초기화'}${(limitState().has && limitStrict()) ? '<br><span style="font-size:13px;color:#475467">하루 시간 소진 후에도 이 앱만 보너스만큼 더 사용 (다른 앱은 잠김 · 이 앱 남은 시간까지)</span>' : ''}</div>
+    <div class="val" style="margin:3px 0 6px">${s.ab>0 ? `오늘 준 보너스 <b>${minLabel(s.ab)}</b>` : '오늘 하루 이 앱만 시간 추가 · 내일 자동 초기화'}${(limitState().has && limitStrict() && !limitSep()) ? '<br><span style="font-size:13px;color:#475467">하루 시간 소진 후에도 이 앱만 보너스만큼 더 사용 (다른 앱은 잠김 · 이 앱 남은 시간까지)</span>' : ''}</div>
     ${bnStepHtml('abnPick', ABN_PICK)}
     <div class="bnBtns">
       <button class="btn btn-p" onclick="appGiveBonus('${esc(pkg)}', ABN_PICK)">이 앱 시간 더 주기</button>
@@ -6024,6 +6044,7 @@ function openLimit(){
         onchange="toggleFlag('daily_limit_enabled',this.checked,openLimit)"><i></i></label></div></div>
     <div class="card">${rows}</div>
     ${bonusCard()}
+    ${limitModeCard()}
     ${lockModeCard('limit')}
     ${commsOffCard('limit')}
 
@@ -7550,6 +7571,133 @@ function noAppSwitchOk(p){ p = p || ST.pol || {}; return p.noapp_switch_ok === '
  *   · 자녀를 아직 안 골랐으면(정책 없음) 새 규칙으로 설명한다 — 앞으로 모든 폰이 그쪽이다.
  *   🔴 「더 열려요 · 최대 N분」 문구는 전부 이 함수를 본다(3-25b). */
 function limitStrict(p){ p = p || ST.pol || {}; return !Object.keys(p).length || p.limit_strict_ok === 'true'; }
+/** ⏱ 2026-12-05 대표점장 「부모가 두 개 중 골라 쓰게」 — 하루 한도가 끝났을 때 앱별 시간을 어떻게 할지
+ *   · limit_app_mode = "1" : 하루 한도 끝나면 전부 잠금 · 앱별 시간도 하루 한도에서 같이 빠짐(v93~v98 동작)
+ *                     "2" : 앱별 시간은 하루 한도와 따로 셈 · 하루 한도가 끝나도 그 앱은 자기 시간까지 열림
+ *                     없음 : 아직 안 고름 → 폰은 1번으로 돈다
+ *   · limit_mode_ok = "true" : 이 폰 공신폰 앱(v99+)이 두 방식을 알아듣는다(폰이 올린다)
+ *   · 🔴 limit_app_mode 는 부모·전산만 쓰고 폰은 받기만 한다(3-43) — 자녀앱이 되올리지 않게
+ *   · 🔴 화면 문구는 전부 limitSep() 을 본다 — 따로 판단하면 설명과 폰이 어긋난다(3-25b)
+ *   · LIMIT_MODE_PREVIEW : v99 전에 창 모양을 미리 보는 매장 폰(테스트폰·자녀폰 체험판). 폰 동작은 v99 부터.
+ */
+const LIMIT_MODE_PREVIEW = ['R4D2-J73V', 'JSPY-LHW8'];
+function limitModeReal(p){ p = p || ST.pol || {}; return p.limit_mode_ok === 'true'; }
+function limitModeOk(p){ p = p || ST.pol || {}; return limitModeReal(p) || LIMIT_MODE_PREVIEW.includes(ST.code); }
+function limitAppMode(p){ p = p || ST.pol || {}; const v = p.limit_app_mode; return v === '2' ? '2' : (v === '1' ? '1' : ''); }
+function limitSep(p){ p = p || ST.pol || {}; return limitModeOk(p) && limitAppMode(p) === '2'; }
+
+/** 예시에 쓸 숫자 — 그 자녀의 오늘(없으면 아무 요일) 하루 한도 + 앱별 시간 앱 하나 */
+function limitModeExample(){
+  const p = ST.pol || {};
+  let lim = Number(p['limit_day_' + _dayIdx()] ?? -1);
+  if (!(lim > 0)) { for (let i = 1; i <= 7; i++) { const v = Number(p['limit_day_' + i] ?? -1); if (v > 0) { lim = v; break; } } }
+  if (!(lim > 0)) lim = 60;
+  let app = '카카오톡', am = 30;
+  try {
+    const t = liveAppSets().timed.filter(x => x.min > 0);
+    if (t.length) { app = (ST.apps.find(a => a.app_package === t[0].pkg) || {}).app_name || t[0].pkg; am = t[0].min - (t[0].bonus || 0); if (!(am > 0)) am = t[0].min; }
+  } catch(e) {}
+  return { lim, app, am, n: (()=>{ try { return liveAppSets().timed.length; } catch(e) { return 0; } })() };
+}
+
+/** 1번·2번 고르는 두 칸 — 강제 창과 하루 한도 화면이 같이 쓴다(한 군데서만 그린다 · 3-13) */
+function limitModeChoicesHtml(sel, fn){
+  const x = limitModeExample(), a = esc(x.app);
+  const opt = (v, ttl, eq, lines) => `<div class="lmOpt${sel === v ? ' on' : ''}" onclick="${fn}('${v}')">
+      <div class="lmH"><span class="lmR"></span><b>${ttl}</b></div>
+      <div class="lmEq">${eq}</div>
+      <div class="lmL">${lines}</div></div>`;
+  return opt('1', '1번 · 하루 한도 끝나면 전부 잠금',
+      `하루 <b>${minLabel(x.lim)}</b> 중 ${a} <b>${minLabel(x.am)}</b>까지 = 하루 최대 <b>${minLabel(x.lim)}</b>`,
+      `· ${a} 사용 시간도 하루 한도에서 같이 차감<br>· 하루 한도 소진 시 ${a} 시간이 남아도 전부 잠김`)
+    + opt('2', '2번 · 앱별 시간은 따로',
+      `하루 <b>${minLabel(x.lim)}</b> + ${a} <b>${minLabel(x.am)}</b> = 하루 최대 <b>${minLabel(x.lim + x.am)}</b>`,
+      `· ${a} 사용 시간은 하루 한도와 별도 계산<br>· 하루 한도 소진 후에도 ${a}만 남은 시간까지 사용`);
+}
+
+/** 🔔 강제 선택 창 — 하루 한도 켬 + 새 폰 + 아직 안 고름이면 홈을 열 때마다 덮는다(고르기 전엔 안 닫힘) */
+let LM_PICK = '';
+function limitModeAsk(){
+  try {
+    const p = ST.pol || {};
+    if (!ST.code || !limitModeOk(p) || p.daily_limit_enabled !== 'true' || limitAppMode(p)) return;
+    if (document.getElementById('lmPop')) return;
+    LM_PICK = '';
+    const d = document.createElement('div');
+    d.id = 'lmPop'; d.className = 'lmPop';
+    d.innerHTML = `<div class="lmBox">
+      <div class="lmTag">꼭 골라 주세요${ST.name ? ' · ' + esc(ST.name) : ''}</div>
+      <h3>하루 한도가 끝나면<br>앱별 시간은 어떻게 할까요?</h3>
+      <div class="lmNow">지금 설정 : 하루 ${minLabel(limitModeExample().lim)}${limitModeExample().n ? ' · 앱별 시간 ' + limitModeExample().n + '개' : ' · 앱별 시간 없음'}</div>
+      <div id="lmOpts">${limitModeChoicesHtml('', 'limitModePick')}</div>
+      <div class="lmErr" id="lmErr"></div>
+      <button class="instGo" onclick="limitModeSave()">이걸로 정하기</button>
+      <div class="lmSmall">고르기 전에는 닫히지 않음 · 나중에 「하루에 폰 쓸 수 있는 시간」에서 변경 가능</div>
+      ${limitModeReal(p) ? '' : '<div class="lmPrev">매장 폰 미리보기 · 실제 동작은 공신폰 앱 v99부터</div>'}
+    </div>`;
+    document.body.appendChild(d);
+  } catch(e) {}
+}
+function limitModePick(v){
+  LM_PICK = v;
+  const o = document.getElementById('lmOpts'); if (o) o.innerHTML = limitModeChoicesHtml(v, 'limitModePick');
+  const e = document.getElementById('lmErr'); if (e) e.textContent = '';
+}
+async function limitModeSave(){
+  if (!LM_PICK) { const e = document.getElementById('lmErr'); if (e) e.textContent = '1번이나 2번 중 하나를 골라 주세요'; return; }
+  await limitModeSet(LM_PICK, true);
+}
+async function limitModeSet(v, fromPop){
+  loading(true);
+  try {
+    await savePol([{ key:'limit_app_mode', value:v }]);
+    loading(false);
+    const pop = document.getElementById('lmPop'); if (pop) pop.remove();
+    toast(v === '2' ? '2번으로 저장 · 앱별 시간은 따로 계산' : '1번으로 저장 · 하루 한도 끝나면 전부 잠금');
+    logSetting('하루 한도 끝난 뒤 앱별 시간 : ' + (v === '2' ? '2번(앱별 시간 따로)' : '1번(전부 잠금)') + '(으)로 정함');
+    if (!fromPop && document.getElementById('lmCard')) openLimit();
+  } catch(e) {
+    loading(false);
+    const er = document.getElementById('lmErr');
+    if (er) er.textContent = '저장 실패 : ' + (e && e.message || '다시 눌러 주세요'); else toast('저장 실패: ' + (e && e.message));
+  }
+}
+/** 「하루에 폰 쓸 수 있는 시간」 화면의 칸 — 새 폰만 고를 수 있다 */
+function limitModeCard(){
+  if (!limitModeOk()) return '';
+  const cur = limitAppMode();
+  return `<div class="card" id="lmCard"><div class="ttl">하루 한도 끝난 뒤 앱별 시간</div>
+    <div class="val" style="margin:3px 0 8px">${cur ? '현재 <b>' + cur + '번</b>' : '<b style="color:#B42318">아직 안 고름</b> · 지금은 1번으로 동작'}</div>
+    ${limitModeChoicesHtml(cur, 'limitModeSetCard')}
+    ${limitModeReal() ? '' : '<div class="lmPrev">매장 폰 미리보기 · 실제 동작은 공신폰 앱 v99부터</div>'}</div>`;
+}
+function limitModeSetCard(v){ if (v === limitAppMode()) return; limitModeSet(v, false); }
+
+/** 2번일 때 하루 한도가 끝나도 열려 있는 앱(앱별 시간이 남은 것) — 실시간 화면 한 줄 */
+function limitSepOpenApps(){
+  if (!limitSep()) return [];
+  try {
+    return liveAppSets().timed.map(t => ({ pkg:t.pkg, s:appStateOf(t.pkg) }))
+      .filter(x => x.s.left > 0 && !x.s.blocked)
+      .map(x => ({ name:(ST.apps.find(a => a.app_package === x.pkg) || {}).app_name || x.pkg, left:x.s.left }));
+  } catch(e) { return []; }
+}
+
+/** 🧮 2번 계산법 — appsCalcHtml 이 부른다 */
+function appsCalcSepHtml(){
+  return '<div class="eqw" style="margin-top:0"><div class="eqt">🧮 예) 하루 한도 1시간 + 유튜브만 30분 · 2번(앱별 시간 따로)</div>' +
+    '<div class="eqr"><span>하루 한도<br><b>1시간</b></span><i>+</i><span>유튜브만<br><b>30분</b></span><i>=</i>' +
+    '<span class="tot">하루 최대<br><b>1시간 30분</b></span></div>' +
+    '<div class="eqs">· 유튜브 사용 시간은 <b>하루 1시간과 따로</b> 계산<br>' +
+    '· 하루 1시간 소진 시 다른 앱은 잠기고 <b>유튜브만</b> 남은 시간까지 사용<br>' +
+    '· 유튜브 30분 소진 시 하루 시간이 남아도 <b>유튜브만</b> 잠김<br>' +
+    '· 「하루에 폰 쓸 수 있는 시간」에서 1번(전부 잠금)으로 변경 가능</div></div>' +
+    '<div class="xmode">' +
+    '<div><b>⛔ 즉시 차단</b><span>하루 한도와 상관없이 <b>늘</b> 막힘</span></div>' +
+    '<div><b>⏱ 시간 제한</b><span>그 앱만 <b>따로</b> 계산 · 하루 한도 안 깎음</span></div>' +
+    '<div><b>♾️ 일일한도 중 무제한</b><span>하루 한도를 다 써도 열림 · 한도 안 깎음</span></div></div>' +
+    '<div class="xcap">하루 전체를 줄이려면 <b>하루 한도</b>와 <b>앱별 시간</b>을 같이 줄여 주세요</div>';
+}
 function noAppCounted(p){ p = p || ST.pol || {}; return !noAppSwitchOk(p) || p.limit_noapp_counts === 'true'; }
 async function setNoAppCounted(on){
   loading(true);
@@ -7721,7 +7869,12 @@ function liveSummary(){
     // ⭐ 2026-11-03 설계안 A : **폰이 깎은 값**으로 판정한다(없으면 예전처럼 화면 켠 시간).
     //   🔴 여기를 안 바꾸면 메인 카드가 폰과 다른 말을 한다 — 28일·13대가 그랬다.
     const left = lim - liveLimitBaseMin();
-    if(left <= 0) return { lock:true, txt:'지금 잠김 · 오늘 사용시간 소진' };
+    if(left <= 0){
+      // 🆕 2026-12-05 : 2번(앱별 시간 따로)이면 앱별 시간이 남은 앱은 열려 있다
+      const op = limitSepOpenApps();
+      if(op.length) return { lock:true, txt:'지금 잠김 · 오늘 사용시간 소진 · ' + op.slice(0,2).map(o=>o.name + ' ' + fmtMin(o.left)).join(' · ') + (op.length>2?' 외 '+(op.length-2)+'개':'') + '만 사용 가능' };
+      return { lock:true, txt:'지금 잠김 · 오늘 사용시간 소진' };
+    }
     return { lock:false, txt:'사용 가능 · 오늘 ' + fmtMin(left) + ' 남음' };
   }
   return { lock:false, txt:'사용 가능 · 하루 한도 없음' };
@@ -7944,7 +8097,8 @@ function paintLive(){
   else if(dt){ why='사유 : <b class="lvWhy">취침시간</b>'; when='해제 : <b>'+dt.e+'</b> 자동'; }
   else if(_ac){ why='사유 : <b class="lvWhy">학원시간</b>'; when='해제 : <b>'+_ac.e+'</b> 자동'; }
   else if(lim===0){ why='사유 : <b class="lvWhy">오늘 사용 불가 요일</b>'; when='해제 : <b>내일 0시</b> 자동'; }
-  else if(lim>0 && lim-used<=0){ why='사유 : <b class="lvWhy">오늘 사용시간 소진</b>'; when='해제 : <b>내일 0시</b> 자동'; }
+  else if(lim>0 && lim-used<=0){ why='사유 : <b class="lvWhy">오늘 사용시간 소진</b>'; when='해제 : <b>내일 0시</b> 자동';
+    { const op = limitSepOpenApps(); if(op.length) when += '<br>앱별 시간 남은 앱 사용 가능(2번) : ' + op.slice(0,3).map(o=>'<b>'+esc(o.name)+'</b> '+fmtMin(o.left)).join(' · ') + (op.length>3?' 외 '+(op.length-3)+'개':''); } }
   const hero = '<div class="lvx '+(sum.lock?'lock':'free')+'">'
     + '<div style="min-width:0"><div class="t">'+(sum.lock?'지금 잠김':'지금 사용 가능')+'</div>'
     + (why ? '<div class="d">'+why+'<br>'+when+'</div>'
@@ -7963,7 +8117,8 @@ function paintLive(){
       + ' <b>' + fmtMin(exemptGap) + '</b> 제외 <span style="color:#98A2B3">(화면 켠 시간 전체 ' + fmtMin(screenMin) + ')</span>');
   if (lim > 0 && timed.length)
     tips.push('앱별 시간(' + timed.slice(0,3).map(t => '<b>' + esc(appNm(t.pkg)) + '</b> ' + fmtMin(t.min)).join(' · ') + (timed.length > 3 ? ' 외 ' + (timed.length - 3) + '개' : '') + ')'
-      + (limitStrict() ? ' : 하루 시간 안에서 차감 · <b>하루 시간 소진 시 같이 잠김</b>'
+      + (limitSep() ? ' : 하루 시간과 따로 계산(2번) · 하루 시간 소진 후에도 그 앱만 남은 만큼 사용 · 오늘 최대 <b>' + fmtMin(maxToday) + '</b>'
+       : limitStrict() ? ' : 하루 시간 안에서 차감 · <b>하루 시간 소진 시 같이 잠김</b>'
                        : ' : 하루 시간 소진 후에도 남은 만큼 사용 · 오늘 최대 <b>' + fmtMin(maxToday) + '</b>' + (free.length ? ' (무제한 앱 제외)' : '')));   // 🆕 12-02 : 새 폰(limitStrict)은 「최대 = 하루 한도」 · 🔴 무제한 앱은 더할 수가 없다(설계안 E · 3-19)
   if (lim > 0 && free.length)
     tips.push('일일한도 중 무제한(' + fmtList(free, 3) + ') : 하루 시간 소진 후에도 사용');
