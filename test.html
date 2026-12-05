@@ -54,7 +54,7 @@
   }
   .topAct:active{ transform:scale(.97) }
   /* 🆕 2026-10-20 : 설명서 항목 옆 [🛠 설치신청] 버튼 */
-  .dreq{ flex:0 0 auto; border:1.6px solid var(--navy); background:#fff; color:var(--navy);
+  .dreq{ flex:0 0 auto; border:1.6px solid #EA580C; background:#FFF4E5; color:#C2410C; box-shadow:0 2px 0 #FDBA74;
          border-radius:10px; padding:7px 11px; font-size:12.5px; font-weight:800;
          white-space:nowrap; cursor:pointer; margin-left:8px }
   .dreq:active{ transform:scale(.97) }
@@ -232,6 +232,7 @@
   .doc .dg{flex:1;min-width:0}
   .dact{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
   .doc .dt{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+  .doc .dt .dtn{font-weight:900;font-size:15.5px}
   .doc .dd{font-size:12.5px;color:var(--muted);margin-top:2px}
   .doc .db{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);
            border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:800;
@@ -246,7 +247,7 @@
   .introTop{text-align:center;margin-bottom:12px}
   .introT{font-size:17px;font-weight:900;color:#fff;letter-spacing:-.02em}
   .introS{font-size:13px;color:#98A2B3;margin-top:5px}
-  .introVid{width:100%;border-radius:14px;background:#000;display:block;max-height:52vh}
+  .introVid{width:100%;border-radius:14px;background:#000;display:block;max-height:60vh}
   .introAct{display:flex;gap:8px;margin-top:14px}
   .introAct .btn{flex:1}
   .introNote{font-size:12.5px;color:#98A2B3;text-align:center;margin-top:14px;line-height:1.7;word-break:keep-all}
@@ -264,7 +265,7 @@
   .bigv .bvb{display:inline-block;margin-top:11px;background:rgba(255,255,255,.22);
              border-radius:999px;padding:7px 15px;font-size:13.5px;font-weight:800}
   .dvwrap{margin-top:10px;border-radius:14px;overflow:hidden;background:#000}
-  .dvwrap video{width:100%;display:block;max-height:46vh;background:#000}
+  .dvwrap video{width:100%;display:block;max-height:72vh;background:#000}
   .dvnote{font-size:12px;color:var(--muted);margin:8px 2px 0;line-height:1.6;word-break:keep-all}
   .pick{display:flex;flex-direction:column;gap:10px;margin:4px 0 2px}
   .pick button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;
@@ -1480,9 +1481,9 @@
   <div class="introBox">
     <div class="introTop">
       <div class="introT">📺 시내모바일 공신폰 — 처음 보시는 분께</div>
-      <div class="introS">1분 20초면 다 아실 수 있습니다 🙂 소리를 켜 주세요.</div>
+      <div class="introS">1분이면 다 아실 수 있습니다 🙂 소리를 켜 주세요.</div>
     </div>
-    <video id="introVid" class="introVid" src="video-intro.mp4?v=20261029" playsinline preload="auto" controls></video>
+    <video id="introVid" class="introVid" src="video2-intro.mp4?v=20261206" playsinline preload="auto" controls></video>
     <div class="introAct">
       <div id="introWait" class="introWait hide">⏳ <b id="introSec">3</b>초 뒤 건너뛰기가 가능합니다</div>
       <button id="introSkip" class="btn btn-g hide" onclick="closeIntro()">건너뛰기</button>
@@ -1826,7 +1827,7 @@
     <div class="card tap" onclick="openDocs()">
       <div class="row">
         <div class="ic" style="background:#EEF2F7">📘</div>
-        <div class="grow"><div class="ttl">사용설명서 모음</div><div class="val">공신폰 설명서 7가지 · 영상으로도 보실 수 있습니다</div></div>
+        <div class="grow"><div class="ttl">사용설명서 모음</div><div class="val">공신폰 설명서 5가지 · 영상으로도 보실 수 있습니다</div></div>
         <div class="chev">›</div>
       </div>
     </div>
@@ -4662,7 +4663,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 62;
+const PW_REV = 63;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -11273,18 +11274,19 @@ function doLogout(){ removeChildUI(ST.code); }
 //   ⚠️ 파일명을 바꾸면 여기 src 도 같이 고쳐야 한다. 한글·대괄호는 주소에서 깨지므로 쓰지 않는다.
 const DOCS = [
   // v: 설명서 영상 (2026-10-05 신설). 없으면 「영상보기」 버튼이 안 나온다.
-  { f:'manual-app.pdf',       v:'video-app.mp4?v=20261029',       t:'시내모바일 앱 사용설명서',   d:'자녀폰에 깔린 앱은 무엇을 하나' },
-  { f:'manual-parentweb.pdf', v:'video-parentweb.mp4?v=20261029', t:'부모님 관리 웹앱 사용설명서', d:'지금 보고 계신 이 화면 쓰는 법' },
+  // 🆕 2026-12-06 (63차) : 설명서·영상 전부 새로 만듦 — 세로 카드 PDF(폰 화면 크기) + 세로 영상(720×1280).
+  //   새 파일 이름(manual2-* · video2-*)이라 고객판(index.html)이 쓰는 옛 파일(manual-* · video-*)은 그대로다.
+  //   n = 제목 앞 제품 이름(조금 강조) · c = 그 설명서 색. 시내YouTube·시내디엠 「상품」설명서는 목록에서 뺐다(대표점장).
+  { f:'manual2-app.pdf',       v:'video2-app.mp4?v=20261206',       n:'시내모바일 앱',     c:'#15A05A', t:'사용설명서', d:'자녀폰에 깔린 앱은 무엇을 하나' },
+  { f:'manual2-parentweb.pdf', v:'video2-parentweb.mp4?v=20261206', n:'부모님 관리 웹앱',  c:'#2563EB', t:'사용설명서', d:'지금 보고 계신 이 화면 쓰는 법' },
   // 🆕 2026-10-20 : req 가 있는 항목에만 **그 자리에서 신청하는 버튼**이 붙는다.
   //   설명서를 보다가 바로 신청하는 게 자연스럽다(대표점장). 오른쪽 위 통합 버튼은 뺐다.
-  { f:'manual-chrome.pdf',    v:'video-chrome.mp4?v=20261029',    t:'공신폰 크롬 사용설명서',     d:'허용 사이트·접속 요청은 어떻게', req:'chrome_requested',       rt:'공신폰 크롬' },
-  { f:'manual-sinaetube.pdf',     v:'video-sinaetube.mp4?v=20261029',     t:'시내YouTube 상품설명서',   d:'부모님이 허락한 영상만 보는 유튜브', req:'tube_install_requested', rt:'시내YouTube' },
-  // ⚠️ 유튜브는 설명서가 둘인데 **키는 하나**다. 한쪽에서 신청하면 다른 쪽도 「신청함」이 된다(의도).
-  { f:'manual-sinaetube-use.pdf', v:'video-sinaetube-use.mp4?v=20261029', t:'시내YouTube 사용설명서',   d:'영상 넣는 법 · 자녀 요청 받는 법', req:'tube_install_requested', rt:'시내YouTube' },
-  { f:'manual-sinaedm.pdf',   v:'video-sinaedm.mp4?v=20261029',   t:'시내디엠 상품설명서',        d:'인스타 DM 만 되는 전용 앱', req:'dm_install_requested',   rt:'시내디엠' },
-  { f:'manual-compare.pdf',   v:'video-compare.mp4?v=20261029',   t:'타 매장 공신폰 비교 설명서',  d:'다른 곳 공신폰과 무엇이 다른가' }
+  { f:'manual2-chrome.pdf',    v:'video2-chrome.mp4?v=20261206',    n:'공신폰 크롬',       c:'#0E9F9A', t:'사용설명서', d:'허용 사이트·접속 요청은 어떻게', req:'chrome_requested',       rt:'공신폰 크롬' },
+  { f:'manual2-sinaetube-use.pdf', v:'video2-sinaetube-use.mp4?v=20261206', n:'시내YouTube', c:'#E5322D', t:'사용설명서', d:'영상 넣는 법 · 자녀 요청 받는 법', req:'tube_install_requested', rt:'시내YouTube' },
+  { f:'manual2-compare.pdf',   v:'video2-compare.mp4?v=20261206',   n:'공신폰 비교',       c:'#7C3AED', t:'설명서',     d:'공신폰 방식마다 무엇이 다른가' }
 ];
 
+function docTitle(x){ return (x.n ? x.n + ' ' : '') + x.t; }
 function docUrl(f){ return new URL(f, location.href).href; }
 
 
@@ -11463,24 +11465,24 @@ function openDocs(){
     <div class="doc">
       <div class="dtop">
         <div class="di">📕</div>
-        <div class="dg"><div class="dt">${esc(x.t)}${x.isNew?`<span class="dnew">NEW!!</span>`:``}</div><div class="dd">${esc(x.d)}</div></div>
+        <div class="dg"><div class="dt">${x.n?`<b class="dtn" style="color:${esc(x.c||'#2563EB')}">${esc(x.n)}</b> `:``}${esc(x.t)}${x.isNew?`<span class="dnew">NEW!!</span>`:``}</div><div class="dd">${esc(x.d)}</div></div>
         ${x.req?`<button class="dreq ${reqDone(x.req)?'on':''}" id="dq_${esc(x.req)}_${esc(x.f)}"
            onclick="openReqOne('${esc(x.req)}','${esc(x.rt)}')">${reqDone(x.req)?'신청함':'🛠 설치신청'}</button>`:``}
       </div>
       <div class="dact">
-        ${x.v?`<button class="db vd" onclick="playDoc('${esc(x.v)}','${esc(x.t)}')">▶ 영상보기</button>`:``}
+        ${x.v?`<button class="db vd" onclick="playDoc('${esc(x.v)}','${esc(docTitle(x))}')">▶ 영상보기</button>`:``}
         <a class="db" href="${x.f}" target="_blank" rel="noopener noreferrer">📄 보기</a>
-        <button class="db sh" onclick="shareDoc('${esc(x.f)}','${esc(x.t)}','${esc(x.v||'')}')">공유하기</button>
+        <button class="db sh" onclick="shareDoc('${esc(x.f)}','${esc(docTitle(x))}','${esc(x.v||'')}')">공유하기</button>
       </div>
     </div>`).join('');
   openSub('사용설명서 모음', `
-    <button class="bigv" onclick="playDoc('video-intro.mp4?v=20261029','시내모바일 공신폰 — 대표 설명서 영상')">
+    <button class="bigv" onclick="playDoc('video2-intro.mp4?v=20261206','시내모바일 공신폰 — 대표 설명서 영상')">
       <div class="bvt">🎬 대표 설명서 영상</div>
       <div class="bvd">공신폰이 무엇이고 이 화면으로 무엇을 할 수 있는지,
-        <b>1분 20초</b>에 전부 담았습니다. 처음 보시는 분은 이것부터 보세요 🙂</div>
+        <b>1분</b> 안에 전부 담았습니다. 처음 보시는 분은 이것부터 보세요 🙂</div>
       <div class="bvb">▶ 지금 보기</div>
     </button>
-    <div class="note"><b>▶ 영상보기</b>는 30초 안팎으로 핵심만 짚어 드립니다 (소리·자막 같이 나옵니다).
+    <div class="note"><b>▶ 영상보기</b>는 30초~50초로 핵심만 짚어 드립니다 (소리·자막 같이 나옵니다).
       <b>📄 보기</b>는 설명서를 새 창에서 열고, <b>공유하기</b>는 영상이나 설명서를 카톡으로 보냅니다.</div>
     <div class="card" style="padding-top:4px;padding-bottom:4px">${rows}</div>
     <div class="shnote">주변에 <b>공신폰이 필요한 분</b>이 있으면 이 설명서를 공유해 주세요 🙏</div>
@@ -11512,7 +11514,7 @@ function shareDoc(f, title, v){
     <div class="pick">
       <button onclick="shareFile('${esc(v)}','${esc(title)} 영상')">
         <span class="pi">🎬</span><span>설명 영상 보내기
-          <span class="ps">30초 안팎 · 소리와 자막이 함께 나옵니다</span></span></button>
+          <span class="ps">30초~50초 · 소리와 자막이 함께 나옵니다</span></span></button>
       <button onclick="shareFile('${esc(f)}','${esc(title)}')">
         <span class="pi">📄</span><span>설명서 보내기
           <span class="ps">글씨가 크고 그림이 많은 PDF 입니다</span></span></button>
