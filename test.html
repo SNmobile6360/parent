@@ -319,6 +319,41 @@
   .btn.btn-y{width:auto;padding:12px 20px;font-size:15px;flex:0 0 auto}
 
   /* 📲 2026-11-10 : 카톡으로 들어온 분께 「홈 화면에 설치」 (대표점장 지시) — JS 는 showInstPop() */
+  /* 🆕 2026-12-05 (52차) 업데이트 공지 창 — 옆으로 넘겨 보기 · 오늘 하루 안 보기 */
+  .ntPop{position:fixed;inset:0;z-index:9500;background:rgba(16,24,40,.62);display:flex;align-items:center;justify-content:center;padding:14px}
+  .ntWrap{width:100%;max-width:420px}
+  .ntSkip{display:flex;align-items:center;gap:8px;color:#fff;font-size:15px;font-weight:800;margin:0 4px 10px;cursor:pointer}
+  .ntSkip input{width:22px;height:22px;accent-color:#2563EB}
+  .ntBox{background:#fff;border-radius:22px;padding:18px 0 14px;max-height:86dvh;display:flex;flex-direction:column}
+  .ntHd{display:flex;align-items:baseline;gap:8px;padding:0 20px 10px;border-bottom:1px solid #F2F4F7}
+  .ntHd b{font-size:20px;font-weight:900;color:#101828}
+  .ntHd span{font-size:13px;font-weight:800;color:#fff;background:#2563EB;border-radius:999px;padding:2px 10px}
+  .ntTrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;min-height:0}
+  .ntTrack::-webkit-scrollbar{display:none}
+  .ntSl{flex:0 0 100%;scroll-snap-align:start;padding:14px 20px 4px;overflow-y:auto;box-sizing:border-box}
+  .ntN{font-size:17px;font-weight:900;color:#1D4ED8;line-height:1.4;margin-bottom:10px;word-break:keep-all}
+  .ntN i{font-style:normal;color:#93C5FD;margin-right:6px}
+  .ntImgs{display:flex;gap:8px;justify-content:center;margin-bottom:10px}
+  .ntImgs figure{margin:0;flex:1;max-width:220px;text-align:center}
+  .ntImgs img{width:100%;height:250px;object-fit:cover;object-position:top;border-radius:14px;border:1px solid #EAECF0;box-shadow:0 2px 8px rgba(16,24,40,.08);display:block}
+  .ntImgs figure.one{max-width:250px}
+  .ntImgs figure.one img{height:300px}
+  .ntImgs figcaption{font-size:12px;font-weight:800;margin-top:5px;color:#fff;border-radius:999px;padding:1px 8px;display:inline-block}
+  .ntPts{background:#F2F4F7;border-radius:14px;padding:10px 13px;font-size:14px;color:#344054;line-height:1.65;font-weight:600}
+  .ntPts div{padding-left:12px;text-indent:-12px}
+  .ntPts div::before{content:'• ';color:#2563EB;font-weight:900}
+  .ntPts b{color:#1D4ED8}
+  .ntPts .r{color:#B42318}.ntPts .g{color:#067647}
+  .ntGo{display:block;margin:10px auto 0;border:0;background:none;color:#2563EB;font-size:14px;font-weight:800;cursor:pointer}
+  .ntDots{display:flex;gap:6px;justify-content:center;padding:10px 0 4px}
+  .ntDots i{width:7px;height:7px;border-radius:99px;background:#D0D5DD;transition:all .2s}
+  .ntDots i.on{width:20px;background:#2563EB}
+  .ntCnt{text-align:center;font-size:12px;color:#98A2B3;font-weight:700}
+  .ntBtns{display:flex;gap:10px;padding:10px 18px 0}
+  .ntBtns button{border-radius:14px;font-size:16px;font-weight:800;padding:13px 0;cursor:pointer}
+  .ntBtns .c{flex:0 0 30%;border:0;background:none;color:#2563EB}
+  .ntBtns .n{flex:1;border:2px solid #2563EB;background:#fff;color:#2563EB}
+  .ntBtns .n.last{background:#2563EB;color:#fff}
   .lmdPop{position:fixed;inset:0;z-index:9600;display:flex;align-items:center;justify-content:center;
          background:rgba(16,24,40,.62);padding:16px}
   .lmdPop .lmdBox{background:#fff;width:100%;max-width:440px;border-radius:22px;padding:20px 18px 16px;max-height:94dvh;overflow-y:auto}
@@ -1362,6 +1397,25 @@
   /* 🆕 2026-12-04 매장 DNS 기본 차단(넣어도 안 열리는 사이트) — 빨간 줄 · 빨간 칩 · 노란 카톡 버튼 */
   .actRow.dns{border-left-color:#F04438;background:#FFF6F5;border-radius:0 12px 12px 0}
   .actK.dns{background:#F04438}
+  /* 🆕 52차 : 폰 사용기록 — 한 줄 + 자세히보기(업데이트 사항과 같은 모양) */
+  .actHasMore{cursor:pointer}
+  .actS .actMore{margin-left:8px;font-size:12px;font-weight:800;color:#1D4ED8}
+  .actS .actMore::after{content:'자세히보기 ›'}
+  .actOpen .actS .actMore::after{content:'접기'}
+  .actCnt{color:#B42318;font-weight:800}
+  .actD{display:none;margin-top:7px;background:#F8FAFC;border-radius:10px;padding:8px 10px;font-size:13px;color:#344054;line-height:1.6;font-weight:600}
+  .actOpen .actD{display:block}
+  .actD .actPath{background:#fff;border:1px solid #EAECF0;margin:6px 0 0}
+  .actOk,.actWhy{white-space:nowrap}
+  .actOk{color:#067647;background:#DCFAE6;border-radius:6px;padding:0 6px;font-weight:900}
+  .actWhy{color:#93370D;background:#FEF0C7;border-radius:6px;padding:0 6px;font-weight:800}
+  .actGuide{margin-top:12px;background:#fff;border:1px solid #EAECF0;border-radius:14px;padding:11px 13px;font-size:13px;color:#475467;cursor:pointer}
+  .actGuide .gH{font-weight:800;color:#344054;display:flex;justify-content:space-between}
+  .actGuide .gH::after{content:'자세히보기 ›';color:#1D4ED8;font-size:12.5px}
+  .actGuide.actOpen .gH::after{content:'접기'}
+  .actGuide .gB{display:none;margin-top:8px;line-height:1.75}
+  .actGuide.actOpen .gB{display:block}
+  .actGuide .gB span{display:inline-block;color:#fff;border-radius:6px;padding:0 6px;font-size:11.5px;font-weight:800;margin-right:4px}
   .dnsAsk{display:inline-block;margin-top:6px;background:#FEE500;color:#191600 !important;font-size:12px;font-weight:800;border-radius:8px;padding:4px 9px;text-decoration:none}
   .item.dnsBad{background:#FFF6F5;border-radius:14px;margin:4px -6px;padding:11px 8px;outline:2px solid #FECDCA;border-bottom:0}
   .dnsChip{display:inline-block;background:#F04438;color:#fff;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 7px;margin-left:6px;vertical-align:1px}
@@ -2345,7 +2399,7 @@ async function enterMain(){
 //   ※ PIN 통과 후에만 기록한다 (코드만 아는 사람이 연동 표시를 남기지 못하게)
 const WEB_VER = '1.0';
 // 🆕 배포할 때마다 여기만 고치면 전산 표시가 바뀝니다. (부모앱 VERSION_LABEL 과 같은 역할)
-const WEB_LABEL = '12월5일 51차 테스트판 · 시간측정 방식 선택 표시';
+const WEB_LABEL = '12월5일 52차 테스트판 · 업데이트 공지 · 사용기록 간단하게';
 // 🆕 2026-10-06 : 기록이 실패했는지 기억한다. 실패했으면 다음에 앱으로 돌아올 때 다시 시도한다.
 //   ※ 예전에는 실패를 조용히 삼켜서(아래 catch), 한 번 실패하면 전산에 **영원히 「미연동」**으로 남았다.
 //      부모님은 멀쩡히 쓰고 계신데 매장에만 안 뜨는 상태가 된다. 실제로 그런 문의가 있었다.
@@ -3057,6 +3111,7 @@ function paintMain(){
   paintHomeExtras();     // 🆕 2026-11-10 : 📲 더 넣기 상자 + 🗺 작은 지도
   paintNewBadges();      // 🆕 46차 : 「새 기능」 표시는 2차수까지만
   limitModeAsk();        // 🆕 2026-12-05 : 하루 한도 1번·2번 강제 선택 창(새 폰 · 아직 안 고름)
+  noticeAsk();          // 🆕 52차 : 업데이트 공지 창(오늘 하루 안 보기 · 옆으로 넘기기)
 }
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -3740,6 +3795,8 @@ function closeSub(){ navBack(); }
 //  ▸ 안 읽은 표시 : localStorage 'news_seen' = 마지막으로 본 가장 새 날짜. 저장이 막힌 브라우저면 NEW 가 늘 보일 뿐이다.
 // ══════════════════════════════════════════════════════════════════
 const NEWS = [
+  {d:'2026-12-05', tag:'부모 앱', t:'폰 사용기록 간단하게',
+   b:'한 줄 = 종류 색 칩 + 무엇 + 시각\n줄 누르기 → 자세히보기 (막힌 이유 · 거쳐 온 화면)'},
   {d:'2026-12-05', tag:'부모 앱', t:'홈 화면 개선 · 「매장에 부탁하기」 추가',
    b:'맨 위 카드 3개 : 기능 모아보기 · 오늘 아이가 폰을 쓴 시간 · 매장에 부탁하기\n「매장에 부탁하기」 : 부탁 내용을 적고 카카오톡으로 매장에 바로 전달'},
   {d:'2026-12-05', tag:'부모 앱', t:'시간 메뉴 정리',
@@ -3818,6 +3875,84 @@ function paintNewsCard(){
   if ($v) $v.textContent = top ? (newsMD(top.d) + ' · ' + top.t) : '업데이트 없음';
   const unread = newsHasUnread();
   ['newsDot1','newsDot2'].forEach(id => { const e = document.getElementById(id); if (e) e.classList.toggle('hide', !unread); });
+}
+
+// ══════════ 📢 2026-12-05 (52차) 업데이트 공지 창 ══════════
+//   대표점장 : 「업데이트 사항 참고해서 공지 · 오늘 하루 안 보기 · 많으면 옆으로 넘겨서 · 실제 화면 사진으로」
+//   ▸ 새 공지를 낼 때 : NOTICE.id 를 새 날짜로 바꾸고 slides 를 갈아 끼운다(그 id 로 「다시 안 보기」를 센다).
+//   ▸ 「확인」(마지막 장) = 이 공지 다시 안 띄움 · 「닫기」 = 다음에 열면 다시 · 「오늘 하루 안 보기」 = 오늘만 안 띄움.
+//   ▸ 사진 : img/n-*.png = 부모웹앱 실제 화면(보기용 값) · img/r-*.jpg = 매장 자녀폰 실제 화면.
+//   🔴 하루 한도 1번·2번 선택 창(lmdPop)이 떠 있으면 공지는 안 띄운다(창 두 개 겹침 금지).
+const NOTICE = {
+  id:'2026-12-05', when:'12월 5일',
+  slides:[
+    { t:'홈 「매장에 부탁하기」 추가', imgs:[['n-home.png','부모웹앱 홈','#2563EB']],
+      pts:['홈 맨 위 카드 3개 : <b>기능 모아보기 · 오늘 쓴 시간 · 매장에 부탁하기</b>','부탁 내용 적기 → <b>카카오톡으로 매장에 바로 전달</b>'], go:'openStoreAsk' },
+    { t:'하루 한도 + 앱별 시간 → 한 화면', imgs:[['n-limit.png','부모웹앱','#2563EB'],['r-limit-lock.jpg','자녀폰 (한도 끝)','#B42318']],
+      pts:['메뉴 이름 : <b>일일 시간 한도 · 앱별 시간 제한</b>','하루 한도와 앱마다 요일별 시간을 <b>한 화면에서</b> 설정','하루 한도 끝 → <b class="r">자녀폰 잠김</b> (오른쪽 화면)'], go:'openLimit' },
+    { t:'폰 즉시 잠금 — 시간 직접 정하기', imgs:[['n-force.png','부모웹앱','#2563EB'],['r-force.jpg','자녀폰 (잠김)','#B42318']],
+      pts:['30분 · 1시간 · 2시간 외에 <b>시 · 분 직접</b> 설정','<b>즉시잠금</b> → 해제할 때까지 잠김','<b>즉시잠금 해제</b> → 바로 풀림'], go:'openForceLock' },
+    { t:'앱 아이콘 숨기기 추가', imgs:[['n-hide.png','부모웹앱','#2563EB']],
+      pts:['앱 사용 차단 설정 → 앱 고르기 → <b>앱 아이콘 숨기기</b>','숨긴 동안 <b class="r">아이콘 안 보임 · 실행 불가</b>','해제 → 홈 화면 맨 뒤에 다시 표시'], go:'openApps' },
+    { t:'공신폰 크롬 — 사이트 신호등', imgs:[['n-noopen.png','부모웹앱','#2563EB']],
+      pts:['<b class="g">🟢 초록</b> = 사용 가능 · <b class="r">🔴 빨강</b> = 막힘','웹사이트 · 인스타그램 · 유튜브 사용 여부를 한눈에','막힌 사이트 → <b>자세히보기</b>로 대표 주소 확인'], go:'openNoOpen' },
+    { t:'폰 사용기록 — 한 줄로 간단하게', imgs:[['n-act.png','부모웹앱','#2563EB']],
+      pts:['한 줄 = <b>종류 색 칩 + 무엇 + 시각</b>','줄 누르기 → <b>자세히보기</b> (막힌 이유 · 거쳐 온 화면)','<b class="g">차단</b> = 아이가 열려다 막힌 것'], go:'openActivity' },
+    { t:'글씨 크기 4단계', imgs:[['n-text.png','부모웹앱','#2563EB','bottom']],
+      pts:['더보기 → <b>글씨 크기</b>','보통 · 조금 크게 · 크게 · 아주 크게','<b>이 폰에만</b> 적용'], go:'tzOpen' }
+  ]
+};
+let NT_SHOWN = false;
+function ntToday(){ const d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
+function noticeAsk(force){
+  try{
+    if(!force){
+      if(NT_SHOWN || !ST.code || document.getElementById('lmdPop') || document.getElementById('ntPop')) return;
+      if(localStorage.getItem('notice_done') === NOTICE.id) return;
+      if(localStorage.getItem('notice_skip') === NOTICE.id + '|' + ntToday()) return;
+    }
+    NT_SHOWN = true;
+    const S = NOTICE.slides;
+    const d = document.createElement('div'); d.id = 'ntPop'; d.className = 'ntPop';
+    d.innerHTML = '<div class="ntWrap"><label class="ntSkip"><input type="checkbox" id="ntSkipChk">오늘 하루 안 보기</label>'
+      + '<div class="ntBox"><div class="ntHd"><b>업데이트 안내</b><span>' + NOTICE.when + '</span></div>'
+      + '<div class="ntTrack" id="ntTrack">' + S.map((s,i) => '<div class="ntSl"><div class="ntN"><i>' + (i+1) + '.</i>' + s.t + '</div>'
+          + '<div class="ntImgs">' + s.imgs.map(m => '<figure' + (s.imgs.length === 1 ? ' class="one"' : '') + '><img src="img/' + m[0] + '?v=1205"' + (m[3] ? ' style="object-position:' + m[3] + '"' : '') + ' alt="' + esc(m[1]) + ' 화면" loading="lazy"><figcaption style="background:' + m[2] + '">' + m[1] + '</figcaption></figure>').join('') + '</div>'
+          + '<div class="ntPts">' + s.pts.map(p => '<div>' + p + '</div>').join('') + '</div>'
+          + (s.go ? '<button class="ntGo" onclick="ntGoTo(\'' + s.go + '\')">이 화면 바로가기 ›</button>' : '') + '</div>').join('') + '</div>'
+      + '<div class="ntDots" id="ntDots">' + S.map((s,i) => '<i' + (i ? '' : ' class="on"') + '></i>').join('') + '</div>'
+      + '<div class="ntCnt" id="ntCnt">1 / ' + S.length + ' · 옆으로 넘겨 보기</div>'
+      + '<div class="ntBtns"><button class="c" onclick="ntClose(false)">닫기</button><button class="n" id="ntNext" onclick="ntNext()">다음 ›</button></div>'
+      + '</div></div>';
+    document.body.appendChild(d);
+    const tr = document.getElementById('ntTrack');
+    tr.addEventListener('scroll', () => { clearTimeout(tr._t); tr._t = setTimeout(ntPaint, 60); });
+  }catch(e){}
+}
+function ntIdx(){ const tr = document.getElementById('ntTrack'); return tr ? Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)) : 0; }
+function ntPaint(){
+  const i = ntIdx(), n = NOTICE.slides.length;
+  document.querySelectorAll('#ntDots i').forEach((e,k) => e.classList.toggle('on', k === i));
+  const c = document.getElementById('ntCnt'); if(c) c.textContent = (i+1) + ' / ' + n + (i < n-1 ? ' · 옆으로 넘겨 보기' : '');
+  const b = document.getElementById('ntNext'); if(b){ b.textContent = i < n-1 ? '다음 ›' : '확인'; b.classList.toggle('last', i >= n-1); }
+}
+function ntNext(){
+  const tr = document.getElementById('ntTrack'); if(!tr) return;
+  const i = ntIdx();
+  if(i >= NOTICE.slides.length - 1){ ntClose(true); return; }
+  tr.scrollTo({ left:(i+1) * tr.clientWidth, behavior:'smooth' });
+}
+function ntClose(done){
+  try{
+    if(done) localStorage.setItem('notice_done', NOTICE.id);
+    const c = document.getElementById('ntSkipChk');
+    if(c && c.checked) localStorage.setItem('notice_skip', NOTICE.id + '|' + ntToday());
+  }catch(e){}
+  const p = document.getElementById('ntPop'); if(p) p.remove();
+}
+function ntGoTo(fn){
+  ntClose(false);
+  try{ if(typeof window[fn] === 'function') window[fn](); }catch(e){}
 }
 
 function openNews(){
@@ -4492,7 +4627,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 51;
+const PW_REV = 52;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -5872,44 +6007,55 @@ function actInner(s){
   s = String(s||''); const i = s.lastIndexOf('('); if(i < 0) return '';
   let x = s.slice(i + 1); if(x.endsWith(')')) x = x.slice(0, -1); return x;
 }
-// 🆕 44차 : 아이콘 칸(이모지)을 빼고 작은 색 점 하나만 · 문구는 명사형 · 「✅ 잘 막혔어요」 → 「차단」
+// 🆕 2026-12-05 (52차) 대표점장 「폰 사용기록도 업데이트 사항처럼 간단하게 · 자세히보기 · ~요 말투 금지」
+//   한 줄 = 색 칩 + 짧은 제목 + 시각만. 경로·이유·설명은 「자세히보기 ›」를 눌러야 보인다(업데이트 사항과 같은 모양).
+//   자세히 안 첫 줄 = 이 기록이 무슨 뜻인지 「상황 → 결과」 한 줄(명사형).
 function actRow(r){
-  // 🆕 45차 대표점장 「강조할 부분은 색으로 기존처럼 · 뭐가 뭔지 한눈에」 → 줄 맨 앞에 **색 칩**으로 종류를 적는다
-  //   차단(초록 · 36차 「지켜졌다」 색) · 잠금(남색) · 해제(하늘) · 전원 켜짐(파랑) · 전원 꺼짐(회색) · 설정(보라) · 새 앱(주황) · 위치(분홍)
   const nm = s => esc(String(s||''));
-  const n = Number(r.n)||1, tm = actTime(r.at) + (n>1 ? ' · ' + n + '회' : '');
-  let k='', kc='', title=nm(r.target), sub=tm, tag='', tagCls='';
+  const n = Number(r.n)||1;
+  let k='', kc='', title=nm(r.target), tag='', tagCls='', why='', det='', act='';
   switch(r.kind){
-    case 'link':   k='차단'; kc='blk'; title=(nm(r.src_name)||'앱') + ' → ' + nm(r.target); sub=(r.detail ? actPathHtml(r.detail, r.target) : '') + '접속 시도 · ' + tm; break;
-    case 'site':   k='차단'; kc='blk'; title='크롬 → ' + nm(r.target); sub=(r.detail ? actPathHtml(r.detail, r.target) : '') + '접속 시도 · ' + tm; break;
-    case 'app':    k='차단'; kc='blk'; title=nm(r.target) + ' 실행 시도'; if(r.detail){ tag=nm(actCutParen(r.detail)); tagCls='why'; }
-      { const inner = r.detail ? actInner(r.detail) : '';
-        sub = (inner.includes(' → ') ? actPathHtml(inner, r.target) : (inner ? nm(inner) + ' · ' : '')) + tm; } break;
+    case 'link':   k='차단'; kc='blk'; title=(nm(r.src_name)||'앱') + ' → ' + nm(r.target);
+      why='앱 안 링크로 인터넷 접속 시도 → <b class="actOk">차단</b>'; det = r.detail ? actPathHtml(r.detail, r.target) : ''; break;
+    case 'site':   k='차단'; kc='blk'; title='크롬 → ' + nm(r.target);
+      why='허용 안 된 사이트 접속 시도 → <b class="actOk">차단</b>'; det = r.detail ? actPathHtml(r.detail, r.target) : ''; break;
+    case 'app':    k='차단'; kc='blk'; title=nm(r.target) + ' 실행 시도';
+      { const why0 = r.detail ? actCutParen(r.detail) : '', inner = r.detail ? actInner(r.detail) : '';
+        why = '막아 둔 앱 실행 시도 → <b class="actOk">차단</b>' + (why0 ? ' · 사유 : <b class="actWhy">' + nm(why0) + '</b>' : '');
+        det = inner.includes(' → ') ? actPathHtml(inner, r.target) : (inner ? '<div class="actPath">' + nm(inner) + '</div>' : ''); } break;
     case 'tamper': k='차단'; kc='blk'; title=nm(r.target) + ' 화면 진입 시도';
-      sub=(r.detail ? actPathHtml(r.detail, '') : '') + '설정 변경 시도 · ' + tm; break;
-    case 'lock':   k='잠금'; kc='lock'; break;
-    case 'unlock': k='해제'; kc='free'; break;
-    case 'setting':k='설정'; kc='set'; title=nm(terseLog(r.target)); sub=(r.src==='parent' ? '부모님 폰 · ' : '') + tm; break;
-    case 'newapp': k='새 앱'; kc='new'; title=nm(r.target) + ' 설치'; break;
+      why='보호 기능을 끄는 화면 진입 시도 → <b class="actOk">차단</b>'; det = r.detail ? actPathHtml(r.detail, '') : ''; break;
+    case 'lock':   k='잠금'; kc='lock'; why='폰 잠김 (하루 한도 · 취침 · 학원 · 즉시잠금 중 하나)'; break;
+    case 'unlock': k='해제'; kc='free'; why='잠금 풀림 → 폰 사용 가능'; break;
+    case 'setting':k='설정'; kc='set'; title=nm(terseLog(r.target));
+      why=(r.src==='parent' ? '부모님 폰에서 변경' : '설정 변경') + ' · 매장 변경은 기록 안 됨'; break;
+    case 'newapp': k='새 앱'; kc='new'; title=nm(r.target) + ' 설치'; why='자녀폰에 새로 설치된 앱'; break;
     case 'power': {
       const t = String(r.target||'');
-      if(t.includes('시도')){ k='차단'; kc='blk'; title='전원 끄기 시도'; }
-      else if(t.startsWith('켜짐')){ k='전원'; kc='on'; title='폰 전원 켜짐'; }
+      if(t.includes('시도')){ k='차단'; kc='blk'; title='전원 끄기 시도'; why='전원 끄기 시도 → <b class="actOk">차단</b> (전원 끄기 막기 켜짐)'; }
+      else if(t.startsWith('켜짐')){ k='전원'; kc='on'; title='폰 전원 켜짐'; why='폰 켜짐'; }
       else { k='전원'; kc='off'; title='폰 전원 꺼짐';
-        if(t.includes('배터리 방전')){ tag='배터리 방전·강제 재시작'; tagCls='gray'; }
-        else if(t.includes('배터리 부족')){ tag='배터리 부족'; tagCls='gray'; } }
-      sub = (r.detail ? nm(r.detail) + ' · ' : '') + tm; break; }
-    case 'dnsblk':   // 🆕 2026-12-04 매장 DNS 기본 차단 — 열어 준 사이트에 넣어도 안 열리는 곳을 아이가 열어 봄
-      k='기본 차단'; kc='dns'; title='기본 차단 사이트 접속 시도';
-      sub = nm(r.target) + (r.detail && r.detail !== r.target ? ' (' + nm(r.detail) + ')' : '') + ' · 넣어도 안 열리는 곳 · ' + tm
-          + '<br><a class="dnsAsk" href="' + KAKAO_CHAT_URL + '" target="_blank" rel="noopener noreferrer">💬 꼭 필요하면 매장에 문의</a>'; break;
+        if(t.includes('배터리 방전')){ tag='신호 없이 꺼짐'; tagCls='gray'; why='꺼지기 전 신호 없음 → 배터리 방전 또는 강제 재시작'; }
+        else if(t.includes('배터리 부족')){ tag='배터리 부족'; tagCls='gray'; why='배터리 부족으로 꺼짐'; }
+        else why='전원 버튼으로 꺼짐 (끌 수 있는 시간 또는 막기 꺼짐)'; }
+      if(r.detail) det = '<div class="actPath">' + nm(r.detail) + '</div>'; break; }
+    case 'dnsblk':
+      k='기본 차단'; kc='dns'; title='기본 차단 사이트 → ' + nm(r.target);
+      why='매장 기본 차단 사이트 (해로운 사이트) → 열어 준 사이트에 넣어도 안 열림';
+      if(r.detail && r.detail !== r.target) det = '<div class="actPath">' + nm(r.detail) + '</div>';
+      act = '<a class="dnsAsk" href="' + KAKAO_CHAT_URL + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">💬 꼭 필요하면 매장 문의</a>'; break;
     case 'loc':
-      k='위치'; kc='loc'; title=nm(r.target);
-      sub = (r.detail ? nm(r.detail) + '<br>' : '') + tm
-          + '<br><button class="actMap" onclick="openLoc()">지도 보기</button>'; break;
+      k='위치'; kc='loc'; title=nm(r.target); why='위치 확인 기록';
+      if(r.detail) det = '<div class="actPath">' + nm(r.detail) + '</div>';
+      act = '<button class="actMap" onclick="event.stopPropagation();openLoc()">지도 보기</button>'; break;
   }
-  return '<div class="actRow ' + kc + '"><div class="actTx"><div class="actT">' + (k ? '<span class="actK ' + kc + '">' + k + '</span>' : '') + title
-    + (tag ? ' <span class="actTag' + (tagCls ? ' ' + tagCls : '') + '">' + tag + '</span>' : '') + '</div><div class="actS">' + sub + '</div></div></div>';
+  const more = !!(why || det || act);
+  return '<div class="actRow ' + kc + (more ? ' actHasMore' : '') + '"' + (more ? ' onclick="this.classList.toggle(\'actOpen\')"' : '') + '><div class="actTx">'
+    + '<div class="actT">' + (k ? '<span class="actK ' + kc + '">' + k + '</span>' : '') + title
+    + (tag ? ' <span class="actTag' + (tagCls ? ' ' + tagCls : '') + '">' + tag + '</span>' : '') + '</div>'
+    + '<div class="actS">' + actTime(r.at) + (n>1 ? ' · <b class="actCnt">' + n + '회</b>' : '') + (more ? '<span class="actMore"></span>' : '') + '</div>'
+    + (more ? '<div class="actD">' + (why ? '<div class="actWhyL">' + why + '</div>' : '') + det + act + '</div>' : '')
+    + '</div></div>';
 }
 const ACT_F = {
   all:     () => true,
@@ -5961,9 +6107,13 @@ function paintActivity(){
     + (list.length ? '<div class="card actList">' + list.map(actRow).join('') + '</div>'
        : '<div class="empty">' + (ACT_DAYS===1 ? '오늘 기록 없음' : '최근 7일 기록 없음') + '</div>')
     + (ACT_CACHE.more ? '<div class="note">최근 500건만 표시</div>' : '')
-    + '<div class="note" style="margin-top:12px">1분 안에 반영 · 30일 보관<br>'
-    + '설정 변경 : 부모님 폰에서 바꾼 것만 (매장 변경 제외)<br>'
-    + '배터리 방전·강제 재시작 : 꺼지기 전 신호 없음 (배터리 소진 포함)</div>'
+    + '<div class="actGuide" onclick="this.classList.toggle(\x27actOpen\x27)"><div class="gH">기록 보는 법</div><div class="gB">'
+    + '<span style="background:#12B76A">차단</span>아이가 열려다 막힌 것<br>'
+    + '<span style="background:#444CE7">잠금</span><span style="background:#0BA5EC">해제</span>폰 잠김 · 풀림<br>'
+    + '<span style="background:#2E90FA">전원</span>폰 꺼짐 · 켜짐<br>'
+    + '<span style="background:#7A5AF8">설정</span>부모님 폰에서 바꾼 설정 (매장 변경 제외)<br>'
+    + '<span style="background:#F79009">새 앱</span>새로 설치된 앱<br>'
+    + '1분 안에 반영 · 30일 보관 · 줄을 누르면 자세한 내용</div></div>'
     + '<button class="btn btn-g" onclick="closeSub()">닫기</button>';
 }
 async function paintActCard(){
