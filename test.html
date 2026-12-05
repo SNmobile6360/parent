@@ -327,6 +327,13 @@
   .lmdPop .lmdNow{font-size:14px;color:#475467;margin-bottom:12px}
   .lmdOpt{border:1.5px solid #D0D5DD;border-radius:14px;padding:12px 13px;margin-bottom:9px;cursor:pointer;background:#fff}
   .lmdOpt.on{border:2.5px solid #2563EB;background:#F0F6FF}
+  /* 🆕 48차 시간측정 방식 — 상황별 결과 색 칩 */
+  .lmdX{font-size:13.5px;font-weight:800;color:#344054;margin:8px 0 6px}
+  .lmdK{display:inline-block;border-radius:7px;padding:1px 7px;font-weight:800;font-size:13.5px;white-space:nowrap}
+  .lmdS{display:flex;flex-direction:column;align-items:flex-start;gap:5px;background:#F8FAFC;border-radius:10px;padding:8px 10px;margin-top:6px}
+  .lmdSu{font-size:14px;font-weight:700;color:#344054;line-height:1.6;white-space:nowrap}
+  .lmdRes{flex:none;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:900;white-space:nowrap;text-align:center}
+  .lmdMax{font-size:14.5px;font-weight:800;margin-top:8px;text-align:right}
   .lmdOpt .lmdH{display:flex;align-items:center;gap:8px;font-size:15.5px}
   .lmdOpt .lmdR{width:18px;height:18px;border-radius:50%;border:2px solid #98A2B3;flex:none}
   .lmdOpt.on .lmdR{border:5px solid #2563EB}
@@ -4469,7 +4476,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 47;
+const PW_REV = 48;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -7777,20 +7784,26 @@ function limitModeExample(){
 
 /** 1번·2번 고르는 두 칸 — 강제 창과 하루 한도 화면이 같이 쓴다(한 군데서만 그린다 · 3-13) */
 function limitModeChoicesHtml(sel, fn){
-  const x = limitModeExample(), a = esc(x.app);
-  const opt = (v, ttl, eq, lines) => `<div class="lmdOpt${sel === v ? ' on' : ''}" onclick="${fn}('${v}')">
-      <div class="lmdH"><span class="lmdR"></span><b>${ttl}</b></div>
-      <div class="lmdEq">${eq}</div>
-      <div class="lmdL">${lines}</div></div>`;
-  // 🆕 2026-12-05 (47차) 대표점장 「1번 2번 설명 이해가 전혀 안 됨 · 1시간 or 30분 단위로 쉽게」 → 예시 숫자로 흐름만
-  const L = minLabel(x.lim), A = minLabel(x.am), rest = x.lim - x.am;
-  const lc = x.app.charCodeAt(x.app.length - 1), eun = (lc >= 0xAC00 && lc <= 0xD7A3 && (lc - 0xAC00) % 28) ? '은' : '는';   // 카카오톡은 · 유튜브는
-  return opt('1', '1번 · ' + a + ' 시간도 하루 한도에 포함',
-      `예) 하루 <b>${L}</b> · ${a} <b>${A}</b> → 하루 최대 <b>${L}</b>`,
-      `· ${a} <b>${A}</b> 쓰면 하루 시간도 <b>${A}</b> 줄어듦${rest > 0 ? ' → 남은 하루 시간 <b>' + minLabel(rest) + '</b>' : ''}<br>· 다른 앱으로 <b>${L}</b> 다 쓰면 ${a}도 <b>같이 잠김</b>`)
-    + opt('2', '2번 · ' + a + ' 시간은 하루 한도와 따로',
-      `예) 하루 <b>${L}</b> + ${a} <b>${A}</b> → 하루 최대 <b>${minLabel(x.lim + x.am)}</b>`,
-      `· ${a} <b>${A}</b> 써도 하루 시간 <b>${L}</b> 그대로<br>· 다른 앱으로 <b>${L}</b> 다 써도 ${a}${eun} <b>${A} 더</b> 사용`);
+  // 🆕 2026-12-05 (48차) 대표점장 「예시는 1시간 · 30분으로 · 한눈에 확 · 내가 손님한테 이렇게 설명했다」 + 「색으로 강조 · 흰색·검은색만으론 눈에 안 들어온다」
+  //   예시는 늘 고정 : 하루 1시간 + 카카오톡 30분 (그 집 실제 숫자를 쓰지 않는다 — 2시간이면 계산이 눈에 안 들어온다)
+  //   한 줄 = 「다른 앱 ○ + 카톡 ○ 사용」 → 색 칩으로 결과(🔒 전부 잠김 빨강 · ✅ 카톡만 사용 초록 · 카톡만 잠김 주황)
+  const T = (t, c) => '<span class="lmdK" style="background:' + c[0] + ';color:' + c[1] + '">' + t + '</span>';
+  const BL = ['#DBEAFE', '#1D4ED8'], KK = ['#FEF08A', '#713F12'];
+  const R = { lock:['#FEE2E2', '#B91C1C'], ok:['#DCFCE7', '#15803D'], half:['#FFEDD5', '#C2410C'] };
+  const row = (use, res, rc) => '<div class="lmdS"><div class="lmdSu">' + use + '</div><div class="lmdRes" style="background:' + R[rc][0] + ';color:' + R[rc][1] + '">' + res + '</div></div>';
+  const opt = (v, ttl, col, rows, max) => `<div class="lmdOpt${sel === v ? ' on' : ''}" onclick="${fn}('${v}')" style="border-left:6px solid ${col}">
+      <div class="lmdH"><span class="lmdR"></span><b style="color:${col}">${ttl}</b></div>
+      <div class="lmdX">설정 : ${T('하루 1시간', BL)} + ${T('카카오톡 30분', KK)}</div>
+      ${rows}
+      <div class="lmdMax" style="color:${col}">하루 최대 ${max}</div></div>`;
+  return opt('1', '1번 · 카톡도 하루 1시간에 포함', '#7C3AED',
+      row('다른 앱 ' + T('1시간', BL) + ' + 카톡 ' + T('0분', KK), '→ 🔒 전부 잠김', 'lock') +
+      row('다른 앱 ' + T('30분', BL) + ' + 카톡 ' + T('30분', KK), '→ 🔒 전부 잠김', 'lock'),
+      '<b>1시간</b>')
+    + opt('2', '2번 · 카톡은 하루 1시간과 따로', '#0EA5E9',
+      row('다른 앱 ' + T('1시간', BL) + ' + 카톡 ' + T('0분', KK), '→ ✅ 카톡만 30분 더', 'ok') +
+      row('다른 앱 ' + T('30분', BL) + ' + 카톡 ' + T('30분', KK), '→ 카톡만 잠김 · 다른 앱 30분 더', 'half'),
+      '<b>1시간 30분</b>');
 }
 
 /** 🔔 강제 선택 창 — 하루 한도 켬 + 새 폰 + 아직 안 고름이면 홈을 열 때마다 덮는다(고르기 전엔 안 닫힘) */
