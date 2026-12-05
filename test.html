@@ -319,22 +319,22 @@
   .btn.btn-y{width:auto;padding:12px 20px;font-size:15px;flex:0 0 auto}
 
   /* 📲 2026-11-10 : 카톡으로 들어온 분께 「홈 화면에 설치」 (대표점장 지시) — JS 는 showInstPop() */
-  .lmPop{position:fixed;inset:0;z-index:9600;display:flex;align-items:center;justify-content:center;
+  .lmdPop{position:fixed;inset:0;z-index:9600;display:flex;align-items:center;justify-content:center;
          background:rgba(16,24,40,.62);padding:16px}
-  .lmPop .lmBox{background:#fff;width:100%;max-width:440px;border-radius:22px;padding:20px 18px 16px;max-height:94dvh;overflow-y:auto}
-  .lmPop .lmTag{display:inline-block;background:#FEF3F2;color:#B42318;font-size:13px;font-weight:800;border-radius:99px;padding:4px 10px;margin-bottom:8px}
-  .lmPop h3{font-size:20px;font-weight:800;line-height:1.4;margin-bottom:6px}
-  .lmPop .lmNow{font-size:14px;color:#475467;margin-bottom:12px}
-  .lmOpt{border:1.5px solid #D0D5DD;border-radius:14px;padding:12px 13px;margin-bottom:9px;cursor:pointer;background:#fff}
-  .lmOpt.on{border:2.5px solid #2563EB;background:#F0F6FF}
-  .lmOpt .lmH{display:flex;align-items:center;gap:8px;font-size:15.5px}
-  .lmOpt .lmR{width:18px;height:18px;border-radius:50%;border:2px solid #98A2B3;flex:none}
-  .lmOpt.on .lmR{border:5px solid #2563EB}
-  .lmOpt .lmEq{font-size:14px;color:#1E3A5F;background:#F8FAFC;border-radius:9px;padding:7px 9px;margin:8px 0 6px}
-  .lmOpt .lmL{font-size:13.5px;line-height:1.7;color:#475467}
-  .lmErr{min-height:18px;font-size:13.5px;font-weight:700;color:#B42318;margin:2px 0 6px}
-  .lmSmall{font-size:12.5px;color:#667085;text-align:center;margin-top:9px;line-height:1.6}
-  .lmPrev{font-size:12.5px;font-weight:700;color:#B54708;background:#FFFAEB;border-radius:9px;padding:6px 9px;margin-top:8px;text-align:center}
+  .lmdPop .lmdBox{background:#fff;width:100%;max-width:440px;border-radius:22px;padding:20px 18px 16px;max-height:94dvh;overflow-y:auto}
+  .lmdPop .lmdTag{display:inline-block;background:#FEF3F2;color:#B42318;font-size:13px;font-weight:800;border-radius:99px;padding:4px 10px;margin-bottom:8px}
+  .lmdPop h3{font-size:20px;font-weight:800;line-height:1.4;margin-bottom:6px}
+  .lmdPop .lmdNow{font-size:14px;color:#475467;margin-bottom:12px}
+  .lmdOpt{border:1.5px solid #D0D5DD;border-radius:14px;padding:12px 13px;margin-bottom:9px;cursor:pointer;background:#fff}
+  .lmdOpt.on{border:2.5px solid #2563EB;background:#F0F6FF}
+  .lmdOpt .lmdH{display:flex;align-items:center;gap:8px;font-size:15.5px}
+  .lmdOpt .lmdR{width:18px;height:18px;border-radius:50%;border:2px solid #98A2B3;flex:none}
+  .lmdOpt.on .lmdR{border:5px solid #2563EB}
+  .lmdOpt .lmdEq{font-size:14px;color:#1E3A5F;background:#F8FAFC;border-radius:9px;padding:7px 9px;margin:8px 0 6px}
+  .lmdOpt .lmdL{font-size:13.5px;line-height:1.7;color:#475467}
+  .lmdErr{min-height:18px;font-size:13.5px;font-weight:700;color:#B42318;margin:2px 0 6px}
+  .lmdSmall{font-size:12.5px;color:#667085;text-align:center;margin-top:9px;line-height:1.6}
+  .lmdPrev{font-size:12.5px;font-weight:700;color:#B54708;background:#FFFAEB;border-radius:9px;padding:6px 9px;margin-top:8px;text-align:center}
   .instPop{position:fixed;inset:0;z-index:9500;display:flex;align-items:flex-end;
            background:rgba(16,24,40,.5);animation:fade .18s}
   .instPop .ip{background:#fff;width:100%;max-width:520px;margin:0 auto;border-radius:24px 24px 0 0;
@@ -7603,10 +7603,10 @@ function limitModeExample(){
 /** 1번·2번 고르는 두 칸 — 강제 창과 하루 한도 화면이 같이 쓴다(한 군데서만 그린다 · 3-13) */
 function limitModeChoicesHtml(sel, fn){
   const x = limitModeExample(), a = esc(x.app);
-  const opt = (v, ttl, eq, lines) => `<div class="lmOpt${sel === v ? ' on' : ''}" onclick="${fn}('${v}')">
-      <div class="lmH"><span class="lmR"></span><b>${ttl}</b></div>
-      <div class="lmEq">${eq}</div>
-      <div class="lmL">${lines}</div></div>`;
+  const opt = (v, ttl, eq, lines) => `<div class="lmdOpt${sel === v ? ' on' : ''}" onclick="${fn}('${v}')">
+      <div class="lmdH"><span class="lmdR"></span><b>${ttl}</b></div>
+      <div class="lmdEq">${eq}</div>
+      <div class="lmdL">${lines}</div></div>`;
   return opt('1', '1번 · 하루 한도 끝나면 전부 잠금',
       `하루 <b>${minLabel(x.lim)}</b> 중 ${a} <b>${minLabel(x.am)}</b>까지 = 하루 최대 <b>${minLabel(x.lim)}</b>`,
       `· ${a} 사용 시간도 하루 한도에서 같이 차감<br>· 하루 한도 소진 시 ${a} 시간이 남아도 전부 잠김`)
@@ -7621,30 +7621,30 @@ function limitModeAsk(){
   try {
     const p = ST.pol || {};
     if (!ST.code || !limitModeOk(p) || p.daily_limit_enabled !== 'true' || limitAppMode(p)) return;
-    if (document.getElementById('lmPop')) return;
+    if (document.getElementById('lmdPop')) return;
     LM_PICK = '';
     const d = document.createElement('div');
-    d.id = 'lmPop'; d.className = 'lmPop';
-    d.innerHTML = `<div class="lmBox">
-      <div class="lmTag">꼭 골라 주세요${ST.name ? ' · ' + esc(ST.name) : ''}</div>
+    d.id = 'lmdPop'; d.className = 'lmdPop';
+    d.innerHTML = `<div class="lmdBox">
+      <div class="lmdTag">꼭 골라 주세요${ST.name ? ' · ' + esc(ST.name) : ''}</div>
       <h3>하루 한도가 끝나면<br>앱별 시간은 어떻게 할까요?</h3>
-      <div class="lmNow">지금 설정 : 하루 ${minLabel(limitModeExample().lim)}${limitModeExample().n ? ' · 앱별 시간 ' + limitModeExample().n + '개' : ' · 앱별 시간 없음'}</div>
-      <div id="lmOpts">${limitModeChoicesHtml('', 'limitModePick')}</div>
-      <div class="lmErr" id="lmErr"></div>
+      <div class="lmdNow">지금 설정 : 하루 ${minLabel(limitModeExample().lim)}${limitModeExample().n ? ' · 앱별 시간 ' + limitModeExample().n + '개' : ' · 앱별 시간 없음'}</div>
+      <div id="lmdOpts">${limitModeChoicesHtml('', 'limitModePick')}</div>
+      <div class="lmdErr" id="lmdErr"></div>
       <button class="instGo" onclick="limitModeSave()">이걸로 정하기</button>
-      <div class="lmSmall">고르기 전에는 닫히지 않음 · 나중에 「하루에 폰 쓸 수 있는 시간」에서 변경 가능</div>
-      ${limitModeReal(p) ? '' : '<div class="lmPrev">매장 폰 미리보기 · 실제 동작은 공신폰 앱 v99부터</div>'}
+      <div class="lmdSmall">고르기 전에는 닫히지 않음 · 나중에 「하루에 폰 쓸 수 있는 시간」에서 변경 가능</div>
+      ${limitModeReal(p) ? '' : '<div class="lmdPrev">매장 폰 미리보기 · 실제 동작은 공신폰 앱 v99부터</div>'}
     </div>`;
     document.body.appendChild(d);
   } catch(e) {}
 }
 function limitModePick(v){
   LM_PICK = v;
-  const o = document.getElementById('lmOpts'); if (o) o.innerHTML = limitModeChoicesHtml(v, 'limitModePick');
-  const e = document.getElementById('lmErr'); if (e) e.textContent = '';
+  const o = document.getElementById('lmdOpts'); if (o) o.innerHTML = limitModeChoicesHtml(v, 'limitModePick');
+  const e = document.getElementById('lmdErr'); if (e) e.textContent = '';
 }
 async function limitModeSave(){
-  if (!LM_PICK) { const e = document.getElementById('lmErr'); if (e) e.textContent = '1번이나 2번 중 하나를 골라 주세요'; return; }
+  if (!LM_PICK) { const e = document.getElementById('lmdErr'); if (e) e.textContent = '1번이나 2번 중 하나를 골라 주세요'; return; }
   await limitModeSet(LM_PICK, true);
 }
 async function limitModeSet(v, fromPop){
@@ -7652,13 +7652,13 @@ async function limitModeSet(v, fromPop){
   try {
     await savePol([{ key:'limit_app_mode', value:v }]);
     loading(false);
-    const pop = document.getElementById('lmPop'); if (pop) pop.remove();
+    const pop = document.getElementById('lmdPop'); if (pop) pop.remove();
     toast(v === '2' ? '2번으로 저장 · 앱별 시간은 따로 계산' : '1번으로 저장 · 하루 한도 끝나면 전부 잠금');
     logSetting('하루 한도 끝난 뒤 앱별 시간 : ' + (v === '2' ? '2번(앱별 시간 따로)' : '1번(전부 잠금)') + '(으)로 정함');
-    if (!fromPop && document.getElementById('lmCard')) openLimit();
+    if (!fromPop && document.getElementById('lmdCard')) openLimit();
   } catch(e) {
     loading(false);
-    const er = document.getElementById('lmErr');
+    const er = document.getElementById('lmdErr');
     if (er) er.textContent = '저장 실패 : ' + (e && e.message || '다시 눌러 주세요'); else toast('저장 실패: ' + (e && e.message));
   }
 }
@@ -7666,10 +7666,10 @@ async function limitModeSet(v, fromPop){
 function limitModeCard(){
   if (!limitModeOk()) return '';
   const cur = limitAppMode();
-  return `<div class="card" id="lmCard"><div class="ttl">하루 한도 끝난 뒤 앱별 시간</div>
+  return `<div class="card" id="lmdCard"><div class="ttl">하루 한도 끝난 뒤 앱별 시간</div>
     <div class="val" style="margin:3px 0 8px">${cur ? '현재 <b>' + cur + '번</b>' : '<b style="color:#B42318">아직 안 고름</b> · 지금은 1번으로 동작'}</div>
     ${limitModeChoicesHtml(cur, 'limitModeSetCard')}
-    ${limitModeReal() ? '' : '<div class="lmPrev">매장 폰 미리보기 · 실제 동작은 공신폰 앱 v99부터</div>'}</div>`;
+    ${limitModeReal() ? '' : '<div class="lmdPrev">매장 폰 미리보기 · 실제 동작은 공신폰 앱 v99부터</div>'}</div>`;
 }
 function limitModeSetCard(v){ if (v === limitAppMode()) return; limitModeSet(v, false); }
 
