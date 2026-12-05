@@ -4633,7 +4633,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 53;
+const PW_REV = 54;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -6148,10 +6148,10 @@ function spikeCalc(rows, pol) {
   }
   return out.sort((a, b) => b.date.localeCompare(a.date) || b.min - a.min);
 }
-function spikeLine(s){
-  const md = s.date.slice(5).replace('-', '/').replace(/^0/, '');
-  const x = s.base > 0 ? (Math.round(s.min / s.base * 10) / 10) + '배' : '처음';
-  return '<b style="color:#B42318">' + esc(s.name) + '</b> <span style="background:#FEE4E2;color:#B42318;border-radius:6px;padding:0 6px;font-weight:800">' + md + ' ' + s.min + '분</span> <span style="color:#667085">평소 ' + s.base + '분 → ' + x + '</span>';
+function spikeLine(s, short){
+  const md = s.date.slice(5).replace('-', '/').replace(/^0/, '').replace('/0', '/');
+  const x = s.base > 0 ? '평소의 ' + (Math.round(s.min / s.base * 10) / 10) + '배' : '처음 쓴 앱';
+  return '<b style="color:#B42318">' + esc(s.name) + '</b> <span style="background:#FEE4E2;color:#B42318;border-radius:6px;padding:0 6px;font-weight:800;white-space:nowrap">' + md + ' ' + s.min + '분</span> <span style="color:#667085;white-space:nowrap">' + (short ? x : '평소 ' + s.base + '분 → ' + x.replace('평소의 ', '')) + '</span>';
 }
 async function paintSpikeCard(){
   const $c = document.getElementById('cardSpike'), $v = document.getElementById('vSpike');
@@ -6165,7 +6165,7 @@ async function paintSpikeCard(){
     if(error) throw error;
     SPIKE_LIST = spikeCalc(data || [], ST.pol);
     $c.classList.toggle('hide', !SPIKE_LIST.length);
-    if(SPIKE_LIST.length) $v.innerHTML = spikeLine(SPIKE_LIST[0]) + (SPIKE_LIST.length > 1 ? ' 외 ' + (SPIKE_LIST.length - 1) + '건' : '');
+    if(SPIKE_LIST.length) $v.innerHTML = spikeLine(SPIKE_LIST[0], true) + (SPIKE_LIST.length > 1 ? ' <span style="white-space:nowrap">외 ' + (SPIKE_LIST.length - 1) + '건</span>' : '');
   }catch(e){ $c.classList.add('hide'); console.warn('갑자기 많이 쓴 앱 실패:', e && e.message); }
 }
 function openSpike(){
