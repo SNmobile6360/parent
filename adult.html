@@ -114,6 +114,17 @@ p{margin:0}
 /* 위치 · 상담 */
 .loc{background:linear-gradient(135deg,#EAF0FF,#F3F6FF)}
 .loc p{font-size:14.5px;line-height:1.65}
+.loc .lnow{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px;margin:8px 0}
+.loc .lnow em{font-style:normal;font-size:26px}
+.loc .lnow b{display:block;font-size:16px}
+.loc .lnow small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.loc .chipT{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700;margin-left:4px}
+.loc .chipT.ok{background:#DCF3E4;color:#17663F}.loc .chipT.old{background:#FFF1D6;color:#8A5300}
+.loc .stop{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 2px;border-top:1px dashed #C9D6F2;font-size:14px}
+.loc .stop a{color:#1D4ED8;font-weight:700;text-decoration:none;white-space:nowrap}
+.loc .stop .t{color:var(--mute);font-size:12.5px}
+.loc .req{background:#FFF4E5;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px}
+.loc .req .two{display:flex;gap:8px}.loc .req .two .btn{margin-top:8px}
 .help{display:flex;align-items:center;gap:12px;background:var(--scr);border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);margin-top:4px}
 .help b{font-size:20px;color:var(--g)}
 .help .go{margin-left:auto;background:var(--g);color:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;white-space:nowrap}
@@ -468,7 +479,7 @@ async function verifyPin(){
       if(res==='OK')ok=true;else if(res==='LOCKED')throw new Error('비밀번호를 너무 여러 번 틀려 10분 잠겼어요');else ok=false}
   catch(e){if(e.status===404){const p=await api(k.server,'policies?device_code=eq.'+encodeURIComponent(k.code)+'&key=eq.pin_hash&select=value');ok=(p||[]).some(r=>r.value===h)}else throw e}
   loading(false);pinBusy=false;
-  if(ok){resetFail();const prev=getDev();if(prev&&prev.code!==k.code){try{localStorage.removeItem(BIO_KEY)}catch(e){}}
+  if(ok){resetFail();try{sessionStorage.setItem(LPINH,h)}catch(e){}const prev=getDev();if(prev&&prev.code!==k.code){try{localStorage.removeItem(BIO_KEY)}catch(e){}}
     setDev({code:k.code,server:k.server,name:(k.dev&&k.dev.child_name)||'가족'});setAuthed(k.code);afterAuth(k);return}
   pinBuf='';drawDots();
   const locked=recFail();
@@ -527,10 +538,132 @@ async function loadData(){
   Object.values(byDay).forEach(l=>l.sort((a,b)=>b.m-a.m));
   DATA={dev:devRow,phone,totals,byDay,icons:{},apps:ok(apps),P,acc:ok(acc),act:ok(act),actMore:ok(act).length>=500,noTable,appsOk:!(appU&&appU.__err)};
   if(devRow.child_name&&devRow.child_name!==ST.name){ST.name=devRow.child_name;setDev(ST)}
+  DATA.loc=await loadLoc(k,P);   // 📍 매장 전산이 켠 폰만
   // 앱 아이콘 — 날마다 많이 쓴 앱들만
   const top=[...new Set(Object.values(byDay).flatMap(l=>l.slice(0,6).map(x=>x.p)))].slice(0,40);
   if(top.length){try{const ic=await api(k.server,'app_icons?app_package=in.('+top.map(encodeURIComponent).join(',')+')&select=app_package,icon_base64');(ic||[]).forEach(r=>{if(r.icon_base64)DATA.icons[r.app_package]=r.icon_base64})}catch(e){}}
  }catch(e){DATA={err:'잠깐 연결이 안 됐어요 ('+(e.message||'')+')'}}
+}
+
+// ══════════ 📍 위치 (2026-12-09) — **켜고 끄는 건 매장 전산에서만** ══════════
+//  ▸ 매장이 본인 동의를 받고 전산에서 `location_tracking_enabled=true` 를 켠다. 이 화면엔 켜기·끄기 버튼이 없다.
+//  ▸ 위치를 읽으려면 「가족 열쇠」가 필요하다 — 부모웹앱과 같은 서버 함수(loc_register_parent_token · PIN 해시로 받는다).
+//    열쇠는 이 브라우저에만 둔다(서버엔 해시만) · 지문으로 열어도 열쇠가 있으면 그대로 보인다.
+//  ▸ 자녀앱(v70~)은 「철회 안 된 동의 기록」이 있어야 위치를 켠다 → 매장이 켠 폰에 기록이 없으면 여기서 한 번 남긴다
+//    (내용 = 매장이 본인 동의를 받고 켰다는 기록). 매장이 끄면(false) 폰은 바로 멈추고 이 카드도 「매장에서만 켜요」로 돌아간다.
+//  ▸ 본인 폰에는 알림이 안 뜬다(자녀앱 v100 LocNotice.NOTIFY_CHILD=false · DO 폰 안내 화면 없음).
+//  🔴 못 물어본 것(네트워크·서버 오류)을 「없다」로 단정하지 않는다 — 열쇠도 지우지 않는다(CLAUDE.md 3-10).
+const LTOK='sn_adult_loctok',LPEND='sn_adult_locpend',LPID='sn_adult_pid',LPINH='sn_adult_pinh';
+function lmap(k){try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return {}}}
+function lget(k,code){return lmap(k)[code]||''}
+function lset(k,code,v){try{const o=lmap(k);if(v)o[code]=v;else delete o[code];localStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+function lpid(){try{let v=localStorage.getItem(LPID);if(!v){v='adult-'+[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem(LPID,v)}return v}catch(e){return ''}}
+function lpinh(){try{return sessionStorage.getItem(LPINH)||''}catch(e){return ''}}
+function llabel(){const u=navigator.userAgent||'';return (/iPhone|iPad/i.test(u)?'아이폰':/Android/i.test(u)?'안드로이드 폰':'PC')+' · 공신폰 지킴이'}
+async function lreq(server,path,opt,tok){const s=srv(server);const h={apikey:s.key,Authorization:'Bearer '+s.key,'Content-Type':'application/json'};if(tok)h['x-device-token']=tok;
+ const r=await fetch(s.url+'/rest/v1/'+path,{method:(opt&&opt.method)||'GET',headers:Object.assign(h,(opt&&opt.headers)||{}),body:opt&&opt.body});const t=await r.text();if(!r.ok){const e=new Error(t||('HTTP '+r.status));e.status=r.status;throw e}try{return JSON.parse(t||'null')}catch(_){return t}}
+const lrpc=(server,fn,body,tok)=>lreq(server,'rpc/'+fn,{method:'POST',body:JSON.stringify(body)},tok);
+async function lregister(k){
+ const h=lpinh();if(!h)return 'NOPIN';
+ const r=await lrpc(k.server,'loc_register_parent_token',{p_device:k.code,p_pin_hash:h,p_parent_id:lpid()||null,p_label:llabel(),p_purpose:'location'});
+ const s=typeof r==='string'?r:'';
+ if(/^[0-9a-f]{64}$/.test(s)){lset(LTOK,k.code,s);lset(LPEND,k.code,'');return 'OK'}
+ if(/^PENDING:[0-9a-f]{64}$/.test(s)){lset(LPEND,k.code,s.slice(8));return 'PENDING'}
+ return s||'ERR';
+}
+/** 열쇠 상태 → { st:'active'|'pending'|'denied'|'none', r } */
+async function lstatus(k){
+ const a=lget(LTOK,k.code);
+ if(a){const r=await lrpc(k.server,'loc_token_status',{p_device:k.code,p_ack:false},a);
+  if(r&&r.status==='active')return {st:'active',tok:a,r};
+  if(r&&(r.status==='pending'||r.status==='denied')){lset(LTOK,k.code,'');lset(LPEND,k.code,a);return {st:r.status,r}}
+  lset(LTOK,k.code,'')}
+ const p=lget(LPEND,k.code);
+ if(p){const r=await lrpc(k.server,'loc_token_status',{p_device:k.code,p_ack:false},p);
+  if(r&&r.status==='active'){lset(LTOK,k.code,p);lset(LPEND,k.code,'');return {st:'active',tok:p,r}}
+  if(r&&(r.status==='pending'||r.status==='denied'))return {st:r.status,r};
+  lset(LPEND,k.code,'')}
+ return {st:'none'};
+}
+async function loadLoc(k,P){
+ if(P.location_tracking_enabled!=='true')return {state:'off'};
+ try{
+  let c=await lstatus(k);
+  if(c.st==='none'){const g=await lregister(k);if(g==='NOPIN')return {state:'needpin'};if(g==='BAD_PIN')return {state:'needpin',bad:true};
+   if(g!=='OK'&&g!=='PENDING')return {state:'err',msg:'위치 열쇠를 받지 못했어요 ('+g+')'};c=await lstatus(k)}
+  // 조용한 대기(24시간 시계가 안 도는 것)면 진짜 요청으로 바꾼다
+  if(c.st==='pending'&&c.r&&!c.r.approve_after&&lpinh()){await lregister(k);c=await lstatus(k)}
+  if(c.st!=='active')return {state:c.st==='denied'?'denied':'pending',until:c.r&&c.r.approve_after};
+  const tok=c.tok,q='device_code=eq.'+encodeURIComponent(k.code);
+  // 동의 기록 — 매장이 켰는데 없으면 한 번 남긴다(폰이 이걸 보고 위치를 켠다)
+  const cons=await lreq(k.server,'location_consents?'+q+'&revoked_at=is.null&select=id&limit=1',null,tok);
+  if(!(Array.isArray(cons)&&cons.length)){
+   await lreq(k.server,'location_consents',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify([{device_code:k.code,
+    items:{version:'adult-store-1',by:'store',product:'어른 공신폰',note:'매장에서 사용자 본인 동의를 받고 매장 전산에서 켬 · 가족이 「공신폰 지킴이」로 처음 열 때 기록',turned_on_in:'매장 전산'},
+    agreed_ua:String(navigator.userAgent||'').slice(0,250)}])}
+    ,tok).catch(e=>console.warn('동의 기록 남기기 실패:',e&&e.message));
+  }
+  const from=encodeURIComponent(new Date(new Date().setHours(0,0,0,0)).toISOString());
+  const [last,hist]=await Promise.all([
+   lreq(k.server,'device_locations?'+q+'&select=lat,lng,accuracy_m,battery,captured_at,updated_at',null,tok),
+   lreq(k.server,'location_history?'+q+'&captured_at=gte.'+from+'&select=lat,lng,accuracy_m,captured_at&order=captured_at.asc&limit=1000',null,tok)]);
+  lreq(k.server,'location_access_log',{method:'POST',body:JSON.stringify([{device_code:k.code,action:'VIEW',actor:'parent'}])},tok).catch(()=>{});
+  const others=((c.r&&c.r.tokens)||[]).filter(t=>t.status==='pending'&&t.can_decide&&t.approve_after);
+  return {state:'ok',tok,last:(Array.isArray(last)&&last[0])||null,hist:Array.isArray(hist)?hist:[],others};
+ }catch(e){return {state:'err',msg:'위치를 불러오지 못했어요'}}
+}
+function ldist(a1,o1,a2,o2){const R=6371000,t=Math.PI/180,d1=(a2-a1)*t,d2=(o2-o1)*t;const x=Math.sin(d1/2)**2+Math.cos(a1*t)*Math.cos(a2*t)*Math.sin(d2/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(x)))}
+function lmapUrl(la,lo){return 'https://map.naver.com/p/?lng='+encodeURIComponent(lo)+'&lat='+encodeURIComponent(la)+'&zoom=17'}
+/** 오늘 머문 곳 — 250m 안에 모인 점을 한 곳으로 묶는다(10분 넘게 머문 곳 + 마지막 곳) */
+function lstops(h){const out=[];let cur=null;
+ h.forEach(p=>{const la=+p.lat,lo=+p.lng;if(!isFinite(la)||!isFinite(lo))return;
+  if(cur&&ldist(cur.la,cur.lo,la,lo)<=250){cur.to=p.captured_at;cur.n++}else{cur={la,lo,from:p.captured_at,to:p.captured_at,n:1};out.push(cur)}});
+ return out.filter((s,i)=>i===out.length-1||(new Date(s.to)-new Date(s.from))>=10*6e4)}
+function locCard(nm){
+ const L=(DATA&&DATA.loc)||{state:'off'},P=DATA.P||{};
+ const head='<div class="c loc"><div class="ch"><div class="ci b">📍</div><h3>위치<small>'+(L.state==='off'?'매장에서만 켤 수 있어요':'매장에서 켜 둔 기능이에요')+'</small></h3></div>';
+ const foot='<p class="note" style="margin-top:8px">'+nm+'님 폰에는 위치를 본다는 알림이 뜨지 않아요. 끄고 싶으시면 매장에 연락 주세요.</p></div>';
+ if(L.state==='off')return head+'<p>위치는 <b>매장에서만</b> 켜 드릴 수 있어요. '+nm+'님과 같이 매장에 오시면 켜 드려요.</p>'
+  +'<button class="btn" style="background:#fff" data-askloc="1">💬 매장에 연락하기</button></div>';
+ if(L.state==='needpin')return head+'<p>'+(L.bad?'비밀번호가 바뀌었어요. ':'')+'위치를 보려면 <b>처음 한 번만</b> 비밀번호를 넣어 주세요.</p><button class="btn p" data-locpin="1">🔑 비밀번호 넣고 위치 보기</button>'+foot;
+ if(L.state==='pending')return head+'<p>다른 가족 폰이 먼저 연결돼 있어요. 그 폰에서 허락하면 바로, 아니면 <b>'+(L.until?when(L.until):'24시간 뒤')+'</b>부터 여기서도 보여요.</p>'+foot;
+ if(L.state==='denied')return head+'<p>먼저 연결된 가족 폰에서 이 폰의 위치 보기를 <b>거절</b>했어요. 필요하시면 매장에 연락 주세요.</p>'+foot;
+ if(L.state==='err')return head+'<p>'+esc(L.msg||'위치를 불러오지 못했어요')+'</p><button class="btn" style="background:#fff" onclick="window._reload()">다시 불러오기</button>'+foot;
+ let s=head;
+ (L.others||[]).forEach(t=>{s+='<div class="req">📲 <b>'+esc(t.label||'다른 폰')+'</b> 에서 위치를 보려고 해요<br><span class="s">허락하지 않으면 '+when(t.approve_after)+'에 저절로 보이게 돼요</span><div class="two"><button class="btn p" data-ldec="'+t.id+'" data-allow="1">허락</button><button class="btn" data-ldec="'+t.id+'" data-allow="0">거절</button></div></div>'});
+ const la=L.last;
+ if(P.location_blocked_no_consent==='true'||!la){
+  s+='<div class="note warn">⏳ <b>'+nm+'님 폰이 곧 위치를 보내기 시작해요.</b> 보통 몇 분, 길면 30분쯤 걸려요. 폰이 켜져 있고 인터넷에 연결돼 있어야 해요.</div>';
+ }
+ if(P.location_perm_ok==='true'&&P.location_service_on==='false')s+='<div class="note warn">🛰️ 폰의 위치(GPS)가 꺼져 있어요. 매장에 연락 주세요.</div>';
+ if(la){const t=la.captured_at||la.updated_at,old=Date.now()-new Date(t).getTime()>30*6e4;
+  s+='<div class="lnow"><em>📍</em><div style="flex:1"><b>마지막 위치 <span class="chipT '+(old?'old':'ok')+'">'+ago(t)+'</span></b><small>'+when(t)+(la.accuracy_m?' · 오차 약 '+Math.round(la.accuracy_m)+'m':'')+(la.battery!=null&&la.battery!==''?' · 배터리 '+esc(la.battery)+'%':'')+'</small></div></div>'
+   +'<a class="btn p" href="'+lmapUrl(la.lat,la.lng)+'" target="_blank" rel="noopener">🗺 네이버지도에서 보기</a>';
+ }
+ s+='<button class="btn" style="background:#fff" data-locnow="1">📡 지금 위치 다시 받기</button>';
+ const st=lstops(L.hist||[]);
+ if(st.length){s+='<div class="lbl" style="margin-top:12px">오늘 머문 곳</div>'+st.slice(-8).reverse().map(x=>'<div class="stop"><span>'+hm(x.from)+(x.to!==x.from?' ~ '+hm(x.to):'')+' <span class="t">'+(x.to!==x.from?fmt((new Date(x.to)-new Date(x.from))/6e4):'')+'</span></span><a href="'+lmapUrl(x.la,x.lo)+'" target="_blank" rel="noopener">지도 ›</a></div>').join('')}
+ return s+foot;
+}
+async function locNow(btn){
+ const L=DATA&&DATA.loc;if(!L||!L.tok)return;
+ btn.disabled=true;btn.textContent='📡 폰에 물어보는 중…';
+ try{
+  const r=await lrpc(ST.server,'loc_locate_now',{p_device:ST.code},L.tok);
+  if(!r||!r.ok){toast(r&&r.err==='WAIT'?(r.wait_sec||30)+'초 뒤에 다시 눌러 주세요':r&&r.err==='DAILY'?'오늘은 더 물어볼 수 없어요':'지금은 물어볼 수 없어요');btn.disabled=false;btn.textContent='📡 지금 위치 다시 받기';return}
+  const t0=L.last?new Date(L.last.captured_at||L.last.updated_at).getTime():0;
+  for(let i=0;i<10;i++){await new Promise(z=>setTimeout(z,3000));
+   const last=await lreq(ST.server,'device_locations?device_code=eq.'+encodeURIComponent(ST.code)+'&select=lat,lng,accuracy_m,battery,captured_at,updated_at',null,L.tok).catch(()=>null);
+   const n=Array.isArray(last)&&last[0];if(n&&new Date(n.captured_at||n.updated_at).getTime()>t0){L.last=n;toast('새 위치를 받았어요');render();return}}
+  toast('폰이 아직 답하지 않았어요 · 폰이 꺼져 있거나 인터넷이 끊겼을 수 있어요');
+ }catch(e){toast('잠깐 연결이 안 됐어요')}
+ btn.disabled=false;btn.textContent='📡 지금 위치 다시 받기';
+}
+async function locDecide(id,allow){
+ const L=DATA&&DATA.loc;if(!L||!L.tok)return;
+ if(!allow&&!confirm('이 폰의 위치 보기를 거절할까요?'))return;
+ try{await lrpc(ST.server,'loc_token_decide',{p_device:ST.code,p_id:+id,p_allow:!!allow},L.tok);toast(allow?'허락했어요':'거절했어요');openMain()}
+ catch(e){toast('잠깐 연결이 안 됐어요')}
 }
 
 // ── 공통 계산 ──
@@ -589,9 +722,7 @@ function home(){
  }
  s+='</div>';
  s+=usageCard();
- s+='<div class="c loc"><div class="ch"><div class="ci b">📍</div><h3>위치</h3></div>'
-  +'<p>위치는 <b>매장에서만</b> 켜 드릴 수 있어요. 연락 주세요.<br>'+nm+'님에게는 위치 조회 보고가 가지 않습니다.</p>'
-  +'<button class="btn" style="background:#fff" data-askloc="1">💬 매장에 연락하기</button></div>';
+ s+=locCard(nm);
  s+='<div class="c"><div class="ch"><div class="ci w">☎️</div><h3>'+nm+'님이 힘들어 보일 때<small>'+esc(h.t)+' · '+esc(h.sub)+'</small></h3></div>'
   +'<a class="help" href="tel:'+h.tel+'"><span>상담 전화</span><b>'+h.tel+'</b><span class="go">전화 걸기</span></a>'
   +'<p class="s" style="margin-top:8px">'+esc(h.ex)+'</p></div>';
@@ -738,6 +869,9 @@ function render(){
  const sc=$('scr');
  sc.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selDay=b.dataset.day;render()});
  sc.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{actFilter=b.dataset.go;actDays=1;goTab('rec')});
+ sc.querySelectorAll('[data-locpin]').forEach(b=>b.onclick=()=>{try{sessionStorage.removeItem(AUTHK)}catch(e){}startPin(ST.code,ST.server,{child_name:ST.name},false)});
+ sc.querySelectorAll('[data-locnow]').forEach(b=>b.onclick=()=>locNow(b));
+ sc.querySelectorAll('[data-ldec]').forEach(b=>b.onclick=()=>locDecide(b.dataset.ldec,b.dataset.allow==='1'));
  sc.querySelectorAll('[data-askloc]').forEach(b=>b.onclick=()=>{askKind='loc';goTab('ask')});
  sc.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{actDays=+b.dataset.d;render()});
  sc.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{actFilter=b.dataset.f;render()});
@@ -745,7 +879,7 @@ function render(){
  sc.querySelectorAll('[data-inst]').forEach(b=>b.onclick=showInstPop);
  sc.querySelectorAll('[data-retype]').forEach(b=>b.onclick=()=>{drawTypePick(ST.code,ST.name);show('scType')});
  sc.querySelectorAll('[data-lock]').forEach(b=>b.onclick=()=>{try{sessionStorage.removeItem(AUTHK)}catch(e){}startPin(ST.code,ST.server,{child_name:ST.name},false)});
- sc.querySelectorAll('[data-unlink]').forEach(b=>b.onclick=()=>{if(confirm('이 폰 연결을 해제할까요? 다시 보려면 연동코드와 비밀번호가 필요해요.')){try{localStorage.removeItem(DEVK);localStorage.removeItem(BIO_KEY);sessionStorage.removeItem(AUTHK)}catch(e){}$('inCode').value='';tab='home';show('scConnect')}});
+ sc.querySelectorAll('[data-unlink]').forEach(b=>b.onclick=()=>{if(confirm('이 폰 연결을 해제할까요? 다시 보려면 연동코드와 비밀번호가 필요해요.')){try{localStorage.removeItem(DEVK);localStorage.removeItem(BIO_KEY);sessionStorage.removeItem(AUTHK);sessionStorage.removeItem(LPINH)}catch(e){}lset(LTOK,ST.code,'');lset(LPEND,ST.code,'');$('inCode').value='';tab='home';show('scConnect')}});
  const ta=$('askMsg');if(ta)ta.oninput=()=>{askMsg=ta.value;const p=$('askPre');if(p)p.innerHTML='<span class="ph">이렇게 보내져요</span>'+esc(msgText())};
  const bk=$('btnKakao');if(bk)bk.onclick=()=>{if(!askMsg.trim()){toast('내용을 한 줄 적어 주세요');ta&&ta.focus();return}
   copyText(msgText()).then(ok=>{toast(ok?'내용을 복사했어요 · 카톡 채팅창에 길게 눌러 붙여넣어 주세요':'카톡 채널을 열어요 · 내용을 적어 보내 주세요');setTimeout(()=>{location.href=KAKAO},900)})};
