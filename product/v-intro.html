@@ -9,7 +9,7 @@
 html,body{margin:0;background:#1f2326;color:#fff;font-family:"Malgun Gothic",sans-serif}
 .wrap{max-width:760px;margin:0 auto}
 img.pg{display:block;width:100%;height:auto;margin:0 0 10px;border-radius:14px;background:#2b3034}
-video{display:block;width:100%;max-height:calc(100vh - 20px);background:#000;border-radius:14px}
-.vwrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box}
-.vwrap .wrap{width:100%;max-width:min(760px,calc((100vh - 20px) * 0.5625))}
+video{display:block;width:100%;max-height:calc(100vh - 20px);max-height:calc(100svh - 20px);background:#000;border-radius:14px}
+.vwrap{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box}
+.vwrap .wrap{width:100%;max-width:min(760px,calc((100vh - 20px) * 0.5625));max-width:min(760px,calc((100svh - 20px) * 0.5625))}
 </style></head><body><div class="vwrap"><div class="wrap"><video src="../video2-intro.mp4" poster="img/poster-intro.jpg" controls playsinline preload="metadata"></video></div></div></body></html>
