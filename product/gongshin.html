@@ -2,17 +2,24 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#F26B3A">
 <title>공신폰 상품설명서</title>
+<link rel="manifest" href="manifest.json">
 <link rel="icon" href="img/icon-pdf.png">
 <link rel="apple-touch-icon" href="img/icon-pdf.png">
 <style>
 html,body{margin:0;background:#1f2326;color:#fff;font-family:"Malgun Gothic",sans-serif}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;height:56px;padding:0 14px;background:#F26B3A;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.bar a{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:19px;background:#fff;color:#C94A1C;font-weight:800;font-size:16px;text-decoration:none}
+.bar b{font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wrap{max-width:760px;margin:0 auto}
 img.pg{display:block;width:100%;height:auto;margin:0 0 10px;border-radius:14px;background:#2b3034}
-video{display:block;width:100%;max-height:96vh;background:#000;border-radius:14px}
-.vwrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box}
-.vwrap .wrap{width:100%;max-width:min(760px,54vh)}
-</style></head><body><div class="wrap" style="padding:10px">
+.end{display:block;margin:18px auto 30px;width:220px;text-align:center;padding:14px 0;border-radius:26px;background:#F26B3A;color:#fff;font-weight:800;font-size:18px;text-decoration:none}
+video{display:block;width:100%;max-height:calc(100vh - 76px);max-height:calc(100svh - 76px);background:#000;border-radius:14px}
+.vwrap{display:flex;justify-content:center;padding:10px;box-sizing:border-box}
+.vwrap .wrap{width:100%;max-width:min(760px,calc((100vh - 76px) * 0.5625));max-width:min(760px,calc((100svh - 76px) * 0.5625))}
+
+</style></head><body><div class="bar"><a href="./">← 처음으로</a><b>공신폰 상품설명서</b></div><div class="wrap" style="padding:10px">
 <img class="pg" src="img/gongshin-01.jpg" alt="공신폰 상품설명서 1쪽">
 <img class="pg" src="img/gongshin-02.jpg" alt="공신폰 상품설명서 2쪽">
 <img class="pg" src="img/gongshin-03.jpg" alt="공신폰 상품설명서 3쪽" loading="lazy">
@@ -24,4 +31,5 @@ video{display:block;width:100%;max-height:96vh;background:#000;border-radius:14p
 <img class="pg" src="img/gongshin-09.jpg" alt="공신폰 상품설명서 9쪽" loading="lazy">
 <img class="pg" src="img/gongshin-10.jpg" alt="공신폰 상품설명서 10쪽" loading="lazy">
 <img class="pg" src="img/gongshin-11.jpg" alt="공신폰 상품설명서 11쪽" loading="lazy">
+<a class="end" href="./">← 처음으로</a>
 </div></body></html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F26B3A">
+<title>시내모바일 상품설명서</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/app-192-round.png">
+<link rel="apple-touch-icon" href="img/app-192-round.png">
+<style>
+html,body{margin:0;background:#1f2326;color:#fff;font-family:"Malgun Gothic",sans-serif}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;height:56px;padding:0 14px;background:#F26B3A;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.bar a{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:19px;background:#fff;color:#C94A1C;font-weight:800;font-size:16px;text-decoration:none}
+.bar b{font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto}
+img.pg{display:block;width:100%;height:auto;margin:0 0 10px;border-radius:14px;background:#2b3034}
+.end{display:block;margin:18px auto 30px;width:220px;text-align:center;padding:14px 0;border-radius:26px;background:#F26B3A;color:#fff;font-weight:800;font-size:18px;text-decoration:none}
+video{display:block;width:100%;max-height:calc(100vh - 76px);max-height:calc(100svh - 76px);background:#000;border-radius:14px}
+.vwrap{display:flex;justify-content:center;padding:10px;box-sizing:border-box}
+.vwrap .wrap{width:100%;max-width:min(760px,calc((100vh - 76px) * 0.5625));max-width:min(760px,calc((100svh - 76px) * 0.5625))}
+
+body{background:#FFF8EE;color:#2a2a2a}
+.top{padding:22px 24px 6px;max-width:1500px;margin:0 auto}
+.top .tag{display:inline-block;padding:5px 12px;border-radius:14px;background:#2a2a2a;color:#fff;font-size:14px;font-weight:700}
+.top h1{margin:10px 0 4px;font-size:30px;font-weight:800;letter-spacing:-.5px}
+.top h1 span{color:#F26B3A}
+.top p{margin:0;color:#6b6259;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;padding:16px 24px 28px;max-width:1500px;margin:0 auto}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}}
+.card{display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px rgba(120,80,40,.12)}
+.cov{display:block;aspect-ratio:3/4;overflow:hidden;background:#eee}
+.cov img{width:100%;height:auto;display:block}
+.txt{padding:12px 14px 4px}
+.nm{font-size:19px;font-weight:800}
+.ln{margin-top:4px;font-size:14px;color:#6b6259;line-height:1.35}
+.btns{display:flex;flex-direction:column;gap:8px;padding:10px 14px 14px;margin-top:auto}
+.b{display:block;text-align:center;padding:12px 0;border-radius:14px;font-size:16px;font-weight:800;text-decoration:none}
+.pdf{background:#E4F2EE;color:#1F6B59}
+.vid{background:#FDE6DC;color:#C94A1C}
+.none{background:#f3f0ec;color:#aaa;font-weight:600}
+
+</style></head><body><div class="top"><span class="tag">시내모바일 · 상품설명서</span><h1>궁금한 것을 <span>눌러서 보세요</span></h1><p>설명서는 위아래로 넘겨 보고, 영상은 소리와 함께 보시면 돼요.</p></div>
+<div class="grid">
+<div class="card">
+  <a class="cov" href="gongshin.html"><img src="img/gongshin-01.jpg" alt="시내모바일 공신폰 표지"></a>
+  <div class="txt"><div class="nm">시내모바일 공신폰</div><div class="ln">필요한 앱은 쓰고, 인터넷은 막는다</div></div>
+  <div class="btns">
+    <a class="b pdf" href="gongshin.html">📄 설명서 보기</a>
+    <a class="b vid" href="v-intro.html">▶ 영상 보기</a>
+  </div>
+</div>
+<div class="card">
+  <a class="cov" href="chrome.html"><img src="img/chrome-1.jpg" alt="공신폰 크롬 표지"></a>
+  <div class="txt"><div class="nm">공신폰 크롬</div><div class="ln">공부는 되게, 딴짓은 막게</div></div>
+  <div class="btns">
+    <a class="b pdf" href="chrome.html">📄 설명서 보기</a>
+    <span class="b none">영상은 없어요</span>
+  </div>
+</div>
+<div class="card">
+  <a class="cov" href="sinaetube.html"><img src="img/sinaetube-1.jpg" alt="시내YouTube 표지"></a>
+  <div class="txt"><div class="nm">시내YouTube</div><div class="ln">허락한 영상만 보는 유튜브</div></div>
+  <div class="btns">
+    <a class="b pdf" href="sinaetube.html">📄 설명서 보기</a>
+    <a class="b vid" href="v-sinaetube.html">▶ 영상 보기</a>
+  </div>
+</div>
+<div class="card">
+  <a class="cov" href="sinaedm.html"><img src="img/sinaedm-1.jpg" alt="시내디엠 표지"></a>
+  <div class="txt"><div class="nm">시내디엠</div><div class="ln">DM만 되는 인스타</div></div>
+  <div class="btns">
+    <a class="b pdf" href="sinaedm.html">📄 설명서 보기</a>
+    <a class="b vid" href="v-sinaedm.html">▶ 영상 보기</a>
+  </div>
+</div>
+<div class="card">
+  <a class="cov" href="compare.html"><img src="img/compare-1.jpg" alt="공신폰 비교 표지"></a>
+  <div class="txt"><div class="nm">공신폰 비교</div><div class="ln">공신폰이라고 다 같지 않아요</div></div>
+  <div class="btns">
+    <a class="b pdf" href="compare.html">📄 설명서 보기</a>
+    <a class="b vid" href="v-compare.html">▶ 영상 보기</a>
+  </div>
+</div>
+</div>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
+</body></html>
