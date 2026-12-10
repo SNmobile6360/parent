@@ -126,6 +126,19 @@ input{font:inherit}
 .rmsg{flex:1;font-size:16px;font-weight:700;color:var(--sub);line-height:1.4}
 .rmsg.wait{color:#22408F}
 .rmsg.ok{color:#0B4F35}
+/* 🆕 2026-12-10 (10차) 「폰 사용기록」 — 자녀폰 체험판에서 막힌 일이 부모님 폰 기록에 어떻게 남는지 1분 안에 보여 준다 */
+.plog{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:10px 16px}
+.plog .plh{font-size:14px;font-weight:800;color:var(--sub);margin-bottom:4px}
+.plog .plh small{font-weight:700;color:#7A5AF8;margin-left:4px}
+.plog .pr{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #F2F4F7;font-size:15.5px}
+.plog .pr:first-child{border-top:0}
+.plog .pk{flex:none;font-size:12.5px;font-weight:800;color:#fff;border-radius:8px;padding:2px 8px}
+.plog .pk.blk{background:#12B76A}.plog .pk.lock{background:#444CE7}.plog .pk.free{background:#0BA5EC}.plog .pk.etc{background:#98A2B3}
+.plog .pt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.plog .pa{flex:none;font-size:13.5px;color:var(--sub)}
+.plog .pn{color:var(--sub);font-size:14px}
+.plog .pr.fresh{animation:pfresh 2.4s ease-out}
+@keyframes pfresh{0%{background:#FFF6C2}100%{background:transparent}}
 .st{padding:6px 9px;font-size:14.5px;line-height:1.35}
 .st i{width:24px;height:24px;font-size:13px}
 .who{padding:14px 18px}
@@ -285,6 +298,7 @@ input{font:inherit}
 
     </div>
 
+    <div class="plog" data-n="2"><div class="plh">📋 부모님 폰 「폰 사용기록」<small>자녀폰에서 막힌 일 · 잠금 · 풀림이 1분 안에 쌓여요</small></div><div class="plb"><div class="pn">기록을 불러오는 중이에요…</div></div></div>
     <div class="tipbox">💡 진짜 부모님 화면에서는 <b>요일마다 하루 사용시간</b>, <b>잠자는 시간</b>, <b>앱 하나씩 막기</b>도 정할 수 있어요. 집 밖에서도 부모님 폰으로 바로 바꿔요.</div>
   </div>
 </div>
@@ -303,6 +317,7 @@ input{font:inherit}
       <div class="rask">💬 다른 곳에서 상담하실 때도 <b>「이 길도 막히나요?」</b> 꼭 물어보세요.</div>
     </div>
     <div class="rrun"><button type="button" id="rRun">▶ 폰이 알아서 보여 주기</button><div class="rmsg" id="rMsg">버튼을 누르면 자녀폰 체험판이 스스로 이 길을 따라 들어가요.</div></div>
+    <div class="plog" data-n="3"><div class="plh">📋 부모님 폰 「폰 사용기록」에는 이렇게 남아요<small>1분 안에</small></div><div class="plb"><div class="pn">기록을 불러오는 중이에요…</div></div></div>
   </div>
 </div>
 
@@ -431,6 +446,39 @@ input{font:inherit}
     var d = await rest(srv(), 'child_devices?id=eq.' + CFG.devId + '&select=last_seen_at');
     lastSeen = Math.max(d && d[0] && Date.parse(d[0].last_seen_at) || 0, phoneAt());   // 폰이 정책을 올린 시각도 「살아 있음」으로 친다
     paintConn();
+  }
+  // 🆕 10차 : 폰 사용기록 (부모웹앱 고객판 activity_log 와 같은 표 · 읽기만)
+  var logRows = null, logTop = '';
+  async function readLog(){
+    logRows = await rest(srv(), 'activity_log?device_code=eq.' + encodeURIComponent(CFG.code) + '&select=at,kind,src_name,target,n&order=at.desc&limit=3');
+    paintLog();
+  }
+  function logLine(r){
+    var nm = esc(r.target || ''), k = '기록', c = 'etc';
+    if (r.kind === 'link'){ k = '차단'; c = 'blk'; nm = esc(r.src_name || '앱') + ' → ' + nm; }
+    else if (r.kind === 'site'){ k = '차단'; c = 'blk'; nm = '크롬 → ' + nm; }
+    else if (r.kind === 'app'){ k = '차단'; c = 'blk'; nm = nm + ' 실행 시도'; }
+    else if (r.kind === 'tamper'){ k = '차단'; c = 'blk'; nm = nm + ' 들어가기 시도'; }
+    else if (r.kind === 'dnsblk'){ k = '차단'; c = 'blk'; nm = '기본 차단 사이트 → ' + nm; }
+    else if (r.kind === 'lock'){ k = '잠금'; c = 'lock'; }
+    else if (r.kind === 'unlock'){ k = '풀림'; c = 'free'; }
+    else if (r.kind === 'power'){ k = '전원'; }
+    else if (r.kind === 'setting'){ k = '설정'; }
+    else if (r.kind === 'newapp'){ k = '새 앱'; nm = nm + ' 설치'; }
+    var t = Date.parse(r.at), m = (Date.now() - t) / 60000, d = new Date(t), when;
+    if (m < 1) when = '방금'; else if (m < 60) when = Math.floor(m) + '분 전';
+    else { var h = d.getHours(); when = (m < 1440 ? '' : (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ') + (h < 12 ? '오전 ' : '오후 ') + ((h % 12) || 12) + ':' + ('0' + d.getMinutes()).slice(-2); }
+    return '<span class="pk ' + c + '">' + k + '</span><span class="pt">' + nm + (Number(r.n) > 1 ? ' · ' + Number(r.n) + '회' : '') + '</span><span class="pa">' + when + '</span>';
+  }
+  function paintLog(){
+    if (!logRows) return;
+    var top = logRows[0] ? logRows[0].at : '', fresh = logTop && top && top !== logTop; logTop = top;
+    var bs = document.querySelectorAll('.plog');
+    for (var i = 0; i < bs.length; i++){
+      var n = +bs[i].dataset.n || 3, rows = logRows.slice(0, n);
+      bs[i].querySelector('.plb').innerHTML = rows.length ? rows.map(function(r, j){ return '<div class="pr' + (fresh && j === 0 ? ' fresh' : '') + '">' + logLine(r) + '</div>'; }).join('')
+        : '<div class="pn">아직 기록이 없어요. 자녀폰에서 카톡 링크를 눌러 보세요.</div>';
+    }
   }
   function paintConn(){
     var age = (Date.now() - lastSeen) / 60000, c = $('conn');
@@ -899,7 +947,7 @@ input{font:inherit}
   async function loop(){
     if (document.hidden) return;
     try { await readPol(); paintReq(); paintToggles(); paintRun(); paintRunStatus(); appsTick(); await checkAck(); } catch(e){ /* 다음 바퀴에 다시 */ }
-    if (tick++ % 5 === 0) readSeen().catch(function(){});
+    if (tick++ % 5 === 0){ readSeen().catch(function(){}); readLog().catch(function(){}); }
   }
   function start(){
     step(0);
