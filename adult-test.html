@@ -259,6 +259,53 @@ textarea:focus{border-color:var(--n2);outline:0}
 .ld{position:fixed;inset:0;background:rgba(0,0,0,.25);display:none;align-items:center;justify-content:center;z-index:55}
 .ld.on{display:flex}.sp{width:36px;height:36px;border:3px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+/* ── 💸 돈·도박과 이어진 것 (2026-12-12) ── */
+.risk{border:1.5px solid #F6C9B8}
+.rkc{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;border-radius:14px;margin:0 0 7px;background:#FFF6F1;border-left:4px solid #E4572E}
+.rkc.mid{background:#FFF9EC;border-left-color:#E8A317}
+.rkc em{font-style:normal;font-size:20px;line-height:1.2}
+.rkc .tx{flex:1;min-width:0;font-size:14px;line-height:1.45}
+.rkc .tx b{color:#B23A17}.rkc.mid .tx b{color:#9A6400}
+.rkc .tx small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.rkc .nw{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#E4572E;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+.rbtn{flex:none;border:0;border-radius:999px;background:#fff;color:#B23A17;font-weight:800;font-size:12px;padding:7px 10px;box-shadow:0 1px 0 #F3D2C6 inset,0 0 0 1px #F3D2C6}
+.rkc.mid .rbtn{color:#9A6400;box-shadow:0 0 0 1px #F1DDAE}
+.rk-ok{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:#EAF7F0;color:#1D6B5B;font-weight:700;font-size:14px}
+.rk-ok em{font-style:normal;font-size:20px}
+/* ── 🌱 지켜 온 30일 ── */
+.streak{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#E8F6EE,#F3FBF6);margin-bottom:10px}
+.streak b{font-size:30px;font-weight:800;color:#1D6B5B;line-height:1}
+.streak span{font-size:13px;color:#2C5A4E;line-height:1.4}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cday{aspect-ratio:1/1;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#5C6B76;background:#EEF1F4}
+.cday.g{background:#BFE8D2;color:#145243}
+.cday.y{background:#FFE2A8;color:#7A5200}
+.cday.r{background:#F7B9A6;color:#8E2A0E}
+.cday.off{background:transparent;color:#C3CAD1}
+.cday.td{outline:2px solid #163B4B;outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:4px;vertical-align:-1px}
+/* ── 📄 상담용 한 달 요약 ── */
+.rptw{position:fixed;inset:0;z-index:60;background:rgba(14,33,49,.55);display:flex;align-items:flex-end;justify-content:center}
+.rptw.hidden{display:none}
+.rpt{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
+.rpt h2{font-size:19px;margin:0 0 2px;color:#0E2131}
+.rpt .rs0{font-size:12px;color:var(--mute);margin-bottom:12px}
+.rpt h4{font-size:14px;margin:14px 0 6px;color:#163B4B;border-left:4px solid #F2B34B;padding-left:8px}
+.rpt table{width:100%;border-collapse:collapse;font-size:13px}
+.rpt td,.rpt th{border-bottom:1px solid #EDF0F3;padding:6px 4px;text-align:left}
+.rpt th{color:var(--mute);font-weight:700;font-size:12px}
+.rpt td.n{text-align:right;font-weight:800}
+.rpt .hl{color:#B23A17;font-weight:800}
+.rpt .acts{display:flex;gap:8px;margin-top:14px}
+.rpt .acts .btn{margin:0}
+@media print{
+ body *{visibility:hidden!important}
+ .rptw,.rptw *{visibility:visible!important}
+ .rptw{position:absolute;inset:0;background:#fff;display:block}
+ .rpt{max-height:none;box-shadow:none;border-radius:0;max-width:none}
+ .rpt .acts{display:none}
+}
 </style></head><body>
 <div id="toast" class="toast" role="status"></div>
 <div id="ld" class="ld"><div class="sp"></div></div>
@@ -565,18 +612,20 @@ function renderTabs(){
 function goTab(k){tab=k;renderTabs();render();window.scrollTo(0,0);$('scr').scrollTop=0}
 
 async function loadData(){
- const k=ST,c=encodeURIComponent(k.code),wk=dkey(new Date(Date.now()-6*D)),from=encodeURIComponent(dayStartIso(6));
+ const k=ST,c=encodeURIComponent(k.code),wk=dkey(new Date(Date.now()-6*D)),from=encodeURIComponent(dayStartIso(6)),wk30=dkey(new Date(Date.now()-29*D)),from30=encodeURIComponent(dayStartIso(29));
  const opt=p=>api(k.server,p).catch(e=>({__err:e}));
  try{
-  const [dev,usage,appU,apps,pol,acc,act,ph]=await Promise.all([
+  const [dev,usage,appU,apps,pol,acc,act,ph,act30]=await Promise.all([
    api(k.server,'child_devices?device_code=eq.'+c+'&select=child_name,last_seen_at,created_at,device_name'),
-   opt('usage_history?device_code=eq.'+c+'&date=gte.'+wk+'&select=date,total_minutes,total_seconds'),
+   opt('usage_history?device_code=eq.'+c+'&date=gte.'+wk30+'&select=date,total_minutes,total_seconds'),
    opt('app_usage_history?device_code=eq.'+c+'&date=gte.'+wk+'&select=date,app_package,app_name,minutes'),
    opt('installed_apps?device_code=eq.'+c+'&select=app_name,app_package,first_install_at'),
    opt('policies?device_code=eq.'+c+'&select=key,value'),
    opt('access_requests?device_code=eq.'+c+'&select=domain,requested_at&order=requested_at.desc&limit=50'),
    opt('activity_log?device_code=eq.'+c+'&at=gte.'+from+'&select=at,kind,src,src_name,target,detail,n&order=at.desc&limit=500'),
-   opt('child_devices?device_code=eq.'+c+'&select=child_phone')   // 본인 번호 — 칸이 없는 서버도 있어 따로
+   opt('child_devices?device_code=eq.'+c+'&select=child_phone'),
+   opt('activity_log?device_code=eq.'+c+'&at=gte.'+from30+'&kind=in.(site,link,app,tamper)&select=at,kind,src_name,target,n&order=at.desc&limit=1000')   // 30일 — 지켜 온 30일·돈 관련 시도
+   // 본인 번호 — 칸이 없는 서버도 있어 따로
   ]);
   const ok=x=>Array.isArray(x)?x:[];
   const P={};ok(pol).forEach(r=>P[r.key]=r.value);
@@ -586,7 +635,7 @@ async function loadData(){
   const totals={};ok(usage).forEach(u=>{totals[u.date]=Number(u.total_seconds||0)/60||Number(u.total_minutes||0)});
   const byDay={};ok(appU).forEach(r=>{if(!(Number(r.minutes)>0))return;(byDay[r.date]=byDay[r.date]||[]).push({p:r.app_package,n:r.app_name||r.app_package,m:Number(r.minutes)})});
   Object.values(byDay).forEach(l=>l.sort((a,b)=>b.m-a.m));
-  DATA={dev:devRow,phone,totals,byDay,icons:{},apps:ok(apps),P,acc:ok(acc),act:ok(act),actMore:ok(act).length>=500,noTable,appsOk:!(appU&&appU.__err)};
+  DATA={dev:devRow,phone,totals,byDay,icons:{},apps:ok(apps),P,acc:ok(acc),act:ok(act),act30:ok(act30),actMore:ok(act).length>=500,noTable,appsOk:!(appU&&appU.__err)};
   if(devRow.child_name&&devRow.child_name!==ST.name){ST.name=devRow.child_name;setDev(ST)}
   DATA.loc=await loadLoc(k,P);   // 📍 매장 전산이 켠 폰만
   // 앱 아이콘 — 날마다 많이 쓴 앱들만
@@ -750,11 +799,127 @@ function signals(){
  const wa=String(P.web_apps_found||'').trim();if(wa&&wa!=='[]'&&wa!=='null')out.push(['🧩','브라우저처럼 아무 주소나 여는 앱이 깔려 있어요. 공신폰이 <b>자동으로 막아 두고</b> 있어요.','info']);
  const w=week(),today=w[6].min,avg=avgPast();
  const dz=parseInt(P.downtime_screen_min_today||'0',10);if(today>0&&dz>=20)out.push(['🌙','오늘 취침 시간에 화면을 <b>'+fmt(dz)+'</b> 켜 뒀어요.','watch']);
- const na=newApps(3).map(a=>a.app_name).filter(Boolean);if(na.length)out.push(['📲','최근 3일 사이 새로 깔린 앱 : <b>'+na.slice(0,3).map(esc).join(' · ')+'</b>'+(na.length>3?' 외 '+(na.length-3)+'개':''),'watch']);
+ const na=newApps(3).filter(a=>!riskCat(a)).map(a=>a.app_name).filter(Boolean);if(na.length)out.push(['📲','최근 3일 사이 새로 깔린 앱 : <b>'+na.slice(0,3).map(esc).join(' · ')+'</b>'+(na.length>3?' 외 '+(na.length-3)+'개':''),'watch']);
  if(today>0&&avg>0&&today>avg*1.6&&today-avg>=30)out.push(['⏱','오늘 폰 쓴 시간이 <b>'+fmt(today)+'</b>로, 평소('+fmt(avg)+')보다 많아요.','watch']);
  const t0=new Date(dayStartIso(0)),bt=cntN(blockedToday()),bw=cntN((DATA.act||[]).filter(r=>BLOCKED.includes(r.kind)&&new Date(r.at)<t0));
  if(bt>=10&&bt>(bw/6)*2)out.push(['🛡','오늘 막힌 접속이 <b>'+bt+'번</b>으로 평소보다 많아요. 「기록」에서 어디였는지 볼 수 있어요.','alert']);
+ const rn=riskApps().filter(x=>x.a.first_install_at&&now-new Date(x.a.first_install_at).getTime()<7*D&&!appBlocked(x.a.app_package));
+ if(rn.length)out.unshift(['💸','돈과 이어진 앱이 새로 깔렸어요 : <b>'+rn.slice(0,3).map(x=>esc(x.a.app_name||x.a.app_package)).join(' · ')+'</b>','alert']);
+ const rt=cntN(riskTries(1));if(rt)out.unshift(['🎰','오늘 도박·돈 관련 주소에 <b>'+rt+'번</b> 들어가려다 막혔어요. 공신폰이 막아 뒀어요.','alert']);
  return out;
+}
+
+// ══════════ 💸 돈·도박과 이어진 것 · 🌱 지켜 온 30일 · 📄 상담용 요약 (2026-12-12) ══════════
+//  ▸ 폰이 올려 준 「깔린 앱(installed_apps)」과 「막힌 접속(activity_log)」만 본다.
+//    🔴 은행 송금·결제·대출 내역은 폰이 안 올린다 → 이 화면은 알 수 없다. 화면에도 그렇게 적는다.
+//  ▸ 분류 기준은 2026-12-12 전 서버 실제 설치 앱으로 잡았다(업비트·빗썸·영웅문·미니스탁·컬쳐랜드·신맞고·뉴맞고·텔레그램).
+//    은행·토스·카드 앱은 넣지 않는다(생활 앱). 증권·대출은 주황(살펴볼 것) · 「금융·과소비」로 고른 집은 대출도 빨강.
+//  ▸ pokerogue.net(포켓몬 게임)이 「poker」로 잡혀서 빼 둔다 — 이름만 보고 단정하지 않는다.
+const RISK=[
+ {k:'coin',ico:'💰',nm:'코인 거래소',lv:'hi',pk:/dunamu|bithumb|coinone|korbit|gopax|binance|bybit|okx|kucoin|bitget|mexc|gateio|upbit/i,an:/업비트|빗썸|코인원|코빗|고팍스|바이낸스|바이비트|비트코인|코인 ?거래/},
+ {k:'game',ico:'🎴',nm:'고스톱·포커 같은 게임',lv:'hi',pk:/matgo|duelgo|gostop|poker|holdem|casino|slot|baccarat|sutda/i,an:/맞고|고스톱|포커|홀덤|슬롯|카지노|바카라|섯다|바둑이/},
+ {k:'gift',ico:'🎫',nm:'상품권·소액결제',lv:'hi',pk:/cultureland|happymoney|booknlife|teencash|giftcard/i,an:/컬쳐랜드|해피머니|북앤라이프|틴캐시|문화상품권|상품권/},
+ {k:'tele',ico:'✈️',nm:'텔레그램',lv:'hi',pk:/^org\.telegram|challegram|telegram/i,an:/텔레그램|telegram/i,why:'불법 도박 광고가 자주 오가는 메신저라 알려 드려요'},
+ {k:'lotto',ico:'🎟️',nm:'복권·경마·스포츠토토',lv:'hi',pk:/lotto|dhlottery|betman|kspo/i,an:/로또|복권|베트맨|경마|경륜|경정|스포츠토토/},
+ {k:'loan',ico:'🏦',nm:'대출·캐피탈',lv:'mid',pk:/finda|alda|capital|loan|moneymove/i,an:/대출|캐피탈|대부|카드론|핀다/},
+ {k:'stock',ico:'📈',nm:'증권·주식',lv:'mid',pk:/kiwoom|miraeasset|truefriend|samsungpop|nhqv|kbsec|shinhaninvest|daishin|ebest|ministock/i,an:/증권|주식|스탁|영웅문|트레이딩/}];
+const RISK_SITE=/(casino|baccarat|bet365|1xbet|betman|stake[.]|toto|slot|poker|holdem|upbit|bithumb|binance|bybit|okx|coinone|korbit|cultureland|happymoney|booknlife|dhlottery|lotto|kspo|카지노|바카라|토토|슬롯|홀덤|도박|코인|대출|상품권|로또|경마)/i;
+const NOT_RISK=/pokerogue|totoro/i;
+function riskCat(a){const p=String(a.app_package||''),n=String(a.app_name||'');if(NOT_RISK.test(p)||NOT_RISK.test(n))return null;return RISK.find(c=>(p&&c.pk.test(p))||(n&&c.an.test(n)))||null}
+function riskLv(c){return (c.k==='loan'&&typeOf(ST.code)==='money')?'hi':c.lv}
+function riskFocus(){const t=typeOf(ST.code);return !t||t==='gamble'||t==='money'}
+function riskApps(){return (DATA.apps||[]).filter(a=>!SYS.test(a.app_package||'')).map(a=>({a,c:riskCat(a)})).filter(x=>x.c)}
+function riskHit(r){if(!r||!['site','link','app'].includes(r.kind))return false;const t=String(r.target||'');if(NOT_RISK.test(t))return false;return r.kind==='app'?!!riskCat({app_name:t}):RISK_SITE.test(t)}
+function riskTries(days){const t0=new Date(dayStartIso(days-1));return (DATA.act30||[]).filter(r=>new Date(r.at)>=t0&&riskHit(r))}
+function appBlocked(pkg){const P=DATA.P||{};return [P.blocked_apps,P.hidden_apps].some(v=>String(v||'').includes('"'+pkg+'"'))}
+function mdKo(t){const d=new Date(t);return (d.getMonth()+1)+'월 '+d.getDate()+'일'}
+
+function riskCard(){
+ const ra=riskApps(),tr=riskTries(30),tr7=riskTries(7);
+ if(!riskFocus()&&!ra.length&&!tr.length)return '';
+ let s='<div class="c risk" id="riskCard"><div class="ch"><div class="ci w">💸</div><h3>돈·도박과 이어진 것<small>깔린 앱과 막힌 접속에서 찾았어요</small></h3></div>';
+ if(tr.length){
+  const by={};tr.forEach(r=>{const k=String(r.target||'');const o=by[k]=by[k]||{t:k,n:0,last:r.at};o.n+=Number(r.n)||1;if(new Date(r.at)>new Date(o.last))o.last=r.at});
+  const list=Object.values(by).sort((a,b)=>new Date(b.last)-new Date(a.last));
+  s+='<div class="rkc"><em>🚫</em><div class="tx">최근 30일 동안 <b>'+cntN(tr)+'번</b> 들어가려다 막혔어요'+(tr7.length?' · 이번 주 '+cntN(tr7)+'번':'')
+   +'<small>'+list.slice(0,4).map(x=>esc(x.t)+' '+x.n+'번').join(' · ')+(list.length>4?' 외 '+(list.length-4)+'곳':'')+'</small></div><button class="rbtn" data-rkgo="1">기록 ›</button></div>';
+ }
+ ra.sort((x,y)=>(riskLv(x.c)==='hi'?0:1)-(riskLv(y.c)==='hi'?0:1)||new Date(y.a.first_install_at||0)-new Date(x.a.first_install_at||0));
+ ra.forEach(({a,c})=>{
+  const nm=a.app_name||a.app_package,nw=a.first_install_at&&Date.now()-new Date(a.first_install_at).getTime()<7*D,bl=appBlocked(a.app_package);
+  s+='<div class="rkc'+(riskLv(c)==='mid'?' mid':'')+'"><em>'+c.ico+'</em><div class="tx"><b>'+esc(nm)+'</b>'+(nw?'<span class="nw">새로 깔림</span>':'')
+   +'<small>'+esc(c.nm)+(c.why?' · '+esc(c.why):'')+(a.first_install_at?' · '+mdKo(a.first_install_at)+' 설치':'')+'</small></div>'
+   +(bl?'<span class="tag safe">막혀 있어요</span>':'<button class="rbtn" data-rkblock="'+esc(nm)+'">막아 달라기</button>')+'</div>';
+ });
+ if(!tr.length&&!ra.length)s+='<div class="rk-ok"><em>🌿</em><span>지금은 눈에 띄는 게 없어요<br><span class="s" style="font-weight:500">코인·도박 게임·상품권·대출 앱과 도박 사이트 접속을 살펴보고 있어요</span></span></div>';
+ s+='<p class="note" style="margin-top:6px">깔린 앱과 막힌 접속만 보여요. 은행 송금·결제·대출 내역은 이 화면에서 볼 수 없어요.</p></div>';
+ return s;
+}
+
+function calData(){
+ const focus=riskFocus(),st=DATA.dev&&DATA.dev.created_at?new Date(DATA.dev.created_at):null;if(st)st.setHours(0,0,0,0);
+ const days=[];for(let i=29;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);days.push(d)}
+ const tries={},bad={};
+ (DATA.act30||[]).forEach(r=>{if(focus?riskHit(r):BLOCKED.includes(r.kind)){const k=dkey(new Date(r.at));tries[k]=(tries[k]||0)+(Number(r.n)||1)}});
+ riskApps().forEach(({a})=>{if(a.first_install_at){const k=dkey(new Date(a.first_install_at));bad[k]=(bad[k]||0)+1}});
+ const cells=days.map(d=>{const k=dkey(d),used=(DATA.totals[k]||0)>0;
+  const st0=st&&d<st?'off':bad[k]?'r':tries[k]?'y':used?'g':'n';return {d,k,st:st0,n:tries[k]||0,b:bad[k]||0}});
+ let cur=0,best=0,run=0,broke=false;
+ for(let i=cells.length-1;i>=0;i--){const c=cells[i];if(c.st==='off')break;if(c.st==='r'||c.st==='y'){broke=true}else if(c.st==='g'&&!broke)cur++}
+ cells.forEach(c=>{if(c.st==='g')run++;else if(c.st==='r'||c.st==='y'||c.st==='off')run=0;best=Math.max(best,run)});
+ return {cells,cur,best,focus};
+}
+function calCard(){
+ const {cells,cur,best,focus}=calData(),what=focus?'도박·돈 관련 시도':'막힌 접속';
+ let s='<div class="c"><div class="ch"><div class="ci">🌱</div><h3>지켜 온 30일<small>'+(focus?'도박·돈 관련 접속이 막히거나 관련 앱이 깔린 날을 칠했어요':'막힌 접속이 있던 날을 칠했어요')+'</small></h3></div>';
+ s+='<div class="streak"><b>'+cur+'일</b><span>'+(cur?what+' 없이 <b style="font-size:inherit;color:inherit">'+cur+'일째</b> 지내고 있어요':'오늘 '+what+'가 있었어요. 공신폰이 막아 뒀어요')+(best>cur?'<br>지난 30일 중 가장 길게 이어진 건 '+best+'일이에요':'')+'</span></div>';
+ const pad=cells[0].d.getDay();
+ s+='<div class="cal">'+'일월화수목금토'.split('').map(x=>'<div class="cday off" style="font-weight:800">'+x+'</div>').join('')
+  +'<div class="cday off"></div>'.repeat(pad)
+  +cells.map((c,i)=>'<div class="cday '+(c.st==='n'?'':c.st)+(i===cells.length-1?' td':'')+'" title="'+mdKo(c.d)+(c.n?' · 막힘 '+c.n+'번':'')+(c.b?' · 관련 앱 설치':'')+'">'+c.d.getDate()+'</div>').join('')+'</div>';
+ s+='<div class="legend"><span><i style="background:#BFE8D2"></i>아무 일 없던 날</span><span><i style="background:#FFE2A8"></i>시도가 있었고 막아 준 날</span>'+(focus?'<span><i style="background:#F7B9A6"></i>관련 앱이 깔린 날</span>':'')+'<span><i style="background:#EEF1F4"></i>폰을 안 쓴 날</span></div>';
+ s+='<p class="note" style="margin-top:8px">칸을 누르면 그날 횟수가 보여요.</p></div>';
+ return s;
+}
+
+// ── 📄 상담 갈 때 보여 줄 한 달 요약 ──
+const WKL=['3주 전','2주 전','지난주','이번 주'];
+function rptData(){
+ const t=[];for(let i=29;i>=0;i--){const d=new Date(Date.now()-i*D);t.push({d,m:Math.round(DATA.totals[dkey(d)]||0)})}
+ const used=t.filter(x=>x.m>0),avg=used.length?Math.round(used.reduce((a,b)=>a+b.m,0)/used.length):0,mx=used.reduce((a,b)=>b.m>(a?a.m:-1)?b:a,null);
+ const wk=[0,1,2,3].map(w=>{const sl=t.slice(30-7*(w+1)<0?0:30-7*(w+1),30-7*w).filter(x=>x.m>0);return {w,avg:sl.length?Math.round(sl.reduce((a,b)=>a+b.m,0)/sl.length):0}}).reverse();
+ const blk=(DATA.act30||[]).filter(r=>BLOCKED.includes(r.kind)),rk=riskTries(30);
+ const by={};rk.forEach(r=>{const k=String(r.target||'');by[k]=(by[k]||0)+(Number(r.n)||1)});
+ const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ const since=Date.now()-30*D,na=(DATA.apps||[]).filter(a=>a.first_install_at&&new Date(a.first_install_at).getTime()>since&&!SYS.test(a.app_package||''));
+ return {avg,mx,wk,blk:cntN(blk),rk:cntN(rk),top,ra:riskApps(),na,cal:calData()};
+}
+function rptText(){
+ const r=rptData(),nm=ST.name,L=[];
+ L.push('[공신폰 한 달 요약] '+nm+'님 · '+mdKo(Date.now()-29*D)+' ~ '+mdKo(Date.now()));
+ L.push('- 하루 평균 폰 쓴 시간 : '+fmt(r.avg)+(r.mx?' (가장 많은 날 '+mdKo(r.mx.d)+' '+fmt(r.mx.m)+')':''));
+ L.push('- 주별 평균 : '+r.wk.map((x,i)=>WKL[i]+' '+(x.avg?fmt(x.avg):'기록 없음')).join(' / '));
+ L.push('- 막힌 접속 '+r.blk+'번 · 그중 도박·돈 관련 '+r.rk+'번');
+ if(r.top.length)L.push('  '+r.top.map(x=>x[0]+' '+x[1]+'번').join(', '));
+ L.push('- 도박·돈 관련 시도 없이 지낸 날 : 지금 '+r.cal.cur+'일째 (30일 중 가장 길게 '+r.cal.best+'일)');
+ if(r.ra.length)L.push('- 깔려 있는 돈 관련 앱 : '+r.ra.map(x=>(x.a.app_name||x.a.app_package)+'('+x.c.nm+')').join(', '));
+ if(r.na.length)L.push('- 30일 동안 새로 깐 앱 : '+r.na.map(a=>a.app_name||a.app_package).join(', '));
+ L.push('※ 은행 송금·결제 내역은 들어 있지 않아요 · 시내모바일 공신폰 지킴이');
+ return L.join('\n');
+}
+function rptOpen(){
+ const r=rptData(),nm=esc(ST.name);
+ let w=$('rptw');if(!w){w=document.createElement('div');w.id='rptw';w.className='rptw hidden';document.body.appendChild(w);w.onclick=e=>{if(e.target===w)w.classList.add('hidden')}}
+ const row=(a,b,hl)=>'<tr><td>'+a+'</td><td class="n'+(hl?' hl':'')+'">'+b+'</td></tr>';
+ let s='<div class="rpt" role="dialog" aria-label="상담용 한 달 요약"><h2>📄 '+nm+'님 한 달 요약</h2><div class="rs0">'+mdKo(Date.now()-29*D)+' ~ '+mdKo(Date.now())+' · 상담 기관이나 가족 모임에 보여 주시면 돼요</div>';
+ s+='<h4>폰 쓴 시간</h4><table>'+row('하루 평균',fmt(r.avg))+(r.mx?row('가장 많이 쓴 날 ('+mdKo(r.mx.d)+')',fmt(r.mx.m)):'')+r.wk.map((x,i)=>row(WKL[i]+' 하루 평균',x.avg?fmt(x.avg):'기록 없음')).join('')+'</table>';
+ s+='<h4>막힌 접속</h4><table>'+row('막힌 접속 전체',r.blk+'번')+row('그중 도박·돈 관련',r.rk+'번',r.rk>0)+r.top.map(x=>row('· '+esc(x[0]),x[1]+'번')).join('')+row('관련 시도 없이 지낸 날',r.cal.cur+'일째 (가장 길게 '+r.cal.best+'일)')+'</table>';
+ s+='<h4>돈과 이어진 앱</h4>'+(r.ra.length?'<table>'+r.ra.map(x=>row(esc(x.a.app_name||x.a.app_package)+' <span style="color:#8A97A3;font-size:12px">'+esc(x.c.nm)+'</span>',x.a.first_install_at?mdKo(x.a.first_install_at)+' 설치':'-',riskLv(x.c)==='hi')).join('')+'</table>':'<p class="s">깔려 있지 않아요</p>');
+ s+='<h4>30일 동안 새로 깐 앱</h4>'+(r.na.length?'<p class="s">'+r.na.map(a=>esc(a.app_name||a.app_package)).join(' · ')+'</p>':'<p class="s">없어요</p>');
+ s+='<p class="note" style="margin-top:12px">은행 송금·결제 내역은 들어 있지 않아요 · 시내모바일 공신폰 지킴이</p>';
+ s+='<div class="acts"><button class="btn p" data-rp="print">🖨 인쇄·PDF 저장</button><button class="btn" data-rp="copy">📋 글로 복사</button></div><button class="btn ghost" data-rp="close" style="margin-top:8px">닫기</button></div>';
+ w.innerHTML=s;w.classList.remove('hidden');
+ w.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{const k=b.dataset.rp;if(k==='close')w.classList.add('hidden');else if(k==='print')window.print();else copyText(rptText()).then(ok=>toast(ok?'복사했어요 · 카톡이나 문자에 붙여넣어 주세요':'복사가 안 돼요'))});
 }
 
 // ── 홈 ──
@@ -768,6 +933,7 @@ function home(){
   +(sg.length?sg.map(([i,t,lv])=>'<div class="sig '+(lv||'watch')+'"><em>'+i+'</em><span>'+t+'</span></div>').join('')
    :'<div class="calm"><em>🙂</em><span>특별히 달라진 건 없어요<br><span class="s">평소처럼 잘 쓰고 있어요</span></span></div>')+'</div>';
  const bt=blockedToday(),bn=cntN(bt),bw=cntN((DATA.act||[]).filter(r=>BLOCKED.includes(r.kind)));
+ s+=riskCard();
  s+='<div class="c"><div class="ch"><div class="ci">🛡</div><h3>오늘 지켜 준 순간<small>막힌 사이트·앱·설정 화면</small></h3><button class="more" data-go="blocked">기록 보기 ›</button></div>';
  if(DATA.noTable)s+='<p class="s">이 서버는 아직 기록을 받을 준비가 안 됐어요. 매장에 알려 주세요.</p>';
  else{
@@ -775,13 +941,14 @@ function home(){
   if(bt.length)s+='<div class="mini">'+bt.slice(0,3).map(actRow).join('')+'</div>';
  }
  s+='</div>';
+ s+=calCard();
  s+=usageCard();
  s+=locCard(nm);
  s+='<div class="c care"><div class="ch"><div class="ci w" style="background:#fff">🤝</div><h3>'+nm+'님이 힘들어 보일 때<small>'+esc(h.t)+' · '+esc(h.sub)+'</small></h3></div>'
   +'<p class="lead">혼자 안고 계시지 마세요. 전문 상담사가 같이 방법을 찾아 드려요.</p>'
   +'<a class="help" href="tel:'+h.tel+'"><span class="hn"><span>상담 전화</span><b>'+h.tel+'</b></span><span class="go">📞 전화 걸기</span></a>'
   +(h.fam?'<div class="famline">💛 <span>'+esc(h.fam)+'</span></div>':'')
-  +'<p class="s" style="margin-top:8px;color:#8A5A1E">'+esc(h.ex)+'</p></div>';
+  +'<p class="s" style="margin-top:8px;color:#8A5A1E">'+esc(h.ex)+'</p><button class="btn" data-rpt="1" style="margin-top:10px">📄 상담 갈 때 보여 줄 한 달 요약</button></div>';
  s+='<button class="btn soft" onclick="window._reload()">🔄 새로 불러오기</button>';
  return s;
 }
@@ -863,6 +1030,7 @@ function rec(){
  let s='<div class="per"><button class="'+(actDays===1?'on':'')+'" data-d="1">오늘</button><button class="'+(actDays===7?'on':'')+'" data-d="7">최근 7일</button></div>';
  s+='<div class="who">📱 <span><b>'+esc(ST.name)+'</b>님 폰의 기록이에요'+(modelName()?' · '+esc(modelName()):'')+'</span></div>';
  s+='<div class="sum"><h3>'+(actDays===7?'최근 7일 동안':'오늘')+' 막아 준 접속 <b>'+bN+'번</b></h3><p class="s">어느 앱에서 어디로 가려다 막혔는지, 언제 잠기고 풀렸는지 시간순으로 보여요.</p></div>';
+ s+='<button class="btn soft" data-rpt="1">📄 한 달 요약 보기 (상담용)</button>';
  if(ver>0&&ver<91)s+='<div class="note warn">본인 폰 앱이 <b>v'+ver+'</b> 이에요. 막힌 접속·잠김 기록은 <b>v91 이상</b>부터 남아요(폰을 켜 두면 저절로 올라가요).</div>';
  if(DATA.noTable)s+='<div class="note warn">이 서버는 아직 기록을 받을 준비가 안 됐어요. 매장에 알려 주세요.</div>';
  s+='<div class="chips">'+chip('all','모두')+chip('blocked','막힌 것')+chip('req','열어 달라는 요청')+chip('lock','잠김·풀림')+chip('power','전원')+chip('newapp','새 앱')+chip('etc','그 밖')+'</div>';
@@ -924,6 +1092,10 @@ function render(){
  $('scr').innerHTML=({home,rec,ask,set:setTab})[tab]();
  const sc=$('scr');
  sc.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selDay=b.dataset.day;render()});
+ sc.querySelectorAll('[data-rkgo]').forEach(b=>b.onclick=()=>{actFilter='blocked';actDays=7;goTab('rec')});
+ sc.querySelectorAll('[data-rkblock]').forEach(b=>b.onclick=()=>{askKind='more';askMsg=b.dataset.rkblock+' 앱을 막아 주세요';goTab('ask')});
+ sc.querySelectorAll('[data-rpt]').forEach(b=>b.onclick=rptOpen);
+ sc.querySelectorAll('.cday[title]').forEach(b=>b.onclick=()=>toast(b.title));
  sc.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{actFilter=b.dataset.go;actDays=1;goTab('rec')});
  sc.querySelectorAll('[data-locpin]').forEach(b=>b.onclick=()=>{try{sessionStorage.removeItem(AUTHK)}catch(e){}startPin(ST.code,ST.server,{child_name:ST.name},false)});
  sc.querySelectorAll('[data-locnow]').forEach(b=>b.onclick=()=>locNow(b));
