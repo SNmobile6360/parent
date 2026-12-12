@@ -4689,7 +4689,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 72;
+const PW_REV = 73;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -9551,8 +9551,12 @@ function locEvText(e){
       return '✏️ 「' + esc(on.name || od.name || '장소') + '」 ' + (parts.length ? parts.join(' · ') : '고쳤습니다');
     }
     case 'PARENT_PHONE_CHANGED': {
-      const m = [d.masked, d.new, d.to, d.phone].find(x => typeof x === 'string' && /[*]/.test(x));
-      return '📞 부모님 문자 번호가 바뀌었습니다' + (m ? ' → ' + esc(m) : '');
+      //  🔴 2026-12-12 : 처음 등록(first)도 「바뀌었습니다」로 적어 고객 문의가 왔다(김진영 I/2D9H-VVCA) → 네 가지로 나눈다
+      const l4 = /^[0-9]{4}$/.test(String(d.last4 || '')) ? ' (끝자리 ' + d.last4 + ')' : '';
+      if (d.accepted === false) return '📞 부모님 문자 번호 변경 거절 — 하루 2번 넘음 · 번호 그대로' + l4;
+      if (d.cleared === true)   return '📞 부모님 문자 번호 지움';
+      if (d.first === true)     return '📞 부모님 문자 번호 처음 등록' + l4;
+      return '📞 부모님 문자 번호 바뀜' + l4;
     }
     default: return esc(e.action || '');
   }
@@ -9599,12 +9603,42 @@ function locBlockedHtml(){
          '<button class="btn btn-p" style="margin-top:10px" onclick="openLocConsent()">동의 다시 하기</button></div>';
 }
 /** 📞 부모 번호가 7일 안에 바뀌었으면 위치 화면 맨 위 주황 배너 */
+//  🔴 2026-12-12 : 처음 등록을 「바뀌었습니다」로 띄워 「번호 안 바꿨는데요」 문의가 왔다(김진영 I/2D9H-VVCA · 7일 안 13대가 같은 거짓 경고).
+//     진짜로 「있던 번호가 다른 번호로」 바뀐 맨 마지막 기록만 띄운다 :
+//     ① 처음 등록(first) · 지움(cleared) · 거절(accepted=false · 번호 그대로)은 안 띄운다
+//     ② 바로 앞 기록과 끝자리가 같으면(같은 번호를 다시 받음) 안 띄운다
+//     ③ 이 브라우저에서 방금 저장한 번호면 안 띄운다(locTelMineSet · 저장 뒤 하루 안)
+//     events 는 서버가 최신순으로 준다(loc_token_status · order by at desc).
+const LOC_TEL_MINE_KEY = 'sn_loc_tel_mine';
+function locTelMineSet(code, raw){
+  try{
+    const m = JSON.parse(localStorage.getItem(LOC_TEL_MINE_KEY) || '{}') || {};
+    m[code] = { l4: String(raw || '').slice(-4), at: Date.now() };
+    localStorage.setItem(LOC_TEL_MINE_KEY, JSON.stringify(m));
+  }catch(x){}
+}
+function locTelMine(code, l4, at){
+  try{
+    const m = (JSON.parse(localStorage.getItem(LOC_TEL_MINE_KEY) || '{}') || {})[code];
+    if (!m || !l4 || m.l4 !== String(l4) || !at) return false;
+    const t = at.getTime();
+    return t >= m.at - 120000 && t - m.at < 86400000;
+  }catch(x){ return false; }
+}
 function locPhoneChangedHtml(st){
   const ev = (st && Array.isArray(st.events)) ? st.events : [];
-  const e = ev.find(x => x.action === 'PARENT_PHONE_CHANGED' && toDate(x.at) && (Date.now() - toDate(x.at)) < 7 * 86400000);
-  if (!e) return '';
-  return '<div class="lxWarnO">📞 <b>부모님 문자 번호가 바뀌었습니다</b> (' + esc(locDayHm(toDate(e.at))) + ').<br>' +
-         '직접 바꾸신 게 아니면 <b>매장에 알려 주세요.</b> 위치가 담긴 문자가 엉뚱한 번호로 갈 수 있습니다.</div>';
+  const all = ev.filter(x => x.action === 'PARENT_PHONE_CHANGED' && toDate(x.at))
+                .sort((a, b) => toDate(b.at) - toDate(a.at));
+  const e = all[0];
+  if (!e || (Date.now() - toDate(e.at)) >= 7 * 86400000) return '';
+  const d = locEvDetail(e);
+  if (d.first === true || d.cleared === true || d.accepted === false) return '';
+  const l4 = /^[0-9]{4}$/.test(String(d.last4 || '')) ? String(d.last4) : '';
+  const prev = all.slice(1).map(locEvDetail).find(p => p.accepted !== false);
+  if (prev && prev.cleared !== true && l4 && String(prev.last4 || '') === l4) return '';
+  if (locTelMine(ST.code, l4, toDate(e.at))) return '';
+  return '<div class="lxWarnO">📞 <b>부모님 문자 번호가 ' + (l4 ? '끝자리 ' + l4 + ' 번호로 ' : '') + '바뀌었습니다</b> (' + esc(locDayHm(toDate(e.at))) + ').<br>' +
+         '부모님 중 한 분이 바꾸신 게 아니면 <b>매장에 알려 주세요.</b> 위치가 담긴 문자가 엉뚱한 번호로 갈 수 있습니다.</div>';
 }
 
 /** 🏠 홈 — 위치가 켜진 자녀(또는 값이 지워진 자녀) 중 열쇠가 있는 자녀마다 대기 요청이 있나 본다. 실패는 조용히. */
@@ -10730,6 +10764,7 @@ async function locSaveTel(){
   loading(true);
   try{
     await savePol([{ key:'parent_phone', value:raw }]);
+    if (raw) locTelMineSet(ST.code, raw);   // 내가 바꾼 번호엔 「바뀌었습니다」 경고를 안 띄운다
     loading(false);
     toast(raw? '번호를 저장했습니다' : '번호를 지웠습니다');
     openLoc(LOC.day);
