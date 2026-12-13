@@ -1430,6 +1430,16 @@
   .actOpen .actD{display:block}
   .actD .actPath{background:#fff;border:1px solid #EAECF0;margin:6px 0 0}
   .actOk,.actWhy{white-space:nowrap}
+  /* 🆕 2026-12-13 폰 사용기록 : 뚫림(빨강 · 강하게) · 확인 필요(주황) */
+  .actRow.brk{border:2px solid #D92D20 !important;border-left-width:6px !important;background:#FEF3F2;border-radius:12px;margin:6px 0 !important}
+  .actK.brk{background:#B42318}
+  .actRow.brk .actT{color:#7A271A}
+  .actRow.sus{border-left-color:#F79009;background:#FFFAEB;border-radius:0 12px 12px 0}
+  .actK.sus{background:#B54708}
+  .actBrkBan{background:#B42318;color:#fff;border-radius:14px;padding:12px 14px;margin:0 0 10px;font-weight:800;font-size:16px;line-height:1.4}
+  .actBrkBan small{display:block;font-weight:600;font-size:12.5px;margin-top:3px}
+  .actSus{background:#FFFAEB;border:1px solid #FEC84B;border-left:5px solid #F79009;border-radius:0 12px 12px 0;padding:9px 12px;margin:0 0 10px;font-size:13px;font-weight:600;color:#7A2E0E;line-height:1.6}
+  .actSus b{color:#B54708}
   .actOk{color:#067647;background:#DCFAE6;border-radius:6px;padding:0 6px;font-weight:900}
   .actWhy{color:#93370D;background:#FEF0C7;border-radius:6px;padding:0 6px;font-weight:800}
   .actGuide{margin-top:12px;background:#fff;border:1px solid #EAECF0;border-radius:14px;padding:11px 13px;font-size:13px;color:#475467;cursor:pointer}
@@ -3844,6 +3854,8 @@ function closeSub(){ navBack(); }
 //  ▸ 안 읽은 표시 : localStorage 'news_seen' = 마지막으로 본 가장 새 날짜. 저장이 막힌 브라우저면 NEW 가 늘 보일 뿐이다.
 // ══════════════════════════════════════════════════════════════════
 const NEWS = [
+  {d:'2026-12-13', tag:'부모 앱', t:'폰 사용기록 정리',
+   b:'같은 화면에 머물러 1분마다 여러 줄로 쌓이던 기록 → 한 줄로 묶어 「몇 분 계속」으로 표시\n폰 다시 시작은 「꺼짐 · 켜짐」 두 줄 대신 한 줄 · 꺼져 있던 시간 표시\n잠금이 풀린 이유 표시 (부모님 보너스 · 시간표)\n보호 앱이 멈춘 날은 주황 「확인 필요」 안내'},
   {d:'2026-12-10', tag:'자녀폰', t:'취침 시간 통화 자동 종료',
    b:'「취침시간 전화 끄기」를 켠 경우 · 취침 시작 때 통화 중이면 안내 뒤 10분 후 자동 종료\nSOS · 부모님 번호 · 112 · 119 통화는 종료 안 됨\n학원 시간에는 걸려 오는 전화 받기 가능'},
   {d:'2026-12-09', tag:'자녀폰', t:'일일한도 시간측정 방식 선택 추가',
@@ -6059,26 +6071,36 @@ function actTime(iso){
   return (d.getMonth()+1) + '월 ' + d.getDate() + '일 ' + tm;
 }
 function _appNm(pkg){ return (ST.apps.find(a=>a.app_package===pkg)||{}).app_name || pkg; }
-/** 부모님이 이 화면에서 바꾼 것을 기록에 남긴다 — 실패해도 조용히(저장은 이미 끝났다) */
+/** 부모님이 이 화면에서 바꾼 것을 기록에 남긴다 — 🆕 2026-12-13 : error 를 받고(3-10) 실패하면 한 번 더 · 같은 변경을 10분 안에 또 저장하면 한 줄만 */
+let LOG_LAST = { t:'', at:0, code:'' };
 async function logSetting(text){
-  try{
-    await clientFor(ST.server).from('activity_log').insert({ device_code:ST.code, at:new Date().toISOString(),
-      kind:'setting', src:'parent', src_name:'부모님 폰', target:terseLog(text).slice(0,200) });   // 🆕 44차 : 짧게
-  }catch(e){}
+  const tg = terseLog(text).slice(0,200);
+  const same = tg === LOG_LAST.t && LOG_LAST.code === ST.code && Date.now() - LOG_LAST.at < 600000;
+  if(same && !/지급|회수|잠금|해제/.test(tg)) return;   // 보너스·잠금은 매번 진짜로 일어난 일이라 그대로 적는다
+  LOG_LAST = { t:tg, at:Date.now(), code:ST.code };
+  const row = { device_code:ST.code, at:new Date().toISOString(), kind:'setting', src:'parent', src_name:'부모님 폰', target:tg };
+  for(let i = 0; i < 2; i++){
+    try{ const { error } = await clientFor(ST.server).from('activity_log').insert(row); if(!error) return; console.warn('기록 남기기 실패:', error.message); }
+    catch(e){ console.warn('기록 남기기 실패:', e && e.message); }
+    await new Promise(res => setTimeout(res, 1500));
+  }
 }
+/** 🆕 2026-12-13 : 500줄 상한 → 1000줄씩 3쪽까지(3-26) · 칸은 * (v108 새 칸이 생겨도 그대로) · 받은 뒤 actMerge 로 「한 사건 = 한 줄」 */
 async function actFetch(days){
   const sb = clientFor(ST.server), from = _dayStartIso(days-1);
-  const [a, n] = await Promise.all([
-    sb.from('activity_log').select('at,kind,src,src_name,target,detail,n').eq('device_code',ST.code).gte('at',from).order('at',{ascending:false}).limit(500),
-    sb.from('installed_apps').select('app_package,app_name,first_install_at').eq('device_code',ST.code).gte('first_install_at',from).limit(200)
-  ]);
-  // 🔴 error 를 꼭 본다(3-10) — 표가 없는 서버(404)는 「준비 안 됨」, 그 밖의 오류는 던진다
-  const noTable = !!(a.error && (a.error.code === 'PGRST205' || /schema cache/i.test(String(a.error.message||''))));   // 표 없음만(권한 오류 등은 던진다)
-  if(a.error && !noTable) throw a.error;
-  const items = (a.data||[]).map(r => Object.assign({}, r));
+  const rows = []; let more = false, noTable = false;
+  for(let p = 0; p < 3; p++){
+    const a = await sb.from('activity_log').select('*').eq('device_code',ST.code).gte('at',from).order('at',{ascending:false}).range(p*1000, p*1000+999);
+    if(a.error){ noTable = (a.error.code === 'PGRST205' || /schema cache/i.test(String(a.error.message||''))); if(!noTable) throw a.error; break; }
+    const d = a.data || []; rows.push(...d);
+    if(d.length < 1000) break;
+    if(p === 2) more = true;
+  }
+  const n = await sb.from('installed_apps').select('app_package,app_name,first_install_at').eq('device_code',ST.code).gte('first_install_at',from).limit(200);
+  const items = actMerge(rows);
   if(!n.error) (n.data||[]).forEach(r => { if(r.first_install_at) items.push({ at:r.first_install_at, kind:'newapp', target:r.app_name||r.app_package }); });
   items.sort((x,y) => new Date(y.at) - new Date(x.at));
-  return { items, noTable, more: (a.data||[]).length >= 500 };
+  return { items, noTable, more };
 }
 function groupNewApps(items){
   // 새로 셋팅한 날처럼 하루에 앱이 많이 깔리면 한 줄로 묶는다
@@ -6114,37 +6136,140 @@ function actInner(s){
   s = String(s||''); const i = s.lastIndexOf('('); if(i < 0) return '';
   let x = s.slice(i + 1); if(x.endsWith(')')) x = x.slice(0, -1); return x;
 }
+// ══════════ 🆕 2026-12-13 폰 사용기록 정확하게 — 「한 사건 = 한 줄」 (대표점장 「정확하게 디테일하게」) ══════════
+//   실측(전 서버 1주 16,591줄) : 28% 가 같은 일이 1분 업로드마다 잘린 조각 · 전원 중복 36줄 · 꺼짐+켜짐 따로 · 풀림 원인 0
+//   옛 자녀앱(v107 이하) 기록도 여기서 묶어 보여 준다. v108+ 가 end_at 을 적어 보내면 이미 한 사건이라 그대로 쓴다.
+const ACT_JOIN = ['link','site','app','tamper','dnsblk'];
+const ACT_HOME_SRC = ['One UI 홈','One UI Home','MIVE Home','홈 화면'];
+const ACT_SRC_KO = { 'KakaoTalk':'카카오톡', 'One UI Home':'One UI 홈' };
+function actSrcName(r){
+  const s = String(r.src_name || '');
+  if(ACT_HOME_SRC.includes(s) || String(r.src||'').includes('launcher')) return '';   // 홈 화면에서는 링크를 못 연다 — 직전 앱 값이 남은 것(1주 383줄)
+  return ACT_SRC_KO[s] || s;
+}
+/** 「보호된 설정」 한 이름에 섞인 서로 다른 화면을 지나온 길 끝으로 나눈다 */
+function actTamperName(r){
+  const t = String(r.target || '');
+  if(t !== '보호된 설정') return t;
+  const parts = String(r.detail || '').split(' → ').map(s => s.trim()).filter(Boolean);
+  const last = parts[parts.length-1] || '';
+  if(last === '시내모바일') return '시내모바일 앱 정보 (강제 중지·삭제 버튼)';
+  if(last.includes('접근성 바로가기')) return '접근성 바로가기';
+  if(last.includes('수리 모드')) return '수리 모드';
+  if(last.includes('기기 관리자')) return '기기 관리자';
+  if(last.startsWith('「') && last.endsWith('」')) return last.slice(1, -1);
+  return t;
+}
+function actHm(ms){ const d = new Date(ms); const hh = d.getHours(), ap = hh < 12 ? '오전' : '오후'; return ap + ' ' + ((hh%12)||12) + ':' + String(d.getMinutes()).padStart(2,'0'); }
+function actDur(sec){ sec = Math.max(0, Math.round(sec)); if(sec < 60) return sec + '초'; const m = Math.round(sec/60); return m < 60 ? m + '분' : Math.floor(m/60) + '시간' + (m%60 ? ' ' + (m%60) + '분' : ''); }
+/** 취침 시작·끝 시각이 그날 시간표와 같은가 (같을 때만 「시간표」라고 쓴다 — 다르면 모른다고 둔다) */
+function actOnSchedule(r){
+  const t = String(r.target || ''); if(!t.includes('취침')) return false;
+  const d = new Date(r.at), hm = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  const day = d.getDay() + 1, prev = day === 1 ? 7 : day - 1;
+  const v = k => String((ST.pol || {})['dt_day_' + k] || '').split('|');
+  if(r.kind === 'lock') return v(day)[0] === hm;
+  return v(day)[1] === hm || v(prev)[1] === hm;
+}
+function actMerge(rows){
+  const asc = rows.map(r => Object.assign({}, r)).sort((x,y) => new Date(x.at) - new Date(y.at));
+  const out = [], seen = new Set(), open = {};
+  for(const r of asc){
+    const dk = [r.kind, r.src||'', r.target||'', r.at].join('|');
+    if(seen.has(dk)) continue; seen.add(dk);                       // 똑같은 줄이 두 번 올라온 것(전원 36줄)
+    if(r.end_at || !ACT_JOIN.includes(r.kind)){ out.push(r); continue; }
+    const key = [r.kind, r.src||'', r.target||'', r.kind === 'app' ? actCutParen(r.detail||'') : ''].join('|');
+    const g = open[key], t = new Date(r.at).getTime();
+    if(g && t - g._lastT <= 75000){ g._lastT = t; g._pieces++; if(r.detail && !g.detail) g.detail = r.detail; continue; }
+    r._lastT = t; r._pieces = 1; open[key] = r; out.push(r);
+  }
+  // 전원 : 꺼짐 + 다음 켜짐 = 한 사건(다시 시작 / 꺼져 있던 시간) · 10분 안 연달아 다시 시작은 하나로
+  const res = []; let lastRe = null;
+  for(let i = 0; i < out.length; i++){
+    const r = out[i]; if(r._drop) continue;
+    const t = String(r.target || '');
+    if(r.kind === 'power' && !t.includes('시도') && !t.startsWith('켜짐')){
+      let j = i + 1; while(j < out.length && out[j].kind !== 'power') j++;
+      const on = out[j];
+      if(on && String(on.target||'').startsWith('켜짐')){
+        const sec = (new Date(on.at) - new Date(r.at)) / 1000;
+        if(sec >= 0 && sec <= 2*86400){ r._powOn = on.at; r._powSec = sec; on._drop = true; }
+      }
+      if(r._powSec != null && r._powSec < 180){
+        if(lastRe && new Date(r.at) - new Date(lastRe._powOnLast) <= 600000){ lastRe._reCount++; lastRe._powOnLast = r._powOn; continue; }
+        r._reCount = 1; r._powOnLast = r._powOn; lastRe = r;
+      }
+    }
+    res.push(r);
+  }
+  // 잠김·풀림 원인 : 바로 앞(2분 안) 설정 변경이 있으면 그것 · 시간표 시각과 같으면 「시간표」 · 둘 다 아니면 비워 둔다(지어내지 않는다)
+  const sets = res.filter(x => x.kind === 'setting');
+  for(const r of res){
+    if(r.kind !== 'lock' && r.kind !== 'unlock') continue;
+    if(r.cause){ r._cause = r.cause; continue; }
+    const t = String(r.target || '');
+    if(t.includes('하루 시간을 다 써서') || t.includes('부모님')) continue;   // 이름이 곧 원인
+    const at = new Date(r.at).getTime();
+    const s = sets.filter(x => { const d = at - new Date(x.at).getTime(); return d >= -5000 && d <= 120000; }).pop();
+    if(s) r._cause = (s.src === 'parent' ? '부모님 폰 · ' : '') + terseLog(s.target);
+    else if(actOnSchedule(r)) r._cause = '시간표';
+  }
+  return res;
+}
+/** 차단 건수 = 사건 수(1분 조각은 1건 · 한 줄 안의 진짜 재시도 n 은 센다) */
+function actCount(arr){ return arr.filter(ACT_F.blocked).reduce((t,r) => t + (r._pieces > 1 ? 1 : (Number(r.n)||1)), 0); }
 // 🆕 2026-12-05 (52차) 대표점장 「폰 사용기록도 업데이트 사항처럼 간단하게 · 자세히보기 · ~요 말투 금지」
 //   한 줄 = 색 칩 + 짧은 제목 + 시각만. 경로·이유·설명은 「자세히보기 ›」를 눌러야 보인다(업데이트 사항과 같은 모양).
 //   자세히 안 첫 줄 = 이 기록이 무슨 뜻인지 「상황 → 결과」 한 줄(명사형).
 function actRow(r){
   const nm = s => esc(String(s||''));
   const n = Number(r.n)||1;
-  let k='', kc='', title=nm(r.target), tag='', tagCls='', why='', det='', act='';
+  let k='', kc='', title=nm(r.target), tag='', tagCls='', why='', det='', act='', when=actTime(r.at);
   switch(r.kind){
-    case 'link':   k='차단'; kc='blk'; title=(nm(r.src_name)||'앱') + ' → ' + nm(r.target);
-      why='앱 안 링크로 인터넷 접속 시도 → <b class="actOk">차단</b>'; det = r.detail ? actPathHtml(r.detail, r.target) : ''; break;
+    case 'link':   { const s = actSrcName(r); k='차단'; kc='blk'; title=(s ? nm(s) + ' → ' : '') + nm(r.target);
+      why='앱 안 링크로 인터넷 열기 → <b class="actOk">차단</b>' + (s ? '' : ' · 어느 앱에서 열렸는지는 확인 안 됨');
+      det = r.detail ? actPathHtml(r.detail, r.target) : ''; break; }
     case 'site':   k='차단'; kc='blk'; title='크롬 → ' + nm(r.target);
-      why='허용 안 된 사이트 접속 시도 → <b class="actOk">차단</b>'; det = r.detail ? actPathHtml(r.detail, r.target) : ''; break;
-    case 'app':    k='차단'; kc='blk'; title=nm(r.target) + ' 실행 시도';
+      why='허용 안 된 사이트 열기 → <b class="actOk">차단</b>'; det = r.detail ? actPathHtml(r.detail, r.target) : ''; break;
+    case 'app':    k='차단'; kc='blk'; title=nm(r.target) + ' 열기';
       { const why0 = r.detail ? actCutParen(r.detail) : '', inner = r.detail ? actInner(r.detail) : '';
-        why = '막아 둔 앱 실행 시도 → <b class="actOk">차단</b>' + (why0 ? ' · 사유 : <b class="actWhy">' + nm(why0) + '</b>' : '');
+        why = '막아 둔 앱 열기 → <b class="actOk">차단</b>' + (why0 ? ' · 사유 : <b class="actWhy">' + nm(why0) + '</b>' : '');
         det = inner.includes(' → ') ? actPathHtml(inner, r.target) : (inner ? '<div class="actPath">' + nm(inner) + '</div>' : ''); } break;
-    case 'tamper': k='차단'; kc='blk'; title=nm(r.target) + ' 화면 진입 시도';
-      why='보호 기능을 끄는 화면 진입 시도 → <b class="actOk">차단</b>'; det = r.detail ? actPathHtml(r.detail, '') : ''; break;
-    case 'lock':   k='잠금'; kc='lock'; why='폰 잠김 (하루 한도 · 취침 · 학원 · 즉시잠금 중 하나)'; break;
-    case 'unlock': k='해제'; kc='free'; why='잠금 풀림 → 폰 사용 가능'; break;
+    case 'tamper': k='차단'; kc='blk'; title=nm(actTamperName(r)) + ' 화면 열기';
+      why='보호 기능을 끄는 화면 열기 → <b class="actOk">차단</b>'; det = r.detail ? actPathHtml(r.detail, '') : ''; break;
+    case 'lock':   k='잠금'; kc='lock';
+      if(r._cause){ tag = r._cause === '시간표' ? '시간표' : '설정 변경 직후'; tagCls = 'why'; why = (r._cause === '시간표' ? '원인 : <b>' : '바로 앞 변경 : <b>') + nm(r._cause) + '</b>';
+        if(r._cause !== '시간표' && String(r.target||'').includes('취침')) title = '취침 잠금 다시 걸림'; }
+      else why = '폰 잠김'; break;
+    case 'unlock': k='해제'; kc='free';
+      if(r._cause){ tag = r._cause === '시간표' ? '시간표' : (r._cause.startsWith('부모님') ? '부모님 변경 직후' : '설정 변경 직후'); tagCls = 'ok'; why = (r._cause === '시간표' ? '원인 : <b>' : '바로 앞 변경 : <b>') + nm(r._cause) + '</b>';
+        if(r._cause !== '시간표' && String(r.target||'').includes('취침')) title = '취침 중 잠금 풀림'; }
+      else why = '잠금 풀림 → 폰 사용 가능'; break;
     case 'setting':k='설정'; kc='set'; title=nm(terseLog(r.target));
+      if(r.before_v || r.after_v) title += ' : ' + nm(r.before_v||'') + ' → <b>' + nm(r.after_v||'') + '</b>';
       why=(r.src==='parent' ? '부모님 폰에서 변경' : '설정 변경') + ' · 매장 변경은 기록 안 됩니다'; break;
     case 'newapp': k='새 앱'; kc='new'; title=nm(r.target) + ' 설치'; why='자녀폰에 새로 설치된 앱'; break;
     case 'power': {
       const t = String(r.target||'');
-      if(t.includes('시도')){ k='차단'; kc='blk'; title='전원 끄기 시도'; why='전원 끄기 시도 → <b class="actOk">차단</b> (전원 끄기 막기 켜짐)'; }
+      if(t.includes('시도')){ k='차단'; kc='blk'; title='전원 끄기'; why='전원 끄기 → <b class="actOk">차단</b> (전원 끄기 막기 켜짐)'; }
       else if(t.startsWith('켜짐')){ k='전원'; kc='on'; title='폰 전원 켜짐'; why='폰 켜짐'; }
-      else { k='전원'; kc='off'; title='폰 전원 꺼짐';
-        if(t.includes('배터리 방전')){ tag='신호 없이 꺼짐'; tagCls='gray'; why='꺼지기 전 신호 없음 → 배터리 방전 또는 강제 재시작'; }
-        else if(t.includes('배터리 부족')){ tag='배터리 부족'; tagCls='gray'; why='배터리 부족으로 꺼짐'; }
-        else why='전원 버튼으로 꺼짐 (끌 수 있는 시간 또는 막기 꺼짐)'; }
+      else {
+        k='전원'; kc='off';
+        const cause = t.includes('배터리 방전') ? '신호 없이 꺼짐 (배터리 방전 또는 강제 재시작)' : t.includes('배터리 부족') ? '배터리 부족' : '전원 버튼 (끌 수 있는 시간 또는 막기 꺼짐)';
+        if(r._powOn && r._powSec < 180){
+          title = '폰 다시 시작' + (r._reCount > 1 ? ' · <b>' + r._reCount + '번 연달아</b>' : '');
+          tag = actDur(r._powSec); tagCls = 'gray';
+          when = actTime(r.at) + ' ~ ' + actHm(new Date(r._powOnLast || r._powOn).getTime());
+          why = '꺼졌다가 바로 켜짐 · ' + cause;
+        } else if(r._powOn){
+          title = '폰 꺼져 있었음 <b>' + actDur(r._powSec) + '</b>';
+          when = actTime(r.at) + ' ~ ' + actTime(r._powOn);
+          why = '꺼진 이유 : ' + cause;
+        } else {
+          title = '폰 전원 꺼짐'; why = '꺼진 이유 : ' + cause;
+          if(t.includes('배터리 방전')){ tag='신호 없이 꺼짐'; tagCls='gray'; } else if(t.includes('배터리 부족')){ tag='배터리 부족'; tagCls='gray'; }
+        }
+      }
       if(r.detail) det = '<div class="actPath">' + nm(r.detail) + '</div>'; break; }
     case 'dnsblk':
       k='기본 차단'; kc='dns'; title='기본 차단 사이트 → ' + nm(r.target);
@@ -6155,18 +6280,27 @@ function actRow(r){
       k='위치'; kc='loc'; title=nm(r.target); why='위치 확인 기록';
       if(r.detail) det = '<div class="actPath">' + nm(r.detail) + '</div>';
       act = '<button class="actMap" onclick="event.stopPropagation();openLoc()">지도 보기</button>'; break;
+    case 'breach':   // 🆕 v108+ : 보호가 실제로 뚫린 것(폰이 그 순간의 규칙으로 판정)
+      k='뚫림'; kc='brk'; title='<b>' + nm(r.target) + '</b>'; why = r.detail ? nm(r.detail) : '보호가 뚫린 기록';
+      act = '<a class="dnsAsk" href="' + KAKAO_CHAT_URL + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">💬 매장에 바로 알리기</a>'; break;
+    case 'suspect':  // 🆕 v108+ : 뚫렸을 수 있음
+      k='확인 필요'; kc='sus'; title=nm(r.target); why = r.detail ? nm(r.detail) : '뚫렸는지는 확실하지 않음'; break;
   }
+  if(r.end_at && new Date(r.end_at) - new Date(r.at) >= 60000) when = actTime(r.at) + ' ~ ' + actHm(new Date(r.end_at).getTime()) + ' · <b class="actCnt">' + actDur((new Date(r.end_at) - new Date(r.at))/1000) + '</b>';
+  else if(r._pieces > 1) when = actTime(r.at) + ' ~ ' + actHm(r._lastT) + ' · <b class="actCnt">' + actDur((r._lastT - new Date(r.at).getTime())/1000 + 60) + ' 계속</b>';
+  else if(n > 1) when += ' · <b class="actCnt">' + n + '번</b>';
+  if(r._pieces > 1 && why) why += '<br>같은 화면이 이어져 한 줄로 묶음';
   const more = !!(why || det || act);
-  return '<div class="actRow ' + kc + (more ? ' actHasMore' : '') + '"' + (more ? ' onclick="this.classList.toggle(\'actOpen\')"' : '') + '><div class="actTx">'
+  return '<div class="actRow ' + kc + (more ? ' actHasMore' : '') + '"' + (more ? ' onclick="this.classList.toggle(&#39;actOpen&#39;)"' : '') + '><div class="actTx">'
     + '<div class="actT">' + (k ? '<span class="actK ' + kc + '">' + k + '</span>' : '') + title
-    + (tag ? ' <span class="actTag' + (tagCls ? ' ' + tagCls : '') + '">' + tag + '</span>' : '') + '</div>'
-    + '<div class="actS">' + actTime(r.at) + (n>1 ? ' · <b class="actCnt">' + n + '회</b>' : '') + (more ? '<span class="actMore"></span>' : '') + '</div>'
+    + (tag ? ' <span class="actTag' + (tagCls ? ' ' + tagCls : '') + '">' + esc(tag) + '</span>' : '') + '</div>'
+    + '<div class="actS">' + when + (more ? '<span class="actMore"></span>' : '') + '</div>'
     + (more ? '<div class="actD">' + (why ? '<div class="actWhyL">' + why + '</div>' : '') + det + act + '</div>' : '')
     + '</div></div>';
 }
 const ACT_F = {
   all:     () => true,
-  blocked: r => ['link','site','app','tamper','dnsblk'].includes(r.kind),
+  blocked: r => ['link','site','app','tamper','dnsblk','breach','suspect'].includes(r.kind),
   lock:    r => r.kind==='lock' || r.kind==='unlock',
   setting: r => r.kind==='setting',
   newapp:  r => r.kind==='newapp',
@@ -6194,17 +6328,24 @@ function setActDays(d){ ACT_DAYS = d === 7 ? 7 : 1; paintActivity(); }
 function paintActivity(){
   const el = document.getElementById('actBody'); if(!el || !ACT_CACHE) return;
   const t0 = new Date(_dayStartIso(0));
-  const cnt = arr => arr.filter(ACT_F.blocked).reduce((t,r) => t + (Number(r.n)||1), 0);
-  const inPer = ACT_DAYS === 7 ? ACT_CACHE.items : ACT_CACHE.items.filter(r => new Date(r.at) >= t0);   // 7일은 받아 온 것 전부(actFetch(7))
-  const todayBlocked = cnt(ACT_CACHE.items.filter(r => new Date(r.at) >= t0));
-  const weekBlocked = cnt(ACT_CACHE.items);
+  const inPer = ACT_DAYS === 7 ? ACT_CACHE.items : ACT_CACHE.items.filter(r => new Date(r.at) >= t0);
+  const todayBlocked = actCount(ACT_CACHE.items.filter(r => new Date(r.at) >= t0));
+  const weekBlocked = actCount(ACT_CACHE.items);
   const list = groupNewApps(inPer).filter(ACT_F[ACT_FILTER] || ACT_F.all);
   const ver = parseInt(ST.pol?.app_version_code||'0',10) || 0;
   const dsMin = ST.usage ? (Number(ST.pol?.downtime_screen_min_today) || 0) : 0;   // 오늘 기록이 올라온 뒤에만(자정 직후 어제 값 방지)
   const chip = (k,l) => `<button class="actChip ${ACT_FILTER===k ? 'on' : ''}" onclick="setActFilter('${k}')">${l}</button>`;
+  // 🔴 뚫림(빨강) · 확인 필요(주황) — 2026-12-13 대표점장 「뚫리면 빨간색 계열로 강렬하게」
+  const brk = inPer.filter(r => r.kind === 'breach');
+  let warn = '';
+  if(brk.length) warn += '<div class="actBrkBan">보호가 뚫린 기록 ' + brk.length + '건<small>아래 빨간 줄을 확인해 주세요 · 매장에 알려 주시면 바로 막아 드립니다</small></div>';
+  const fzN = ST.usage ? (Number(ST.pol?.freeze_count_today) || 0) : 0, fzS = ST.usage ? (Number(ST.pol?.freeze_total_sec_today) || 0) : 0;
+  if(fzS >= 60) warn += '<div class="actSus"><b>확인 필요</b> · 오늘 보호 앱 ' + fzN + '번 멈춤 (합계 ' + actDur(fzS) + ')<br>멈춘 사이에는 막히지 않았을 수 있습니다. 자주 반복되면 매장에 알려 주세요.</div>';
+  if(String(ST.pol?.overlay_ok) === 'false') warn += '<div class="actSus"><b>확인 필요</b> · 「다른 앱 위에 표시」 권한 꺼짐<br>일부 막기 화면이 뜨지 않을 수 있습니다. 매장에 알려 주세요.</div>';
   let head = `<div class="actPer"><button class="${ACT_DAYS===1 ? 'on' : ''}" onclick="setActDays(1)">오늘</button>`
     + `<button class="${ACT_DAYS===7 ? 'on' : ''}" onclick="setActDays(7)">최근 7일</button></div>`
-    + '<div class="stBox navy"><div class="stH">' + (ACT_DAYS===7 ? '최근 7일 차단 ' + weekBlocked + '건' : '오늘 차단 ' + todayBlocked + '건') + '</div>'
+    + warn
+    + '<div class="stBox navy"><div class="stH">' + (ACT_DAYS===7 ? '최근 7일 차단 ' + weekBlocked + '건' : '오늘 차단 ' + todayBlocked + '건') + (ACT_CACHE.more ? '+' : '') + '</div>'
     + (dsMin > 0 ? '<div class="stD">취침시간 중 화면 켜짐 <b>' + fmtMin(dsMin) + '</b></div>' : '') + '</div>';
   if(ver > 0 && ver < 91) head += '<div class="note warn">자녀폰 앱 v' + ver + ' · 차단·잠금 기록은 v91 이상부터 (지금은 설정 변경·새 앱만 표시)</div>';
   if(ACT_CACHE.noTable) head += '<div class="note warn">이 서버는 기록 미지원 · 매장 문의</div>';
@@ -6212,14 +6353,16 @@ function paintActivity(){
   el.innerHTML = actWhoHtml() + head
     + '<div class="actChips">' + chip('all','전체') + chip('blocked','차단') + chip('lock','잠금·해제') + chip('power','전원') + chip('loc','위치') + chip('setting','설정 변경') + chip('newapp','새 앱') + '</div>'
     + (list.length ? '<div class="card actList">' + list.map(actRow).join('') + '</div>'
-       : '<div class="empty">' + (ACT_DAYS===1 ? '오늘 기록 없음' : '최근 7일 기록 없습니다') + '</div>')
-    + (ACT_CACHE.more ? '<div class="note">최근 500건만 표시</div>' : '')
-    + '<div class="actGuide" onclick="this.classList.toggle(\x27actOpen\x27)"><div class="gH">기록 보는 법</div><div class="gB">'
+       : '<div class="empty">' + (ACT_DAYS===1 ? '오늘 기록 없습니다' : '최근 7일 기록 없습니다') + '</div>')
+    + (ACT_CACHE.more ? '<div class="note">기록이 많아 최근 3,000줄까지만 표시</div>' : '')
+    + '<div class="actGuide" onclick="this.classList.toggle(&#39;actOpen&#39;)"><div class="gH">기록 보는 법</div><div class="gB">'
     + '<span style="background:#12B76A">차단</span>아이가 열려다 막힌 것<br>'
-    + '<span style="background:#444CE7">잠금</span><span style="background:#0BA5EC">해제</span>폰 잠김 · 풀립니다<br>'
-    + '<span style="background:#2E90FA">전원</span>폰 꺼짐 · 켜집니다<br>'
+    + '<span style="background:#444CE7">잠금</span><span style="background:#0BA5EC">해제</span>폰 잠김 · 풀림 (원인을 알면 옆에 표시)<br>'
+    + '<span style="background:#2E90FA">전원</span>폰 꺼짐 · 켜짐 · 다시 시작<br>'
     + '<span style="background:#7A5AF8">설정</span>부모님 폰에서 바꾼 설정 (매장 변경 제외)<br>'
     + '<span style="background:#F79009">새 앱</span>새로 설치된 앱<br>'
+    + '<span style="background:#B42318">뚫림</span>보호가 실제로 뚫린 것 · <span style="background:#B54708">확인 필요</span>뚫렸을 수 있는 것<br>'
+    + '같은 화면에 머문 기록은 한 줄로 묶어 「몇 분 계속」으로 표시<br>'
     + '1분 안에 반영 · 30일 보관 · 줄을 누르면 자세한 내용</div></div>'
     + '<button class="btn btn-g" onclick="closeSub()">닫기</button>';
 }
@@ -6308,21 +6451,22 @@ async function paintActCard(){
   const $v = document.getElementById('vAct'); if(!$v || !ST.code) return;
   const code = ST.code;
   try{
-    // 🆕 36차 : 오늘 + 최근 7일 둘 다 센다
-    const { data, error } = await clientFor(ST.server).from('activity_log').select('at,kind,src_name,target,n')
-      .eq('device_code',code).gte('at',_dayStartIso(6)).in('kind',['link','site','app','tamper'])
-      .order('at',{ascending:false}).limit(500);
+    // 🆕 2026-12-13 : 상세 화면과 같은 셈(기본 차단 포함 · 1분 조각은 1건)
+    const { data, error } = await clientFor(ST.server).from('activity_log').select('*')
+      .eq('device_code',code).gte('at',_dayStartIso(6)).in('kind',['link','site','app','tamper','dnsblk','breach','suspect'])
+      .order('at',{ascending:false}).limit(1000);
     if(ST.code !== code) return;   // 그 사이 다른 자녀로 바꿨으면 그리지 않는다
     if(error){ $v.textContent = '차단 · 잠금 · 전원 · 설정 변경 기록'; return; }
     const t0 = new Date(_dayStartIso(0));
-    const all = data || [], today = all.filter(r => new Date(r.at) >= t0);
-    const sum = arr => arr.reduce((t,r) => t + (Number(r.n)||1), 0);
-    const n = sum(today), w = sum(all);
-    const wk = ' · 최근 7일 <b>' + w + '건</b>' + (all.length >= 500 ? '+' : '');   // 🆕 44차 : 짧게
-    if(!n){ $v.innerHTML = '오늘 차단 0건' + (w ? wk : ''); return; }
+    const all = actMerge(data || []).sort((x,y) => new Date(y.at) - new Date(x.at)), today = all.filter(r => new Date(r.at) >= t0);
+    const n = actCount(today), w = actCount(all);
+    const brk = today.filter(r => r.kind === 'breach').length;
+    const wk = ' · 최근 7일 <b>' + w + '건</b>' + ((data||[]).length >= 1000 ? '+' : '');
+    const bb = brk ? '<b style="color:#B42318">뚫림 ' + brk + '건</b> · ' : '';
+    if(!n){ $v.innerHTML = bb + '오늘 차단 0건' + (w ? wk : ''); return; }
     const r = today[0];
-    const what = r.kind==='dnsblk' ? '크롬 → ' + esc(r.target) + ' (기본 차단)' : r.kind==='site' ? '크롬 → ' + esc(r.target) : (r.kind==='app' || r.kind==='tamper') ? esc(r.target) : esc(r.src_name||'앱') + ' → ' + esc(r.target);
-    $v.innerHTML = '오늘 차단 <b>' + n + '건</b>' + wk + '<br>최근 ' + actTime(r.at).replace('오늘 ','') + ' ' + what;
+    const what = r.kind==='dnsblk' ? '크롬 → ' + esc(r.target) + ' (기본 차단)' : r.kind==='site' ? '크롬 → ' + esc(r.target) : r.kind==='tamper' ? esc(actTamperName(r)) : (r.kind==='app' || r.kind==='breach' || r.kind==='suspect') ? esc(r.target) : (actSrcName(r) ? esc(actSrcName(r)) + ' → ' : '') + esc(r.target);
+    $v.innerHTML = bb + '오늘 차단 <b>' + n + '건</b>' + wk + '<br>최근 ' + actTime(r.at).replace('오늘 ','') + ' ' + what;
   }catch(e){}
 }
 
