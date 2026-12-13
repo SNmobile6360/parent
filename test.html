@@ -4841,7 +4841,7 @@ const XP = {
     how:['아래 <b>「취침시간 사용」</b> 스위치를 켭니다',
          '요일을 눌러 시간을 정합니다 — 22:00 ~ 07:00 처럼 <b>밤 12시를 넘겨도</b> 됩니다',
          '밤에도 쓸 앱이 있으면 골라 두세요 <a class="xl" onclick="openIgnoreDt()">허용 앱 고르기 ›</a>'],
-    w:['<b>전화 받기·걸기</b>는 그대로 됩니다(「전화 끄기」를 켜면 막힙니다). 문자 앱은 잠기므로, 아이가 <b>문자를 보게</b> 하려면 ③에서 메시지 앱을 넣어 주세요.',
+    w:['<b>전화 받기·걸기</b>는 그대로 됩니다(「전화 끄기」를 켜면 막힙니다 · 전화앱에 앱별 시간을 정했으면 그 시간까지만). 문자 앱은 잠기므로, 아이가 <b>문자를 보게</b> 하려면 ③에서 메시지 앱을 넣어 주세요.',
        '스위치를 안 켜면 시간을 넣어도 <b>아무 일도 일어나지 않습니다.</b>'] },
 
   academy:{ h:'<b>학원·독서실 시간</b>에만 폰을 잠갑니다',
@@ -6104,7 +6104,7 @@ function appStatusHtml(pkg){
       + `<div class="stEq">${day}요일 ${minLabel(s.t)}${s.ab ? ` + 오늘 보너스 ${minLabel(s.ab)} = <b>${minLabel(s.total)}</b>` : ''}</div>`
       + `<div class="abar" style="height:10px;margin:8px 0 6px"><i style="width:${pct}%;background:${s.left>0?'linear-gradient(90deg,#2563EB,#1B3A8F)':'linear-gradient(90deg,#F97316,#B42318)'}"></i></div>`
       + `<div class="stBig">${s.left > 0 ? fmtMin(s.left) + ' 남음' : '오늘 소진 · 이 앱만 잠깁니다'}</div>`
-      + `<div class="stD">${fmtMin(s.used)} 사용 · 내일 0시 초기화${s.limOnly ? ' · 하루 한도와 <b>따로</b> 계산' : dlOn ? (limitSep() ? ' · 하루 시간과 <b>따로</b> 계산 · 하루 시간 소진 후에도 <b>이 앱은 남은 만큼 사용</b>' : limitStrict() ? (s.ab > 0 ? ' · 하루 시간에서 같이 차감 · 하루 시간 소진 후 <b>이 앱만 보너스만큽니다(최대 ' + minLabel(s.ab) + ') 더 사용</b>' : ' · 하루 시간에서 같이 차감 · <b>하루 시간 소진 시 같이 잠깁니다</b>') : ' · <b>하루 시간 소진 후에도 남은 만큼 사용</b>') : ''}</div></div>`;
+      + `<div class="stD">${fmtMin(s.used)} 사용 · 내일 0시 초기화${s.limOnly ? ' · 하루 한도와 <b>따로</b> 계산' : dlOn ? (limitSep() ? ' · 하루 시간과 <b>따로</b> 계산 · 하루 시간 소진 후에도 <b>이 앱은 남은 만큼 사용</b>' : limitStrict() ? (s.ab > 0 ? ' · 하루 시간에서 같이 차감 · 하루 시간 소진 후 <b>이 앱만 보너스만큼(최대 ' + minLabel(s.ab) + ') 더 사용</b>' : ' · 하루 시간에서 같이 차감 · <b>하루 시간 소진 시 같이 잠깁니다</b>') : ' · <b>하루 시간 소진 후에도 남은 만큼 사용</b>') : ''}</div></div>`;
   }
   const rest = dlOn ? '하루 시간 안에서 같이 차감 · <b>하루 시간 소진 시 같이 잠깁니다</b>' : '하루 한도 꺼짐 · <b>제한 없음</b>';
   if(s.m.mode === 'WEEKLY' && s.t < 0)
@@ -7143,7 +7143,7 @@ function openDt(){
     ${lockModeCard('dt')}
     ${commsOffCard('dt')}
     ${dscWrap(`<div class="xd" style="margin:0">⏰ <b>알람</b>은 취침시간 · 전화 끄기와 상관없이 항상 울립니다.<br>
-      📞 전화 끄기를 안 켜면 전화 <b>받기 · 걸기</b> 둘 다 됩니다. 문자 · 카톡 같은 다른 앱은 잠깁니다.
+      📞 전화 끄기를 안 켜면 전화 <b>받기 · 걸기</b> 둘 다 됩니다(전화앱에 앱별 시간을 정했으면 그 시간까지만 걸 수 있습니다). 문자 · 카톡 같은 다른 앱은 잠깁니다.
       아이가 <b>문자 앱을 열게</b> 하려면 <a class="xl" onclick="openIgnoreDt()">취침시간 "도중"에도 쓰게 할 앱 ›</a> 에 메시지 앱을 넣어 주세요.</div>`, '📞 취침 중 전화 · 알람은 이렇게 됩니다', 'dt_calls', false)}
     <button class="btn btn-g" onclick="closeSub()">닫기</button>`);
 }
