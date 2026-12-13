@@ -2437,7 +2437,7 @@ async function enterMain(){
 //   ※ PIN 통과 후에만 기록한다 (코드만 아는 사람이 연동 표시를 남기지 못하게)
 const WEB_VER = '1.0';
 // 🆕 배포할 때마다 여기만 고치면 전산 표시가 바뀝니다. (부모앱 VERSION_LABEL 과 같은 역할)
-const WEB_LABEL = '12월14일 76차 · 앱별 시간 요청 · 취침 전화 설명';
+const WEB_LABEL = '12월14일 77차 · 뚫림 기록 · 앱 삭제·시간 요청 기록';
 // 🆕 2026-10-06 : 기록이 실패했는지 기억한다. 실패했으면 다음에 앱으로 돌아올 때 다시 시도한다.
 //   ※ 예전에는 실패를 조용히 삼켜서(아래 catch), 한 번 실패하면 전산에 **영원히 「미연동」**으로 남았다.
 //      부모님은 멀쩡히 쓰고 계신데 매장에만 안 뜨는 상태가 된다. 실제로 그런 문의가 있었다.
@@ -4709,7 +4709,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 76;
+const PW_REV = 77;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -6354,8 +6354,10 @@ function actRow(r){
       else why = '잠금 풀림 → 폰 사용 가능'; break;
     case 'setting':k='설정'; kc='set'; title=nm(terseLog(r.target));
       if(r.before_v || r.after_v) title += ' : ' + nm(r.before_v||'') + ' → <b>' + nm(r.after_v||'') + '</b>';
-      why=(r.src==='parent' ? '부모님 폰에서 변경' : '설정 변경') + ' · 매장 변경은 기록 안 됩니다'; break;
+      why = String(r.target||'').startsWith('자녀폰에서') ? '자녀폰에서 부모 비밀번호로 변경' : r.src==='parent' ? '부모님 폰에서 변경' : r.src==='store' ? '<b>매장에서 변경</b>' : '자녀폰에서 부모 비밀번호로 변경'; if(r.src==='store') tag='매장'; break;
     case 'newapp': k='새 앱'; kc='new'; title=nm(r.target) + ' 설치'; why='자녀폰에 새로 설치된 앱'; break;
+    case 'appdel': k='앱 삭제'; kc='off'; title=nm(r.target) + ' 삭제'; why='자녀폰에서 지운 앱'; break;   // 🆕 77차 · 자녀앱 v110
+    case 'timereq': k='요청'; kc='new'; title=(r.target==='하루 시간' ? '하루 시간' : nm(r.target)) + ' 「시간 더 주세요」'; why='자녀가 시간을 더 달라고 요청 · 홈 화면에서 줄 수 있습니다'; break;   // 🆕 77차
     case 'power': {
       const t = String(r.target||'');
       if(t.includes('시도')){ k='차단'; kc='blk'; title='전원 끄기'; why='전원 끄기 → <b class="actOk">차단</b> (전원 끄기 막기 켜짐)'; }
@@ -6410,7 +6412,8 @@ const ACT_F = {
   blocked: r => ['link','site','app','tamper','dnsblk','breach','suspect'].includes(r.kind),
   lock:    r => r.kind==='lock' || r.kind==='unlock',
   setting: r => r.kind==='setting',
-  newapp:  r => r.kind==='newapp',
+  newapp:  r => r.kind==='newapp' || r.kind==='appdel',
+  req:     r => r.kind==='timereq',   // 🆕 77차
   power:   r => r.kind==='power',   // 🆕 35차
   loc:     r => r.kind==='loc'      // 🆕 35차
 };
@@ -6458,7 +6461,7 @@ function paintActivity(){
   if(ACT_CACHE.noTable) head += '<div class="note warn">이 서버는 기록 미지원 · 매장 문의</div>';
   if(ver > 0 && ver < 92 && (ACT_FILTER==='power' || ACT_FILTER==='loc')) head += '<div class="note warn">전원·위치 기록은 자녀폰 앱 v92 이상부터</div>';
   el.innerHTML = actWhoHtml() + head
-    + '<div class="actChips">' + chip('all','전체') + chip('blocked','차단') + chip('lock','잠금·해제') + chip('power','전원') + chip('loc','위치') + chip('setting','설정 변경') + chip('newapp','새 앱') + '</div>'
+    + '<div class="actChips">' + chip('all','전체') + chip('blocked','차단') + chip('lock','잠금·해제') + chip('power','전원') + chip('loc','위치') + chip('setting','설정 변경') + chip('newapp','새 앱·삭제') + chip('req','시간 요청') + '</div>'
     + (list.length ? '<div class="card actList">' + list.map(actRow).join('') + '</div>'
        : '<div class="empty">' + (ACT_DAYS===1 ? '오늘 기록 없습니다' : '최근 7일 기록 없습니다') + '</div>')
     + (ACT_CACHE.more ? '<div class="note">기록이 많아 최근 3,000줄까지만 표시</div>' : '')
