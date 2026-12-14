@@ -48,10 +48,18 @@ self.addEventListener('push', (event) => {
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const target = (event.notification.data && event.notification.data.url) || './index.html';
+  const code = (event.notification.data && event.notification.data.code) || '';
+  // 🙋 2026-12-14 : 접속 요청 알림은 그 요청 화면을 바로 연다(?open=req&code=) — 손님 「알림을 눌러도 어디 있는지 못 찾는다」
+  //    ▸ 페이지가 이 값을 모르면(옛 고객판) 그냥 무시하고 예전처럼 홈이 열린다
+  const isReq = /접속 요청|접속을 요청/.test(event.notification.title || '');
 
   event.waitUntil((async () => {
-    const url = new URL(target, self.location.href).href;
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const u = new URL(target, self.location.href);
+    // 테스트판(test.html)을 열어 둔 창이면 테스트판으로 (안 그러면 고객판으로 바뀌어 버린다)
+    if (wins.some(w => /\/test\.html/.test(w.url))) u.pathname = u.pathname.replace(/[^/]*$/, 'test.html');
+    if (isReq){ u.searchParams.set('open', 'req'); if (code) u.searchParams.set('code', code); }
+    const url = u.href;
     // 이미 열려 있으면 그 창을 앞으로
     for (const w of wins) {
       if (w.url.startsWith(self.location.origin) && 'focus' in w) {
