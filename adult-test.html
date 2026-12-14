@@ -107,7 +107,7 @@ p{margin:0}
 .guard .gt span{font-size:13px;color:var(--mute)}
 .mini{background:var(--scr);border-radius:14px;padding:4px 12px;margin-top:10px}
 
-/* 폰 쓴 시간 */
+/* 폰 사용 시간 */
 .today{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:2px 0 4px}
 .today b{font-size:30px;font-weight:800;line-height:1.1;color:var(--b)}
 .cmp{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--bbg);color:var(--b);white-space:nowrap}
@@ -306,6 +306,20 @@ textarea:focus{border-color:var(--n2);outline:0}
  .rpt{max-height:none;box-shadow:none;border-radius:0;max-width:none}
  .rpt .acts{display:none}
 }
+/* 2026-12-14 성인판 — 사용 시간 접기 */
+details.fold{margin:0 0 13px}
+details.fold>summary{list-style:none;cursor:pointer;background:var(--card);border-radius:22px;padding:15px 16px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px;box-shadow:var(--sh)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary small{margin-left:auto;font-weight:600;font-size:12.5px;color:#8A97A3}
+details.fold>summary small::after{content:' ▾'}
+details.fold[open]>summary small::after{content:' ▴'}
+details.fold[open]>summary{margin-bottom:8px}
+.famtip{margin:0;padding:0;list-style:none}
+.famtip li{position:relative;padding:9px 0 9px 26px;border-top:1px solid #EEF1F4;font-size:14px;line-height:1.6;color:#33414D}
+.famtip li:first-child{border-top:0}
+.famtip li em{position:absolute;left:0;top:9px;font-style:normal}
+.famtip li b{color:#1F3A5F}
+.hsec{font-size:13px;font-weight:800;color:#5C6B78;margin:18px 4px 8px}
 </style></head><body>
 <div id="toast" class="toast" role="status"></div>
 <div id="ld" class="ld"><div class="sp"></div></div>
@@ -315,15 +329,15 @@ textarea:focus{border-color:var(--n2);outline:0}
 <section id="scConnect" class="cen hidden">
   <img class="logo" src="adult-icon-192.png" alt="">
   <h1>곁에서 함께 지키는<br><span class="hl">공신폰 지킴이</span></h1>
-  <p class="sub">혼자 걱정하지 않으셔도 돼요.<br>매장에서 받은 <b>연동코드 8자리</b>를 넣어 주세요.</p>
+  <p class="sub">혼자 걱정하지 않으셔도 됩니다.<br>매장에서 받은 <b>연동코드 8자리</b>를 넣어 주세요.</p>
   <input id="inCode" class="in" inputmode="latin" autocomplete="off" placeholder="예) 5TL3-6HCY" aria-label="연동코드">
-  <p class="s" style="margin:8px 2px 0;text-align:center">「○○님 연동코드 : 5TL3-6HCY」 문자를 통째로 붙여넣어도 돼요</p>
+  <p class="s" style="margin:8px 2px 0;text-align:center">「○○님 연동코드 : 5TL3-6HCY」 문자를 통째로 붙여넣어도 됩니다</p>
   <button class="btn p" id="btnConnect" style="margin-top:20px">연결하기</button>
   <p class="err" id="connErr"></p>
   <ul class="trust">
-    <li><em class="t1">🔒</em><span><b>본인 폰에는 아무 표시가 없어요</b>가족이 이 화면을 보는지 본인 폰에 뜨지 않아요</span></li>
-    <li><em class="t2">🏪</em><span><b>막고 푸는 일은 매장이 해 드려요</b>가족분은 보시기만 하면 돼요</span></li>
-    <li><em class="t3">🛡</em><span><b>막힌 접속 · 새 앱 · 쓴 시간을 한눈에</b>폰이 1분마다 기록을 올려 줘요</span></li>
+    <li><em class="t1">🔒</em><span><b>본인 폰에는 아무 표시가 없습니다</b>가족이 이 화면을 보는지 본인 폰에 뜨지 않습니다</span></li>
+    <li><em class="t2">🏪</em><span><b>막고 푸는 일은 매장이 해 드립니다</b>가족분은 보시기만 하면 됩니다</span></li>
+    <li><em class="t3">🛡</em><span><b>막힌 접속 · 새 앱 · 쓴 시간을 한눈에</b>폰이 1분마다 기록을 올려 줍니다</span></li>
   </ul>
 </section>
 
@@ -345,9 +359,9 @@ textarea:focus{border-color:var(--n2);outline:0}
 <section id="scType" class="cen hidden">
   <p class="s" id="typeWho" style="margin:0 0 6px"></p>
   <h1 style="font-size:22px">어떤 일로 공신폰을 쓰시나요?</h1>
-  <p class="sub">고르신 것에 맞춰 상담 안내가 바뀌어요. 나중에 「설정」에서 바꿀 수 있어요.</p>
+  <p class="sub">고르신 것에 맞춰 상담 안내가 바뀝니다. 나중에 「설정」에서 바꿀 수 있습니다.</p>
   <div id="typeList"></div>
-  <p class="s" style="margin-top:8px;text-align:center">🔒 이 선택은 본인 폰에 보이지 않아요</p>
+  <p class="s" style="margin-top:8px;text-align:center">🔒 이 선택은 본인 폰에 보이지 않습니다</p>
 </section>
 
 <!-- 메인 -->
@@ -378,14 +392,14 @@ const SERVERS=[
 const srv=l=>SERVERS.find(x=>x.label===l)||SERVERS[0];
 const H=3600e3,D=24*H,TEL='01055443433',TELD='010-5544-3433',KAKAO='https://pf.kakao.com/_xnDXAX';
 const TYPES={
- gamble:{ico:'🎲',label:'도박·코인',pick:'도박이나 코인을 끊으려고요',help:{t:'한국도박문제예방치유원',sub:'24시간 · 무료 · 비밀 보장',tel:'1336',ex:'문자 상담은 #1336 으로 보내면 돼요',fam:'가족분도 같은 번호로 상담받으실 수 있어요'}},
- money:{ico:'💳',label:'금융·과소비',pick:'쇼핑이나 대출을 줄이려고요',help:{t:'서민금융콜센터',sub:'빚·연체·고금리 대출 · 평일 9~18시',tel:'1397',ex:'채무 조정 상담은 1375(신용회복위원회)로도 돼요'}},
- detox:{ico:'🌿',label:'디지털 디톡스',pick:'폰 보는 시간을 줄이려고요',help:{t:'스마트쉼센터',sub:'스마트폰 과의존 상담 · 무료',tel:'1599-0075',ex:'누리집 iapc.or.kr 에서 글로도 상담할 수 있어요'}},
- exam:{ico:'📚',label:'공부·수험',pick:'시험 준비에 집중하려고요',help:{t:'정신건강 위기상담',sub:'24시간 · 무료',tel:'1577-0199',ex:'마음이 많이 힘들 땐 109 로도 걸 수 있어요'}}};
+ gamble:{ico:'🎲',label:'도박·코인',pick:'도박이나 코인을 끊으려고요',help:{t:'한국도박문제예방치유원',sub:'24시간 · 무료 · 비밀 보장',tel:'1336',ex:'문자 상담은 #1336 으로 보내면 됩니다',fam:'가족분도 같은 번호로 상담받으실 수 있습니다'}},
+ money:{ico:'💳',label:'금융·과소비',pick:'쇼핑이나 대출을 줄이려고요',help:{t:'서민금융콜센터',sub:'빚·연체·고금리 대출 · 평일 9~18시',tel:'1397',ex:'채무 조정 상담은 1375(신용회복위원회)로도 됩니다'}},
+ detox:{ico:'🌿',label:'디지털 디톡스',pick:'폰 보는 시간을 줄이려고요',help:{t:'스마트쉼센터',sub:'스마트폰 과의존 상담 · 무료',tel:'1599-0075',ex:'누리집 iapc.or.kr 에서 글로도 상담할 수 있습니다'}},
+ exam:{ico:'📚',label:'공부·수험',pick:'시험 준비에 집중하려고요',help:{t:'정신건강 위기상담',sub:'24시간 · 무료',tel:'1577-0199',ex:'마음이 많이 힘들 땐 109 로도 걸 수 있습니다'}}};
 const KINDS=[
- ['more','🚫','이것도 막아 주세요','새로 생긴 사이트·앱을 알려 줘요'],
- ['less','🔓','이건 풀어 주세요','꼭 필요한 앱·사이트가 막혔을 때'],
- ['loc','📍','위치를 켜 주세요','매장에서 본인과 같이 켜요'],
+ ['more','🚫','이것도 막아 주세요','새로 생긴 사이트·앱을 알려 줍니다'],
+ ['less','🔓','필요한 앱 사용 요청','일·생활에 꼭 필요한 앱·사이트가 막혔을 때'],
+ ['loc','📍','위치를 켜 주세요','매장에서 본인과 같이 켭니다'],
  ['etc','💬','그 밖의 문의','폰이 이상하거나 궁금한 게 있을 때']];
 const SYS=/^(com\.android\.|com\.samsung\.|com\.google\.android\.(gms|gsf|setupwizard|packageinstaller)|com\.sec\.|android$)/;
 const PHONE_NM={'SM-A175N':'갤럭시 A17','SM-A165N':'갤럭시 A16','SM-M156S':'갤럭시 버디4','SM-A166S':'갤럭시 A16','SM-A536N':'갤럭시 A53','SM-A546S':'갤럭시 A54','SM-S911N':'갤럭시 S23','SM-S918N':'갤럭시 S23 울트라','SM-S901N':'갤럭시 S22','SM-G991N':'갤럭시 S21','SM-F721N':'갤럭시 Z플립4','SM-T500':'갤럭시 탭 A7'};
@@ -413,7 +427,7 @@ function ago(t){const m=Math.round((Date.now()-new Date(t).getTime())/6e4);retur
 const DEVK='sn_adult_dev',AUTHK='sn_adult_auth';
 function getDev(){try{return JSON.parse(localStorage.getItem(DEVK)||'null')}catch(e){return null}}
 function setDev(d){try{localStorage.setItem(DEVK,JSON.stringify(d))}catch(e){}}
-function typeOf(code){try{return localStorage.getItem('sn_adult_type_'+code)||''}catch(e){return ''}}
+function typeOf(code){let t='';try{t=localStorage.getItem('sn_adult_type_'+code)||''}catch(e){}return t==='exam'?'detox':t}   // 2026-12-14 공부·수험은 지킴이에서 뺐다 → 고른 집은 디지털 디톡스로
 function setType(code,t){try{localStorage.setItem('sn_adult_type_'+code,t)}catch(e){}}
 function setAuthed(code){try{sessionStorage.setItem(AUTHK,code)}catch(e){}}
 
@@ -422,7 +436,7 @@ const FK='sn_adult_fails',UK='sn_adult_lock';
 function lockLeft(){try{const u=parseInt(localStorage.getItem(UK)||'0',10);return Math.max(0,Math.ceil((u-Date.now())/1000))}catch(e){return 0}}
 function recFail(){let n=(parseInt(localStorage.getItem(FK)||'0',10)||0)+1;try{if(n>=5){localStorage.setItem(UK,String(Date.now()+6e5));localStorage.setItem(FK,'0');return true}localStorage.setItem(FK,String(n))}catch(e){}return false}
 function resetFail(){try{localStorage.removeItem(FK);localStorage.removeItem(UK)}catch(e){}}
-function lockMsg(){const s=lockLeft(),m=Math.floor(s/60),r=s%60;return '너무 여러 번 틀렸어요 · '+(m>0?m+'분 ':'')+r+'초 뒤에 다시 해 주세요'}
+function lockMsg(){const s=lockLeft(),m=Math.floor(s/60),r=s%60;return '너무 여러 번 틀렸습니다 · '+(m>0?m+'분 ':'')+r+'초 뒤에 다시 해 주세요'}
 
 // ══════════ 👆 지문·Face ID (부모웹앱 bio* 와 같은 방식 · 열쇠 이름만 따로) ══════════
 //   이 폰 안에서만 확인한다 — 「한 번 비밀번호를 맞힌 폰」에서만 켤 수 있다. 비밀번호는 늘 예비로 남는다.
@@ -433,7 +447,7 @@ function bioB64(buf){let s='';new Uint8Array(buf).forEach(b=>{s+=String.fromChar
 function bioUnB64(s){s=String(s).split('-').join('+').split('_').join('/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer}
 function bioName(){return /iPhone|iPad|Macintosh/.test(navigator.userAgent||'')?'Face ID':'지문'}
 async function bioEnable(){
- if(!(await bioAvailable())){toast('이 폰(브라우저)에서는 '+bioName()+' 잠금을 쓸 수 없어요. 폰 설정에 지문·얼굴이 등록돼 있는지 봐 주세요');return false}
+ if(!(await bioAvailable())){toast('이 폰(브라우저)에서는 '+bioName()+' 잠금을 쓸 수 없습니다. 폰 설정에 지문·얼굴이 등록돼 있는지 봐 주세요');return false}
  try{
   const cred=await navigator.credentials.create({publicKey:{
    challenge:crypto.getRandomValues(new Uint8Array(32)),
@@ -445,7 +459,7 @@ async function bioEnable(){
   if(!cred)throw new Error('취소');
   localStorage.setItem(BIO_KEY,JSON.stringify({id:bioB64(cred.rawId),at:Date.now()}));
   return true;
- }catch(e){toast(e&&e.name==='NotAllowedError'?'취소했어요':'설정하지 못했어요 ('+(e&&e.name||'')+')');return false}
+ }catch(e){toast(e&&e.name==='NotAllowedError'?'취소했습니다':'설정하지 못했습니다 ('+(e&&e.name||'')+')');return false}
 }
 async function bioCheck(){
  const s=bioSaved();if(!s)return false;
@@ -458,7 +472,7 @@ async function bioUnlock(auto){
  if(BIO_BUSY||!bioSaved()||!pinCtx)return;
  if(lockLeft()>0){if(!auto)toast(lockMsg());return}
  BIO_BUSY=true;const ok=await bioCheck();BIO_BUSY=false;
- if(!ok){if(!auto)toast('확인되지 않았어요 — 비밀번호로 열어 주세요');return}
+ if(!ok){if(!auto)toast('확인되지 않았습니다 — 비밀번호로 열어 주세요');return}
  resetFail();setAuthed(pinCtx.code);afterAuth(pinCtx);
 }
 function paintBioBtn(){const b=$('bioBtn');const on=!!bioSaved();b.classList.toggle('hidden',!on);b.textContent=bioName()==='Face ID'?'🙂 Face ID 로 열기':'👆 지문으로 열기'}
@@ -469,7 +483,7 @@ $('bioBtn').onclick=()=>bioUnlock(false);
 //   크롬 → 설치 창(beforeinstallprompt) · 못 받으면 ⋮ 메뉴 안내 / 사파리 → 공유 → 홈 화면에 추가
 let instEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(!$('instPop').classList.contains('hidden'))showInstPop()});
-window.addEventListener('appinstalled',()=>{instEvt=null;closeInstPop();toast('홈 화면에 설치됐어요 📲 이제 아이콘으로 열어 주세요')});
+window.addEventListener('appinstalled',()=>{instEvt=null;closeInstPop();toast('홈 화면에 설치됐습니다 📲 이제 아이콘으로 열어 주세요')});
 function isStandalone(){try{return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
 function isIosDev(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)}
 function isAndroidDev(){return /android/i.test(navigator.userAgent||'')}
@@ -483,32 +497,32 @@ function goInstallBrowser(){
   return;
  }
  if(inApp==='카톡'){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url);return}
- copyText(location.href.split('#')[0]).then(()=>toast('주소를 복사했어요. 사파리에 붙여넣어 주세요'));
+ copyText(location.href.split('#')[0]).then(()=>toast('주소를 복사했습니다. 사파리에 붙여넣어 주세요'));
 }
 function closeInstPop(){$('instPop').classList.add('hidden')}
 async function instDoPrompt(){if(!instEvt){showInstPop();return}const ev=instEvt;instEvt=null;try{ev.prompt();const r=await ev.userChoice;if(r&&r.outcome==='accepted')closeInstPop();else showInstPop()}catch(e){showInstPop()}}
-const INST_GOOD='<div class="good">홈 화면 아이콘으로 열면<br>✅ 카톡 대화방을 찾아 들어올 필요가 없어요<br>✅ 지문(Face ID)으로 바로 열 수 있어요<br>✅ 앱처럼 화면이 꽉 차게 보여요</div>';
+const INST_GOOD='<div class="good">홈 화면 아이콘으로 열면<br>✅ 카톡 대화방을 찾아 들어올 필요가 없습니다<br>✅ 지문(Face ID)으로 바로 열 수 있습니다<br>✅ 앱처럼 화면이 꽉 차게 보입니다</div>';
 function showInstPop(){
  const inApp=inAppName(),ios=isIosDev();let h='<div class="grip"></div>';
- if(isStandalone()){h+='<div class="ico">✅</div><h3>이미 홈 화면 앱으로 열려 있어요</h3><button class="btn soft" onclick="window._closeInst()">확인</button>'}
+ if(isStandalone()){h+='<div class="ico">✅</div><h3>이미 홈 화면 앱으로 열려 있습니다</h3><button class="btn soft" onclick="window._closeInst()">확인</button>'}
  else if(inApp){
   const canJump=!ios||inApp==='카톡';
   h+='<div class="ico">📲</div><h3>'+(ios?'사파리에서 홈 화면에<br>추가해 주세요':'크롬으로 홈 화면에<br>설치해 주세요')+'</h3>'
-   +'<div class="tx">지금은 <b>'+inApp+' 안</b>에서 열려 있어서<br>홈 화면에 추가가 안 돼요.</div>'+INST_GOOD
-   +(canJump?'<button class="btn p" onclick="window._goInst()">'+(ios?'🧭 사파리로 열어서 홈 화면에 추가':'🌐 크롬으로 열어서 홈 화면에 설치')+'</button><div class="tx" style="font-size:12.5px;margin-top:6px">'+(ios?'사파리가':'크롬이')+' 열리면 설치 방법을 바로 알려 드릴게요</div>'
+   +'<div class="tx">지금은 <b>'+inApp+' 안</b>에서 열려 있어서<br>홈 화면에 추가가 안 됩니다.</div>'+INST_GOOD
+   +(canJump?'<button class="btn p" onclick="window._goInst()">'+(ios?'🧭 사파리로 열어서 홈 화면에 추가':'🌐 크롬으로 열어서 홈 화면에 설치')+'</button><div class="tx" style="font-size:12.5px;margin-top:6px">'+(ios?'사파리가':'크롬이')+' 열리면 설치 방법을 바로 알려 드리겠습니다</div>'
      :'<button class="btn p" onclick="window._goInst()">📋 주소 복사하기</button><div class="tx" style="font-size:12.5px;margin-top:6px">사파리를 열고 주소창에 붙여넣어 주세요</div>')
-   +'<button class="btn ghost" onclick="window._instLater()">다음에 할게요</button>';
+   +'<button class="btn ghost" onclick="window._instLater()">다음에 하겠습니다</button>';
  }else if(ios){
-  h+='<div class="ico">🏠</div><h3>홈 화면에 추가만<br>하시면 돼요</h3><div class="tx">아이폰은 버튼으로 바로 설치가 안 돼서<br>아래 순서대로 눌러 주세요 😊</div>'
-   +'<ol class="steps"><li>화면 아래 <b>공유 버튼 ⬆️</b> 을 눌러요<small>안 보이면 아래쪽 <b>⋯</b> 버튼 → 공유</small></li><li>목록을 내려서 <b>「홈 화면에 추가」</b> 를 눌러요</li><li>오른쪽 위 <b>「추가」</b> 를 누르면 끝!</li></ol>'
-   +'<div class="tx" style="font-size:12.5px">그다음부터는 홈 화면의 <b>「공신폰 지킴이」</b> 아이콘으로 열어 주세요</div><button class="btn soft" onclick="window._closeInst()">확인했어요</button>';
+  h+='<div class="ico">🏠</div><h3>홈 화면에 추가만<br>하시면 됩니다</h3><div class="tx">아이폰은 버튼으로 바로 설치가 안 돼서<br>아래 순서대로 눌러 주세요 😊</div>'
+   +'<ol class="steps"><li>화면 아래 <b>공유 버튼 ⬆️</b> 을 누릅니다<small>안 보이면 아래쪽 <b>⋯</b> 버튼 → 공유</small></li><li>목록을 내려서 <b>「홈 화면에 추가」</b> 를 누릅니다</li><li>오른쪽 위 <b>「추가」</b> 를 누르면 끝!</li></ol>'
+   +'<div class="tx" style="font-size:12.5px">그다음부터는 홈 화면의 <b>「공신폰 지킴이」</b> 아이콘으로 열어 주세요</div><button class="btn soft" onclick="window._closeInst()">확인했습니다</button>';
  }else{
   const samsung=/samsungbrowser/i.test(navigator.userAgent||'');
-  h+='<div class="ico">🏠</div><h3>홈 화면에 설치할게요</h3>'+INST_GOOD
+  h+='<div class="ico">🏠</div><h3>홈 화면에 설치하겠습니다</h3>'+INST_GOOD
    +(instEvt?'<button class="btn p" onclick="window._doInst()">📲 지금 설치하기</button><div class="tx" style="font-size:12.5px;margin-top:6px">뜨는 창에서 <b>「설치」</b> 를 눌러 주세요</div>'
-    :'<ol class="steps">'+(samsung?'<li>아래쪽 <b>≡</b> 메뉴를 눌러요</li><li><b>「현재 페이지 추가」</b> → <b>「홈 화면」</b></li>'
-      :'<li>오른쪽 위 <b>⋮</b> 를 눌러요</li><li><b>「홈 화면에 추가」</b> 또는 <b>「설치 및 바로가기 만들기」</b></li><li><b>「설치」</b> (또는 「바로가기 만들기」) 를 누르면 끝!</li>')+'</ol>')
-   +'<button class="btn ghost" onclick="window._closeInst()">'+(instEvt?'다음에 할게요':'확인했어요')+'</button>';
+    :'<ol class="steps">'+(samsung?'<li>아래쪽 <b>≡</b> 메뉴를 누릅니다</li><li><b>「현재 페이지 추가」</b> → <b>「홈 화면」</b></li>'
+      :'<li>오른쪽 위 <b>⋮</b> 를 누릅니다</li><li><b>「홈 화면에 추가」</b> 또는 <b>「설치 및 바로가기 만들기」</b></li><li><b>「설치」</b> (또는 「바로가기 만들기」) 를 누르면 끝!</li>')+'</ol>')
+   +'<button class="btn ghost" onclick="window._closeInst()">'+(instEvt?'다음에 하겠습니다':'확인했습니다')+'</button>';
  }
  $('instBody').innerHTML=h;$('instPop').classList.remove('hidden');
 }
@@ -547,7 +561,7 @@ async function doConnect(){
  const hits=await Promise.all(SERVERS.map(s=>api(s.label,'child_devices?device_code=eq.'+encodeURIComponent(code)+'&select=device_code,child_name').then(d=>d&&d[0]?{server:s.label,dev:d[0]}:null).catch(()=>null)));
  loading(false);
  const found=hits.find(Boolean);
- if(!found){$('connErr').textContent='그런 코드의 폰을 찾지 못했어요. 매장에 문의해 주세요';return}
+ if(!found){$('connErr').textContent='그런 코드의 폰을 찾지 못했습니다. 매장에 문의해 주세요';return}
  startPin(code,found.server,found.dev);
 }
 
@@ -564,7 +578,7 @@ function startPin(code,server,dev,autoBio){
  paintBioBtn();show('scPin');startTick();
  if(autoBio&&bioSaved())setTimeout(()=>bioUnlock(true),350);
 }
-function startTick(){clearInterval(pinTick);pinTick=setInterval(()=>{const el=$('pinMsg');if(lockLeft()>0)el.textContent=lockMsg();else{clearInterval(pinTick);pinTick=null;if(/틀렸어요/.test(el.textContent))el.textContent='비밀번호 6자리를 눌러 주세요'}},1000)}
+function startTick(){clearInterval(pinTick);pinTick=setInterval(()=>{const el=$('pinMsg');if(lockLeft()>0)el.textContent=lockMsg();else{clearInterval(pinTick);pinTick=null;if(/틀렸습니다/.test(el.textContent))el.textContent='비밀번호 6자리를 눌러 주세요'}},1000)}
 function pinDel(){if(pinBusy)return;pinBuf=pinBuf.slice(0,-1);drawDots()}
 function pinTap(n){if(pinBusy||pinBuf.length>=6)return;if(lockLeft()>0){$('pinMsg').textContent=lockMsg();return}pinBuf+=n;drawDots();if(pinBuf.length===6)verifyPin()}
 async function verifyPin(){
@@ -573,16 +587,16 @@ async function verifyPin(){
  try{
   const h=await sha256(pinBuf),k=pinCtx;let ok=false;
   try{const res=await rpc(k.server,'sn_parent_unlock',{p_device:k.code,p_pin_hash:h});
-      if(res==='OK')ok=true;else if(res==='LOCKED')throw new Error('비밀번호를 너무 여러 번 틀려 10분 잠겼어요');else ok=false}
+      if(res==='OK')ok=true;else if(res==='LOCKED')throw new Error('비밀번호를 너무 여러 번 틀려 10분 잠겼습니다');else ok=false}
   catch(e){if(e.status===404){const p=await api(k.server,'policies?device_code=eq.'+encodeURIComponent(k.code)+'&key=eq.pin_hash&select=value');ok=(p||[]).some(r=>r.value===h)}else throw e}
   loading(false);pinBusy=false;
   if(ok){resetFail();try{sessionStorage.setItem(LPINH,h)}catch(e){}const prev=getDev();if(prev&&prev.code!==k.code){try{localStorage.removeItem(BIO_KEY)}catch(e){}}
     setDev({code:k.code,server:k.server,name:(k.dev&&k.dev.child_name)||'가족'});setAuthed(k.code);afterAuth(k);return}
   pinBuf='';drawDots();
   const locked=recFail();
-  $('pinMsg').textContent=locked?lockMsg():'비밀번호가 맞지 않아요. 다시 눌러 주세요';
+  $('pinMsg').textContent=locked?lockMsg():'비밀번호가 맞지 않습니다. 다시 눌러 주세요';
   if(locked)startTick();
- }catch(e){loading(false);pinBusy=false;pinBuf='';drawDots();$('pinMsg').textContent=(e&&e.message&&!/^[{[]/.test(e.message))?e.message:'잠깐 연결이 안 됐어요. 다시 해 주세요'}
+ }catch(e){loading(false);pinBusy=false;pinBuf='';drawDots();$('pinMsg').textContent=(e&&e.message&&!/^[{[]/.test(e.message))?e.message:'잠깐 연결이 안 됐습니다. 다시 해 주세요'}
 }
 function afterAuth(k){
  if(!typeOf(k.code)){drawTypePick(k.code,(k.dev&&k.dev.child_name)||'가족');show('scType');return}
@@ -591,21 +605,21 @@ function afterAuth(k){
 
 // ── 유형 고르기 ──
 function drawTypePick(code,name){
- $('typeWho').textContent='✅ '+name+'님 폰과 연결됐어요';
- $('typeList').innerHTML=Object.entries(TYPES).map(([k,v])=>'<button class="typ t-'+k+'" data-pk="'+k+'"><em>'+v.ico+'</em><span><b>'+v.pick+'</b><small>'+v.label+'</small></span></button>').join('');
+ $('typeWho').textContent='✅ '+name+'님 폰과 연결됐습니다';
+ $('typeList').innerHTML=Object.entries(TYPES).filter(([k])=>k!=='exam').map(([k,v])=>'<button class="typ t-'+k+'" data-pk="'+k+'"><em>'+v.ico+'</em><span><b>'+v.pick+'</b><small>'+v.label+'</small></span></button>').join('');
  $('typeList').onclick=e=>{const b=e.target.closest('[data-pk]');if(!b)return;setType(code,b.dataset.pk);openMain()};
 }
 
 // ══════════ 메인 ══════════
-let ST=null,DATA=null,tab='home',selDay=null,actDays=1,actFilter='all',lastLoad=0;
+let foldOpen=false,ST=null,DATA=null,tab='home',selDay=null,actDays=1,actFilter='all',lastLoad=0;
 async function openMain(){
  const d=getDev();if(!d){show('scConnect');return}
  ST=d;show('scMain');selDay=dkey(new Date());DATA=null;
- renderTabs();$('top').innerHTML=topHtml();$('scr').innerHTML='<div class="empty">불러오는 중이에요…</div>';
+ renderTabs();$('top').innerHTML=topHtml();$('scr').innerHTML='<div class="empty">불러오는 중입니다…</div>';
  lastLoad=Date.now();await loadData();render();
 }
 function renderTabs(){
- const T=[['home','🏠','홈'],['rec','🧾','기록'],['ask','💬','매장 연락'],['set','⚙️','설정']];
+ const T=[['home','🌿','오늘'],['rec','🗂','지난 기록'],['help','🤝','도움받기'],['set','⚙️','설정']];
  $('tabs').innerHTML=T.map(([k,i,l])=>'<button data-tab="'+k+'" class="'+(tab===k?'on':'')+'"><em>'+i+'</em>'+l+'</button>').join('');
  $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;goTab(b.dataset.tab)};
 }
@@ -641,7 +655,7 @@ async function loadData(){
   // 앱 아이콘 — 날마다 많이 쓴 앱들만
   const top=[...new Set(Object.values(byDay).flatMap(l=>l.slice(0,6).map(x=>x.p)))].slice(0,40);
   if(top.length){try{const ic=await api(k.server,'app_icons?app_package=in.('+top.map(encodeURIComponent).join(',')+')&select=app_package,icon_base64');(ic||[]).forEach(r=>{if(r.icon_base64)DATA.icons[r.app_package]=r.icon_base64})}catch(e){}}
- }catch(e){DATA={err:'잠깐 연결이 안 됐어요 ('+(e.message||'')+')'}}
+ }catch(e){DATA={err:'잠깐 연결이 안 됐습니다 ('+(e.message||'')+')'}}
 }
 
 // ══════════ 📍 위치 (2026-12-09) — **켜고 끄는 건 매장 전산에서만** ══════════
@@ -649,7 +663,7 @@ async function loadData(){
 //  ▸ 위치를 읽으려면 「가족 열쇠」가 필요하다 — 부모웹앱과 같은 서버 함수(loc_register_parent_token · PIN 해시로 받는다).
 //    열쇠는 이 브라우저에만 둔다(서버엔 해시만) · 지문으로 열어도 열쇠가 있으면 그대로 보인다.
 //  ▸ 자녀앱(v70~)은 「철회 안 된 동의 기록」이 있어야 위치를 켠다 → 매장이 켠 폰에 기록이 없으면 여기서 한 번 남긴다
-//    (내용 = 매장이 본인 동의를 받고 켰다는 기록). 매장이 끄면(false) 폰은 바로 멈추고 이 카드도 「매장에서만 켜요」로 돌아간다.
+//    (내용 = 매장이 본인 동의를 받고 켰다는 기록). 매장이 끄면(false) 폰은 바로 멈추고 이 카드도 「매장에서만 켭니다」로 돌아간다.
 //  ▸ 본인 폰에는 알림이 안 뜬다(자녀앱 v100 LocNotice.NOTIFY_CHILD=false · DO 폰 안내 화면 없음).
 //  🔴 못 물어본 것(네트워크·서버 오류)을 「없다」로 단정하지 않는다 — 열쇠도 지우지 않는다(CLAUDE.md 3-10).
 const LTOK='sn_adult_loctok',LPEND='sn_adult_locpend',LPID='sn_adult_pid',LPINH='sn_adult_pinh';
@@ -689,7 +703,7 @@ async function loadLoc(k,P){
  try{
   let c=await lstatus(k);
   if(c.st==='none'){const g=await lregister(k);if(g==='NOPIN')return {state:'needpin'};if(g==='BAD_PIN')return {state:'needpin',bad:true};
-   if(g!=='OK'&&g!=='PENDING')return {state:'err',msg:'위치 열쇠를 받지 못했어요 ('+g+')'};c=await lstatus(k)}
+   if(g!=='OK'&&g!=='PENDING')return {state:'err',msg:'위치 열쇠를 받지 못했습니다 ('+g+')'};c=await lstatus(k)}
   // 조용한 대기(24시간 시계가 안 도는 것)면 진짜 요청으로 바꾼다
   if(c.st==='pending'&&c.r&&!c.r.approve_after&&lpinh()){await lregister(k);c=await lstatus(k)}
   if(c.st!=='active')return {state:c.st==='denied'?'denied':'pending',until:c.r&&c.r.approve_after};
@@ -709,7 +723,7 @@ async function loadLoc(k,P){
   lreq(k.server,'location_access_log',{method:'POST',body:JSON.stringify([{device_code:k.code,action:'VIEW',actor:'parent'}])},tok).catch(()=>{});
   const others=((c.r&&c.r.tokens)||[]).filter(t=>t.status==='pending'&&t.can_decide&&t.approve_after);
   return {state:'ok',tok,last:(Array.isArray(last)&&last[0])||null,hist:Array.isArray(hist)?hist:[],others};
- }catch(e){return {state:'err',msg:'위치를 불러오지 못했어요'}}
+ }catch(e){return {state:'err',msg:'위치를 불러오지 못했습니다'}}
 }
 function ldist(a1,o1,a2,o2){const R=6371000,t=Math.PI/180,d1=(a2-a1)*t,d2=(o2-o1)*t;const x=Math.sin(d1/2)**2+Math.cos(a1*t)*Math.cos(a2*t)*Math.sin(d2/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(x)))}
 function lmapUrl(la,lo){return 'https://map.naver.com/p/?lng='+encodeURIComponent(lo)+'&lat='+encodeURIComponent(la)+'&zoom=17'}
@@ -720,21 +734,21 @@ function lstops(h){const out=[];let cur=null;
  return out.filter((s,i)=>i===out.length-1||(new Date(s.to)-new Date(s.from))>=10*6e4)}
 function locCard(nm){
  const L=(DATA&&DATA.loc)||{state:'off'},P=DATA.P||{};
- const head='<div class="c loc"><div class="ch"><div class="ci b">📍</div><h3>위치<small>'+(L.state==='off'?'매장에서만 켤 수 있어요':'매장에서 켜 둔 기능이에요')+'</small></h3></div>';
- const foot='<p class="note" style="margin-top:8px">'+nm+'님 폰에는 위치를 본다는 알림이 뜨지 않아요. 끄고 싶으시면 매장에 연락 주세요.</p></div>';
- if(L.state==='off')return head+'<p>위치는 <b>매장에서만</b> 켜 드릴 수 있어요. '+nm+'님과 같이 매장에 오시면 켜 드려요.</p>'
+ const head='<div class="c loc"><div class="ch"><div class="ci b">📍</div><h3>위치<small>'+(L.state==='off'?'매장에서만 켤 수 있습니다':'매장에서 켜 둔 기능입니다')+'</small></h3></div>';
+ const foot='<p class="note" style="margin-top:8px">'+nm+'님 폰에는 위치를 본다는 알림이 뜨지 않습니다. 끄고 싶으시면 매장에 연락 주세요.</p></div>';
+ if(L.state==='off')return head+'<p>위치는 <b>매장에서만</b> 켜 드릴 수 있습니다. '+nm+'님과 같이 매장에 오시면 켜 드립니다.</p>'
   +'<button class="btn" style="background:#fff" data-askloc="1">💬 매장에 연락하기</button></div>';
- if(L.state==='needpin')return head+'<p>'+(L.bad?'비밀번호가 바뀌었어요. ':'')+'위치를 보려면 <b>처음 한 번만</b> 비밀번호를 넣어 주세요.</p><button class="btn p" data-locpin="1">🔑 비밀번호 넣고 위치 보기</button>'+foot;
- if(L.state==='pending')return head+'<p>다른 가족 폰이 먼저 연결돼 있어요. 그 폰에서 허락하면 바로, 아니면 <b>'+(L.until?when(L.until):'24시간 뒤')+'</b>부터 여기서도 보여요.</p>'+foot;
- if(L.state==='denied')return head+'<p>먼저 연결된 가족 폰에서 이 폰의 위치 보기를 <b>거절</b>했어요. 필요하시면 매장에 연락 주세요.</p>'+foot;
- if(L.state==='err')return head+'<p>'+esc(L.msg||'위치를 불러오지 못했어요')+'</p><button class="btn" style="background:#fff" onclick="window._reload()">다시 불러오기</button>'+foot;
+ if(L.state==='needpin')return head+'<p>'+(L.bad?'비밀번호가 바뀌었습니다. ':'')+'위치를 보려면 <b>처음 한 번만</b> 비밀번호를 넣어 주세요.</p><button class="btn p" data-locpin="1">🔑 비밀번호 넣고 위치 보기</button>'+foot;
+ if(L.state==='pending')return head+'<p>다른 가족 폰이 먼저 연결돼 있습니다. 그 폰에서 허락하면 바로, 아니면 <b>'+(L.until?when(L.until):'24시간 뒤')+'</b>부터 여기서도 보입니다.</p>'+foot;
+ if(L.state==='denied')return head+'<p>먼저 연결된 가족 폰에서 이 폰의 위치 보기를 <b>거절</b>했습니다. 필요하시면 매장에 연락 주세요.</p>'+foot;
+ if(L.state==='err')return head+'<p>'+esc(L.msg||'위치를 불러오지 못했습니다')+'</p><button class="btn" style="background:#fff" onclick="window._reload()">다시 불러오기</button>'+foot;
  let s=head;
- (L.others||[]).forEach(t=>{s+='<div class="req">📲 <b>'+esc(t.label||'다른 폰')+'</b> 에서 위치를 보려고 해요<br><span class="s">허락하지 않으면 '+when(t.approve_after)+'에 저절로 보이게 돼요</span><div class="two"><button class="btn p" data-ldec="'+t.id+'" data-allow="1">허락</button><button class="btn" data-ldec="'+t.id+'" data-allow="0">거절</button></div></div>'});
+ (L.others||[]).forEach(t=>{s+='<div class="req">📲 <b>'+esc(t.label||'다른 폰')+'</b> 에서 위치를 보려고 합니다<br><span class="s">허락하지 않으면 '+when(t.approve_after)+'에 저절로 보이게 됩니다</span><div class="two"><button class="btn p" data-ldec="'+t.id+'" data-allow="1">허락</button><button class="btn" data-ldec="'+t.id+'" data-allow="0">거절</button></div></div>'});
  const la=L.last;
  if(P.location_blocked_no_consent==='true'||!la){
-  s+='<div class="note warn">⏳ <b>'+nm+'님 폰이 곧 위치를 보내기 시작해요.</b> 보통 몇 분, 길면 30분쯤 걸려요. 폰이 켜져 있고 인터넷에 연결돼 있어야 해요.</div>';
+  s+='<div class="note warn">⏳ <b>'+nm+'님 폰이 곧 위치를 보내기 시작합니다.</b> 보통 몇 분, 길면 30분쯤 걸립니다. 폰이 켜져 있고 인터넷에 연결돼 있어야 합니다.</div>';
  }
- if(P.location_perm_ok==='true'&&P.location_service_on==='false')s+='<div class="note warn">🛰️ 폰의 위치(GPS)가 꺼져 있어요. 매장에 연락 주세요.</div>';
+ if(P.location_perm_ok==='true'&&P.location_service_on==='false')s+='<div class="note warn">🛰️ 폰의 위치(GPS)가 꺼져 있습니다. 매장에 연락 주세요.</div>';
  if(la){const t=la.captured_at||la.updated_at,old=Date.now()-new Date(t).getTime()>30*6e4;
   s+='<div class="lnow"><em>📍</em><div style="flex:1"><b>마지막 위치 <span class="chipT '+(old?'old':'ok')+'">'+ago(t)+'</span></b><small>'+when(t)+(la.accuracy_m?' · 오차 약 '+Math.round(la.accuracy_m)+'m':'')+(la.battery!=null&&la.battery!==''?' · 배터리 '+esc(la.battery)+'%':'')+'</small></div></div>'
    +'<a class="btn p" href="'+lmapUrl(la.lat,la.lng)+'" target="_blank" rel="noopener">🗺 네이버지도에서 보기</a>';
@@ -749,20 +763,20 @@ async function locNow(btn){
  btn.disabled=true;btn.textContent='📡 폰에 물어보는 중…';
  try{
   const r=await lrpc(ST.server,'loc_locate_now',{p_device:ST.code},L.tok);
-  if(!r||!r.ok){toast(r&&r.err==='WAIT'?(r.wait_sec||30)+'초 뒤에 다시 눌러 주세요':r&&r.err==='DAILY'?'오늘은 더 물어볼 수 없어요':'지금은 물어볼 수 없어요');btn.disabled=false;btn.textContent='📡 지금 위치 다시 받기';return}
+  if(!r||!r.ok){toast(r&&r.err==='WAIT'?(r.wait_sec||30)+'초 뒤에 다시 눌러 주세요':r&&r.err==='DAILY'?'오늘은 더 물어볼 수 없습니다':'지금은 물어볼 수 없습니다');btn.disabled=false;btn.textContent='📡 지금 위치 다시 받기';return}
   const t0=L.last?new Date(L.last.captured_at||L.last.updated_at).getTime():0;
   for(let i=0;i<10;i++){await new Promise(z=>setTimeout(z,3000));
    const last=await lreq(ST.server,'device_locations?device_code=eq.'+encodeURIComponent(ST.code)+'&select=lat,lng,accuracy_m,battery,captured_at,updated_at',null,L.tok).catch(()=>null);
-   const n=Array.isArray(last)&&last[0];if(n&&new Date(n.captured_at||n.updated_at).getTime()>t0){L.last=n;toast('새 위치를 받았어요');render();return}}
-  toast('폰이 아직 답하지 않았어요 · 폰이 꺼져 있거나 인터넷이 끊겼을 수 있어요');
- }catch(e){toast('잠깐 연결이 안 됐어요')}
+   const n=Array.isArray(last)&&last[0];if(n&&new Date(n.captured_at||n.updated_at).getTime()>t0){L.last=n;toast('새 위치를 받았습니다');render();return}}
+  toast('폰이 아직 답하지 않았습니다 · 폰이 꺼져 있거나 인터넷이 끊겼을 수 있습니다');
+ }catch(e){toast('잠깐 연결이 안 됐습니다')}
  btn.disabled=false;btn.textContent='📡 지금 위치 다시 받기';
 }
 async function locDecide(id,allow){
  const L=DATA&&DATA.loc;if(!L||!L.tok)return;
  if(!allow&&!confirm('이 폰의 위치 보기를 거절할까요?'))return;
- try{await lrpc(ST.server,'loc_token_decide',{p_device:ST.code,p_id:+id,p_allow:!!allow},L.tok);toast(allow?'허락했어요':'거절했어요');openMain()}
- catch(e){toast('잠깐 연결이 안 됐어요')}
+ try{await lrpc(ST.server,'loc_token_decide',{p_device:ST.code,p_id:+id,p_allow:!!allow},L.tok);toast(allow?'허락했습니다':'거절했습니다');openMain()}
+ catch(e){toast('잠깐 연결이 안 됐습니다')}
 }
 
 // ── 공통 계산 ──
@@ -776,36 +790,36 @@ function modelName(){const raw=String((DATA&&DATA.dev&&DATA.dev.device_name)||''
 
 function topHtml(){
  const nm=(ST&&ST.name)||'가족',tp=TYPES[typeOf(ST.code)];
- const head=(md,live)=>'<div class="row"><div class="ava">'+esc(nm.slice(0,1))+'<i class="'+(live?'on':'')+'"></i></div><div><div class="nm">'+esc(nm)+'님 폰</div><div class="md">'+md+'</div></div>'+(tp?'<span class="tp">'+tp.ico+' '+tp.label+'</span>':'')+'</div>';
- if(!DATA||DATA.err)return head(DATA?'잠깐 연결이 안 됐어요':'불러오는 중이에요',false);
+ const head=(md,live)=>'<div class="row"><div class="ava">'+esc(nm.slice(0,1))+'<i class="'+(live?'on':'')+'"></i></div><div><div class="nm">'+esc(nm)+'님</div><div class="md">'+md+'</div></div>'+(tp?'<span class="tp">'+tp.ico+' '+tp.label+'</span>':'')+'</div>';
+ if(!DATA||DATA.err)return head(DATA?'잠깐 연결이 안 됐습니다':'불러오는 중입니다',false);
  const dev=DATA.dev||{},seen=dev.last_seen_at?Date.now()-new Date(dev.last_seen_at).getTime():null;
  const live=seen!=null&&seen<30*6e4;
- const today=week()[6].min,blk=cntN(blockedToday()),na=newApps(7).length;
+ const cd=calData(),focus=cd.focus,rk7=focus?cntN(riskTries(7)):cntN((DATA.act||[]).filter(r=>BLOCKED.includes(r.kind))),na=newApps(7).length;
  const sg=signals(),nA=sg.filter(x=>x[2]==='alert').length,nW=sg.filter(x=>x[2]==='watch').length;
  const lv=nA?'alert':nW?'watch':'calm';
- const st=lv==='calm'?['🌿','오늘도 잘 지키고 있어요','특별히 달라진 건 없어요']
+ const st=lv==='calm'?['🌿','오늘도 잘 지내고 계세요','특별히 달라진 건 없습니다']
   :[lv==='alert'?'❗':'👀',lv==='alert'?'지금 살펴봐 주세요':'한번 살펴봐 주세요','눈에 띄는 것 '+(nA+nW)+'가지 · 눌러서 보기'];
- return head(esc(modelName()||'공신폰')+' · '+(live?'지금 연결돼 있어요':seen!=null?'마지막 연결 '+ago(dev.last_seen_at):'연결 기록이 없어요'),live)
+ return head(esc(modelName()||'공신폰')+' · '+(live?'지금 연결돼 있습니다':seen!=null?'마지막 연결 '+ago(dev.last_seen_at):'연결 기록이 없습니다'),live)
   +'<button class="state s-'+lv+'" onclick="window._toSig()"><span class="si">'+st[0]+'</span><span><b>'+st[1]+'</b><small>'+st[2]+'</small></span><span class="arr">›</span></button>'
-  +'<div class="stats"><div class="stat t"><em>⏱</em><b>'+fmt(today)+'</b><span>오늘 폰 쓴 시간</span></div>'
-  +'<div class="stat k"><em>🛡️</em><b>'+blk+'번</b><span>오늘 막아 준 접속</span></div>'
-  +'<div class="stat a"><em>📲</em><b>'+na+'개</b><span>새로 깔린 앱(7일)</span></div></div>';
+  +'<div class="stats"><div class="stat t"><em>🌱</em><b>'+cd.cur+'일째</b><span>'+(focus?'도박·돈 관련 없이':'막힌 접속 없이')+'</span></div>'
+  +'<div class="stat k"><em>🚫</em><b>'+rk7+'번</b><span>'+(focus?'도박·돈 차단 (7일)':'막힌 접속 (7일)')+'</span></div>'
+  +'<div class="stat a"><em>📲</em><b>'+na+'개</b><span>새로 깔린 앱 (7일)</span></div></div>';
 }
 
 // ── 눈에 띄는 것 (훈계·지시 없이 사실만) ──
 function signals(){
  const P=DATA.P||{},dev=DATA.dev||{},now=Date.now(),out=[];
- if(dev.last_seen_at){const gap=now-new Date(dev.last_seen_at).getTime();if(gap>14*H)out.push(['📴','폰이 <b>'+Math.floor(gap/H)+'시간째</b> 연결이 없어요. 꺼져 있거나 인터넷이 끊겨 있을 수 있어요.','alert'])}
- const wa=String(P.web_apps_found||'').trim();if(wa&&wa!=='[]'&&wa!=='null')out.push(['🧩','브라우저처럼 아무 주소나 여는 앱이 깔려 있어요. 공신폰이 <b>자동으로 막아 두고</b> 있어요.','info']);
+ if(dev.last_seen_at){const gap=now-new Date(dev.last_seen_at).getTime();if(gap>14*H)out.push(['📴','폰이 <b>'+Math.floor(gap/H)+'시간째</b> 연결이 없습니다. 꺼져 있거나 인터넷이 끊겨 있을 수 있습니다.','alert'])}
+ const wa=String(P.web_apps_found||'').trim();if(wa&&wa!=='[]'&&wa!=='null')out.push(['🧩','브라우저처럼 아무 주소나 여는 앱이 깔려 있습니다. 공신폰이 <b>자동으로 막아 두고</b> 있습니다.','info']);
  const w=week(),today=w[6].min,avg=avgPast();
- const dz=parseInt(P.downtime_screen_min_today||'0',10);if(today>0&&dz>=20)out.push(['🌙','오늘 취침 시간에 화면을 <b>'+fmt(dz)+'</b> 켜 뒀어요.','watch']);
+ const dz=parseInt(P.downtime_screen_min_today||'0',10);if(today>0&&dz>=20)out.push(['🌙','오늘 밤 사용 제한 시간에 화면을 <b>'+fmt(dz)+'</b> 켜 뒀습니다.','watch']);
  const na=newApps(3).filter(a=>!riskCat(a)).map(a=>a.app_name).filter(Boolean);if(na.length)out.push(['📲','최근 3일 사이 새로 깔린 앱 : <b>'+na.slice(0,3).map(esc).join(' · ')+'</b>'+(na.length>3?' 외 '+(na.length-3)+'개':''),'watch']);
- if(today>0&&avg>0&&today>avg*1.6&&today-avg>=30)out.push(['⏱','오늘 폰 쓴 시간이 <b>'+fmt(today)+'</b>로, 평소('+fmt(avg)+')보다 많아요.','watch']);
+ if(today>0&&avg>0&&today>avg*1.6&&today-avg>=30)out.push(['⏱','오늘 폰 사용 시간이 <b>'+fmt(today)+'</b>로, 평소('+fmt(avg)+')보다 많습니다.','watch']);
  const t0=new Date(dayStartIso(0)),bt=cntN(blockedToday()),bw=cntN((DATA.act||[]).filter(r=>BLOCKED.includes(r.kind)&&new Date(r.at)<t0));
- if(bt>=10&&bt>(bw/6)*2)out.push(['🛡','오늘 막힌 접속이 <b>'+bt+'번</b>으로 평소보다 많아요. 「기록」에서 어디였는지 볼 수 있어요.','alert']);
+ if(bt>=10&&bt>(bw/6)*2)out.push(['🛡','오늘 막힌 접속이 <b>'+bt+'번</b>으로 평소보다 많습니다. 「기록」에서 어디였는지 볼 수 있습니다.','alert']);
  const rn=riskApps().filter(x=>x.a.first_install_at&&now-new Date(x.a.first_install_at).getTime()<7*D&&!appBlocked(x.a.app_package));
- if(rn.length)out.unshift(['💸','돈과 이어진 앱이 새로 깔렸어요 : <b>'+rn.slice(0,3).map(x=>esc(x.a.app_name||x.a.app_package)).join(' · ')+'</b>','alert']);
- const rt=cntN(riskTries(1));if(rt)out.unshift(['🎰','오늘 도박·돈 관련 주소에 <b>'+rt+'번</b> 들어가려다 막혔어요. 공신폰이 막아 뒀어요.','alert']);
+ if(rn.length)out.unshift(['💸','돈과 이어진 앱이 새로 깔렸습니다 : <b>'+rn.slice(0,3).map(x=>esc(x.a.app_name||x.a.app_package)).join(' · ')+'</b>','alert']);
+ const rt=cntN(riskTries(1));if(rt)out.unshift(['🎰','오늘 도박·돈 관련 주소에 <b>'+rt+'번</b> 들어가려다 막혔습니다. 공신폰이 막아 뒀습니다.','alert']);
  return out;
 }
 
@@ -819,7 +833,7 @@ const RISK=[
  {k:'coin',ico:'💰',nm:'코인 거래소',lv:'hi',pk:/dunamu|bithumb|coinone|korbit|gopax|binance|bybit|okx|kucoin|bitget|mexc|gateio|upbit/i,an:/업비트|빗썸|코인원|코빗|고팍스|바이낸스|바이비트|비트코인|코인 ?거래/},
  {k:'game',ico:'🎴',nm:'고스톱·포커 같은 게임',lv:'hi',pk:/matgo|duelgo|gostop|poker|holdem|casino|slot|baccarat|sutda/i,an:/맞고|고스톱|포커|홀덤|슬롯|카지노|바카라|섯다|바둑이/},
  {k:'gift',ico:'🎫',nm:'상품권·소액결제',lv:'hi',pk:/cultureland|happymoney|booknlife|teencash|giftcard/i,an:/컬쳐랜드|해피머니|북앤라이프|틴캐시|문화상품권|상품권/},
- {k:'tele',ico:'✈️',nm:'텔레그램',lv:'hi',pk:/^org\.telegram|challegram|telegram/i,an:/텔레그램|telegram/i,why:'불법 도박 광고가 자주 오가는 메신저라 알려 드려요'},
+ {k:'tele',ico:'✈️',nm:'텔레그램',lv:'hi',pk:/^org\.telegram|challegram|telegram/i,an:/텔레그램|telegram/i,why:'불법 도박 광고가 자주 오가는 메신저라 알려 드립니다'},
  {k:'lotto',ico:'🎟️',nm:'복권·경마·스포츠토토',lv:'hi',pk:/lotto|dhlottery|betman|kspo/i,an:/로또|복권|베트맨|경마|경륜|경정|스포츠토토/},
  {k:'loan',ico:'🏦',nm:'대출·캐피탈',lv:'mid',pk:/finda|alda|capital|loan|moneymove/i,an:/대출|캐피탈|대부|카드론|핀다/},
  {k:'stock',ico:'📈',nm:'증권·주식',lv:'mid',pk:/kiwoom|miraeasset|truefriend|samsungpop|nhqv|kbsec|shinhaninvest|daishin|ebest|ministock/i,an:/증권|주식|스탁|영웅문|트레이딩/}];
@@ -837,11 +851,11 @@ function mdKo(t){const d=new Date(t);return (d.getMonth()+1)+'월 '+d.getDate()+
 function riskCard(){
  const ra=riskApps(),tr=riskTries(30),tr7=riskTries(7);
  if(!riskFocus()&&!ra.length&&!tr.length)return '';
- let s='<div class="c risk" id="riskCard"><div class="ch"><div class="ci w">💸</div><h3>돈·도박과 이어진 것<small>깔린 앱과 막힌 접속에서 찾았어요</small></h3></div>';
+ let s='<div class="c risk" id="riskCard"><div class="ch"><div class="ci w">💸</div><h3>돈·도박과 이어진 것<small>깔린 앱과 막힌 접속에서 찾았습니다</small></h3></div>';
  if(tr.length){
   const by={};tr.forEach(r=>{const k=String(r.target||'');const o=by[k]=by[k]||{t:k,n:0,last:r.at};o.n+=Number(r.n)||1;if(new Date(r.at)>new Date(o.last))o.last=r.at});
   const list=Object.values(by).sort((a,b)=>new Date(b.last)-new Date(a.last));
-  s+='<div class="rkc"><em>🚫</em><div class="tx">최근 30일 동안 <b>'+cntN(tr)+'번</b> 들어가려다 막혔어요'+(tr7.length?' · 이번 주 '+cntN(tr7)+'번':'')
+  s+='<div class="rkc"><em>🚫</em><div class="tx">최근 30일 동안 <b>'+cntN(tr)+'번</b> 들어가려다 막혔습니다'+(tr7.length?' · 이번 주 '+cntN(tr7)+'번':'')
    +'<small>'+list.slice(0,4).map(x=>esc(x.t)+' '+x.n+'번').join(' · ')+(list.length>4?' 외 '+(list.length-4)+'곳':'')+'</small></div><button class="rbtn" data-rkgo="1">기록 ›</button></div>';
  }
  ra.sort((x,y)=>(riskLv(x.c)==='hi'?0:1)-(riskLv(y.c)==='hi'?0:1)||new Date(y.a.first_install_at||0)-new Date(x.a.first_install_at||0));
@@ -849,10 +863,10 @@ function riskCard(){
   const nm=a.app_name||a.app_package,nw=a.first_install_at&&Date.now()-new Date(a.first_install_at).getTime()<7*D,bl=appBlocked(a.app_package);
   s+='<div class="rkc'+(riskLv(c)==='mid'?' mid':'')+'"><em>'+c.ico+'</em><div class="tx"><b>'+esc(nm)+'</b>'+(nw?'<span class="nw">새로 깔림</span>':'')
    +'<small>'+esc(c.nm)+(c.why?' · '+esc(c.why):'')+(a.first_install_at?' · '+mdKo(a.first_install_at)+' 설치':'')+'</small></div>'
-   +(bl?'<span class="tag safe">막혀 있어요</span>':'<button class="rbtn" data-rkblock="'+esc(nm)+'">막아 달라기</button>')+'</div>';
+   +(bl?'<span class="tag safe">막혀 있습니다</span>':'<button class="rbtn" data-rkblock="'+esc(nm)+'">막아 달라기</button>')+'</div>';
  });
- if(!tr.length&&!ra.length)s+='<div class="rk-ok"><em>🌿</em><span>지금은 눈에 띄는 게 없어요<br><span class="s" style="font-weight:500">코인·도박 게임·상품권·대출 앱과 도박 사이트 접속을 살펴보고 있어요</span></span></div>';
- s+='<p class="note" style="margin-top:6px">깔린 앱과 막힌 접속만 보여요. 은행 송금·결제·대출 내역은 이 화면에서 볼 수 없어요.</p></div>';
+ if(!tr.length&&!ra.length)s+='<div class="rk-ok"><em>🌿</em><span>지금은 눈에 띄는 게 없습니다<br><span class="s" style="font-weight:500">코인·도박 게임·상품권·대출 앱과 도박 사이트 접속을 살펴보고 있습니다</span></span></div>';
+ s+='<p class="note" style="margin-top:6px">깔린 앱과 막힌 접속만 보입니다. 은행 송금·결제·대출 내역은 이 화면에서 볼 수 없습니다.</p></div>';
  return s;
 }
 
@@ -871,14 +885,14 @@ function calData(){
 }
 function calCard(){
  const {cells,cur,best,focus}=calData(),what=focus?'도박·돈 관련 시도':'막힌 접속';
- let s='<div class="c"><div class="ch"><div class="ci">🌱</div><h3>지켜 온 30일<small>'+(focus?'도박·돈 관련 접속이 막히거나 관련 앱이 깔린 날을 칠했어요':'막힌 접속이 있던 날을 칠했어요')+'</small></h3></div>';
- s+='<div class="streak"><b>'+cur+'일</b><span>'+(cur?what+' 없이 <b style="font-size:inherit;color:inherit">'+cur+'일째</b> 지내고 있어요':'오늘 '+what+'가 있었어요. 공신폰이 막아 뒀어요')+(best>cur?'<br>지난 30일 중 가장 길게 이어진 건 '+best+'일이에요':'')+'</span></div>';
+ let s='<div class="c"><div class="ch"><div class="ci">🌱</div><h3>지켜 온 날<small>'+(focus?'도박·돈 관련 접속이 막히거나 관련 앱이 깔린 날을 칠했습니다':'막힌 접속이 있던 날을 칠했습니다')+'</small></h3></div>';
+ s+='<div class="streak"><b>'+cur+'일</b><span>'+(cur?what+' 없이 <b style="font-size:inherit;color:inherit">'+cur+'일째</b> 지내고 있습니다':'오늘 '+what+'가 있었습니다. 공신폰이 막아 뒀습니다')+(best>cur?'<br>지난 30일 중 가장 길게 이어진 건 '+best+'일입니다':'')+'</span></div>';
  const pad=cells[0].d.getDay();
  s+='<div class="cal">'+'일월화수목금토'.split('').map(x=>'<div class="cday off" style="font-weight:800">'+x+'</div>').join('')
   +'<div class="cday off"></div>'.repeat(pad)
   +cells.map((c,i)=>'<div class="cday '+(c.st==='n'?'':c.st)+(i===cells.length-1?' td':'')+'" title="'+mdKo(c.d)+(c.n?' · 막힘 '+c.n+'번':'')+(c.b?' · 관련 앱 설치':'')+'">'+c.d.getDate()+'</div>').join('')+'</div>';
  s+='<div class="legend"><span><i style="background:#BFE8D2"></i>아무 일 없던 날</span><span><i style="background:#FFE2A8"></i>시도가 있었고 막아 준 날</span>'+(focus?'<span><i style="background:#F7B9A6"></i>관련 앱이 깔린 날</span>':'')+'<span><i style="background:#EEF1F4"></i>폰을 안 쓴 날</span></div>';
- s+='<p class="note" style="margin-top:8px">칸을 누르면 그날 횟수가 보여요.</p></div>';
+ s+='<p class="note" style="margin-top:8px">칸을 누르면 그날 횟수가 보입니다.</p></div>';
  return s;
 }
 
@@ -897,67 +911,83 @@ function rptData(){
 function rptText(){
  const r=rptData(),nm=ST.name,L=[];
  L.push('[공신폰 한 달 요약] '+nm+'님 · '+mdKo(Date.now()-29*D)+' ~ '+mdKo(Date.now()));
- L.push('- 하루 평균 폰 쓴 시간 : '+fmt(r.avg)+(r.mx?' (가장 많은 날 '+mdKo(r.mx.d)+' '+fmt(r.mx.m)+')':''));
+ L.push('- 하루 평균 폰 사용 시간 : '+fmt(r.avg)+(r.mx?' (가장 많은 날 '+mdKo(r.mx.d)+' '+fmt(r.mx.m)+')':''));
  L.push('- 주별 평균 : '+r.wk.map((x,i)=>WKL[i]+' '+(x.avg?fmt(x.avg):'기록 없음')).join(' / '));
  L.push('- 막힌 접속 '+r.blk+'번 · 그중 도박·돈 관련 '+r.rk+'번');
  if(r.top.length)L.push('  '+r.top.map(x=>x[0]+' '+x[1]+'번').join(', '));
  L.push('- 도박·돈 관련 시도 없이 지낸 날 : 지금 '+r.cal.cur+'일째 (30일 중 가장 길게 '+r.cal.best+'일)');
  if(r.ra.length)L.push('- 깔려 있는 돈 관련 앱 : '+r.ra.map(x=>(x.a.app_name||x.a.app_package)+'('+x.c.nm+')').join(', '));
  if(r.na.length)L.push('- 30일 동안 새로 깐 앱 : '+r.na.map(a=>a.app_name||a.app_package).join(', '));
- L.push('※ 은행 송금·결제 내역은 들어 있지 않아요 · 시내모바일 공신폰 지킴이');
+ L.push('※ 은행 송금·결제 내역은 들어 있지 않습니다 · 시내모바일 공신폰 지킴이');
  return L.join('\n');
 }
 function rptOpen(){
  const r=rptData(),nm=esc(ST.name);
  let w=$('rptw');if(!w){w=document.createElement('div');w.id='rptw';w.className='rptw hidden';document.body.appendChild(w);w.onclick=e=>{if(e.target===w)w.classList.add('hidden')}}
  const row=(a,b,hl)=>'<tr><td>'+a+'</td><td class="n'+(hl?' hl':'')+'">'+b+'</td></tr>';
- let s='<div class="rpt" role="dialog" aria-label="상담용 한 달 요약"><h2>📄 '+nm+'님 한 달 요약</h2><div class="rs0">'+mdKo(Date.now()-29*D)+' ~ '+mdKo(Date.now())+' · 상담 기관이나 가족 모임에 보여 주시면 돼요</div>';
- s+='<h4>폰 쓴 시간</h4><table>'+row('하루 평균',fmt(r.avg))+(r.mx?row('가장 많이 쓴 날 ('+mdKo(r.mx.d)+')',fmt(r.mx.m)):'')+r.wk.map((x,i)=>row(WKL[i]+' 하루 평균',x.avg?fmt(x.avg):'기록 없음')).join('')+'</table>';
+ let s='<div class="rpt" role="dialog" aria-label="상담용 한 달 요약"><h2>📄 '+nm+'님 한 달 요약</h2><div class="rs0">'+mdKo(Date.now()-29*D)+' ~ '+mdKo(Date.now())+' · 상담 기관이나 가족 모임에 보여 주시면 됩니다</div>';
+ s+='<h4>폰 사용 시간</h4><table>'+row('하루 평균',fmt(r.avg))+(r.mx?row('가장 많이 쓴 날 ('+mdKo(r.mx.d)+')',fmt(r.mx.m)):'')+r.wk.map((x,i)=>row(WKL[i]+' 하루 평균',x.avg?fmt(x.avg):'기록 없음')).join('')+'</table>';
  s+='<h4>막힌 접속</h4><table>'+row('막힌 접속 전체',r.blk+'번')+row('그중 도박·돈 관련',r.rk+'번',r.rk>0)+r.top.map(x=>row('· '+esc(x[0]),x[1]+'번')).join('')+row('관련 시도 없이 지낸 날',r.cal.cur+'일째 (가장 길게 '+r.cal.best+'일)')+'</table>';
- s+='<h4>돈과 이어진 앱</h4>'+(r.ra.length?'<table>'+r.ra.map(x=>row(esc(x.a.app_name||x.a.app_package)+' <span style="color:#8A97A3;font-size:12px">'+esc(x.c.nm)+'</span>',x.a.first_install_at?mdKo(x.a.first_install_at)+' 설치':'-',riskLv(x.c)==='hi')).join('')+'</table>':'<p class="s">깔려 있지 않아요</p>');
- s+='<h4>30일 동안 새로 깐 앱</h4>'+(r.na.length?'<p class="s">'+r.na.map(a=>esc(a.app_name||a.app_package)).join(' · ')+'</p>':'<p class="s">없어요</p>');
- s+='<p class="note" style="margin-top:12px">은행 송금·결제 내역은 들어 있지 않아요 · 시내모바일 공신폰 지킴이</p>';
+ s+='<h4>돈과 이어진 앱</h4>'+(r.ra.length?'<table>'+r.ra.map(x=>row(esc(x.a.app_name||x.a.app_package)+' <span style="color:#8A97A3;font-size:12px">'+esc(x.c.nm)+'</span>',x.a.first_install_at?mdKo(x.a.first_install_at)+' 설치':'-',riskLv(x.c)==='hi')).join('')+'</table>':'<p class="s">깔려 있지 않습니다</p>');
+ s+='<h4>30일 동안 새로 깐 앱</h4>'+(r.na.length?'<p class="s">'+r.na.map(a=>esc(a.app_name||a.app_package)).join(' · ')+'</p>':'<p class="s">없습니다</p>');
+ s+='<p class="note" style="margin-top:12px">은행 송금·결제 내역은 들어 있지 않습니다 · 시내모바일 공신폰 지킴이</p>';
  s+='<div class="acts"><button class="btn p" data-rp="print">🖨 인쇄·PDF 저장</button><button class="btn" data-rp="copy">📋 글로 복사</button></div><button class="btn ghost" data-rp="close" style="margin-top:8px">닫기</button></div>';
  w.innerHTML=s;w.classList.remove('hidden');
- w.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{const k=b.dataset.rp;if(k==='close')w.classList.add('hidden');else if(k==='print')window.print();else copyText(rptText()).then(ok=>toast(ok?'복사했어요 · 카톡이나 문자에 붙여넣어 주세요':'복사가 안 돼요'))});
+ w.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{const k=b.dataset.rp;if(k==='close')w.classList.add('hidden');else if(k==='print')window.print();else copyText(rptText()).then(ok=>toast(ok?'복사했습니다 · 카톡이나 문자에 붙여넣어 주세요':'복사가 안 됩니다'))});
 }
 
-// ── 홈 ──
+// ── 오늘 (2026-12-14 성인판 : 지켜 온 날 → 살펴볼 일 → 돈·도박 → 차단 기록 → 위치 → 사용 시간은 접어 둠) ──
 function home(){
- if(DATA.err)return '<div class="c"><div class="ch"><div class="ci w">⚠️</div><h3>잠깐 못 불러왔어요<small>'+esc(DATA.err)+'</small></h3></div><button class="btn p" onclick="window._reload()">다시 불러오기</button></div>';
- const tp=TYPES[typeOf(ST.code)]||TYPES.gamble,h=tp.help,nm=esc(ST.name);
+ if(DATA.err)return '<div class="c"><div class="ch"><div class="ci w">⚠️</div><h3>잠깐 못 불러왔습니다<small>'+esc(DATA.err)+'</small></h3></div><button class="btn p" onclick="window._reload()">다시 불러오기</button></div>';
+ const nm=esc(ST.name);
  let s='';
- if(instBannerOn())s+='<div class="inst"><em>📲</em><div class="tx"><b>홈 화면에 설치해 두세요</b>아이콘을 누르면 바로 열리고, 지문으로 잠글 수 있어요</div><button class="go" onclick="window._showInst()">설치</button><button class="x" aria-label="닫기" onclick="window._hideInst()">✕</button></div>';
+ if(instBannerOn())s+='<div class="inst"><em>📲</em><div class="tx"><b>홈 화면에 설치해 두세요</b>아이콘을 누르면 바로 열리고, 지문으로 잠글 수 있습니다</div><button class="go" onclick="window._showInst()">설치</button><button class="x" aria-label="닫기" onclick="window._hideInst()">✕</button></div>';
+ s+=calCard();
  const sg=signals();
- s+='<div class="c" id="sigCard"><div class="ch"><div class="ci n">🔎</div><h3>요즘 눈에 띄는 것<small>폰이 올려 준 정보로 정리했어요</small></h3></div>'
+ s+='<div class="c" id="sigCard"><div class="ch"><div class="ci n">🔎</div><h3>살펴볼 일<small>폰이 보내 온 정보로 정리했습니다</small></h3></div>'
   +(sg.length?sg.map(([i,t,lv])=>'<div class="sig '+(lv||'watch')+'"><em>'+i+'</em><span>'+t+'</span></div>').join('')
-   :'<div class="calm"><em>🙂</em><span>특별히 달라진 건 없어요<br><span class="s">평소처럼 잘 쓰고 있어요</span></span></div>')+'</div>';
- const bt=blockedToday(),bn=cntN(bt),bw=cntN((DATA.act||[]).filter(r=>BLOCKED.includes(r.kind)));
+   :'<div class="calm"><em>🙂</em><span>특별히 달라진 건 없습니다<br><span class="s">평소와 같습니다</span></span></div>')+'</div>';
  s+=riskCard();
- s+='<div class="c"><div class="ch"><div class="ci">🛡</div><h3>오늘 지켜 준 순간<small>막힌 사이트·앱·설정 화면</small></h3><button class="more" data-go="blocked">기록 보기 ›</button></div>';
- if(DATA.noTable)s+='<p class="s">이 서버는 아직 기록을 받을 준비가 안 됐어요. 매장에 알려 주세요.</p>';
+ const bt=blockedToday(),bn=cntN(bt),bw=cntN((DATA.act||[]).filter(r=>BLOCKED.includes(r.kind)));
+ s+='<div class="c"><div class="ch"><div class="ci">🛡</div><h3>차단 기록<small>막힌 사이트·앱·설정 화면</small></h3><button class="more" data-go="blocked">자세히 ›</button></div>';
+ if(DATA.noTable)s+='<p class="s">이 서버는 아직 기록을 받을 준비가 안 됐습니다. 매장에 알려 주세요.</p>';
  else{
-  s+='<div class="guard"><div class="shield"><b>'+bn+'</b><span>오늘</span></div><div class="gt"><b>'+(bn?'오늘 '+bn+'번 막아 줬어요':'오늘은 막힌 접속이 없어요')+'</b><span>최근 7일 동안 '+bw+'번</span></div></div>';
+  s+='<div class="guard"><div class="shield"><b>'+bn+'</b><span>오늘</span></div><div class="gt"><b>'+(bn?'오늘 '+bn+'번 막혔습니다':'오늘은 막힌 접속이 없습니다')+'</b><span>최근 7일 동안 '+bw+'번</span></div></div>';
   if(bt.length)s+='<div class="mini">'+bt.slice(0,3).map(actRow).join('')+'</div>';
  }
  s+='</div>';
- s+=calCard();
- s+=usageCard();
  s+=locCard(nm);
- s+='<div class="c care"><div class="ch"><div class="ci w" style="background:#fff">🤝</div><h3>'+nm+'님이 힘들어 보일 때<small>'+esc(h.t)+' · '+esc(h.sub)+'</small></h3></div>'
-  +'<p class="lead">혼자 안고 계시지 마세요. 전문 상담사가 같이 방법을 찾아 드려요.</p>'
+ s+='<details class="fold"'+(foldOpen?' open':'')+'><summary>⏱ 폰 사용 시간<small>참고용</small></summary>'+usageCard()+'</details>';
+ s+='<button class="btn" data-gohelp="1">🤝 상담 전화 · 가족 안내 보기</button>';
+ s+='<button class="btn soft" onclick="window._reload()">🔄 새로 불러오기</button>';
+ return s;
+}
+// ── 🤝 도움받기 : 상담 · 가족 안내 · 한 달 요약 · 매장 연락 ──
+const FAM_TIP={
+ gamble:[['💳','<b>빚을 대신 갚아 주기 전에</b> 먼저 상담을 받아 보세요. 갚아 준 뒤 다시 시작하는 일이 되풀이되기 쉽습니다.'],
+  ['🗂','카드·통장·인증서 관리는 <b>본인과 함께 정해</b> 두세요. 가족이 혼자 떠안으면 오래 못 갑니다.'],
+  ['🤝','이 화면은 <b>같이 정한 약속을 확인하는 데</b> 써 주세요. 몰래 캐묻기보다 「요즘 어때」 한마디가 더 오래 갑니다.']],
+ money:[['🧾','<b>빚 목록을 같이 적어</b> 보세요. 금액·이자·갚는 날을 한 장에 모으면 상담이 훨씬 빨라집니다.'],
+  ['💳','카드 한도·소액결제 한도는 <b>통신사·카드사에 전화하면</b> 낮출 수 있습니다.'],
+  ['🤝','대신 갚아 주기 전에 <b>채무 조정 상담(1397·1375)</b>부터 받아 보세요.']]};
+function help(){
+ const t=typeOf(ST.code)||'gamble',tp=TYPES[t]||TYPES.gamble,h=tp.help,nm=esc(ST.name);
+ let s='<div class="c care"><div class="ch"><div class="ci w" style="background:#fff">📞</div><h3>상담 받기<small>'+esc(h.t)+' · '+esc(h.sub)+'</small></h3></div>'
+  +'<p class="lead">'+nm+'님 혼자, 가족분 혼자 안고 계시지 마세요. 전문 상담사가 같이 방법을 찾아 드립니다.</p>'
   +'<a class="help" href="tel:'+h.tel+'"><span class="hn"><span>상담 전화</span><b>'+h.tel+'</b></span><span class="go">📞 전화 걸기</span></a>'
   +(h.fam?'<div class="famline">💛 <span>'+esc(h.fam)+'</span></div>':'')
   +'<p class="s" style="margin-top:8px;color:#8A5A1E">'+esc(h.ex)+'</p><button class="btn" data-rpt="1" style="margin-top:10px">📄 상담 갈 때 보여 줄 한 달 요약</button></div>';
- s+='<button class="btn soft" onclick="window._reload()">🔄 새로 불러오기</button>';
+ const tips=FAM_TIP[t];
+ if(tips)s+='<div class="c"><div class="ch"><div class="ci n">🧭</div><h3>가족분이 지치지 않으려면<small>상담 기관들이 가족에게 먼저 권하는 것</small></h3></div><ul class="famtip">'+tips.map(([i,x])=>'<li><em>'+i+'</em>'+x+'</li>').join('')+'</ul></div>';
+ s+='<div class="hsec">🏪 매장 연락</div>'+ask();
  return s;
 }
 function usageCard(){
  const w=week(),avg=avgPast(),today=w[6].min,mx=Math.max(...w.map(x=>x.min),avg,1);
  const sel=w.find(x=>x.k===selDay)||w[6];
  let cmp='';
- if(avg>0){const d=today-avg;cmp=d>=10?'<span class="cmp up">벌써 평소보다 '+fmt(d)+' 더 썼어요</span>':'<span class="cmp">평소 하루 '+fmt(avg)+'</span>'}   // 오늘은 아직 안 끝났다 — 「적어요」는 쓰지 않는다
- let s='<div class="c"><div class="ch"><div class="ci">⏱</div><h3>폰 쓴 시간<small>화면이 켜져 있던 시간 · 막대를 누르면 그날 쓴 앱이 보여요</small></h3></div>'
+ if(avg>0){const d=today-avg;cmp=d>=10?'<span class="cmp up">벌써 평소보다 '+fmt(d)+' 더 썼습니다</span>':'<span class="cmp">평소 하루 '+fmt(avg)+'</span>'}   // 오늘은 아직 안 끝났다 — 「적습니다」는 쓰지 않는다
+ let s='<div class="c"><div class="ch"><div class="ci">⏱</div><h3>폰 사용 시간<small>화면이 켜져 있던 시간 · 막대를 누르면 그날 쓴 앱이 보입니다</small></h3></div>'
   +'<div class="today"><div><span class="s">오늘</span><br><b>'+fmt(today)+'</b></div>'+cmp+'</div>';
  s+='<div class="chart">'+(avg>0?'<div class="avg" style="bottom:'+Math.round(avg/mx*112+2)+'px"></div>':'')
   +w.map(x=>{const hpx=Math.max(4,Math.round(x.min/mx*112));const v=x.min?(x.min<60?x.min+'분':Math.floor(x.min/60)+'시간'+(x.min%60?'<br>'+x.min%60+'분':'')):'';
@@ -966,14 +996,14 @@ function usageCard(){
  if(avg>0)s+='<p class="note" style="margin-top:6px">┄ 점선 = 평소(지난 6일 평균) 하루 '+fmt(avg)+'</p>';
  const list=(DATA.byDay[sel.k]||[]),amx=list.length?list[0].m:1;
  s+='<div class="day"><h4><span>'+dayName(sel.d)+' 많이 쓴 앱</span><span style="color:var(--g)">'+fmt(sel.min)+'</span></h4>';
- if(!DATA.appsOk)s+='<p class="s">앱별 시간을 불러오지 못했어요</p>';
- else if(!list.length)s+='<p class="s">'+(sel.min?'앱별 기록이 아직 안 올라왔어요':'이날은 폰을 거의 안 썼어요')+'</p>';
+ if(!DATA.appsOk)s+='<p class="s">앱별 시간을 불러오지 못했습니다</p>';
+ else if(!list.length)s+='<p class="s">'+(sel.min?'앱별 기록이 아직 안 올라왔습니다':'이날은 폰을 거의 안 썼습니다')+'</p>';
  else{
   s+=list.slice(0,6).map(a=>{const ic=DATA.icons[a.p];return '<div class="app1">'+(ic?'<img src="data:image/png;base64,'+ic+'" alt="">':'<span class="noi">📱</span>')
    +'<span class="an">'+esc(a.n)+'<small style="width:'+Math.max(6,Math.round(a.m/amx*100))+'%"></small></span><span class="am">'+fmt(a.m)+'</span></div>'}).join('');
   if(list.length>6){const rest=list.slice(6).reduce((t,a)=>t+a.m,0);s+='<p class="s" style="margin-top:4px">그 밖의 앱 '+(list.length-6)+'개 · '+fmt(rest)+'</p>'}
  }
- s+='</div><p class="note" style="margin-top:8px">앱별 시간을 더해도 위 시간과 딱 맞지 않을 수 있어요 — 1분 안 된 앱과 두 앱을 같이 띄운 시간 때문이에요. 숫자는 5분마다 올라와요.</p></div>';
+ s+='</div><p class="note" style="margin-top:8px">앱별 시간을 더해도 위 시간과 딱 맞지 않을 수 있습니다 — 1분 안 된 앱과 두 앱을 같이 띄운 시간 때문입니다. 숫자는 5분마다 올라옵니다.</p></div>';
  return s;
 }
 
@@ -989,28 +1019,28 @@ function actRow(r){
  const n=Number(r.n)||1,tm=when(r.at)+(n>1?' · '+n+'번':'');
  let ico='•',cls='',title=nm(r.target),sub=tm,tag='',tc='';
  switch(r.kind){
-  case 'link':ico='🔗';cls='red';title=(nm(r.src_name)||'앱')+' → '+nm(r.target);tag='✅ 막혔어요';tc='safe';sub=(r.detail?pathHtml(r.detail,r.target):'')+'접속 시도 · '+tm;break;
-  case 'site':ico='🌐';cls='red';title='크롬 → '+nm(r.target);tag='✅ 막혔어요';tc='safe';sub=(r.detail?pathHtml(r.detail,r.target):'')+'접속 시도 · '+tm;break;
-  case 'app':{ico='📵';cls='amber';title=nm(r.target)+' 열려다 막혔어요'+(r.detail?' <span class="tag why">'+nm(String(r.detail).replace(/ [(].*[)]$/,''))+'</span>':'');tag='✅ 막혔어요';tc='safe';
+  case 'link':ico='🔗';cls='red';title=(nm(r.src_name)||'앱')+' → '+nm(r.target);tag='✅ 막혔습니다';tc='safe';sub=(r.detail?pathHtml(r.detail,r.target):'')+'접속 시도 · '+tm;break;
+  case 'site':ico='🌐';cls='red';title='크롬 → '+nm(r.target);tag='✅ 막혔습니다';tc='safe';sub=(r.detail?pathHtml(r.detail,r.target):'')+'접속 시도 · '+tm;break;
+  case 'app':{ico='📵';cls='amber';title=nm(r.target)+' 열려다 막혔습니다'+(r.detail?' <span class="tag why">'+nm(String(r.detail).replace(/ [(].*[)]$/,''))+'</span>':'');tag='✅ 막혔습니다';tc='safe';
    const inner=(r.detail&&/[(]/.test(r.detail))?String(r.detail).replace(/^.*[(]|[)]$/g,''):'';sub=(inner.includes(' → ')?pathHtml(inner,r.target):(inner?nm(inner)+' · ':''))+tm;break}
-  case 'tamper':ico='🛡';cls='amber';title=nm(r.target)+' 화면에 들어가려다 막혔어요';tag='✅ 막혔어요';tc='safe';sub=(r.detail?pathHtml(r.detail,''):'')+'설정 바꾸기 시도 · '+tm;break;
+  case 'tamper':ico='🛡';cls='amber';title=nm(r.target)+' 화면에 들어가려다 막혔습니다';tag='✅ 막혔습니다';tc='safe';sub=(r.detail?pathHtml(r.detail,''):'')+'설정 바꾸기 시도 · '+tm;break;
   case 'lock':ico='🔒';cls='navy';title=title.split('부모님이').join('가족이').split('부모님').join('가족');break;   // 본인 폰 문구는 학생용이라 「부모님」 → 「가족」
   case 'unlock':ico='🔓';cls='green';title=title.split('부모님이').join('가족이').split('부모님').join('가족');break;
   case 'setting':ico='⚙️';cls='blue';sub=(r.src==='parent'?'가족 폰에서 · ':'')+tm;break;
   case 'newapp':ico='📲';title='새로 깔린 앱 : '+nm(r.target);break;
-  case 'req':ico='🙋';cls='blue';title=nm(r.target)+' 열어 달라고 요청했어요';tag='요청';tc='req';break;
+  case 'req':ico='🙋';cls='blue';title=nm(r.target)+' 사용 요청을 보냈습니다';tag='요청';tc='req';break;
   case 'power':{const t=String(r.target||'');ico=t.startsWith('켜짐')?'🔆':(t.includes('시도')?'✋':'📴');cls=t.startsWith('켜짐')?'green':(t.includes('시도')?'amber':'navy');
-   if(t.includes('시도')){title='전원을 끄려고 했어요';tag='✅ 막혔어요';tc='safe'}
-   else if(t.startsWith('켜짐'))title='폰이 켜졌어요';
-   else if(t.includes('배터리 방전')){title='폰이 꺼졌어요';tag='배터리 방전·강제 재시작'}
-   else if(t.includes('배터리 부족')){title='폰이 꺼졌어요';tag='배터리 부족'}
-   else title='폰이 꺼졌어요';
+   if(t.includes('시도')){title='전원을 끄려고 했습니다';tag='✅ 막혔습니다';tc='safe'}
+   else if(t.startsWith('켜짐'))title='폰이 켜졌습니다';
+   else if(t.includes('배터리 방전')){title='폰이 꺼졌습니다';tag='배터리 방전·강제 재시작'}
+   else if(t.includes('배터리 부족')){title='폰이 꺼졌습니다';tag='배터리 부족'}
+   else title='폰이 꺼졌습니다';
    sub=(r.detail?nm(r.detail)+' · ':'')+tm;break}
   case 'loc':ico='📍';cls='blue';title=nm(r.target);sub=(r.detail?nm(r.detail)+' · ':'')+tm;break;
  }
  return '<div class="row"><div class="ri '+cls+'">'+ico+'</div><div><div class="rt">'+title+(tag?' <span class="tag'+(tc?' '+tc:'')+'">'+tag+'</span>':'')+'</div><div class="rs">'+sub+'</div></div></div>';
 }
-const ACT_F={all:()=>true,blocked:r=>BLOCKED.includes(r.kind),req:r=>r.kind==='req',lock:r=>r.kind==='lock'||r.kind==='unlock',power:r=>r.kind==='power',newapp:r=>r.kind==='newapp',etc:r=>r.kind==='setting'||r.kind==='loc'};
+const ACT_F={all:()=>true,blocked:r=>BLOCKED.includes(r.kind),req:r=>r.kind==='req',lock:r=>r.kind==='lock'||r.kind==='unlock',power:r=>r.kind==='power',newapp:r=>r.kind==='newapp',etc:r=>['setting','loc','req','lock','unlock','power'].includes(r.kind),risk:r=>riskHit(r)};
 function allItems(){
  const since=new Date(dayStartIso(6));
  const items=(DATA.act||[]).map(r=>Object.assign({},r));
@@ -1028,19 +1058,19 @@ function rec(){
  const ver=parseInt((DATA.P||{}).app_version_code||'0',10)||0;
  const chip=(k,l)=>'<button class="'+(actFilter===k?'on':'')+'" data-f="'+k+'">'+l+'</button>';
  let s='<div class="per"><button class="'+(actDays===1?'on':'')+'" data-d="1">오늘</button><button class="'+(actDays===7?'on':'')+'" data-d="7">최근 7일</button></div>';
- s+='<div class="who">📱 <span><b>'+esc(ST.name)+'</b>님 폰의 기록이에요'+(modelName()?' · '+esc(modelName()):'')+'</span></div>';
- s+='<div class="sum"><h3>'+(actDays===7?'최근 7일 동안':'오늘')+' 막아 준 접속 <b>'+bN+'번</b></h3><p class="s">어느 앱에서 어디로 가려다 막혔는지, 언제 잠기고 풀렸는지 시간순으로 보여요.</p></div>';
+ s+='<div class="who">📱 <span><b>'+esc(ST.name)+'</b>님 폰의 기록입니다'+(modelName()?' · '+esc(modelName()):'')+'</span></div>';
+ s+='<div class="sum"><h3>'+(actDays===7?'최근 7일 동안':'오늘')+' 막힌 접속 <b>'+bN+'번</b></h3><p class="s">어느 앱에서 어디로 가려다 막혔는지 시간 순서로 보여 드립니다. 전원·잠김 같은 기록은 「그 밖」에 모았습니다.</p></div>';
  s+='<button class="btn soft" data-rpt="1">📄 한 달 요약 보기 (상담용)</button>';
- if(ver>0&&ver<91)s+='<div class="note warn">본인 폰 앱이 <b>v'+ver+'</b> 이에요. 막힌 접속·잠김 기록은 <b>v91 이상</b>부터 남아요(폰을 켜 두면 저절로 올라가요).</div>';
- if(DATA.noTable)s+='<div class="note warn">이 서버는 아직 기록을 받을 준비가 안 됐어요. 매장에 알려 주세요.</div>';
- s+='<div class="chips">'+chip('all','모두')+chip('blocked','막힌 것')+chip('req','열어 달라는 요청')+chip('lock','잠김·풀림')+chip('power','전원')+chip('newapp','새 앱')+chip('etc','그 밖')+'</div>';
- if(!list.length)s+='<div class="empty">'+(actDays===1?'오늘은 아직 남은 기록이 없어요 🙂<br>「최근 7일」을 눌러 지난 기록도 볼 수 있어요':'최근 7일 동안 남은 기록이 없어요')+'</div>';
+ if(ver>0&&ver<91)s+='<div class="note warn">본인 폰 앱이 <b>v'+ver+'</b> 입니다. 막힌 접속·잠김 기록은 <b>v91 이상</b>부터 남습니다(폰을 켜 두면 저절로 올라갑니다).</div>';
+ if(DATA.noTable)s+='<div class="note warn">이 서버는 아직 기록을 받을 준비가 안 됐습니다. 매장에 알려 주세요.</div>';
+ s+='<div class="chips">'+chip('all','모두')+chip('risk','도박·돈 관련')+chip('blocked','막힌 것')+chip('newapp','새 앱')+chip('etc','그 밖')+'</div>';
+ if(!list.length)s+='<div class="empty">'+(actDays===1?'오늘은 아직 남은 기록이 없습니다 🙂<br>「최근 7일」을 눌러 지난 기록도 볼 수 있습니다':'최근 7일 동안 남은 기록이 없습니다')+'</div>';
  else{
   const groups=[];list.forEach(r=>{const k=dkey(new Date(r.at));let g=groups[groups.length-1];if(!g||g.k!==k){g={k,d:new Date(r.at),rows:[]};groups.push(g)}g.rows.push(r)});
   s+=groups.map(g=>'<div class="dayh">'+dayName(g.d)+' · '+g.rows.length+'개</div><div class="list">'+g.rows.map(actRow).join('')+'</div>').join('');
  }
- if(DATA.actMore)s+='<p class="note" style="margin-top:10px">기록이 많아서 <b>최근 500개</b>까지만 보여요</p>';
- s+='<p class="note" style="margin-top:12px">새 기록은 <b>1분쯤 뒤</b>에 올라와요 · 30일이 지나면 저절로 지워져요<br>「꺼졌어요 · 배터리 방전·강제 재시작」은 꺼지기 전에 아무 신호가 없었다는 뜻이에요. 배터리가 다 됐을 때도 이렇게 적혀요.<br>'+esc(ST.name)+'님 폰에는 이 기록을 본다는 표시가 뜨지 않아요.</p>';
+ if(DATA.actMore)s+='<p class="note" style="margin-top:10px">기록이 많아서 <b>최근 500개</b>까지만 보입니다</p>';
+ s+='<p class="note" style="margin-top:12px">새 기록은 <b>1분쯤 뒤</b>에 올라옵니다 · 30일이 지나면 저절로 지워집니다<br>「꺼졌습니다 · 배터리 방전·강제 재시작」은 꺼지기 전에 아무 신호가 없었다는 뜻입니다. 배터리가 다 됐을 때도 이렇게 적힙니다.<br>'+esc(ST.name)+'님 폰에는 이 기록을 본다는 표시가 뜨지 않습니다.</p>';
  return s;
 }
 
@@ -1052,14 +1082,14 @@ function msgText(){
  return ST.name+'님'+(ph?' / '+ph:'')+'\n요청 : '+kl+'\n내용 : '+(askMsg.trim()||'(여기에 적어 주세요)');
 }
 function ask(){
- let s='<div class="c askhd"><div class="ch" style="margin:0"><div class="ci">🏪</div><h3>막거나 풀 일이 생기면 연락 주세요<small>카톡이 가장 빨라요 · 매장이 확인하고 원격으로 바꿔 드려요</small></h3></div></div>';
+ let s='<div class="c askhd" id="askTop"><div class="ch" style="margin:0"><div class="ci">🏪</div><h3>차단을 늘리거나 바꿀 일이 생기면 연락 주세요<small>카톡이 가장 빠릅니다 · 매장이 확인하고 원격으로 바꿔 드립니다</small></h3></div></div>';
  s+='<div class="lbl">어떤 요청인가요?</div>'+KINDS.map(([k,i,l,d])=>'<button class="opt '+(askKind===k?'on':'')+'" data-kind="'+k+'"><em>'+i+'</em><span><b>'+l+'</b><small>'+d+'</small></span></button>').join('');
- s+='<div class="lbl">내용</div><textarea id="askMsg" maxlength="300" placeholder="'+(askKind==='loc'?'예) 이번 주에 매장에 같이 갈게요':askKind==='less'?'예) 회사 결재 사이트가 안 열려요':askKind==='more'?'예) ○○ 사이트도 막아 주세요':'예) 폰이 자꾸 꺼져요')+'">'+esc(askMsg)+'</textarea>';
- s+='<div class="pre" id="askPre"><span class="ph">이렇게 보내져요</span>'+esc(msgText())+'</div>';
+ s+='<div class="lbl">내용</div><textarea id="askMsg" maxlength="300" placeholder="'+(askKind==='loc'?'예) 이번 주에 매장에 같이 갈게요':askKind==='less'?'예) 회사 결재 사이트가 안 열립니다':askKind==='more'?'예) ○○ 사이트도 막아 주세요':'예) 폰이 자꾸 꺼집니다')+'">'+esc(askMsg)+'</textarea>';
+ s+='<div class="pre" id="askPre"><span class="ph">이렇게 보내집니다</span>'+esc(msgText())+'</div>';
  s+='<button class="btn k" id="btnKakao">💬 카카오톡으로 보내기</button>';
  s+='<button class="btn" id="btnCopy">📋 내용 복사하기</button>';
  s+='<a class="btn" href="tel:'+TEL+'">📞 매장에 전화 ('+TELD+')</a>';
- s+='<p class="note" style="margin-top:12px">카카오톡으로 보내기를 누르면 내용이 복사되고 매장 카카오톡 채널이 열려요. 채팅창에 <b>길게 눌러 붙여넣기</b> 해 주세요.<br>'+esc(ST.name)+'님 폰에는 아무것도 뜨지 않아요.</p>';
+ s+='<p class="note" style="margin-top:12px">카카오톡으로 보내기를 누르면 내용이 복사되고 매장 카카오톡 채널이 열립니다. 채팅창에 <b>길게 눌러 붙여넣기</b> 해 주세요.<br>'+esc(ST.name)+'님 폰에는 아무것도 뜨지 않습니다.</p>';
  return s;
 }
 
@@ -1075,13 +1105,13 @@ function setTab(){
   +'<div class="kv"><span>연동코드</span><span>'+esc(ST.code)+'</span></div>'
   +(cd?'<div class="kv"><span>공신폰 셋팅한 날</span><span>'+cd.getFullYear()+'년 '+(cd.getMonth()+1)+'월 '+cd.getDate()+'일</span></div>':'')+'</div>';
  s+='<div class="c"><div class="ch"><div class="ci n">🔐</div><h3>잠금 방식<small>이 화면을 열 때 무엇으로 확인할지</small></h3></div>'
-  +'<div class="set"><div class="tx">'+(nm==='Face ID'?'🙂 Face ID 로 열기':'👆 지문으로 열기')+'<small>'+(BIO_CAN===false&&!saved?'이 폰(브라우저)에서는 쓸 수 없어요':saved?'켜져 있어요 · 비밀번호도 그대로 쓸 수 있어요':'켜면 비밀번호 대신 '+nm+'으로 열려요')+'</small></div>'
+  +'<div class="set"><div class="tx">'+(nm==='Face ID'?'🙂 Face ID 로 열기':'👆 지문으로 열기')+'<small>'+(BIO_CAN===false&&!saved?'이 폰(브라우저)에서는 쓸 수 없습니다':saved?'켜져 있습니다 · 비밀번호도 그대로 쓸 수 있습니다':'켜면 비밀번호 대신 '+nm+'으로 열립니다')+'</small></div>'
   +'<button class="sw'+(saved?' on':'')+'" id="bioSw" aria-label="'+nm+' 잠금"'+(BIO_CAN===false&&!saved?' disabled style="opacity:.5"':'')+'></button></div>'
-  +'<p class="note" style="margin-top:4px">폰에 따라 지문 대신 폰 잠금 화면 비밀번호·패턴을 물어볼 수 있어요.</p></div>';
+  +'<p class="note" style="margin-top:4px">폰에 따라 지문 대신 폰 잠금 화면 비밀번호·패턴을 물어볼 수 있습니다.</p></div>';
  const sa=isStandalone();
- s+='<div class="c"><div class="ch"><div class="ci w">📲</div><h3>홈 화면에 설치<small>'+(sa?'✅ 지금 홈 화면 앱으로 열려 있어요':'아이콘을 누르면 바로 열려요')+'</small></h3>'+(sa?'':'<button class="more" data-inst="1">설치하기</button>')+'</div></div>';
- s+='<div class="c"><div class="ch"><div class="ci">'+(tp?tp.ico:'🧭')+'</div><h3>공신폰 쓰는 이유<small>'+(tp?'「'+tp.label+'」로 골라 두셨어요 · 상담 안내가 여기에 맞춰져요':'아직 안 고르셨어요')+'</small></h3><button class="more" data-retype="1">바꾸기</button></div></div>';
- s+='<button class="btn" data-lock="1">🔒 지금 잠그기</button>';
+ s+='<div class="c"><div class="ch"><div class="ci w">📲</div><h3>홈 화면에 설치<small>'+(sa?'✅ 지금 홈 화면 앱으로 열려 있습니다':'아이콘을 누르면 바로 열립니다')+'</small></h3>'+(sa?'':'<button class="more" data-inst="1">설치하기</button>')+'</div></div>';
+ s+='<div class="c"><div class="ch"><div class="ci">'+(tp?tp.ico:'🧭')+'</div><h3>공신폰 쓰는 이유<small>'+(tp?'「'+tp.label+'」로 골라 두셨습니다 · 상담 안내가 여기에 맞춰집니다':'아직 안 고르셨습니다')+'</small></h3><button class="more" data-retype="1">바꾸기</button></div></div>';
+ s+='<button class="btn" data-lock="1">🔒 이 화면 잠그기</button>';
  s+='<button class="btn ghost" data-unlink="1">이 폰 연결 해제</button>';
  s+='<p class="note" style="text-align:center;margin-top:6px">공신폰 지킴이 · 시내모바일</p>';
  return s;
@@ -1089,38 +1119,40 @@ function setTab(){
 
 function render(){
  $('top').innerHTML=topHtml();
- $('scr').innerHTML=({home,rec,ask,set:setTab})[tab]();
+ $('scr').innerHTML=({home,rec,help,set:setTab})[tab]();
  const sc=$('scr');
  sc.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selDay=b.dataset.day;render()});
  sc.querySelectorAll('[data-rkgo]').forEach(b=>b.onclick=()=>{actFilter='blocked';actDays=7;goTab('rec')});
- sc.querySelectorAll('[data-rkblock]').forEach(b=>b.onclick=()=>{askKind='more';askMsg=b.dataset.rkblock+' 앱을 막아 주세요';goTab('ask')});
+ sc.querySelectorAll('[data-rkblock]').forEach(b=>b.onclick=()=>{askKind='more';askMsg=b.dataset.rkblock+' 앱을 막아 주세요';goTab('help')});
  sc.querySelectorAll('[data-rpt]').forEach(b=>b.onclick=rptOpen);
+ sc.querySelectorAll('[data-gohelp]').forEach(b=>b.onclick=()=>goTab('help'));
+ sc.querySelectorAll('details.fold').forEach(d=>d.ontoggle=()=>{foldOpen=d.open});
  sc.querySelectorAll('.cday[title]').forEach(b=>b.onclick=()=>toast(b.title));
  sc.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{actFilter=b.dataset.go;actDays=1;goTab('rec')});
  sc.querySelectorAll('[data-locpin]').forEach(b=>b.onclick=()=>{try{sessionStorage.removeItem(AUTHK)}catch(e){}startPin(ST.code,ST.server,{child_name:ST.name},false)});
  sc.querySelectorAll('[data-locnow]').forEach(b=>b.onclick=()=>locNow(b));
  sc.querySelectorAll('[data-ldec]').forEach(b=>b.onclick=()=>locDecide(b.dataset.ldec,b.dataset.allow==='1'));
- sc.querySelectorAll('[data-askloc]').forEach(b=>b.onclick=()=>{askKind='loc';goTab('ask')});
+ sc.querySelectorAll('[data-askloc]').forEach(b=>b.onclick=()=>{askKind='loc';goTab('help')});
  sc.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{actDays=+b.dataset.d;render()});
  sc.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{actFilter=b.dataset.f;render()});
  sc.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{askKind=b.dataset.kind;render()});
  sc.querySelectorAll('[data-inst]').forEach(b=>b.onclick=showInstPop);
  sc.querySelectorAll('[data-retype]').forEach(b=>b.onclick=()=>{drawTypePick(ST.code,ST.name);show('scType')});
  sc.querySelectorAll('[data-lock]').forEach(b=>b.onclick=()=>{try{sessionStorage.removeItem(AUTHK)}catch(e){}startPin(ST.code,ST.server,{child_name:ST.name},false)});
- sc.querySelectorAll('[data-unlink]').forEach(b=>b.onclick=()=>{if(confirm('이 폰 연결을 해제할까요? 다시 보려면 연동코드와 비밀번호가 필요해요.')){try{localStorage.removeItem(DEVK);localStorage.removeItem(BIO_KEY);sessionStorage.removeItem(AUTHK);sessionStorage.removeItem(LPINH)}catch(e){}lset(LTOK,ST.code,'');lset(LPEND,ST.code,'');$('inCode').value='';tab='home';show('scConnect')}});
- const ta=$('askMsg');if(ta)ta.oninput=()=>{askMsg=ta.value;const p=$('askPre');if(p)p.innerHTML='<span class="ph">이렇게 보내져요</span>'+esc(msgText())};
+ sc.querySelectorAll('[data-unlink]').forEach(b=>b.onclick=()=>{if(confirm('이 폰 연결을 해제할까요? 다시 보려면 연동코드와 비밀번호가 필요합니다.')){try{localStorage.removeItem(DEVK);localStorage.removeItem(BIO_KEY);sessionStorage.removeItem(AUTHK);sessionStorage.removeItem(LPINH)}catch(e){}lset(LTOK,ST.code,'');lset(LPEND,ST.code,'');$('inCode').value='';tab='home';show('scConnect')}});
+ const ta=$('askMsg');if(ta)ta.oninput=()=>{askMsg=ta.value;const p=$('askPre');if(p)p.innerHTML='<span class="ph">이렇게 보내집니다</span>'+esc(msgText())};
  const bk=$('btnKakao');if(bk)bk.onclick=()=>{if(!askMsg.trim()){toast('내용을 한 줄 적어 주세요');ta&&ta.focus();return}
-  copyText(msgText()).then(ok=>{toast(ok?'내용을 복사했어요 · 카톡 채팅창에 길게 눌러 붙여넣어 주세요':'카톡 채널을 열어요 · 내용을 적어 보내 주세요');setTimeout(()=>{location.href=KAKAO},900)})};
+  copyText(msgText()).then(ok=>{toast(ok?'내용을 복사했습니다 · 카톡 채팅창에 길게 눌러 붙여넣어 주세요':'카톡 채널을 엽니다 · 내용을 적어 보내 주세요');setTimeout(()=>{location.href=KAKAO},900)})};
  const bc=$('btnCopy');if(bc)bc.onclick=()=>{if(!askMsg.trim()){toast('내용을 한 줄 적어 주세요');return}
-  copyText(msgText()).then(ok=>toast(ok?'복사했어요 · 카톡이나 문자에 붙여넣어 주세요':'복사가 안 돼요 · 위 내용을 길게 눌러 복사해 주세요'))};
+  copyText(msgText()).then(ok=>toast(ok?'복사했습니다 · 카톡이나 문자에 붙여넣어 주세요':'복사가 안 됩니다 · 위 내용을 길게 눌러 복사해 주세요'))};
  const sw=$('bioSw');if(sw)sw.onclick=async()=>{
-  if(bioSaved()){try{localStorage.removeItem(BIO_KEY)}catch(e){}toast(bioName()+' 잠금을 껐어요');render();return}
-  if(await bioEnable()){toast(bioName()+' 잠금을 켰어요 · 다음부터 '+bioName()+'으로 열려요');render()}
+  if(bioSaved()){try{localStorage.removeItem(BIO_KEY)}catch(e){}toast(bioName()+' 잠금을 껐습니다');render();return}
+  if(await bioEnable()){toast(bioName()+' 잠금을 켰습니다 · 다음부터 '+bioName()+'으로 열립니다');render()}
  };
 }
 window._reload=()=>openMain();
 window._toSig=()=>{if(tab!=='home')goTab('home');setTimeout(()=>{const e=$('sigCard');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},60)};
-window._hideInst=()=>{try{localStorage.setItem('sn_adult_inst_hide','1')}catch(e){}render();toast('「설정」에서 언제든 설치할 수 있어요')};
+window._hideInst=()=>{try{localStorage.setItem('sn_adult_inst_hide','1')}catch(e){}render();toast('「설정」에서 언제든 설치할 수 있습니다')};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ST&&!$('scMain').classList.contains('hidden')&&DATA&&!DATA.err&&Date.now()-lastLoad>5*6e4){lastLoad=Date.now();loadData().then(render)}});
 
 // ── 시작 ──
