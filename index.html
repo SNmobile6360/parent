@@ -1310,20 +1310,82 @@
   .afCard .afT{color:#fff}
   .afCard .afT .betabadge{background:#FDE047;border-color:#FDE047;color:#713F12}
   .afS{font-size:13.4px;color:#475467;margin-top:3px}
-  /* ⭐ 2026-12-05 대표점장 「맨 위 3개 = 중요·편리한 기능 느낌 · 크기 똑같이」 — 기능 모아보기 · 오늘 쓴 시간(절반 크기) · 매장에 부탁하기 */
+  /* ⭐ 2026-12-05 대표점장 「맨 위 3개 = 중요·편리한 기능 느낌 · 크기 똑같이」 — 기능 모아보기 · 오늘 쓴 시간(절반 크기) (셋째 카드는 83차에 뺌) */
   #pane_home .afCard{min-height:118px;box-sizing:border-box;margin:0 0 10px}
   .afCard.skrUse{background:linear-gradient(135deg,#3B82F6 0%,#2563EB 50%,#1B3A8F 100%);box-shadow:0 8px 22px rgba(37,99,235,.30);animation:none}
   .afCard.skrUse .afS{color:#DCE6FF}
   .skrUse .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
   .skrBig{font-size:24px;font-weight:900;letter-spacing:-.02em;color:#fff;white-space:nowrap;margin:3px 0 1px;line-height:1.2}
   .afCard.skrUse .afS{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .afCard.skrAsk{background:linear-gradient(135deg,#FEE500 0%,#FFD43B 55%,#FFB703 100%);color:#191600;box-shadow:0 8px 22px rgba(234,179,8,.30);animation:none}
-  .afCard.skrAsk .afT,.afCard.skrAsk .afArw{color:#191600}
-  .afCard.skrAsk .afS{color:#4A3F00}
-  .skrOpt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid #E4E7EC;background:#fff;border-radius:16px;padding:12px 14px;margin:0 0 9px;min-height:56px;font-family:inherit;cursor:pointer}
-  .skrOpt em{font-style:normal;font-size:21px}
-  .skrOpt b{display:block;font-weight:800;font-size:15px;color:#101828}.skrOpt small{display:block;font-size:12.5px;color:#667085}
-  .skrOpt.on{border:2.5px solid #EAB308;background:#FFFBEB}
+  /* 🙋 84차 매니저한테 부탁하기 */
+  .afCard.mgrCard{background:linear-gradient(135deg,#10B981 0%,#059669 55%,#0F766E 100%);box-shadow:0 8px 22px rgba(5,150,105,.30);animation:none}
+  .afCard.mgrCard .afS{color:#ECFDF5}
+  .mgrCard .afIco img{width:40px;height:40px;object-fit:contain}
+  .mgrLog{font-size:14.5px;font-weight:700;color:#475467;line-height:1.5;margin:0 2px 10px;word-break:keep-all;overflow-wrap:anywhere}
+  .mgrHot{background:#FFF7ED;border:2px solid #FDBA74;border-radius:18px;padding:12px;margin:0 0 14px}.mgrHotT{font-size:15px;font-weight:800;color:#C2410C;margin:0 2px 9px}.mgrOpt.hot{border-color:#FDBA74}
+  .mgrMe{display:flex;justify-content:flex-end;margin:0 0 12px}.mgrMe span{max-width:84%;background:#2563EB;color:#fff;border-radius:18px 18px 6px 18px;padding:10px 15px;font-size:17px;font-weight:700;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  .mgrBar{display:flex;gap:7px;margin:0 0 9px}.mgrBar input{flex:1;min-width:0;border:2px solid #10B981;border-radius:16px;padding:13px 14px;font-size:17px;font-family:inherit;background:#fff;box-sizing:border-box}.mgrBar input:focus{outline:0;border-color:#047857}
+  .mgrBar button{border:0;border-radius:16px;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer}.mgrBar .mgrMic{flex:0 0 50px;background:#D1FAE5;font-size:22px}.mgrBar .mgrMic.on{background:#FCA5A5;animation:mgrP 1s infinite}.mgrBar .mgrGo{flex:0 0 62px;background:#059669;color:#fff}
+  .mgrChips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}.mgrChips button{border:1.5px solid #A7F3D0;background:#ECFDF5;color:#065F46;border-radius:999px;padding:9px 14px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
+  .mgrWk{background:#fff;border:1.5px solid #E4E7EC;border-radius:16px;padding:12px 14px;margin:0 0 14px}.mgrWk>div{display:flex;align-items:center;gap:11px;padding:6px 0}.mgrWk span{flex:1;min-width:0}.mgrWk b{display:block;font-size:16px;font-weight:700;color:#101828;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mgrWk span i{display:block;height:8px;background:#F2F4F7;border-radius:99px;margin-top:5px;overflow:hidden}.mgrWk u{display:block;height:100%;background:#34D399;border-radius:99px;text-decoration:none}.mgrWk em{font-style:normal;font-size:16px;font-weight:800;color:#344054;white-space:nowrap}.mgrWk small{display:block;font-size:14px;color:#475467;margin-top:4px}
+  .mgrTipT{font-size:16px;font-weight:800;color:#C2410C;margin:2px 2px 9px}.mgrTipT.ok{color:#047857}
+  .mgrGot{background:#F8FAFC;border:1.5px solid #E4E7EC;border-radius:14px;padding:11px 14px;margin:0 0 14px;font-size:16px;font-weight:700;color:#344054;line-height:1.75;word-break:keep-all}.mgrGot .ok{color:#047857}
+  .mgrDots{display:inline-flex;gap:4px;margin:0 5px 0 2px}.mgrDots i{width:7px;height:7px;border-radius:50%;background:#10B981;animation:mgrP 1s infinite}.mgrDots i:nth-child(2){animation-delay:.2s}.mgrDots i:nth-child(3){animation-delay:.4s}
+  @keyframes mgrP{50%{opacity:.35}}@keyframes mgrIn{from{transform:translateY(9px)}to{transform:none}}
+  .mgrWrap:not(.still)>*{animation:mgrIn .22s ease-out both}.mgrWrap:not(.still)>*:nth-child(n+3){animation-delay:.07s}
+  @media (prefers-reduced-motion:reduce){.mgrWrap *{animation:none!important}}
+  .mgrSay{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px}
+  .mgrFace{flex:0 0 46px;height:46px;border-radius:50%;background:#D1FAE5;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .mgrImg{width:40px;height:40px;object-fit:contain}
+  .mgrBub{flex:1;min-width:0;background:#fff;border:1.5px solid #A7F3D0;border-radius:6px 18px 18px 18px;padding:13px 15px;box-shadow:0 2px 8px rgba(16,24,40,.06)}
+  .mgrQ{font-size:22px;font-weight:800;color:#101828;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+  .mgrD{font-size:17px;color:#344054;line-height:1.65;margin-top:6px;word-break:keep-all;overflow-wrap:anywhere}
+  .mgrOpts{display:grid;gap:9px}
+  .mgrOpts.two{grid-template-columns:1fr 1fr}.mgrOpts.two .mgrOpt.wide{grid-column:1/-1}
+  .mgrOpt{position:relative}.mgrBadge{position:absolute;top:8px;right:10px;min-width:24px;height:24px;line-height:24px;border-radius:12px;background:#DC2626;color:#fff;font-size:14.5px;font-weight:800;text-align:center;text-decoration:none;padding:0 6px;box-sizing:border-box}
+  .mgrOpts.tiles .mgrOpt{padding:10px 4px}.mgrOpts.tiles .mgrOpt b{letter-spacing:-.5px}.mgrOpts.tiles .mgrOpt.wide{padding:10px 12px}
+  .mgrCare{background:#fff;border:1.5px solid #D0D5DD;border-radius:18px;padding:16px 14px 14px;margin:0 0 12px}.mgrCare .say{font-size:19px;font-weight:800;color:#101828;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}.mgrCare .say em{font-style:normal;color:#B42318;white-space:nowrap}.mgrCare .ask{font-size:17.5px;color:#344054;line-height:1.5;margin:6px 0 12px;word-break:keep-all}
+  .mgrCare .yn{display:grid;grid-template-columns:1fr 1fr;gap:9px}.mgrCare .yn button{min-height:56px;border:1.5px solid #D0D5DD;background:#fff;border-radius:14px;font-family:inherit;font-size:18.5px;font-weight:800;color:#344054;cursor:pointer;padding:6px}.mgrCare .yn .y{background:#059669;border-color:#059669;color:#fff}
+  .mgrBig{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:150px;border:0;border-radius:22px;background:#059669;color:#fff;font-family:inherit;font-size:20px;font-weight:800;cursor:pointer;margin:0 0 14px}.mgrBig em{font-style:normal;font-size:46px;line-height:1.1}.mgrBig .ing{display:none}.mgrBig.on{background:#DC2626}.mgrBig.on .ing{display:inline}.mgrBig.on .off{display:none}
+  .mgrOr{text-align:center;font-size:16px;color:#475467;margin:0 0 10px}.mgrPR.one{justify-content:center;text-align:center}
+  .mgrSee{margin:4px 0 0}.mgrSee summary{font-size:16px;font-weight:700;color:#475467;padding:12px 4px;cursor:pointer}
+  .mgrOpt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid #D0D5DD;background:#fff;border-radius:16px;padding:13px 14px;min-height:66px;font-family:inherit;cursor:pointer;box-sizing:border-box;color:#101828}
+  .mgrOpts.two .mgrOpt{justify-content:center;text-align:center}
+  .mgrOpts.tiles{grid-template-columns:1fr 1fr}
+  .mgrOpts.tiles .mgrOpt{flex-direction:column;justify-content:center;gap:5px;text-align:center;padding:10px 8px;min-height:96px}
+  .mgrOpts.tiles .mgrOpt em{font-size:25px;flex:none;width:44px;height:44px;line-height:44px;border-radius:50%;background:#E0F2FE}
+  .mgrOpts.tiles .mgrOpt:nth-child(6n+1) em{background:#DCFCE7}.mgrOpts.tiles .mgrOpt:nth-child(6n+2) em{background:#FEF3C7}.mgrOpts.tiles .mgrOpt:nth-child(6n+3) em{background:#FEE2E2}.mgrOpts.tiles .mgrOpt:nth-child(6n+4) em{background:#DBEAFE}.mgrOpts.tiles .mgrOpt:nth-child(6n+5) em{background:#EDE9FE}
+  .mgrOpt[class~=wide] em{flex:none}
+  .mgrOpts.tiles .mgrOpt.wide{grid-column:1/-1;flex-direction:row;min-height:64px;gap:12px;text-align:left}
+  .mgrOpt:active{background:#ECFDF5;border-color:#10B981}
+  .mgrOpt em{font-style:normal;font-size:23px;flex:0 0 28px;text-align:center}
+  .mgrOpt span{min-width:0}
+  .mgrOpt b{display:block;font-size:19px;font-weight:800;color:#101828;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+  .mgrOpt small{display:block;font-size:15.5px;color:#475467;margin-top:2px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}.mgrOpt small b{display:inline;font-size:inherit}
+  .mgrOpt.yes{background:#059669;border-color:#059669}.mgrOpt.yes b,.mgrOpt.yes small{color:#fff}
+  .mgrOpt.lite{background:#F9FAFB}.mgrOpt.lite b{color:#475467}
+  .mgrFoot{display:flex;gap:9px;margin:16px 0 0}
+  .mgrFoot button{flex:1;border:1.5px solid #D0D5DD;background:#F2F4F7;border-radius:14px;color:#344054;font-size:16px;font-weight:800;padding:13px 8px;font-family:inherit;cursor:pointer}
+  .mgrSafe{text-align:center;font-size:14px;color:#475467;margin:12px 0 10px;word-break:keep-all}
+  .mgrIn{width:100%;box-sizing:border-box;border:1.5px solid #D0D5DD;border-radius:14px;padding:14px;font-size:17px;font-family:inherit;background:#fff;margin:0 0 10px;resize:none}
+  .mgrSend{display:block;width:100%;font-size:18px;font-weight:800;padding:13px 10px;margin:0 0 9px;line-height:1.4}.mgrSend small{display:block;font-size:14px;font-weight:600;margin-top:1px}
+  .mgrSms{background:#2563EB;color:#fff}.mgrTelB{background:#059669;color:#fff}
+  .mgrIn:focus{border-color:#10B981;outline:0}
+  .mgrAsk{margin-top:14px}.mgrAsk .mgrIn{margin:8px 0 0}
+  .mgrApps{padding:2px 0;max-height:56vh;overflow:auto}
+  .mgrApp{display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid #F2F4F7;background:transparent;padding:11px 13px;text-align:left;font-family:inherit;cursor:pointer}
+  .mgrApp span{flex:1;min-width:0}.mgrApp b{display:block;font-size:17px;font-weight:800;color:#101828;overflow-wrap:anywhere}.mgrApp small{font-size:14px;color:#475467}.mgrApp small b{display:inline;font-size:inherit}.mgrApp i{font-style:normal;color:#98A2B3;font-size:20px}
+  .mgrDays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 0 12px}
+  .mgrDays button{border:1.5px solid #D0D5DD;background:#fff;border-radius:12px;padding:13px 0;font-size:16px;font-weight:800;color:#344054;font-family:inherit;cursor:pointer}
+  .mgrDays button.on{background:#059669;border-color:#059669;color:#fff}
+  .mgrPlan{background:#fff;border:2px solid #10B981;border-radius:16px;padding:14px 15px;margin:0 0 14px}
+  .mgrPT{font-size:16.5px;font-weight:800;color:#065F46;margin-bottom:10px;overflow-wrap:anywhere}
+  .mgrPR{display:flex;gap:10px;align-items:center;background:#F2F4F7;border-radius:12px;padding:10px 12px}
+  .mgrPR i{font-style:normal;flex:0 0 56px;font-size:14px;font-weight:800;color:#475467}
+  .mgrPR span{flex:1;min-width:0;font-size:16.5px;font-weight:800;color:#344054;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  .mgrPR.aft{background:#D1FAE5}.mgrPR.aft i{color:#047857}.mgrPR.aft span{color:#065F46;font-size:19px}
+  .mgrPA{text-align:center;color:#10B981;font-size:13px;line-height:1;padding:5px 0}
+  .mgrPW{margin-top:10px;font-size:15px;color:#92400E;background:#FFFBEB;border-radius:10px;padding:9px 11px;line-height:1.6;font-weight:600;word-break:keep-all}
   .skrLbl{font-size:14.5px;font-weight:800;margin:14px 2px 8px;color:#101828}
   .skrTa{width:100%;box-sizing:border-box;border:1.5px solid #D0D5DD;border-radius:14px;padding:12px;background:#fff;font-size:16px;min-height:110px;resize:vertical;line-height:1.55;font-family:inherit}
   .skrTa:focus{border-color:#EAB308;outline:0}
@@ -1631,11 +1693,12 @@
         <div class="afS"><span class="dot" id="hDot" style="background:#98A2B3"></span><span id="hStat">-</span> · <span id="hCode">-</span></div></div>
       <div class="afArw">›</div>
     </div>
-    <!-- 💬 2026-12-05 신메뉴 「매장에 부탁하기」 — 성인판(adult.html) 「매장 연락」을 본떴다 -->
-    <div class="afCard skrAsk" onclick="openStoreAsk()">
-      <div class="afIco">💬</div>
-      <div class="grow"><div class="afT" data-newrev="46">매장에 부탁하기</div>
-        <div class="afS">막기 · 풀기 · 고장 · 카톡으로 바로</div></div>
+    <!-- 🗑️ 2026-12-17 (83차) 「매장에 부탁하기」 카드는 대표점장 「문의가 너무 많이 와」로 뺐다 — 다시 넣지 말 것 -->
+    <!-- 🙋 2026-12-17 (84차) 그 자리에 「매니저한테 부탁하기」 — 질문에 답만 누르면 대신 바꿔 준다(openMgr) -->
+    <div class="afCard mgrCard" onclick="openMgr()">
+      <div class="afIco"><img src="img/i-doumi.webp" alt=""></div>
+      <div class="grow"><div class="afT" data-newrev="89">AI 매니저한테 부탁하기</div>
+        <div class="afS">말씀하시거나 누르시면 대신 바꿔 드립니다</div></div>
       <div class="afArw">›</div>
     </div>
 
@@ -2483,7 +2546,7 @@ async function enterMain(){
 //   ※ PIN 통과 후에만 기록한다 (코드만 아는 사람이 연동 표시를 남기지 못하게)
 const WEB_VER = '1.0';
 // 🆕 배포할 때마다 여기만 고치면 전산 표시가 바뀝니다. (부모앱 VERSION_LABEL 과 같은 역할)
-const WEB_LABEL = '12월14일 82차 · 아이 요청 바로 보기 · 전화·문자 제한 문구';
+const WEB_LABEL = '12월18일 89차 · AI 매니저한테 부탁하기';
 // 🆕 2026-10-06 : 기록이 실패했는지 기억한다. 실패했으면 다음에 앱으로 돌아올 때 다시 시도한다.
 //   ※ 예전에는 실패를 조용히 삼켜서(아래 catch), 한 번 실패하면 전산에 **영원히 「미연동」**으로 남았다.
 //      부모님은 멀쩡히 쓰고 계신데 매장에만 안 뜨는 상태가 된다. 실제로 그런 문의가 있었다.
@@ -3834,6 +3897,7 @@ async function savePol(rows){
 // ▸ ⚠️ **실패해도 조용히 넘어간다.** 저장 자체는 이미 성공했고, 이건 「빨리 알려주는」 보조 수단일 뿐이다.
 //   여기서 toast 를 띄우면 부모님이 저장이 안 된 줄 안다.
 let POKE_AT = {};
+let POKE_DONE = {};                // 🆕 86차 : 마지막으로 알린 시각 · 기기 id — 매니저가 「아이 폰이 받았습니다」를 확인할 때 본다
 const POKE_EVERY_MS = 8000;
 
 async function pokeChild(code, server){
@@ -3846,8 +3910,9 @@ async function pokeChild(code, server){
     const { data:dev, error:e1 } = await sb.from('child_devices')
       .select('id').eq('device_code', code).maybeSingle();
     if (e1 || !dev) return;
-    await sb.from('remote_commands')
+    const ins = await sb.from('remote_commands')
       .insert({ child_device_id: dev.id, command:'SYNC_POLICIES', executed:false });
+    if(!ins.error) POKE_DONE[code] = { at:Date.now(), dev:dev.id };
   }catch(e){
     console.warn('자녀폰 깨우기 실패 (저장은 정상):', e && e.message);
   }
@@ -3902,6 +3967,8 @@ function closeSub(){ navBack(); }
 //  ▸ 안 읽은 표시 : localStorage 'news_seen' = 마지막으로 본 가장 새 날짜. 저장이 막힌 브라우저면 NEW 가 늘 보일 뿐이다.
 // ══════════════════════════════════════════════════════════════════
 const NEWS = [
+  {d:'2026-12-18', tag:'부모 앱', t:'「AI 매니저한테 부탁하기」 추가',
+   b:'홈 맨 위 카드 : 매니저가 아이 폰을 먼저 살펴보고 챙기실 것을 여쭤봄 · 「네」를 누르시면 대신 바꿈\n「유튜브 30분 더 줘」처럼 말로 하시거나 큰 단추로 고르기\n바꾸기 전에 꼭 한 번 더 확인 · 방금 바꾼 것 되돌리기 가능\n매니저가 못 하는 일은 매장으로 바로 연결'},
   {d:'2026-12-14', tag:'부모 앱', t:'아이 요청 바로 보기',
    b:'「사이트 열어 달라」 알림을 누르면 그 아이의 요청 화면이 바로 열림\n요청이 있는 동안 홈 맨 위에 빨간 「아이가 열어 달라는 사이트 N건」 칸'},
   {d:'2026-12-14', tag:'부모 앱', t:'「갑자기 많이 쓴 앱」 알림',
@@ -3938,8 +4005,8 @@ const NEWS = [
    b:'새 기능이 나오면 앱을 열 때 안내 창 표시\n「다시 보지 않기」 체크 후 닫으면 다음부터 표시 안 함'},
   {d:'2026-12-05', tag:'부모 앱', t:'폰 사용기록 간단하게',
    b:'한 줄 = 종류 색 칩 + 무엇 + 시각\n줄 누르기 → 자세히보기 (막힌 이유 · 거쳐 온 화면)'},
-  {d:'2026-12-05', tag:'부모 앱', t:'홈 화면 개선 · 「매장에 부탁하기」 추가',
-   b:'맨 위 카드 3개 : 기능 모아보기 · 오늘 아이가 폰을 쓴 시간 · 매장에 부탁하기\n「매장에 부탁하기」 : 부탁 내용을 적고 카카오톡으로 매장에 바로 전달'},
+  {d:'2026-12-05', tag:'부모 앱', t:'홈 화면 개선',
+   b:'맨 위 카드 : 기능 모아보기 · 오늘 아이가 폰을 쓴 시간'},
   {d:'2026-12-05', tag:'부모 앱', t:'시간 메뉴 정리',
    b:'「일일 시간 한도 · 앱별 시간 제한」 : 하루 한도와 앱별 요일 시간을 한 화면에서\n「앱 사용 차단 설정」 : 즉시 차단 · 아이콘 숨기기 · 무제한만\n취침시간 도중에도 쓸 앱 : 취침시간 화면 안으로 이동'},
   {d:'2026-12-05', tag:'부모 앱', t:'폰 즉시 잠금 기능 개선',
@@ -4031,8 +4098,6 @@ const NOTICE = {
   slides:[
     { t:'일일한도 시간측정 방식 선택 (1번 / 2번)', imgs:[['n-limitmode.jpg','부모웹앱','#2563EB']],
       pts:['예시 : 하루 한도 <b>1시간</b> + 카카오톡 <b>30분</b>','<b>1번</b> : 카톡 30분도 1시간 안에 포함 → 1시간 다 쓰면 <b class="r">카톡까지 전부 잠김</b> (하루 최대 1시간)','<b>2번</b> : 카톡 30분은 1시간과 따로 → 다른 앱 1시간 다 써도 <b class="g">카톡만 30분 더</b> (하루 최대 1시간 30분)','하루 한도를 켠 집만 해당 · 변경은 <b>일일 시간 한도 · 앱별 시간 제한</b> 화면'], go:'openLimit' },
-    { t:'홈 「매장에 부탁하기」 추가', imgs:[['n-home.png','부모웹앱 홈','#2563EB']],
-      pts:['홈 맨 위 카드 3개 : <b>기능 모아보기 · 오늘 쓴 시간 · 매장에 부탁하기</b>','부탁 내용 적기 → <b>카카오톡으로 매장에 바로 전달</b>'], go:'openStoreAsk' },
     { t:'하루 한도 + 앱별 시간 → 한 화면', imgs:[['n-limit.png','부모웹앱','#2563EB'],['r-limit-lock.jpg','자녀폰 (한도 끝)','#B42318']],
       pts:['메뉴 이름 : <b>일일 시간 한도 · 앱별 시간 제한</b>','하루 한도와 앱마다 요일별 시간을 <b>한 화면에서</b> 설정','하루 한도 끝 → <b class="r">자녀폰 잠김</b> (오른쪽 화면)'], go:'openLimit' }
   ]
@@ -4106,7 +4171,6 @@ function openNews(){
       + (isNew(n) ? '<span class="newsdot">NEW</span>' : '')
       + '</div><div class="newsT">' + esc(n.t) + '</div><div class="newsMore"></div><div class="newsB">' + esc(n.b).split('\n').join('<br>') + '</div></div>';
   });
-  html += '<div class="newsEnd">바라는 점은 홈 「매장에 부탁하기」로 전달 · 다음 업데이트에 반영 검토</div>';
   try{ if (latest) localStorage.setItem('news_seen', latest); }catch(e){}
   openSub('업데이트 사항', html);
   paintNewsCard();
@@ -4762,7 +4826,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 82;
+const PW_REV = 89;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -6036,18 +6100,25 @@ function limitState(){
            over: trustOver ? Math.max(0, used - total) : 0,
            fl: forceLockLeft() };
 }
-/** 하루 시간 보너스 더 주기 — m 분. 넘겨 쓴 만큼 먼저 채운다. */
-async function giveBonus(m, after){
+/** 84차 : 보너스 계산 한 곳 — giveBonus(손으로) 와 매니저가 같이 쓴다. {err} 또는 {st,fill,next,got,rows} */
+function bonusPlan(m){
   const st = limitState();
-  if(!st.has){ toast(st.on ? '오늘은 「무제한」인 날이라 보너스가 필요 없습니다' : '하루 한도가 꺼져 있어서 보너스가 필요 없습니다'); return; }
+  if(!st.has) return { err: st.on ? '오늘은 「무제한」인 날이라 보너스가 필요 없습니다' : '하루 한도가 꺼져 있어서 보너스가 필요 없습니다' };
   const fill = st.over;
   const next = Math.min(st.bonus + fill + m, BONUS_MAX);
   const got = next - st.bonus - fill;                  // 실제로 「지금부터」 늘어나는 분 (상한에 걸리면 줄어든다)
-  if(got <= 0){ toast('오늘 보너스는 최대 ' + minLabel(BONUS_MAX) + '까지입니다 — 더 줄 수 없습니다'); return; }
+  if(got <= 0) return { err:'오늘 보너스는 최대 ' + minLabel(BONUS_MAX) + '까지입니다 — 더 줄 수 없습니다' };
+  // 아이가 보낸 「시간 더 주세요」도 같이 지운다(안 지우면 요청 카드가 남아 또 주게 된다)
+  return { st, fill, next, got, rows:[{key:'bonus_today', value:_todayYmd() + '|' + next}, {key:'time_request', value:''}] };
+}
+/** 하루 시간 보너스 더 주기 — m 분. 넘겨 쓴 만큼 먼저 채운다. */
+async function giveBonus(m, after){
+  const pl = bonusPlan(m);
+  if(pl.err){ toast(pl.err); return; }
+  const { st, fill, next, got } = pl;
   loading(true);
   try{
-    // 아이가 보낸 「시간 더 주세요」도 같이 지운다(안 지우면 요청 카드가 남아 또 주게 된다)
-    await savePol([{key:'bonus_today', value:`${_todayYmd()}|${next}`}, {key:'time_request', value:''}]);
+    await savePol(pl.rows);
     loading(false);
     logSetting('오늘만 보너스 +' + minLabel(m) + ' 줬습니다');   // 🧾 34차
     toast((got < m ? `상한(${minLabel(BONUS_MAX)})이라 ${minLabel(got)}만 줬습니다` : (fill > 0 ? `지금부터 ${minLabel(m)} 더 쓸 수 있게 줬습니다` : `+${minLabel(m)} 줬습니다`))
@@ -6159,19 +6230,26 @@ function appStatusHtml(pkg){
     return box('gray', `오늘(${day}) 이 앱 시간 미설정`, rest);
   return box('gray', '따로 정한 것 없습니다', rest);
 }
-async function appGiveBonus(pkg, m){
+/** 84차 : 앱 보너스 계산 한 곳 — appGiveBonus 와 매니저가 같이 쓴다 */
+function appBonusPlan(pkg, m){
   const s = appStateOf(pkg);
-  if(!s.bonusOk){ toast('이 앱은 오늘 시간을 정해 두지 않아서 앱 보너스가 필요 없습니다'); return; }
+  if(!s.bonusOk) return { err:'이 앱은 오늘 시간을 정해 두지 않아서 앱 보너스가 필요 없습니다' };
   const cur = getAppBonusToday();
   const over = Math.max(0, s.used - s.total);            // 다 쓴 뒤 더 쌓인 만큼 먼저 채운다
   const have = Number(cur[pkg])||0;
   const next = Math.min(have + over + m, BONUS_MAX);
   const got = next - have - over;
-  if(got <= 0){ toast('이 앱 보너스는 최대 ' + minLabel(BONUS_MAX) + '까지입니다 — 더 줄 수 없습니다'); return; }
+  if(got <= 0) return { err:'이 앱 보너스는 최대 ' + minLabel(BONUS_MAX) + '까지입니다 — 더 줄 수 없습니다' };
   cur[pkg] = next;
+  return { next, got, rows:[{key:'app_bonus_today', value:_todayYmd() + '|' + JSON.stringify(cur)}] };
+}
+async function appGiveBonus(pkg, m){
+  const pl = appBonusPlan(pkg, m);
+  if(pl.err){ toast(pl.err); return; }
+  const { next, got } = pl;
   loading(true);
   try{
-    await savePol([{key:'app_bonus_today', value:`${_todayYmd()}|${JSON.stringify(cur)}`}]);
+    await savePol(pl.rows);
     loading(false); toast((got < m ? `상한이라 ${minLabel(got)}만 줬습니다` : `이 앱만 +${minLabel(m)} 줬습니다`) + ` · 오늘 이 앱 보너스 ${minLabel(next)}`);
     logSetting(_appNm(pkg) + ' 오늘만 보너스 +' + minLabel(m) + ' 줬습니다');   // 🧾 34차
     appWeekReopen(pkg);   // 🆕 46차 : 보너스는 시간 제한 화면에 있다
@@ -6588,7 +6666,7 @@ function openSpike(){
     '<button class="btn btn-kakao" style="margin-top:8px" onclick="openSpikeAsk()">💬 카톡으로 요청하기</button></div>');
 }
 // 🆕 56차 (2026-12-06 대표점장 「자녀 이름이라도 확인할 수 있게」) : 자녀 이름 · 연동코드 · 튄 앱을 복사해서 매장 카톡으로
-// 🆕 57차 (2026-12-06 대표점장 「매장에 부탁하기 메뉴처럼 똑같이」) — 같은 모양 · 같은 보내기(skrSendKakao)
+// 🆕 57차 (2026-12-06 대표점장) — 보내기는 skrSendKakao
 //   매장이 누구 폰인지 알게 자녀 이름 · 연동코드가 맨 위에 붙고, 튄 앱 · 날짜 · 분이 내용에 미리 들어간다(고쳐 쓸 수 있음)
 function spikeMsgText(){
   const NL = String.fromCharCode(10);
@@ -6596,7 +6674,7 @@ function spikeMsgText(){
     (x.base > 0 ? ' (평소 ' + x.base + '분)' : ' (처음 쓴 앱)')).join(NL) + NL + '뚫린 곳인지 검토 부탁드립니다. (캡처 같이 보냄)';
 }
 function openSpikeAsk(){
-  SKR = { kind:'', msg: spikeMsgText(), fixed:'갑자기 많이 쓴 앱 · 뚫린 곳인지 검토' };
+  SKR = { msg: spikeMsgText(), fixed:'갑자기 많이 쓴 앱 · 뚫린 곳인지 검토' };
   openSub('매장에 검토 요청', `
     <div class="xd" style="margin:2px 2px 6px">보내 주시면 매장에서 <b>그 앱이 뚫린 곳인지</b> 확인해 드립니다. 카톡이 가장 빠릅니다.</div>
     <div class="skrLbl">내용</div>
@@ -7891,6 +7969,42 @@ function confirmOpenBlocked(pkg, what){
   return true;
 }
 
+/** 84차 : 앱 모드 → 저장할 줄 4개. 손으로 바꾸는 화면(setAppMode)과 매니저가 같이 쓴다 */
+function appModeRows(pkg, mode){
+  const wl=new Set(J(ST.pol.whitelist_apps,[]));
+  const bl=new Set(J(ST.pol.blocked_apps,[]));
+  const hd=new Set(J(ST.pol.hidden_apps,[]));   // 🆕 v52 🅓
+  let rule;
+  // 🔴 BLOCK_HIDE 만 숨김을 켠다. 그 외 모드는 **전부 숨김을 푼다** —
+  //    안 풀면 「차단은 풀렸는데 아이콘이 안 보인다」가 되어 매장 전화가 온다.
+  if(mode==='BLOCK_HIDE'){ rule=buildWeekRule([0,0,0,0,0,0,0]); bl.add(pkg); wl.delete(pkg); hd.add(pkg); }
+  // 🆕 2026-12-05 (47차) 대표점장 「앱 아이콘 숨기기 하나 더」 — 차단 규칙 없이 숨김만(자녀앱은 hidden_apps 만 본다 · 숨긴 동안은 안드로이드가 실행도 막는다)
+  else if(mode==='HIDE'){ rule='0||0'; bl.delete(pkg); wl.delete(pkg); hd.add(pkg); }
+  else if(mode==='BLOCK'){ rule=buildWeekRule([0,0,0,0,0,0,0]); bl.add(pkg); wl.delete(pkg); hd.delete(pkg); }
+  else if(mode==='UNLIMITED'){ rule='0||0'; wl.add(pkg); bl.delete(pkg); hd.delete(pkg); }
+  else { rule='0||0'; wl.delete(pkg); bl.delete(pkg); hd.delete(pkg); }
+  return [
+    {key:'rule_'+pkg, value:rule},
+    {key:'whitelist_apps', value:JSON.stringify([...wl])},
+    {key:'blocked_apps',   value:JSON.stringify([...bl])},
+    {key:'hidden_apps',    value:JSON.stringify([...hd])}
+  ];
+}
+/** 84차 : 앱 요일 시간 → 저장할 줄 4개(saveAppWeek 와 매니저 공용) */
+function appWeekRows(pkg, week){
+  const wl=new Set(J(ST.pol.whitelist_apps,[])); wl.delete(pkg);
+  const bl=new Set(J(ST.pol.blocked_apps,[]));
+  const hd=new Set(J(ST.pol.hidden_apps,[]));   // 🆕 v52 🅓
+  const allZero=week.every(v=>v===0);
+  // 🔴 요일 시간을 하나라도 주면 **숨김을 푼다.** 쓸 수 있는 앱의 아이콘이 없으면 안 된다.
+  if(allZero) bl.add(pkg); else { bl.delete(pkg); hd.delete(pkg); }
+  return [
+    {key:'rule_'+pkg, value:buildWeekRule(week)},
+    {key:'whitelist_apps', value:JSON.stringify([...wl])},
+    {key:'blocked_apps',   value:JSON.stringify([...bl])},
+    {key:'hidden_apps',    value:JSON.stringify([...hd])}
+  ];
+}
 async function setAppMode(pkg, mode){
   // 🆕 v52 🅓 : 못 숨기는 앱이면 **저장 전에** 막는다 (설정·전화·런처·전용토글·구버전)
   if(mode==='BLOCK_HIDE' || mode==='HIDE'){
@@ -7903,24 +8017,7 @@ async function setAppMode(pkg, mode){
   if(mode==='NONE'){ const s=appStateOf(pkg); if((s.inBl||s.m.mode==='BLOCK') && !confirm('지금 차단 중인 앱.' + String.fromCharCode(10, 10) + '「제한 없음」으로 바꾸면 차단 해제. 계속?')) return; }   // 🆕 44차 : 짧게
   loading(true);
   try{
-    const wl=new Set(J(ST.pol.whitelist_apps,[]));
-    const bl=new Set(J(ST.pol.blocked_apps,[]));
-    const hd=new Set(J(ST.pol.hidden_apps,[]));   // 🆕 v52 🅓
-    let rule;
-    // 🔴 BLOCK_HIDE 만 숨김을 켠다. 그 외 모드는 **전부 숨김을 푼다** —
-    //    안 풀면 「차단은 풀렸는데 아이콘이 안 보인다」가 되어 매장 전화가 온다.
-    if(mode==='BLOCK_HIDE'){ rule=buildWeekRule([0,0,0,0,0,0,0]); bl.add(pkg); wl.delete(pkg); hd.add(pkg); }
-    // 🆕 2026-12-05 (47차) 대표점장 「앱 아이콘 숨기기 하나 더」 — 차단 규칙 없이 숨김만(자녀앱은 hidden_apps 만 본다 · 숨긴 동안은 안드로이드가 실행도 막는다)
-    else if(mode==='HIDE'){ rule='0||0'; bl.delete(pkg); wl.delete(pkg); hd.add(pkg); }
-    else if(mode==='BLOCK'){ rule=buildWeekRule([0,0,0,0,0,0,0]); bl.add(pkg); wl.delete(pkg); hd.delete(pkg); }
-    else if(mode==='UNLIMITED'){ rule='0||0'; wl.add(pkg); bl.delete(pkg); hd.delete(pkg); }
-    else { rule='0||0'; wl.delete(pkg); bl.delete(pkg); hd.delete(pkg); }
-    await savePol([
-      {key:'rule_'+pkg, value:rule},
-      {key:'whitelist_apps', value:JSON.stringify([...wl])},
-      {key:'blocked_apps',   value:JSON.stringify([...bl])},
-      {key:'hidden_apps',    value:JSON.stringify([...hd])}
-    ]);
+    await savePol(appModeRows(pkg, mode));
     loading(false); toast('저장 완료 · 자녀폰 즉시 반영'); openAppMode(pkg);
     logSetting(_appNm(pkg) + ' → ' + ({ BLOCK:'즉시 차단', BLOCK_HIDE:'즉시 차단 + 앱 아이콘 숨기기', HIDE:'앱 아이콘 숨기기', UNLIMITED:'일일한도 중 무제한', NONE:'제한 없음' }[mode] || mode) + '으로 바꿨습니다');   // 🧾 34차 · 41차 새 이름
   }catch(e){ loading(false); toast('실패: '+e.message); }
@@ -7961,18 +8058,7 @@ async function saveAppWeek(pkg, week){
   if(!week.every(v=>v===0) && !confirmOpenBlocked(pkg, '시간 제한을 정하면')) { appWeekReopen(pkg); return; }
   loading(true);
   try{
-    const wl=new Set(J(ST.pol.whitelist_apps,[])); wl.delete(pkg);
-    const bl=new Set(J(ST.pol.blocked_apps,[]));
-    const hd=new Set(J(ST.pol.hidden_apps,[]));   // 🆕 v52 🅓
-    const allZero=week.every(v=>v===0);
-    // 🔴 요일 시간을 하나라도 주면 **숨김을 푼다.** 쓸 수 있는 앱의 아이콘이 없으면 안 된다.
-    if(allZero) bl.add(pkg); else { bl.delete(pkg); hd.delete(pkg); }
-    await savePol([
-      {key:'rule_'+pkg, value:buildWeekRule(week)},
-      {key:'whitelist_apps', value:JSON.stringify([...wl])},
-      {key:'blocked_apps',   value:JSON.stringify([...bl])},
-      {key:'hidden_apps',    value:JSON.stringify([...hd])}
-    ]);
+    await savePol(appWeekRows(pkg, week));
     loading(false); toast('저장 완료 · 자녀폰 즉시 반영'); appWeekReopen(pkg);
     logSetting(_appNm(pkg) + ' 시간 제한을 바꿨습니다');   // 🧾 34차 · 41차
   }catch(e){ loading(false); toast('실패: '+e.message); }
@@ -8812,7 +8898,7 @@ async function liveReload(){
       sb.from('app_usage_history').select('app_package,minutes').eq('device_code',ST.code).eq('date',today)
     ]);
     if(polR.data){ const o={}; polR.data.forEach(r=>o[r.key]=r.value); ST.pol=o; }
-    if(devR.data) ST.dev=devR.data;
+    if(devR.data) ST.dev=Object.assign({}, ST.dev, devR.data);   // 85차 : 통째로 바꾸면 시내YouTube 열쇠(yt_token)가 사라져 허락 · 추가가 안 됐다
     ST.usage = useR.data;
     LIVE_APPUSE = {};
     (appR.data||[]).forEach(r=>{ LIVE_APPUSE[r.app_package] = (LIVE_APPUSE[r.app_package]||0) + (Number(r.minutes)||0); });
@@ -11686,42 +11772,16 @@ function docUrl(f){ return new URL(f, location.href).href; }
 // 🔴 **크롬은 「설치」가 아니라 「켜기」다** — 폰에 이미 깔려 있다. 문구를 따로 쓴다.
 const KAKAO_CHAT_URL = 'https://pf.kakao.com/_xnDXAX/chat';
 
-// ══════════ 💬 매장에 부탁하기 (2026-12-05 신메뉴 · 대표점장) ══════════
-//  적은 내용을 「이렇게 보내집니다」로 미리 보여 주고 → 카카오톡으로 보내기 = 내용 복사 + 매장 채널 채팅 열기
+// ══════════ 💬 매장 카톡으로 보내기 — 「갑자기 많이 쓴 앱」 검토 요청(openSpikeAsk)이 쓴다 ══════════
+//  🗑️ 2026-12-17 (83차) 홈 「매장에 부탁하기」(openStoreAsk)는 없앴다(대표점장 「문의가 너무 많이 와」). 아래는 같이 쓰던 부분만 남긴 것
 //  🔴 카카오톡 채널 채팅은 주소로 글을 미리 채워 줄 수 없다(카카오가 그런 기능을 안 연다) → 붙여넣기는 부모님이 한 번 길게 눌러서
 //  연동코드를 같이 적는다 — 매장이 전산에서 그 폰을 바로 찾게
-const SKR_KINDS = [
-  ['block', '🚫', '더 막아 주세요', '앱 · 사이트 · 게임'],
-  ['open',  '🔓', '열어 주세요', '학교 · 학원에 필요한 앱 · 사이트'],
-  ['fix',   '🛠', '폰이 이상합니다', '안 열림 · 꺼짐 · 느림'],
-  ['etc',   '💬', '그 밖에', '무엇이든']
-];
-let SKR = { kind:'', msg:'' };
+let SKR = { msg:'' };
 function skrText(){
-  const k = SKR_KINDS.find(x => x[0] === SKR.kind);
   return (ST.name || '자녀') + '님' + (ST.code ? ' (연동코드 ' + ST.code + ')' : '') +
-    (k ? '\n요청 : ' + k[2] : (SKR.fixed ? '\n요청 : ' + SKR.fixed : '')) + '\n내용 : ' + (SKR.msg.trim() || '(여기에 적어 주세요)');
+    (SKR.fixed ? '\n요청 : ' + SKR.fixed : '') + '\n내용 : ' + (SKR.msg.trim() || '(여기에 적어 주세요)');
 }
 function skrPaintPre(){ const p = document.getElementById('skrPreTx'); if (p) p.textContent = skrText(); }
-function openStoreAsk(){
-  SKR = { kind:'', msg:'' };
-  openSub('매장에 부탁하기', `
-    <div class="xd" style="margin:2px 2px 6px">적어 주시면 매장이 확인하고 <b>원격으로 바꿔 드립니다.</b> 카톡이 가장 빠릅니다.</div>
-    <div class="skrLbl">어떤 부탁인가요?</div>
-    <div id="skrKinds">${skrKindsHtml()}</div>
-    <div class="skrLbl">내용</div>
-    <textarea class="skrTa" id="skrMsg" maxlength="400" placeholder="예) 학원 숙제 사이트가 안 열립니다" oninput="SKR.msg=this.value;skrPaintPre();skrErr('')"></textarea>
-    <div class="skrErr" id="skrErr"></div>
-    <div class="skrPre"><span class="skrPh">이렇게 보내집니다</span><span id="skrPreTx">${esc(skrText())}</span></div>
-    <button class="btn btn-kakao" style="margin-top:12px" onclick="skrSendKakao()">💬 카카오톡으로 보내기</button>
-    <button class="btn btn-g" onclick="skrCopy()">📋 내용만 복사하기</button>
-    <a class="btn btn-g" href="tel:01055443433" style="text-decoration:none;display:flex;align-items:center;justify-content:center">📞 매장에 전화 (010-5544-3433)</a>
-    <div class="xd" style="margin:10px 2px 0">카카오톡으로 보내기를 누르면 <b>내용이 복사되고</b> 매장 카카오톡 채팅이 열립니다. 채팅창을 <b>길게 눌러 붙여넣기</b> 한 뒤 보내 주세요.<br>아이 폰에는 아무것도 뜨지 않습니다.</div>`);
-}
-function skrKindsHtml(){
-  return SKR_KINDS.map(([k,i,l,d]) => `<button class="skrOpt${SKR.kind === k ? ' on' : ''}" onclick="skrPick('${k}')"><em>${i}</em><span><b>${l}</b><small>${d}</small></span></button>`).join('');
-}
-function skrPick(k){ SKR.kind = k; const b = document.getElementById('skrKinds'); if (b) b.innerHTML = skrKindsHtml(); skrPaintPre(); skrErr(''); }
 function skrErr(t){ const e = document.getElementById('skrErr'); if (e) e.textContent = t; }
 function skrCopyThen(after){
   const t = skrText();
@@ -11737,6 +11797,1422 @@ function skrSendKakao(){
   if (!SKR.msg.trim()) { skrErr('내용을 적어 주세요'); const m = document.getElementById('skrMsg'); if (m) m.focus(); return; }
   skrCopyThen(() => { toast('복사했습니다 · 채팅창을 길게 눌러 붙여넣기'); setTimeout(() => { location.href = KAKAO_CHAT_URL; }, 350); });
 }
+// ══════════════════════════════════════════════════════════════════════════
+//  🙋 2026-12-17 (84차) 매니저한테 부탁하기 — 질문에 답만 누르면 대신 바꿔 드린다
+//   대표점장 : 「매장에 부탁하기 뺀 자리에 · 매니저가 대신 일을 처리 · 최대한 질문을 많이」
+//   ▸ 11-20 에 뺀 옛 AI 매니저(글로 쓰는 방식 · 「무서워서 못 쓸 것 같다」)와 다른 점
+//     ① 글을 안 쓴다 — 한 화면에 질문 하나 · 버튼만  ② 마지막에 「지금 → 바꾼 뒤」를 보여 주고 「네」를 눌러야 바뀐다
+//     ③ 바꾼 뒤 서버를 다시 읽어 확인 · 되돌리기  ④ 「폰 사용기록」에 「매니저 : …」로 남는다(몇 번 쓰였나 셀 수 있게)
+//   ▸ 🔴 인공지능이 아니라 정해진 질문이다. 이름(MG_NAME)에 AI 를 붙여 고객판에 낼지는 대표점장 결정
+//     (공정위가 AI 가 아닌 기능에 AI 이름을 붙인 광고를 시정한 사례가 있다 · 2025-11)
+//   ▸ 🔴 저장 값은 손으로 바꾸는 화면과 같은 함수를 쓴다 : bonusPlan · appBonusPlan · appModeRows · appWeekRows(3-13)
+//   ▸ 🔴 값을 넣으면 스위치도 같이 켠다(⏰ 규칙) · 저장 직전에 서버를 다시 읽는다(그 사이 매장·자녀폰이 바꾼 값 지키기)
+//   ▸ 🆕 85차 (대표점장 「40~50대가 쓰기 쉽게 · 매니저가 못 하는 것은 매장에 연결」) : 첫 화면 큰 단추 8개 + 「먼저 봐 주실 일」 · 글씨 크게 · 말 짧게
+//     매장에서만 되는 일(인터넷 차단 · 크롬 켜기 · 시내YouTube · 시내디엠 · 화면 잠금 비밀번호 · 고장 · 요금)은 원인을 먼저 본 뒤 mgTopic → mgStore 로
+//     크롬 · 시내YouTube · 시내디엠은 손으로 하는 신청(REQ_META)과 같은 키를 켠다 → 전산 「설치신청」에 뜬다. 🔴 켠다고 바로 깔리지 않는다
+//   ▸ 🆕 86차 (대표점장 「뭔가 조금 아쉬운데」) : 🗣 말로 부탁하기(mgHear → mgDo) · 📊 우리 아이 폰 살펴보기(mgCheck) · 📨 아이 폰이 받았는지 확인(mgWatch) · 지난번 부탁 다시 하기
+//   ▸ 첫 질문 순서 = 최근 30일 부모님이 많이 바꾼 순서(시간 더 주기 · 풀기 · 막기 · 앱별 시간 · 하루 한도 · 잠그기)
+// ══════════════════════════════════════════════════════════════════════════
+const MG_NAME = 'AI 매니저한테 부탁하기';
+const MG = { base:0, a:{ log:[] }, snap:null, cur:null, spec:null, at:0, plan:null, undo:null, busy:false, apps:[] };
+const mgCopy = o => JSON.parse(JSON.stringify(o));
+const mgB = t => '<b style="color:#047857">' + t + '</b>';
+const mgR = t => '<b style="color:#B42318">' + t + '</b>';
+function mgNm(pkg){ return esc(_appNm(pkg)); }
+function mgWho(){ return esc((ST.dev && ST.dev.child_name) || ST.name || '자녀'); }
+
+// ── 화면 넘기기 ──
+async function openMgr(skipKid){
+  if(MG.busy) return;
+  MG.busy = true; loading(true);
+  let ok = false; try{ ok = await liveReload(); if(ok) await mgLists(); }catch(e){}
+  loading(false); MG.busy = false;
+  MG.base = navStack.length; MG.cur = null; MG.tx = ''; MG.a = { log:[] }; MG.plan = null; MG.undo = null; MG.skip = null;
+  if(!ok || !Object.keys(ST.pol || {}).length) return mgGo(mgNoServer);
+  mgGo(!skipKid && kids().length > 1 ? mgKid : mgTop);
+}
+/** 앱 목록 · 아이가 보낸 사이트 부탁을 다시 읽는다(liveReload 는 안 읽는다 → 방금 깐 앱이 안 보였다) */
+async function mgLists(){
+  try{
+    const sb = clientFor(ST.server), code = ST.code;
+    const [a, q] = await Promise.all([sb.from('installed_apps').select('app_package,app_name').eq('device_code', code), sb.from('access_requests').select('domain,requested_at').eq('device_code', code), mgWeekLoad()]);
+    if(code !== ST.code) return;
+    if(!a.error && (a.data || []).length) ST.apps = a.data.sort((x, y) => (x.app_name || '').localeCompare(y.app_name || '', 'ko'));
+    if(!q.error) ST.reqs = q.data || [];
+  }catch(e){ console.warn('매니저 목록 읽기 실패:', e && e.message); }
+}
+/** 아이 부탁을 이번에는 안 들어준다 — 손 화면 「오늘은 그만」과 같다 */
+async function mgNo(f){ if(MG.busy) return; MG.busy = true; await f(); MG.busy = false; mgRestart(); }
+/** 다음 질문으로 — 폰 「뒤로」를 누르면 바로 앞 질문으로 돌아간다 */
+const MG_PRE = { bonus:'more', appbonus:'more', limit:'time', apptime:'time', lock:'lock' };
+function mgGo(fn){
+  if(MG.a.pm != null){ const s = fn(); if(s.pre && MG_PRE[s.pre] === MG.a.pk){ MG.a.m = MG.a.pm; delete MG.a.pm; return mgAsk(s.pre); } }   // 말로 이미 정한 시간
+  if(MG.cur){ const prev = MG.cur, a = MG.snap; navPush(() => { MG.a = mgCopy(a); MG.cur = prev; mgDraw(); }); }
+  MG.cur = fn; mgDraw();
+}
+function mgDraw(){
+  mgMicOff(); MG.snap = mgCopy(MG.a);
+  const s = MG.spec = MG.cur();
+  const log = MG.a.log || [];
+  const h = '<div class="mgrWrap' + (MG.still ? ' still' : '') + '">' +
+    (log.length && !s.noLog ? '<div class="mgrMe"><span>' + esc(log[log.length - 1]) + '</span></div>' : '') +
+    '<div class="mgrSay"><div class="mgrFace">' + icoImg('doumi', 'mgrImg') + '</div>' +
+      '<div class="mgrBub"><div class="mgrQ">' + s.q + '</div>' + (s.d ? '<div class="mgrD">' + s.d + '</div>' : '') + '</div></div>' +
+    (s.box || '') +
+    mgOptsHtml(s) +
+    (s.tail || '') +
+    (s.end || navStack.length <= MG.base + 1 ? '' : '<div class="mgrFoot">' + (s.noBack ? '' : '<button onclick="navBack()">‹ 뒤로</button>') +
+      (navStack.length > MG.base + 2 ? '<button onclick="mgRestart()">처음부터</button>' : '') + '</div>') +
+    (s.top ? '<div class="mgrSafe">바꾸기 전에 꼭 한 번 더 여쭤봅니다</div>' : '') + '</div>';
+  openSub(MG_NAME, h); MG.still = 0;
+  MG.at = Date.now();
+  if(s.after) s.after();
+}
+/** 답 단추 — hot : 맨 위 「먼저 봐 주실 일」 · tiles : 두 줄로 놓는 큰 그림 단추 · grid : 숫자 · 시각 */
+function mgOptsHtml(s){
+  const L = (s.opts || []).map((o, i) => ({ o, i })), hot = L.filter(x => x.o.hot), rest = L.filter(x => !x.o.hot);
+  const one = x => '<button class="mgrOpt' + (x.o.c ? ' ' + x.o.c : '') + (x.o.hot ? ' hot' : '') + (x.o.wide ? ' wide' : '') + '" onclick="mgPick(' + x.i + ')">' +
+    (x.o.badge ? '<u class="mgrBadge">' + x.o.badge + '</u>' : '') + (x.o.i ? '<em>' + x.o.i + '</em>' : '') + '<span><b>' + x.o.t + '</b>' + (x.o.d ? '<small>' + x.o.d + '</small>' : '') + '</span></button>';
+  return (hot.length ? '<div class="mgrHot"><div class="mgrHotT">먼저 봐 주실 일</div><div class="mgrOpts">' + hot.map(one).join('') + '</div></div>' : '') +
+    (rest.length ? '<div class="mgrOpts' + (s.tiles ? ' tiles' : s.grid ? ' two' : '') + '">' + rest.map(one).join('') + '</div>' : '');
+}
+function mgPick(i){
+  const s = MG.spec, o = s && s.opts && s.opts[i];
+  if(!o || MG.busy) return;
+  if(Date.now() - MG.at < (o.slow ? 700 : 350)) return;   // 두 번 톡톡 누르면 다음 질문까지 눌리는 것 막기
+  if(o.log !== false) MG.a.log.push(String(o.log || o.t).replace(/<[^>]*>/g, ''));
+  o.go();
+}
+/** 쌓인 질문 칸을 걷어 낸다 — keep 칸만 남기고, 끝나면 then() */
+function mgUnwind(keep, then){
+  const k = navStack.length - keep;
+  if(k <= 0){ if(then) then(); return; }
+  navStack.length = keep;
+  navStack.push(() => { if(then) setTimeout(then, 0); });   // history.go 는 popstate 를 한 번만 부른다(3-41)
+  history.go(-k);
+}
+function mgRestart(){ if(MG.busy) return; MG.tx = ''; mgUnwind(MG.base + 1, () => { MG.a = { log:[] }; MG.cur = null; mgGo(mgTop); }); }
+function mgExit(){ if(MG.busy) return; mgMicOff(); mgUnwind(MG.base, () => { show('scMain'); paintMain(); }); }
+/** 다른 화면으로 넘긴다(질문 칸을 걷고) */
+function mgLeave(fn){ if(MG.busy) return; mgMicOff(); mgUnwind(MG.base, () => { show('scMain'); paintMain(); fn(); }); }
+
+// ══════════ 🗣 말로 부탁하기 (86차) ══════════
+//   적거나 말한 부탁을 정해 둔 낱말로 알아듣는다(서버로 안 보낸다 · 돈 안 든다). 11-20 에 뺀 옛 글 방식과 다른 점 :
+//   🔴 여기서는 아무것도 바꾸지 않는다 — 알아들은 만큼만 칸을 채워 원래 질문으로 넘기고, 마지막 「네」는 그대로 눌러야 한다
+//   🔴 앱 이름을 못 찾으면 짐작하지 않고 되묻는다(옛 방식은 「유튜브 30분」을 폰 전체 30분으로 읽었다 · 3-41)
+/** [부르는 말, 앱 이름표, 화면에 쓸 이름] */
+const MG_ALIAS = [
+  [/유튜브(키즈|kids)/, /youtube\.kids$/, '유튜브 키즈'],   [/유튜브(뮤직|음악)|youtubemusic/, /apps\.youtube\.music$/, '유튜브 뮤직'], [/시내(유튜브|youtube)/, /sinaetube$/, '시내YouTube'], [/시내디엠|시내dm/, /dmonly_v2$/, '시내디엠'],
+  [/유튜브|유투브|유튜부|유투부|유튭|너튜브|youtube/, /^com\.google\.android\.youtube$/, '유튜브'], [/카카오톡|카톡|까톡/, /^com\.kakao\.talk$/, '카카오톡'], [/인스타그램|인스타|인별|instagram/, /^com\.instagram\.android$/, '인스타그램'],
+  [/틱톡|tiktok/, /tiktok|musically|ugc\.trill/, '틱톡'], [/크롬/, /^com\.android\.chrome$/, '크롬'], [/플레이스토어|구글플레이|앱스토어|playstore|play스토어/, /^com\.android\.vending$/, 'Play 스토어'], [/로블록스|로블|roblox/, /roblox/, '로블록스'],
+  [/마인크래프트|마크/, /minecraft|mojang/, '마인크래프트'], [/브롤스타즈|브롤/, /brawlstars/, '브롤스타즈'], [/디스코드|디코/, /^com\.discord$/, '디스코드'], [/페이스북|페북/, /facebook\.(katana|lite)$/, '페이스북'], [/넷플릭스|넷플/, /netflix/, '넷플릭스'],
+  [/스포티파이/, /spotify/, '스포티파이'], [/멜론/, /^com\.iloen\.melon$/, '멜론'], [/웹툰/, /webtoon/, '웹툰'], [/밴드/, /^com\.nhn\.android\.band$/, '밴드'], [/포켓몬고|포켓몬go|포고/, /pokemongo/, '포켓몬고'], [/챗지피티|지피티|챗gpt|chatgpt|gpt/, /openai\.chatgpt/, 'ChatGPT'],
+  [/파파고/, /labs\.translat/, '파파고'], [/드라이브/, /^com\.google\.android\.apps\.docs$/, '드라이브'], [/블록블라스트|블럭블라스트/, /block\.?juggle|blockblast/i, '블록블라스트'], [/네이버(앱|어플)/, /^com\.nhn\.android\.search$/, '네이버'], [/듀오링고/, /duolingo/, '듀오링고'], [/핀터레스트/, /pinterest/, '핀터레스트'], [/캡컷/, /capcut|lemon\.lvoverseas/, '캡컷'], [/지메일/, /^com\.google\.android\.gm$/, 'Gmail'], [/트위터/, /twitter/, 'X (트위터)'], [/스냅챗/, /snapchat/, '스냅챗'], [/네이버지도/, /nhn\.android\.nmap$/, '네이버지도'], [/어몽어스/, /innersloth/, '어몽어스'], [/디지털웰빙/, /forest$|wellbeing$/, '디지털 웰빙'] ];
+/** 흔한 말과 같은 앱 이름 — 「○○ 앱」이라고 해야 앱으로 본다 */
+const MG_COMMON = new Set('설정,전화,메시지,문자,연락처,시계,다음,올림,사전,수학,공부,학교,학원,파일,내파일,문서,테마,날씨,번역,지도,라디오,하루,도와줘,추가,취소,빼기,풀다,인터넷,settings,messages,phone,clock,google,naver,네이버,구글,카카오,삼성,samsung,모바일,갤럭시,시간,캘린더,리마인더,자녀보호기능,디바이스케어,핸드폰,휴대폰,스마트폰,아이폰,이상,공부한'.split(','));
+/** 앱 이름이 아닌 말 — 이 말들만으로 된 낱말이면 「모르는 이름」이 아니다 */
+const MG_PLAIN = /^(바꿔|바꾸|바꿀|삭제|지워버리|지워|지우|숨겨|숨기|걸어|걸고|맞춰|맞추|정해|정하|무제한|쉬어|쉬는|취소|늦춰|늦추|당겨|깔아|깔|설치|풀리|잠기|끝나|가는|날이|버리|듣|시키|시켜|시킬|최대|총|하루종일|종일|일찍|감기|동생|그대로|려고|게|래|까|라고|했|던|엔|없이|좋겠|예|에|습니다|닫아|닫|[월화수목금토일]{2,6}|[월화수목금토일]요일|엄마|아빠|부모|할머니|할아버지|친구|선생님|시험|기간|숙제|방학|생일|주말|학교|때문|방법|자동|화면|이번주|다음주|저번주|공부한|공부|학원|취침|이상|우리|저희|울|아이|애|얘|걔|딸|아들|자녀|첫째|둘째|막내|큰애|작은애|핸드폰|휴대폰|스마트폰|폰|전체|통째|전부|모두|다|싹|앱|어플|것|거|게|오늘|지금|당장|바로|빨리|내일|하루|매일|날마다|평일|주말|요일|마다|시간|분|반|시|오전|오후|새벽|아침|저녁|밤|낮|까지|부터|동안|정도|쯤|이따|더|좀|조금|만|씩|추가|연장|보너스|늘려|늘리|줄여|줄이|잠가|잠궈|잠그|잠금|잠겼|잠겨|잠긴|잠깐|풀|열|막|차단|금지|제한|한도|설정|허용|해제|쓰|쓸|써|사용|이용|보|봐|볼|못|안|되|돼|될|주|줘|줄|달라|달래|하|해|할|한|주세요|주시|세요|부탁|드려|드립|요|싶|고|은|는|이|가|을|를|에|에서|에는|도|로|으로|의|와|과|랑|야|아|어|여|지|게임|영상|동영상|제발|혹시|그냥|이제|그만|너무|많이|계속|항상|다시|원래|대로|있|없|애|끄|꺼|켜|키|수|네|예|응|좋겠|했으면|으면|면|\d+)+$/;
+function mgHear(text, apps, who){
+  let t = String(text || '').normalize('NFC').toLowerCase().replace(/[“”"'‘’「」『』!?~…]/g, c => c === '~' ? '~' : ' ').replace(/[,]/g, ' ').replace(/\.(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
+  const h = { said:String(text || '').trim(), do:'huh', apps:[], today:/오늘(?!부터)/.test(t), tmr:/내일|모레/.test(t) };
+  (who || []).forEach(n => { n = String(n || '').trim().toLowerCase(); const cut = w => { if(w.length >= 2 && w !== '하루') t = t.replace(new RegExp('(^|\\s)' + w.replace(/[^0-9a-z가-힣]/g, '\\$&') + '(이)?(은|는|이|가|을|를|의|도|만|한테|에게|랑|네|꺼|거)?(?=\\s|$)', 'g'), ' '); }; cut(n); if(n.length === 3 && /^[가-힣]+$/.test(n)) cut(n.slice(1)); });
+  t = t.replace(/않(?=\s*(되|돼|된|됨|열|켜|나오|나와|보여|깔|와|가|들))/g, '안').replace(/안\s*대(?=요|는|네|$|\s)/g, '안돼').replace(/(풀|플)(러|어)(?=\s*(줘|주|달|봐))/g, '풀어').replace(/잠(거|구어|과)(?=\s*(줘|주))/g, '잠가').replace(/늘여/g, '늘려').replace(/몬\s*(?=하|보|쓰)/g, '못').replace(/쫌/g, '좀').replace(/로블럭스/g, '로블록스').replace(/유튜뷰|유튜브으|유트브|유투부/g, '유튜브');
+  // 「A 막지 말고 B …」 = 뒤쪽이 부탁이다. 뒤쪽에 앱이 없으면 앞의 앱 이름만 이어 준다
+  const sp = t.match(/^(.*?)(?:지\s*말고|(?:놔|놓아|냅)\s*두고|그대로\s*두고|\s말고)\s+(\S.*)$/);
+  if(sp && !/요일|주말|평일/.test(sp[1])){ const b = mgHear(sp[2], apps, who), f = mgHear(sp[1], apps, who), id = (apps || []).filter(a => f.apps.includes(a.p)).map(a => a.n)[0] || f.miss || '', r = b.apps.length || b.miss || b.whole || !id ? b : mgHear(id + ' ' + sp[2], apps, who); r.said = h.said; return r; }   // 아이 이름은 앱 이름이 아니다
+  // ① 사이트 주소
+  const dm = t.match(/(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s가-힣]*)?/); if(dm){ h.addr = dm[0]; t = t.replace(dm[0], ' '); }
+  // ② 숫자 — 「한 시간 반」 → 1시간 30분 · 「열 시」 → 10시. 「공부한 시간」 · 「제한 시간」은 숫자가 아니다
+  const N = { 열한:11, 열두:12, 열:10, 한:1, 두:2, 세:3, 네:4, 다섯:5, 여섯:6, 일곱:7, 여덟:8, 아홉:9 }, S = { 일:1, 이:2, 삼:3, 사:4, 오:5, 육:6, 칠:7, 팔:8, 구:9 };
+  t = t.replace(/(열한|열두|열|한|두|세|네|다섯|여섯|일곱|여덟|아홉)\s*(시간|시)/g, (m, n, u, i, all) => { const b = all.slice(0, i); return !b || /(\s|\d|하루|매일|평일|주말|오늘|요일|오전|오후|새벽|아침|저녁|밤|낮|만|더|을|를|은|는|도|에|부터|까지|폰|톡|브|타|임)$/.test(b) ? ' ' + N[n] + u : m; })
+    .replace(/(이|삼|사|오|육|칠|팔|구)?십\s*(일|이|삼|사|오|육|칠|팔|구)?\s*분/g, (m, a, b) => ' ' + ((a ? S[a] : 1) * 10 + (b ? S[b] : 0)) + '분').replace(/(^|\s)오\s*분/g, (m, a) => a + '5분')
+    .replace(/반\s*시간/g, '30분').replace(/(\d{1,2})\s*[~-]\s*(\d{1,2})\s*시(?!간)/g, '$1시부터 $2시까지').replace(/자정/g, '밤 12시').replace(/정오/g, '낮 12시');
+  const clocks = [], durs = [];
+  t = t.replace(/(오전|오후|새벽|아침|낮|저녁|밤)?\s*(\d{1,2})\s*(?::\s*(\d{2})|시(?!간)\s*(?:(\d{1,2})\s*분|(반))?)\s*(부터|까지|이후|~|-)?/g, (m, mk, hh, a, b, half, tail) => {
+    if(Number(hh) > 24) return m; clocks.push({ h:Number(hh), m:half ? 30 : Number(a || b || 0), mk:mk || '', tail:tail === '~' || tail === '-' || tail === '이후' ? '부터' : tail || '' }); return ' ⏰' + (tail === '까지' ? '까지' : '') + ' '; });
+  t.replace(/(\d+(?:\.\d+)?)\s*시간(?:\s*(\d{1,2})\s*분|\s*(반))?|(\d{1,4})\s*분/g, (m, a, b, half, c, i) => { const v = Math.round(a ? Number(a) * 60 + (half ? 30 : Number(b || 0)) : Number(c)); durs.push({ v, i }); return m; });
+  // ③ 요일
+  const W = '일월화수목금토', D = new Set(), s = t.replace(/\s/g, '');
+  t.replace(/([월화수목금토일])요일/g, (m, c) => { D.add(W.indexOf(c)); return m; }); (t.match(/(^|\s)([월화수목금토일]{2,6})(?=\s|$|에|은|는|만|요일|마다)/g) || []).forEach(x => { x = x.trim(); const o = [...x].map(c => '월화수목금토일'.indexOf(c)); if(!/^(금일|월일|일일|수일|토목|목수|일수)$/.test(x) && o.every((v, i) => !i || v > o[i - 1])) [...x].forEach(c => D.add(W.indexOf(c))); });
+  const wd = /평일|주중/.test(s), we = /주말/.test(s), every = /매일|날마다|하루|씩/.test(s.replace(/오늘하루|하루종일|하루만/g, '')), exc = /(요일|주말|평일|주중)(은|는|을|를|엔|에는)?(빼|제외)/.test(s), rg = s.match(/([월화수목금토일])요일부터([월화수목금토일])요일까지/);
+  if(rg) for(let i = W.indexOf(rg[1]); ; i = (i + 1) % 7){ D.add(i); if(i === W.indexOf(rg[2])) break; }
+  if(wd && we && durs.length >= 2){ const a = t.search(/평일|주중/), b = t.indexOf('주말'); h.days = 'two'; h.m1 = durs[a < b ? 0 : 1].v; h.m2 = durs[a < b ? 1 : 0].v; }
+  else if(exc) h.set = [0,1,2,3,4,5,6].filter(i => !(D.has(i) || we && (i === 0 || i === 6) || wd && i > 0 && i < 6)); else if(wd && we){ if(durs.length === 1){ const x = t.slice(0, t.search(/\d+(?:\.\d+)?\s*(시간|분)/)); h.set = x.lastIndexOf('주말') > x.search(/(평일|주중)(?!.*(평일|주중))/) ? [0,6] : [1,2,3,4,5]; } } else if(wd) h.set = [1,2,3,4,5]; else if(we) h.set = [0,6]; else if(D.size) h.set = [...D].sort(); else if(every) h.days = 'all';
+  if(durs.length) h.m = durs[0].v; if(durs.length > 1 && h.days !== 'two') h.many = true;
+  // ④ 앱 — 별명 → 이름 전체 → 이름 앞부분(세 글자부터). 여러 개 걸리면 여러 개 다 돌려준다
+  const key = n => String(n || '').toLowerCase().replace(/[^0-9a-z가-힣ㄱ-ㅎ]/g, ''), list = (apps || []).filter(a => a.p !== 'com.example.studyphone').map(a => ({ p:a.p, k:key(a.n) })).filter(a => a.k), hit = new Map(), tube = /유튜브|유투브|유튜부|유투부|유튭|너튜브/;
+  let rest = t.replace(/⏰(까지)?|\d+(?:\.\d+)?\s*(시간|분)/g, ' '), flat = rest.replace(/\s/g, ''); const eat = w => { flat = flat.split(w).join('·'); const r = new RegExp([...w].map(c => c.replace(/[^0-9a-z가-힣]/g, '\\$&')).join('\\s*'), 'g'); rest = rest.replace(r, '  '); };
+  for(const a of list.slice().sort((x, y) => y.k.length - x.k.length)) if(a.k.length >= 3 && !MG_COMMON.has(a.k) && flat.includes(a.k)){ list.filter(b => b.k === a.k).forEach(b => hit.set(b.p, 1)); eat(a.k); }
+  for(const [w, re, nm] of MG_ALIAS){ const m = flat.match(w); if(!m) continue; if(nm === '마인크래프트' && /(북|벤치)마크/.test(flat)) continue; const f = list.filter(a => re.test(a.p)); if(f.length) hit.set(f[0].p, 1); else if(nm !== 'Play 스토어' && nm !== '크롬') h.miss = h.miss || nm; if(nm === 'Play 스토어') h.play = true; if(nm === '크롬') h.web = true; eat(m[0]); }
+  const JOSA = /(에서는|에서도|에서|까지는|까지도|까지|부터|이랑|하고|으로|에는|에도|에만|은|는|이|가|을|를|도|만|로|랑|와|과|의|에|앱|어플|게임|좀|시간|사용)+$/, VERB = /(막|잠|풀|열|차단|해제|허용|안|못|쓰|하|되|돼|깔|지우|지워|숨|늘|줄|더|주|줘|켜|꺼|끄).*$/; let unk = '', left = 0; const NAMEY = /^(네이버|구글|지도|날씨|번역|사전|내?파일|문서|캘린더|시계|라디오|수학|카카오|삼성|연락처)$/;
+  const END = /(대요|데요|래요|네요|나요|가요|까요|세요|해요|어요|아요|예요|에요|죠|는데|은데|인데|라서|이라|아서|어서|해서|니까|으니|느라|다고|다는|라고|려고|면|면서|거나|지만|때까지|동안|동안만|갑자기|마음대로|특별히|나머지|이나|싶은|끝날|끝나면|하고|되고|보고|주고|가고|싶고|건데|그런데|해둔|안해|말아|요)$/;
+  for(let w of rest.split(/\s+/)){ if(!w) continue; const obj = /(을|를|은|는|만|도)$/.test(w); const app = /(앱|어플)/.test(w), base = [w, w.replace(JOSA, '')]; let ok = false;
+    for(const b of base){ if(b.length < 2) continue; const e = list.filter(a => a.k === b); if(e.length && (app || !MG_COMMON.has(b) || /^(지도|날씨|번역|캘린더|시계|라디오|내파일)$/.test(b) || new RegExp(b + '\\s*(앱|어플)').test(t))){ e.forEach(a => hit.set(a.p, 1)); ok = true; break; }
+      if(b.length >= 3 && !MG_COMMON.has(b) && !MG_PLAIN.test(b)){ const f = list.filter(a => a.k.startsWith(b)); if(f.length){ f.slice(0, 8).forEach(a => hit.set(a.p, 1)); ok = true; break; } } }
+    if(!ok && !unk && base.some(b => NAMEY.test(b))) unk = base.find(b => NAMEY.test(b));
+    if(!ok && !base.some(b => NAMEY.test(b)) && !MG_PLAIN.test(w.replace(/[^0-9a-z가-힣]/g, '') || '폰') && !MG_PLAIN.test(base[1].replace(/[^0-9a-z가-힣]/g, '') || '폰')) left++;
+    if(!ok && !unk && !(END.test(obj ? base[1] : w) && !app)){ const b = base[1].replace(/[^0-9a-z가-힣]/g, ''); if(b.length >= 2 && !MG_PLAIN.test(b) && !MG_PLAIN.test(w.replace(/[^0-9a-z가-힣]/g, '')) && (b.replace(VERB, '').length >= 2 || obj && b.length >= 3 && b.search(VERB) < 2 || b.length >= 4 && b.search(VERB) < 2) && !MG_COMMON.has(b.replace(VERB, ''))) unk = b; } }
+  if(/\d/.test(rest)) left++;   // 「1시간 30만」처럼 못 읽은 숫자가 남았다
+  h.apps = [...hit.keys()]; if(h.apps.includes('com.android.vending')){ h.play = true; h.apps = h.apps.filter(p => p !== 'com.android.vending'); } if(h.apps.includes('com.android.chrome')){ h.web = true; h.apps = h.apps.filter(p => p !== 'com.android.chrome'); }
+  const one = (t.match(/(^|\s)(롤|줌)(은|는|을|를|만|도|이|가)?(?=\s|$)/) || [])[2]; if(one && !hit.size && !unk) unk = one;
+  if(/폰(을|를|좀)*(\d+(시간|분)(만|동안)?)?(좀)?(잠가|잠궈|잠그)/.test(s)) h.apps = [], delete h.miss;   // 앱은 사정이고 부탁은 「폰을 잠가」
+  if(h.apps.length > 1 && h.apps.some(p => /youtube\.kids/.test(p))) h.apps = h.apps.filter(p => p !== 'com.google.android.youtube');
+  const fl = flat, has = r => r.test(s), app = h.apps.length > 0 || !!h.miss, dur = durs.length > 0, n = h.m; h.whole = has(/폰|전체|통째|^(전부|모두|다)(막|잠|못)/) && !/폰트/.test(s);
+  // ⑤ 하려는 일
+  const back = has(/(막|차단|금지|숨|잠(긴|근|궈|가둔)|삭제|지운|못[가-힣]{1,3}게|안[가-힣]{1,3}게)(?!고)[가-힣·]{0,10}(풀어|풀고|풀래|풀게|풀수|풀었|열어|해제|취소|깔아|설치)/) || has(/(막|차단|숨|못[가-힣]{1,3}게|안[가-힣]{1,3}게)(한|은|던|해둔|해놓은|해놨던|아둔|아놓은|아놨던)[가-힣·]{0,8}(되게|쓰게|하게|보게|보이게)/) && !has(/(풀|해제)[가-힣]{0,3}못|못풀/) || has(/다시[가-힣]{0,4}(보이게|나오게|깔아)/),
+    noOpen = has(/(풀|열|허용|허락|해제)(어|아)?(주|하)?지(는|도)?(마|말|않)|더주지(마|말|않)|못풀게|안풀리게/), neg = has(/(막|잠그|잠구|차단|제한|금지|끄|닫|지우|삭제)(하)?지(는)?(마|말|않)|(제한|잠금)(을|를)?(걸|하)지(는)?(마|말|않)|안(막|잠)(아|가|그|기|히|겨)(셔)?(도|게)/), BLOCK = !neg && !back && has(/못(쓰|하|보|열|들어가|켜|놀|깔|나오|설치하)(게|도록|게끔)|안(되|돼|열리|보이|쓰|하|보|나오|나와|켜지)(게|도록)|(쓰|하|보|깔)지(를)?못하(게|도록)|막아|막고|막자|막을|막게|막기|막으|막았으면|막어|차단(?!(을|를)?(풀|해제|취소|된|돼|되))|금지|숨겨|숨기|지워|지우|삭제|없애|닫아|닫고/),
+    over = has(/(시간|분)(을|를)?(이상|넘|초과|다쓰|쓰고나|쓰면|지나면)/), state = has(/(시간|분)(씩|이나|넘게|정도|도)*(봐요|봐서|봤|본대|보네|보더|해요|해서|했|한대|하네|하더|써요|써서|썼|쓴대|쓰네|쓰더)/), today = has(/오늘(?!부터)|지금/) && !/매일|날마다/.test(s) && !h.set && h.days !== 'two',
+    UNLOCK = has(/잠금(을|를|좀)?(풀|해제)|잠(긴|근|궈둔|가둔)(것|거|폰|앱)?(을|를|좀)?(풀|열)/), LOCK = !neg && !UNLOCK && !back && !noOpen && has(/잠갔(다|으)|잠기게|잠겼으면|꺼지게|꺼졌으면|안켜지게|잠가|잠궈|잠그|잠구|잠금|압수|정지시|폰(을|를|좀)?못쓰게/), OPEN = !noOpen && (neg || back || UNLOCK || has(/풀어|풀고|풀기|풀자|풀래|풀게|풀었으면|열어|열고|열기|열자|열래|열었으면|해제|허용|허락|(쓸|볼|할)수있게|쓰게|보게|하게|되게|가능하게|차단(을|를)?(풀|해제|취소)/) && !BLOCK),
+    MORE = has(/더(줄(?!여|이|어)|시|들|이용|줘|주|쓰|하게|하고|보게|달|늘|했|쓸|해|있|요|$)|더\d|추가|연장|늘려|늘리|늘었|보너스/) && !has(/더(이상|못)/) && !noOpen && !has(/안(주고|줄래|주려|줄거|줄려)|(추가|보너스|더준)[가-힣0-9]{0,6}취소|도로/), OFF = has(/꺼|끄|해제|없애|취소|풀|빼/), BAD = has(/(볼|쓸|할|열)수(가)?없|안(되|돼|됨|된|가|찍|들|됩|열|나오|나와|떠|뜨|켜|보이|보여|눌|움|터|와|오|울|들|걸|받|잠|막|바뀌|먹|깔|들어)|못(걸|받|들어|쓰고|쓴|열|해요|하고|보고)|이상|먹통|오류|에러|느려|느리|렉|멈|버벅|튕|꺼져|꺼지|고장|왜|안온|막혀있/) && !BLOCK && !neg,
+    SLOW = has(/느려|느리|렉|멈|버벅|먹통/), DT = has(/취침|잘시간|자는시간|잠자|잠잘|밤(에|마다|늦게|시간)|매일밤|새벽(에|까지)|자기전|자야|일찍자/), AC = /학원|공부(시간|할)|수업|학교|독서실|과외/.test(fl.replace(/(학교|학원)(가는날|홈페이지|앱|위치)/g, '')), LATER = dur && has(/(분|시간)(있다|뒤|후|이따)/) && !has(/(뒤|후)에?풀/), WEB = h.web || has(/사이트|인터넷|홈페이지|웹|검색|크롬|네이버(에|들어|검색)/) || !!h.addr;
+  if(!app && unk) h.unk = unk;
+  const go = (d, x) => {
+    const each = h.days === 'all' || has(/매일|날마다|씩/), sch = k => { x = { k, s:'', e:'' }; d = 'sched'; };
+    if((d === 'schoff' && h.set) || (d === 'sched' && h.set && !clocks.length && has(/꺼|끄|빼|해제|없애|풀/))){ x = { k:x.k }; d = 'schday'; } else if(d === 'schoff' && has(/오늘(?!부터)|내일|이번주/)) d = x.k === 'dt2' ? 'acskip' : 'dttoday'; else if(d === 'acskip' && (h.set || has(/이번주|다음주|방학/))){ x = { k:'dt2' }; d = 'schday'; }
+    else if(d === 'limoff' && h.set && !h.apps.length && !h.miss){ d = 'time'; delete h.m; } else if(d === 'limoff' && h.set){ d = 'time'; delete h.m; } else if(d === 'limoff' && today){ d = 'more'; delete h.m; }
+    else if(d === 'more' && (h.set || each)){ d = 'time'; delete h.m; } else if(d === 'lock' && each && !(x && x.till)) sch('dt2');
+    if(d === 'time' && has(/(시간|분)(만|씩|을|를|정도)*(줄|빼|덜)/) && !has(/(시간|분)(으)?로/)) delete h.m;   // 「30분 줄여 줘」 — 30분으로인지 30분만큼인지 모른다
+    h.ac = AC; h.open = OPEN; if(!/^(more|time|lock|block|why|why0|limoff|appclock|app|durs|huh)$/.test(d)) delete h.unk; 
+    // 🔴 길거나 사정 · 조건 · 부정이 섞인 말은 바로 처리하지 않는다 → 화면이 「이런 부탁이십니까?」로 풀어서 되묻는다(mgGuess)
+    h.care = !!(left || (d === 'sched' && OPEN) || h.many || neg || back || noOpen || state || over || t.split(' ').filter(Boolean).length > 8 || clocks.length > 2 || (clocks.length > 1 && !clocks.some(c => c.tail)) ||
+      has(/내일만|빼고|빼구|말고|제외|나머지|넘(게|으|어)|이상|때문|라서|니까|는데|은데|인데|더라|대요|다고|하면|다면|면서|느라|으니|지만|그리고|근데|대신|까지만|처럼|만큼|아니라|아닌|때는|동안|있다가|이따|다음주|이번주|번갈/));
+    return Object.assign(h, { do:d }, x || {}); };   // unk(모르는 이름)는 앱이 걸린 일에서만 뜻이 있다
+  if(!s && !h.addr) return go('empty');
+  if(h.addr) return go(BLOCK ? 'siteoff' : 'site');
+  if(has(/잃어|분실|도난|훔쳐/)) return go('lost');
+  if(has(/위치|어디(있|야|에|쯤|고|니|래|예요|인지)(?!서)/) && !has(/설정|메뉴|버튼|화면/) && !app) return go('where');
+  if(has(/깨졌|깨짐|깨져|깨진|액정|충전|배터리|침수|물에(빠|젖)|안켜(져|지|짐|집)|고장/) && !(app && !has(/깨|액정|충전|배터리/))) return go('broken');
+  if(has(/비번|비밀번호|패턴|암호|핀번호/)) return go('pw');
+  if(has(/요금|통신비|약정|위약|기기변경|기변|번호(변경|바꾸|이동)|개통|해지|유심|할부|데이터(요금|무제한|추가|다썼|부족)/)) return go('money');
+  if(has(/비번|비밀번호|패턴|암호|핀번호/)) return go('pw');
+  if(has(/되돌려|되돌리|원래대로/)) return go('undo');
+  if(has(/매장|직원|상담|영업시간|사장님|원격/)) return go('store');
+  if(has(/무음|진동|벨소리|소리(가|를|좀)?(안|켜|키|나게|크게)/)) return go('sound');
+  if(has(/모르는번호|스팸|저장안된번호/)) return go('spam');
+  if(has(/전화|통화|문자|메시지/) && !has(/전화번호|전화앱|메시지앱/) && (BAD || OPEN || has(/(걸|받|오)(게|도록)/)) && !LOCK && !BLOCK) return go('call', { call:has(/문자|메시지/) ? 'sms' : has(/걸/) ? 'out' : has(/받|안(와|오|울)/) ? 'in' : '' });
+  if(has(/(구글|계정)[가-힣]{0,4}(로그인|비번|인증)|로그인[가-힣]{0,2}구글/) && !app) return go('account');
+  if(h.apps.includes('com.kakao.talk') && has(/로그인|인증|오픈채팅|오픈톡|링크|사진|파일|숏폼|지금탭/)) return go(BLOCK ? 'kakaoset' : 'kakao');
+  if(has(/오픈채팅|숏폼/) && BLOCK) return go('kakaoset');
+  if(has(/뚫|우회|(막|차단|잠)[가-힣]{0,4}(는데|은데|지만|했는데)[가-힣·]{0,8}(열|되|돼|써|쓰|하고|봐|보고|들어)/) && !has(/안(열|되|돼|보)/)) return go('leak');
+  if(noOpen && !BLOCK && !LOCK) return go(app ? 'app' : 'huh');
+  if(has(/설정[가-힣]{0,4}안|안(바뀌|먹|잠|막)|적용(이)?안/) && !neg && !/동안(잠|막)/.test(s)) return go('resend');
+  if(h.play || has(/깔|설치|다운(받|로드)|내려받/) && !has(/깔린|깔려있/)) { if(BLOCK || (h.play && LOCK)) return go('playoff'); if(app && back) return go('install'); if(has(/깔(았|려도|아도)/) && BAD || has(/안깔|못깔|설치(가)?안/)) return go(app ? 'why' : 'installno'); if(/유튜브$|인스타그램/.test(h.miss || '')) return go('add'); return go('install'); }
+  if(!dur && !BLOCK && !OPEN && !LOCK && !MORE && has(/얼마나|몇(시간|분)|얼마동안|뭐(하|했|봤|봐|보)|뭘(하|했|봤|봐|보)|무엇을|무슨앱|어떤앱|많이(쓴|썼|해|하|봐|본|쓰|봤)|사용(기록|시간|량)|쓴시간|통계|현황|썼(어|나|니|는지|지)/)) return go('report');
+  if(AC && has(/안(가|감|갔|간)|쉬(어|는|니|자)|쉼|방학|휴강|빠져|빠짐|취소/)) return go('acskip');
+  if(AC && dur && OPEN) return go('acopen');
+  if((DT || AC) && app && OPEN && !dur) return go('ignore');
+  if((DT || AC) && OFF && !clocks.length && (!BLOCK || has(/(취침|학원|공부)시간(을|를|좀)*없애/)) && !dur) return go('schoff', { k:AC ? 'dt2' : 'dt' });
+  if(LATER && (LOCK || BLOCK)) return go('later');
+  if((DT || AC) && app && BLOCK && !dur) return go('appclock');
+  if((DT || AC) && has(/(취침|잘|자는|학원|공부)시간(을|를|좀)*(\d+(시간|분))?[가-힣]{0,2}(늘|줄|늦|당|바꿔|미뤄)/) && !clocks.length) return go('sched', { k:AC ? 'dt2' : 'dt', s:'', e:'' });
+  if(/⏰[가-힣]{0,3}⏰까지/.test(s) && OPEN && !LOCK && !BLOCK && !DT && !AC && !has(/공부만|공부하게/) || has(/나머지(는|시간)/)) { if(clocks.length) return go('sched', { k:'dt', s:'', e:'' }); }
+  const only = clocks.length === 1 && clocks[0].tail === '까지' && (OPEN || has(/까지만/)) && !LOCK && !BLOCK && !today && !has(/(풀|잠금|취침|학원)/), fin = clocks.length === 1 && has(/⏰[가-힣]{0,2}(끝|마치)|끝나는⏰|⏰[가-힣]{0,2}풀리/);
+  if(only && !app){ clocks[0].tail = '부터'; } if(fin) clocks[0].tail = '까지';
+  if(clocks.length && app && (BLOCK || LOCK || OPEN || has(/만/))) return go('appclock');
+  if((clocks.length || DT || AC) && (LOCK || BLOCK || only || fin || clocks.length > 1 || (clocks.length && (DT || AC)) || (!app && has(/(시간|설정)(좀)?(정해|설정|맞춰|바꿔|해)/))) && !MORE && !(dur && !clocks.length)){
+    if(clocks.length > 1 && !clocks.some(c => c.tail) && !/아침|새벽|오전/.test(clocks[1].mk) && !has(/일어나|풀|깨|사이/)){ if(has(/⏰에서⏰(으)?로/)) clocks.shift(); else if(clocks[0].h === clocks[1].h) clocks.pop(); else if(wd && we){ clocks.length = 0; delete h.set; } }
+    const a = clocks.find(c => c.tail === '부터') || (clocks.length > 1 || (clocks[0] && clocks[0].tail !== '까지') ? clocks[0] : null), b = clocks.find(c => c !== a && (c.tail === '까지' || clocks.length > 1)) || null, p2 = x => String(x).padStart(2, '0'), f = (c, hh) => p2(hh % 24) + ':' + p2(c.m);
+    if(!a && b && LOCK && !DT && !AC && !h.days && !h.set) return go('lock', { till:b });   // 「10시까지 잠가 줘」 = 지금부터
+    const pm = c => /오후|저녁|밤/.test(c.mk) ? (c.h === 12 ? (c.mk === '밤' ? 0 : 12) : c.h < 12 ? (c.mk === '밤' && c.h < 5 ? c.h : c.h + 12) : c.h) : /오전|새벽|아침/.test(c.mk) ? (c.h === 12 ? 0 : c.h) : c.mk === '낮' ? (c.h < 6 ? c.h + 12 : c.h) : null;
+    let k = AC ? 'dt2' : DT ? 'dt' : ''; let sh = null, eh = null;
+    if(a){ sh = pm(a); if(sh == null) sh = a.h > 12 ? a.h : k === 'dt2' ? (a.h < 9 ? a.h + 12 : a.h) : k === 'dt' ? (a.h >= 6 && a.h <= 11 ? a.h + 12 : a.h === 12 ? 0 : a.h) : b && (b.mk === '아침' || b.mk === '새벽' || b.mk === '오전' || b.h < a.h && a.h >= 8 && a.h <= 11) ? a.h + 12 : a.h >= 9 && a.h <= 11 && !b ? a.h + 12 : a.h === 12 ? 12 : a.h < 9 ? a.h + 12 : a.h; }
+    if(!k && sh == null && /밤/.test(text)) k = 'dt';
+    if(!k) k = sh != null && (sh % 24 >= 20 || sh % 24 <= 5) ? 'dt' : !a && b && pm(b) != null && pm(b) <= 12 ? 'dt' : 'dt2';
+    if(b){ eh = pm(b); if(eh == null && a && /오전|아침|새벽/.test(a.mk) && k === 'dt2') eh = b.h > a.h ? b.h : b.h + 12; if(eh == null) eh = b.h > 12 ? b.h : k === 'dt' ? b.h % 12 : sh != null && b.h <= sh && b.h + 12 > sh ? b.h + 12 : b.h < 9 ? b.h + 12 : b.h; }
+    const vague = !AC && !DT && [a, b].every(c => !c || !c.mk) && ((a && b && b.h > a.h && a.h >= 6) || (a && !b && a.h === 12)); if(vague) sh = eh = null;   // 「8시부터 10시까지」 — 아침인지 밤인지 모르면 시각을 다시 여쭤본다
+    return go('sched', { k, s:sh == null ? '' : f(a, sh), e:eh == null ? '' : f(b, eh) });
+  }
+  if(has(/(제한|한도)[가-힣]{0,3}(없애|풀|해제|꺼|끄|취소|빼)|무제한/) && !(BLOCK && !has(/제한|한도/))) return go('limoff', { un:has(/무제한/) });
+  const why = dur && has(/왜|잠겼|안되(요|네)|안돼/) && !BLOCK && !LOCK && !OPEN;
+  if(why) return go(app ? 'why' : 'why0');
+  if(state && !LOCK && !MORE && !OPEN && durs.length < 2){ delete h.m; delete h.days; if(!BLOCK) return go(app ? 'app' : 'worry'); return go(app ? 'block' : h.whole ? 'lock' : 'block'); }
+  if(dur && !MORE && !BLOCK && !LOCK && has(/풀어|열어/) && !h.set && !h.days) return go('more');
+  if(dur && today && !MORE && !BLOCK && !LOCK) return go(app ? 'app' : 'durs');
+  if(dur && over && !MORE) return go('time');
+  if(dur && BLOCK && app && !h.days && !h.set && !has(/까지/)){ delete h.m; return go('block'); }
+  if(dur && !MORE && (BLOCK || /만|씩|하루|매일/.test(s)) && !LOCK && (app || !BLOCK)) return go('time');
+  if((BLOCK || LOCK) && has(/(빼고|빼구|제외하고|말고는)[가-힣]{0,4}(나머지|전부|모두|다|싹)/)){ h.keep = h.apps.slice(); h.apps = []; delete h.miss; delete h.unk; return go('except'); }
+  if(BLOCK && !(LOCK && !app)) return go(app || !h.whole ? (WEB && !app ? 'webblock' : 'block') : 'lock');
+  if(MORE && !LOCK) return go('more');
+  if(LOCK) return go(app ? 'block' : 'lock', has(/풀(어|때)[가-힣]{0,6}까지|계속/) ? { m:-1 } : clocks.some(c => c.tail === '까지') ? { till:clocks.find(c => c.tail === '까지') } : {});
+  if(dur && (OPEN || h.set || h.days || has(/제한|한도|정해|줄여/))) return go('time');
+  if(BAD){ if(has(/잠(겨|겼|긴)|안풀/) && !app) return go('why0'); if(WEB && !app) return go('site'); if(app) return go('why'); if(SLOW) return go('slow'); return go(has(/앱|어플/) || (unk && !h.whole) ? 'why' : 'odd'); }
+  if(OPEN){ if(app) return go('why'); if(WEB) return go('site'); return go(unk && !h.whole ? 'why' : 'why0'); }
+  if(WEB && !app) return go('site');
+  if(DT || AC) return go('sched', { k:AC ? 'dt2' : 'dt', s:'', e:'' });
+  if(has(/걱정|중독|말을?안들|하루종일|폰만|게임만/)) return go('worry');
+  if(has(/살펴|점검|추천|알아서|상태/)) return go('report');
+  if(has(/시간(을|좀)?(제한|정해|설정|줄여|줄이)|제한|한도/)) return go('time');
+  if(!app && has(/^(안녕|고마|감사|수고|반가)/)) return go('hello');
+  return go(app ? 'app' : dur ? 'durs' : 'huh');
+}
+
+/** 말로 부탁하는 칸 — 첫 화면과 「못 알아들었습니다」 화면에 같이 쓴다 */
+const mgMicOk = () => !!(window.webkitSpeechRecognition || window.SpeechRecognition) && !/KAKAOTALK|NAVER|; wv\)/i.test(navigator.userAgent);
+function mgBar(val, chips, big){
+  const C = (MG.chips = chips || []), mic = !big && mgMicOk();
+  return '<div class="mgrBar"><input id="mgrTalk" type="text" enterkeyhint="send" maxlength="100" autocomplete="off" placeholder="말하듯 적어 주세요" value="' + esc(val || '') + '" onkeydown="if(event.key===\'Enter\'&&!event.isComposing){event.preventDefault();mgTalk()}">' +
+    (mic ? '<button class="mgrMic" id="mgrMic" aria-label="말로 하기" onclick="mgMic()">🎤</button>' : '') + '<button class="mgrGo" onclick="mgTalk()">부탁</button></div>' +
+    (C.length ? '<div class="mgrChips">' + C.map((c, i) => '<button onclick="mgChip(' + i + ')">' + esc(c.t) + '</button>').join('') + '</div>' : '');
+}
+/** 지난번에 한 부탁이 있으면 그것을, 없으면 이 아이 폰에 맞는 보기를 */
+function mgChips(){
+  const R = mgRecent().map(r => ({ t:r.t, r })), w = mgWk(), top = (w && w.top[0]) || null, a = top && (ST.apps || []).some(x => x.app_package === top.p) && appStateOf(top.p), p = ST.pol;
+  const ex = [ a && a.bonusOk && !a.blocked && !a.isHid ? top.n + ' 30분 더 줘' : limitState().has ? '30분 더 줘' : '하루 2시간만 쓰게 해 줘', p.dt_enabled === 'true' ? '지금 1시간 잠가 줘' : '밤 10시에 잠가 줘' ];
+  if(R.some(x => /more$/.test(x.r.k))) ex.shift();   // 지난번 부탁과 같은 보기는 뺀다
+  return R.concat(ex.map(t => ({ t }))).slice(0, 2);
+}
+function mgChip(i){
+  const c = MG.chips[i]; if(!c || MG.busy || Date.now() - MG.at < 350) return;
+  if(!c.r) return mgTalk(c.t);
+  MG.a = Object.assign({ log:[c.t], quick:1 }, mgCopy(c.r.a)); mgGo({ more:mgMoreAll, appmore:mgMoreApp, lock:mgLock }[c.r.k]);
+}
+const mgRecKey = () => 'mg_recent_' + ST.code;
+function mgRecent(){ try{ return (JSON.parse(localStorage.getItem(mgRecKey()) || '[]') || []).filter(r => r && r.t && r.a && (r.k !== 'appmore' || (ST.apps || []).some(a => a.app_package === r.a.pkg))).slice(0, 2); }catch(e){ return []; } }
+/** 자주 되풀이되는 부탁(시간 더 주기 · 지금 잠그기)만 이 폰에 적어 둔다 */
+function mgRemember(){
+  const A = MG.a, k = { bonus:'more', appbonus:'appmore', lock:'lock' }[A.kind]; if(!k || !(A.m > 0)) return;
+  const r = { k, t:(k === 'lock' ? '폰 ' + minLabel(A.m) + ' 잠그기' : (k === 'more' ? '폰 ' : _appNm(A.pkg) + ' ') + minLabel(A.m) + ' 더 주기'), a:{ pm:A.m, pk:k === 'lock' ? 'lock' : 'more' } };
+  if(k === 'appmore') Object.assign(r.a, { pkg:A.pkg, job:'more' });
+  try{ localStorage.setItem(mgRecKey(), JSON.stringify([r].concat(mgRecent().filter(x => x.t !== r.t)).slice(0, 2))); }catch(e){}
+}
+/** 🎤 말로 하기 — 브라우저 기능(크롬이 글로 바꿔 준다). 안 되는 폰은 자판의 마이크를 알려 드린다 */
+let MG_REC = null;
+function mgMic(){
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition, b = document.getElementById('mgrMic'), el = document.getElementById('mgrTalk'); if(!R || !el || MG.busy) return;
+  if(MG_REC){ const r = MG_REC; try{ r.stop(); }catch(e){} setTimeout(() => { if(MG_REC === r) mgMicOff(); }, 1500); return; }
+  const no = () => { toast('글자판에 있는 🎤 단추를 눌러 말씀해 주세요'); const x = document.getElementById('mgrTalk'); if(x) x.focus(); };
+  const code = ST.code, here = () => !document.getElementById('scSub').classList.contains('hide') && document.getElementById('sTitle').textContent === MG_NAME && ST.code === code && !!document.getElementById('mgrTalk');   // 🔴 다른 화면 · 다른 아이로 넘어간 뒤에는 듣던 말을 버린다
+  let got = '', err = '', r; try{ r = new R(); }catch(e){ return no(); }
+  r.lang = 'ko-KR'; r.interimResults = true; r.maxAlternatives = 1;
+  r.onresult = e => { got = Array.from(e.results).map(x => x[0].transcript).join(' ').trim(); const x = document.getElementById('mgrTalk'); if(x) x.value = got; };
+  r.onerror = e => { err = e.error || 'x'; };
+  r.onend = () => { mgMicUi(); if(!here()) return;
+    if(got) return mgTalk(got); if(!err || err === 'no-speech') toast('말씀이 안 들렸습니다. 한 번 더 눌러 주세요'); else if(err !== 'aborted') no(); };
+  try{ r.start(); MG_REC = r; if(b) b.classList.add('on'); el.value = ''; el.placeholder = '듣고 있습니다…';
+    const t0 = Date.now(), iv = setInterval(() => { if(MG_REC !== r) return clearInterval(iv); if(!here() || document.hidden) return mgMicOff(); if(Date.now() - t0 > 15000){ if(got) try{ r.stop(); }catch(e){} else { mgMicOff(); no(); } clearInterval(iv); } }, 400);   // 아무 소식이 없으면 놓아준다
+  }catch(e){ MG_REC = null; no(); }
+}
+function mgMicUi(){ MG_REC = null; const x = document.getElementById('mgrMic'), y = document.getElementById('mgrTalk'); if(x) x.classList.remove('on'); if(y) y.placeholder = '말하듯 적어 주세요'; }
+function mgMicOff(){ if(MG_REC){ const r = MG_REC; r.onend = null; mgMicUi(); try{ r.abort(); }catch(e){} } }
+function mgTalk(v){
+  if(MG.busy || Date.now() - MG.at < 350) return;
+  const el = document.getElementById('mgrTalk'), tx = String(v || (el && el.value) || '').trim(); if(!tx){ toast('어떤 부탁인지 적어 주세요'); if(el) el.focus(); return; }
+  if(el) el.blur();
+  const who = kids().map(k => k.name).concat([ST.name, ST.dev && ST.dev.child_name]), h = mgHear(tx, mgAppList(), who);
+  if(h.do === 'empty') return toast('어떤 부탁인지 적어 주세요');
+  MG.tx = tx; MG.a = { log:[tx], said:1, h }; mgDo();
+}
+/** 알아들은 부탁 → 원래 질문 화면. 이미 말한 것(시간 · 요일 · 시각)은 다시 안 묻는다 */
+function mgDo(){
+  const A = MG.a, h = A.h, p = ST.pol, btn = (q, d, o) => mgGo(() => ({ q, d, opts:o.concat([{ i:'👌', t:'괜찮습니다', c:'lite', log:false, go:mgExit }]) }));
+  const jobs = /^(more|time|block|why|limoff|app|leak|appclock)$/;
+  if(h.apps.length > 1 && jobs.test(h.do)) return mgGo(mgWhich);
+  if(h.apps.length) A.pkg = h.apps[0];
+  if(h.miss && !h.apps.length && (jobs.test(h.do) || h.do === 'ignore')) return mgGo(mgMiss);
+  const day1 = new Date().getDay();
+  if(h.tmr && (/^(more|acskip|acopen)$/.test(h.do) || (h.do === 'lock' && !/까지/.test(h.said)))) return btn('내일 것은 미리 바꿔 둘 수 없습니다', '내일 다시 말씀해 주시면 바로 바꿔 드립니다.', [h.do === 'acskip' || h.do === 'acopen' ? { i:'📅', t:'학원 요일 · 시각 바꾸기', go:() => { MG.a.sch = 'dt2'; mgGo(mgSchDays); } } : h.do === 'lock' ? { i:'🌙', t:'날마다 잠기는 시간 정하기', go:() => mgGo(mgSched) } : { i:'⏱', t:'요일마다 쓸 시간 정하기', go:() => { MG.a.scope = 'all'; mgGo(mgTimeDays); } }]);
+  if(!A.sure && (h.unk || h.care) && (/^(more|time|block|lock|limoff|sched|schoff|acskip|acopen|playoff)$/.test(h.do) || (h.unk && /^why0?$/.test(h.do)))) return mgGo(mgGuess);
+  if(h.do === 'time'){ if(h.today && !h.set && h.days !== 'two'){ h.set = [day1]; delete h.days; A.note = '오늘만이 아니라 매주 ' + DAYS[day1] + '요일에 적용됩니다'; } else if(h.tmr) A.note = '내일부터가 아니라 지금 바로 적용됩니다'; }
+  if(h.many && /^(more|time|lock)$/.test(h.do)) delete h.m;                                                 // 시간을 두 번 말하면 어느 쪽인지 여쭤본다
+  const min = (pk, lo, hi) => { if(h.m >= lo && h.m <= hi){ A.pm = h.m; A.pk = pk; } };
+  const days = () => { if(h.days === 'two'){ A.days = 'two'; A.m1 = h.m1; A.m = h.m2; } else if(h.set){ A.days = 'set'; A.dset = h.set; } else if(h.days) A.days = 'all'; };
+  const pick = j => { A.job = j; mgGo(mgApp); };
+  switch(h.do){
+    case 'more': min('more', 5, 600); if(A.pkg){ A.job = 'more'; return mgGo(mgMoreApp); } return mgGo(A.pm || h.whole ? mgMoreAll : mgMore);
+    case 'time': {
+      if(h.m === 0 && A.pkg && h.days !== 'two' && !h.set){ A.job = 'block'; return mgGo(mgBlock); }
+      min('time', 5, 1440); days(); A.scope = A.pkg ? 'app' : 'all';
+      if(!A.pkg && !h.whole && h.m == null) return mgGo(mgTime);
+      const ask = k => Math.min(A.m1, A.m) >= 5 && Math.max(A.m1, A.m) <= 1440 ? mgAsk(k) : (delete A.m1, delete A.m, mgGo(k === 'limit' ? mgTimeDays : mgAppTime));
+      if(A.pkg){ A.job = 'time'; const s = mgAppTime(); if(!s.ok || !A.days) return mgGo(mgAppTime); return A.days === 'two' ? ask('apptime') : mgGo(mgAppMin); }
+      return !A.days ? mgGo(mgTimeDays) : A.days === 'two' ? ask('limit') : mgGo(mgTimeMin);
+    }
+    case 'block': if(!A.pkg) return pick('block'); A.job = 'block'; return mgGo(mgBlock);
+    case 'why': if(!A.pkg) return pick('why'); return mgGo(mgAppWhy);
+    case 'why0': return mgGo(mgWhy);
+    case 'leak': if(!A.pkg) return mgGo(mgLeak); return mgTopic('막아 둔 앱을 쓰고 있음', '어떤 길로 열렸는지 매장에서 찾아 막아 드립니다.', mgResend);
+    case 'app': return mgGo(mgAppAsk);
+    case 'durs': return mgGo(mgDurAsk);
+    case 'limoff': if(A.pkg){ const s = appStateOf(A.pkg), x = mgAppTime(); if(!x.ok) return mgGo(mgAppTime); if(s.blocked || s.isHid) return mgGo(mgUnblock); if(h.un){ A.mode = 'UNLIMITED'; return mgAsk('appmode'); } if(s.m.mode !== 'WEEKLY') return mgGo(mgAppWhy); A.mode = mgAutoApp(A.pkg) ? 'UNLIMITED' : 'NONE';   // 🔴 처음부터 막아 두는 앱은 시간만 없애면 폰이 다시 막는다(AutoBlock)
+      return mgAsk('appmode'); }
+      return p.daily_limit_enabled === 'true' ? mgAsk('limoff') : btn('하루 시간 제한은 ' + mgB('이미 꺼져 있습니다'), '아이가 지금 못 쓰고 있다면 왜 그런지 봐 드리겠습니다.', [{ i:'🔎', t:'왜 안 되는지 보기', go:() => mgGo(mgWhy) }]);
+    case 'lock': if(h.till){ A.till = mgTill(h.till); A.m = -3; return afVer() > 0 && afVer() < FORCE_LOCK_MIN_VER ? mgGo(mgLock) : mgAsk('lock'); } if(h.m === -1){ A.pm = -1; A.pk = 'lock'; } else min('lock', 5, 1440); return mgGo(mgLock);
+    case 'later': return btn('몇 분 뒤에 잠그는 기능은 없습니다', '대신 이렇게 하실 수 있습니다.', [{ i:'🔒', t:'지금 잠그기', go:() => mgGo(mgLock) }, { i:'⏱', t:'하루에 쓸 시간 정하기', d:'시간을 다 쓰면 저절로 잠깁니다', go:() => { MG.a.scope = 'all'; mgGo(mgTimeDays); } }]);
+    case 'appclock': return btn('앱 하나만 시각을 정해 막는 기능은 없습니다', '대신 이렇게 하실 수 있습니다.', [{ i:'⏱', t:mgNm(A.pkg) + ' 하루 시간 정하기', go:() => { MG.a.job = 'time'; mgGo(mgAppTime); } }, { i:'🚫', t:mgNm(A.pkg) + ' 아예 막기', go:() => { MG.a.job = 'block'; mgGo(mgBlock); } }, { i:'🌙', t:'폰 전체를 그 시각에 잠그기', go:() => mgGo(mgSched) }]);
+    case 'schday': return btn('요일마다 켜고 끄시는 것은 ' + mgSchNm(h.k) + ' 화면에서 하실 수 있습니다', '지금 : ' + mgB(mgSchTxt(h.k)), [{ i:'📅', t:mgSchNm(h.k) + ' 화면 열기', log:false, go:() => mgLeave(h.k === 'dt2' ? openAcademy : openDt) }]);
+    case 'dttoday': return btn('취침시간을 오늘만 끄는 기능은 없습니다', '끄시면 내일 다시 켜 주셔야 합니다.', [{ i:'🌞', t:'취침시간 끄기', go:() => { MG.a.sch = 'dt'; mgAsk(p.dt_enabled === 'true' ? 'schoff' : 'sched'); } }, { i:'🕐', t:'취침시간 다시 정하기', go:() => { MG.a.sch = 'dt'; mgGo(mgSchDays); } }, { i:'🎯', t:'앱 하나만 취침시간에도 쓰게', log:false, go:() => mgLeave(openIgnoreDt) }]);
+    case 'except': return btn('몇 개만 빼고 한꺼번에 막는 단추는 없습니다', '대신 이렇게 하실 수 있습니다.', [{ i:'🌙', t:'밤 · 학원시간에 잠그고 그 앱만 쓰게', d:'잠긴 동안에도 쓸 앱을 고릅니다', go:() => mgLeave(openIgnoreDt) }, { i:'🚫', t:'막을 앱을 하나씩 고르기', go:() => { MG.a.job = 'block'; mgGo(mgApp); } }, { i:'🔒', t:'지금 폰 전체 잠그기', go:() => mgGo(mgLock) }]);
+    case 'ignore': return btn('「취침시간에도 쓰게 할 앱」에서 고르시면 됩니다', '밤에 잠긴 동안에도 고르신 앱만 열립니다.', [{ i:'🎯', t:'고르는 화면 열기', log:false, go:() => mgLeave(openIgnoreDt) }]);
+    case 'sched': {
+      const k = A.sch = h.k, hh = x => Number(x.split(':')[0]), old = k === 'dt2' && afVer() > 0 && afVer() < ACADEMY_MIN_VER;
+      // 🔴 「평일 밤」 = 다음 날 학교 가는 일~목 밤(화면의 「학교 가기 전날 밤만」과 같은 뜻)
+      const D = h.set ? (k === 'dt' && h.set.join() === '1,2,3,4,5' ? [1,2,3,4,5] : h.set.map(i => i + 1)) : h.days === 'all' ? [1,2,3,4,5,6,7] : null;
+      if(h.s && (k === 'dt' ? (hh(h.s) >= 17 || (hh(h.s) === 0 && (!D || D.length === 7))) : hh(h.s) >= 6 && hh(h.s) <= 22)) A.s = h.s;
+      if(h.e && (k === 'dt' ? hh(h.e) >= 4 && hh(h.e) <= 12 : A.s && _hm2m(h.e) > _hm2m(A.s))) A.e = h.e;
+      if(k === 'dt' && h.set && h.set.join() === '1,2,3,4,5') A.note = '다음 날 학교 가는 밤이라 일요일~목요일 밤으로 정했습니다';
+      if(old || !D) return mgGo(mgSchDays); A.wd = D; return mgSchGo();
+    }
+    case 'schoff': A.sch = h.k; return p[h.k + '_enabled'] === 'true' ? mgAsk('schoff') : btn(mgSchNm(h.k) + '은 ' + mgB('이미 꺼져 있습니다'), '', [{ i:'🕐', t:'새로 정하기', go:() => mgGo(mgSchDays) }]);
+    case 'acskip': case 'acopen': A.sch = 'dt2'; if(p.dt2_enabled !== 'true') return btn('학원시간이 ' + mgB('정해져 있지 않습니다'), '그래서 학원 때문에 잠기지는 않습니다.', [{ i:'🔎', t:'지금 왜 잠겼는지 보기', go:() => mgGo(mgWhy) }]);
+      if(h.do === 'acopen' && !liveAcademy()) return btn('지금은 학원시간이 아닙니다', '지금 열어 두셔도 학원시간이 되면 다시 잠깁니다.', [{ i:'📅', t:'오늘은 학원시간에 안 잠그기', go:() => { MG.a.m = -1; mgAsk('acopen'); } }, { i:'🕐', t:'학원시간 다시 정하기', go:() => mgGo(mgSchDays) }]);
+      if(h.do === 'acskip' && !dtParse(p['dt2_day_' + (day1 + 1)])) return btn('오늘은 원래 ' + mgB('학원시간이 없는 날') + '입니다', '', [{ i:'🕐', t:'학원시간 다시 정하기', go:() => mgGo(mgSchDays) }]);
+      A.m = h.do === 'acskip' ? -1 : Math.max(5, Math.min(600, h.m || 30)); return mgAsk('acopen');
+    case 'site': if(h.addr && HUB_ON.chrome() && !noOpenMismatch() && cleanReqAddr(h.addr)) return mgSiteGo(h.addr); return mgGo(mgSite);
+    case 'siteoff': return HUB_ON.chrome() ? btn('열어 준 사이트를 다시 막으시겠습니까?', '「열어 준 사이트」 목록에서 지우시면 막힙니다.', [{ i:'🌐', t:'목록 열기', log:false, go:() => mgLeave(openChromeHub) }]) : mgGo(mgWebOff);
+    case 'webblock': return mgGo(mgWebOff);
+    case 'install': return mgGo(mgInstall);
+    case 'installno': return mgGo(mgInstallNo);
+    case 'playoff': if(p.play_store_blocked === 'true') return btn('Play 스토어는 ' + mgB('이미 막혀 있습니다'), '아이가 새 앱을 깔 수 없습니다.', []); A.m = 1; return mgAsk('play');
+    case 'add': return mgGo(mgAdd);
+    case 'report': return mgGo(mgCheck);
+    case 'call': if(h.call){ A.call = h.call; return mgGo(mgCallWhy); } return mgGo(mgCall);
+    case 'sound': return afVer() >= 43 ? btn('아이 폰 소리는 여기서 바꾸실 수 있습니다', p.ringer_mode_now ? '지금 : ' + mgB({ normal:'소리', vibrate:'진동', silent:'무음' }[p.ringer_mode_now] || '알 수 없음') : '', [{ i:'🔔', t:'소리 · 진동 · 무음 바꾸기', log:false, go:() => mgLeave(openStealth) }]) : mgGo(mgOdd);
+    case 'spam': return btn('모르는 번호는 안 울리게 하실 수 있습니다', '지금 : ' + (p.unknown_call_blocked === 'true' ? mgB('막고 있습니다') : '막지 않습니다'), [{ i:'📵', t:'모르는 번호 막기 화면 열기', log:false, go:() => mgLeave(openUnknownCall) }]);
+    case 'kakaoset': return btn('카톡 안의 기능은 하나씩 막으실 수 있습니다', '오픈채팅 · 링크 · 숏폼 등', [{ i:'💬', t:'카톡 막기 화면 열기', log:false, go:() => mgLeave(openKakao) }]);
+    case 'where': return btn('아이 폰 위치를 보여 드리겠습니다', locOn() ? '' : '위치 기능이 꺼져 있습니다. 켜는 화면으로 갑니다.', [{ i:'📍', t:'위치 보기', log:false, go:() => mgLeave(openLoc) }, { i:'🔎', t:'폰을 잃어버렸습니다', go:() => mgGo(mgLost) }]);
+    case 'undo': return btn('무엇을 원래대로 할지 말씀해 주세요', '예) 「유튜브 막은 것 풀어 줘」<br>무엇을 바꾸셨는지는 「폰 사용기록」에 남아 있습니다.', [{ i:'✍️', t:'다시 말하기', log:false, go:mgRestart }, { i:'🔎', t:'폰 사용기록 보기', log:false, go:() => mgLeave(openActivity) }]);
+    case 'resend': return mgTopic('바꾼 설정이 아이 폰에 안 먹힘', '아이 폰이 왜 설정을 못 받는지 매장에서 확인해야 합니다.', mgResend);
+    case 'slow': return mgTopic('폰이 느리거나 멈춤', '', mgReboot);
+    case 'store': A.memo = h.said; return mgTopic('매장 상담', '적어 주신 내용을 매장에 그대로 보내 드립니다.');
+    case 'hello': return mgGo(() => ({ q:'언제든 편하게 말씀해 주세요', d:'아이 폰을 바꾸고 싶으실 때 적어 주시면 됩니다.', box:mgBar('', mgChips()), opts:[{ i:'🙋', t:'무엇을 할 수 있는지 보기', log:false, go:mgRestart }] }));
+    case 'empty': return;
+  }
+  mgGo({ lost:mgLost, broken:mgBroken, money:mgMoney, pw:mgPw, kakao:mgKakao, account:mgPwAcc, odd:mgOdd, worry:mgWorry }[h.do] || mgHuh);
+}
+/** {h,m,mk} → 다음에 그 시각이 되는 때(ms) */
+function mgTill(c){
+  const pm = /오후|저녁|밤/.test(c.mk) && c.h < 12 && !(c.mk === '밤' && c.h < 5), L = c.mk ? [pm || (c.mk === '낮' && c.h < 6) ? c.h + 12 : c.h === 12 && c.mk !== '낮' && c.mk !== '오후' ? 0 : c.h] : c.h > 12 ? [c.h] : [c.h % 12, c.h % 12 + 12];
+  return Math.min(...L.map(h => { const d = new Date(); d.setHours(h % 24, c.m, 0, 0); if(d.getTime() < Date.now() + 60000) d.setDate(d.getDate() + 1); return d.getTime(); }));
+}
+function mgWhich(){ const h = MG.a.h; return { q:'하나씩 도와드리겠습니다', d:'어느 앱부터 할까요?', opts:h.apps.slice(0, 8).map(p => ({ i:'🎯', t:mgNm(p), log:_appNm(p), go:() => { MG.a.h.apps = [p]; mgDo(); } })).concat([{ i:'🔎', t:'이 중에 없습니다', c:'lite', log:false, go:() => mgPickApp() }]) }; }
+/** 앱 목록에서 직접 고르기 — 말한 시간은 고른 뒤에도 이어서 쓴다 */
+function mgPickApp(){
+  const h = MG.a.h; MG.a.job = { more:'more', time:'time', block:'block', lock:'block', limoff:'time', leak:'leak' }[h.do] || 'why'; delete MG.a.pkg;
+  if(h.m >= 5 && h.m <= 600 && !h.many && h.days !== 'two' && /^(more|time)$/.test(h.do)){ MG.a.pm = h.m; MG.a.pk = h.do; }
+  mgGo(mgApp);
+}
+/** 말한 앱이 아이 폰에 없다 */
+function mgMiss(){
+  const h = MG.a.h, n = h.miss, sns = /^(유튜브|인스타그램)$/.test(n), block = h.do === 'block' || h.do === 'leak';
+  return { q:'아이 폰에는 ' + mgR(esc(n)) + ' 앱이 없습니다', d:block ? '그래서 앱으로는 못 씁니다. 그런데도 쓰고 있습니까?' : '어떻게 할까요?', opts:[
+    ...(block ? [{ i:'😮', t:'네, 쓰고 있습니다', go:() => mgTopic('막아 둔 것이 열림 : ' + n, '어떤 길로 열렸는지 매장에서 찾아 막아 드립니다.') }] : [sns ? { i:'📦', t:(n === '유튜브' ? '유튜브' : '인스타 DM') + ' 쓰게 해 주기', d:'매장에 설치를 신청합니다', go:() => mgGo(mgAdd) } : { i:'🆕', t:'새 앱 깔기', go:() => mgGo(mgInstall) }]),
+    { i:'🔎', t:'앱 목록에서 고르기', log:false, go:mgPickApp }, { i:'👌', t:'괜찮습니다', c:'lite', log:false, go:mgExit } ] };
+}
+/** 알아들은 부탁을 쉬운 말로 풀어 쓴다 — 「이런 부탁이십니까?」 단추 글 */
+function mgSaid(h){
+  const n = h.apps.length ? _appNm(h.apps[0]) + ' ' : '폰 전체 ', ok = h.m >= 5 && h.m <= 1440 && !h.many, m = ok ? minLabel(h.m) : '', D = L => L.length === 7 ? '매일' : L.length === 5 && !L.includes(0) && !L.includes(6) ? '평일' : L.join() === '0,6' ? '주말' : [1,2,3,4,5,6,0].filter(i => L.includes(i)).map(i => DAYS[i]).join('·') + '요일';
+  const day = h.set ? D(h.set) + ' ' : h.days === 'all' ? '매일 ' : '';
+  switch(h.do){
+    case 'more': return n + '시간을 오늘만 ' + (m ? m + ' ' : '') + '더 주기';
+    case 'time': return h.days === 'two' ? n + '평일 ' + minLabel(h.m1) + ' · 주말 ' + minLabel(h.m2) + '만 쓰게 하기' : m ? n + (day || '하루 ') + m + '만 쓰게 하기' : n + '하루에 쓸 시간 정하기';
+    case 'block': return h.apps.length ? n + '앱 못 쓰게 막기' : '앱 막기 (목록에서 고르기)';
+    case 'lock': return h.till ? mgClk(p2(new Date(mgTill(h.till)).getHours()) + ':' + p2(h.till.m)) + '까지 폰 잠그기' : '지금 ' + (h.m === -1 ? '풀어 줄 때까지 ' : m ? m + ' ' : '') + '폰 잠그기';
+    case 'limoff': return n + '시간 제한을 모든 요일에서 없애기';
+    case 'sched': return (h.k === 'dt' ? '밤에' : h.ac ? '학원 · 공부 시간에' : '정한 시간마다') + ' 폰 잠그기' + (h.s ? ' : ' + day + mgClk(h.s) + (h.e ? ' ~ ' + mgClk(h.e) : '부터') : '');
+    case 'schoff': return mgSchNm(h.k) + ' 끄기 (다시 켤 때까지)';
+    case 'acskip': return '오늘은 학원시간에 안 잠그기'; case 'acopen': return '학원시간에 잠깐 열기';
+    case 'playoff': return 'Play 스토어 막기'; case 'why': return h.open ? '앱 하나 열어 주기 (목록에서 고르기)' : '앱 하나가 안 됩니다 (목록에서 고르기)'; case 'why0': return '잠긴 폰 풀기';
+  }
+  return '';
+}
+/** 🔴 말이 길거나 꼬였거나 모르는 이름이 있으면 짐작해서 처리하지 않고 여쭤본다. 다른 뜻도 같이 보여 드린다 */
+function mgGuess(){
+  const h = MG.a.h, app = h.apps.length > 0, ic = { more:'➕', time:'⏱', block:'🚫', lock:'🔒', limoff:'♾️', sched:'🌙', why:'🔑', why0:'🔑' };
+  const as = (d, t) => ({ i:ic[d], t, go:() => { const x = MG.a.h, k = { said:x.said, apps:x.apps, do:d, whole:!app }; if(d === 'sched') k.k = 'dt'; MG.a.h = k; MG.a.sure = 1; delete MG.a.note; mgDo(); } });
+  const L = (app ? [['more', '오늘만 시간 더 주기'], ['time', '하루에 쓸 시간 정하기'], ['block', '못 쓰게 막기'], ['why', '열어 주기 · 안 되는 까닭 보기']] : [['more', '폰 시간을 오늘만 더 주기'], ['time', '하루에 쓸 시간 정하기'], ['lock', '지금 폰 잠그기'], ['sched', '밤에 폰 잠그기'], ['why0', '잠긴 폰 풀기']]).filter(x => x[0] !== h.do).map(x => as(x[0], x[1]));
+  const pick = { i:'🔎', t:'앱 목록에서 고르기', log:false, go:mgPickApp }, listy = !app && /^(block|why)$/.test(h.do);
+  const me = { i:ic[h.do] || '⭕', t:esc(mgSaid(h)), c:'yes', log:mgSaid(h), go:() => { const x = MG.a.h; if(listy) return mgPickApp(); MG.a.sure = 1; delete x.unk; if(!app) x.whole = true; mgDo(); } };
+  if(h.unk && !listy){ delete me.c; pick.c = 'yes'; }   // 모르는 이름이 있으면 앱일 때가 많다 — 폰 전체를 먼저 권하지 않는다
+  return { q:h.unk ? '어떤 앱입니까?' : '이런 부탁이십니까?', d:h.unk ? '아이 폰에서 「' + esc(h.unk) + '」을(를) 못 찾았습니다.' : '제가 잘못 알아들었을 수 있어 한 번 더 여쭤봅니다.', opts:(h.unk && !listy ? [pick, me] : [me])
+    .concat(L.slice(0, h.unk ? 1 : 3), [{ i:'✍️', t:'다르게 말하기', c:'lite', log:false, go:() => mgGo(mgHuh) }]) };
+}
+function mgAppAsk(){
+  const A = MG.a, pkg = A.pkg, s = appStateOf(pkg), m = A.h && A.h.m, t = m >= 5 && m <= 600 ? minLabel(m) : '', set = (pk, j) => { const B = MG.a; if(t){ B.pm = m; B.pk = pk; } B.job = j; }, shut = s.blocked || s.isHid;
+  return { q:mgNm(pkg) + ' 앱을 어떻게 할까요?', d:'지금 : ' + mgB(mgAppNow(s)) + (s.used ? ' · 오늘 사용 ' + fmtMin(s.used) : ''), opts:[
+    shut ? { i:'🔓', t:'열어 주기', go:() => mgGo(mgUnblock) } : { i:'➕', t:'오늘만 ' + (t ? t + ' ' : '시간 ') + '더 주기', go:() => { set('more', 'more'); mgGo(mgMoreApp); } },
+    { i:'⏱', t:t ? '하루 ' + t + '만 쓰게' : '하루에 쓸 시간 정하기', go:() => { set('time', 'time'); mgGo(mgAppTime); } },
+    ...(shut ? [] : [{ i:'🚫', t:'못 쓰게 막기', go:() => { MG.a.job = 'block'; mgGo(mgBlock); } }]),
+    { i:'🛠', t:'앱이 안 됩니다', go:() => mgGo(mgAppWhy) } ] };
+}
+function mgDurAsk(){
+  const m = MG.a.h.m, t = minLabel(m), ok = m >= 5 && m <= 600, set = pk => { if(ok){ MG.a.pm = m; MG.a.pk = pk; } };
+  return { q:ok ? t + ', 어떻게 할까요?' : '무엇을 도와드릴까요?', opts:[
+    { i:'➕', t:'오늘만 ' + (ok ? t + ' ' : '') + '더 주기', go:() => { set('more'); mgGo(mgMore); } }, { i:'⏱', t:ok ? '하루 ' + t + '만 쓰게' : '하루 시간 정하기', go:() => { set('time'); mgGo(mgTime); } },
+    { i:'🔒', t:ok ? '지금부터 ' + t + ' 잠그기' : '지금 잠그기', go:() => { set('lock'); mgGo(mgLock); } } ] };
+}
+function mgHuh(){
+  const tx = (MG.a.log || [])[0] || '';
+  return { q:'죄송합니다. 잘 못 알아들었습니다', d:'앱 이름과 시간을 넣어 짧게 말씀해 주시거나, 아래에서 골라 주세요.', box:mgBar('', mgChips()), opts:[
+    { i:'🙋', t:'단추로 고르기', log:false, go:mgRestart }, { i:'🤔', t:'걱정되는 점부터 말하기', go:() => mgGo(mgWorry) },
+    { i:'🏪', t:'이 말 그대로 매장에 보내기', go:() => { MG.a.memo = tx; mgTopic('기타 문의', '적어 주신 내용을 매장에 그대로 보내 드립니다.'); } } ] };
+}
+function mgWebOff(){
+  const leak = { i:'😮', t:'네, 열립니다', go:() => mgTopic('막아 둔 것이 열림 : 인터넷 검색', '어떤 길로 열렸는지 매장에서 찾아 막아 드립니다.') }, ok = { i:'👌', t:'알겠습니다', c:'lite', log:false, go:mgExit };
+  return HUB_ON.chrome()
+    ? { q:'이 폰은 ' + mgB('열어 주신 사이트만') + ' 보입니다', d:'나머지 인터넷은 이미 막혀 있습니다. 그런데 다른 곳이 열립니까?', opts:[leak, { i:'🌐', t:'열어 준 사이트 줄이기', log:false, go:() => mgLeave(openChromeHub) }, ok] }
+    : { q:'이 폰은 인터넷이 ' + mgB('이미 막혀 있습니다'), d:'그런데도 인터넷이 열립니까?', opts:[leak, ok] };
+}
+
+// ══════════ 📊 우리 아이 폰 살펴보기 (86차) — 쓴 시간을 보여 주고, 챙기면 좋은 것을 먼저 말씀드린다 ══════════
+/** 지난 14일(오늘 빼고) 하루 사용시간 · 지난 7일 앱 순위 */
+async function mgWeekLoad(){
+  const code = ST.code, day = n => new Date(Date.now() - n * 864e5).toLocaleDateString('en-CA'), sb = clientFor(ST.server);
+  try{
+    const [t, a] = await Promise.all([sb.from('usage_history').select('date,total_minutes,total_seconds').eq('device_code', code).gte('date', day(14)).lt('date', day(0)),
+      sb.from('app_usage_history').select('date,app_package,app_name,minutes').eq('device_code', code).gte('date', day(7)).lt('date', day(0)).range(0, 999)]);
+    if(code !== ST.code || t.error || a.error) return;
+    const min = {}, app = {}; (t.data || []).forEach(r => { const m = Math.round(Number(r.total_seconds || 0) / 60) || Number(r.total_minutes || 0); if(m > 0) min[r.date] = m; });
+    const avg = (x, y) => { const v = []; for(let i = x; i <= y; i++) if(min[day(i)]) v.push(min[day(i)]); return { n:v.length, m:v.length ? Math.round(v.reduce((p, q) => p + q, 0) / v.length) : 0 }; }, now = avg(1, 7);
+    (a.data || []).forEach(r => { if(!(Number(r.minutes) > 0) || /launcher|systemui|incallui|^com\.example\.studyphone$/.test(r.app_package)) return; const o = app[r.app_package] = app[r.app_package] || { p:r.app_package, n:r.app_name || r.app_package, m:0 }; o.m += Number(r.minutes); });
+    ST.week = { code, n:now.n, avg:now.m, prev:avg(8, 14), top:Object.values(app).map(o => ({ p:o.p, n:o.n, m:Math.round(o.m / Math.max(1, now.n)) })).filter(o => o.m > 0).sort((x, y) => y.m - x.m) };
+  }catch(e){ console.warn('매니저 일주일 읽기 실패:', e && e.message); }
+}
+function mgWk(){ return ST.week && ST.week.code === ST.code ? ST.week : null; }
+const mgTipKey = () => 'mg_tip_' + ST.code;
+/** 처음 제안하는 시간 = 지금 쓰는 것보다 조금 적게(2시간 아래는 10분 단위) — 갑자기 확 줄이지 않는다 */
+const mgLess = (m, lo) => { const x = m * 0.85, g = x < 120 ? 10 : 30; return Math.max(lo, Math.floor(x / g) * g); };
+/** 짐작하기 쉬운 비밀번호인가 : 111111 · 123123 · 112233 · 101010 · 123456 · 654321 */
+const mgEasyPin = v => /^(\d)\1{5}$|^(\d\d\d)\2$|^(\d)\3(\d)\4(\d)\5$|^(\d\d)\6\6$/.test(v) || (/^\d{6}$/.test(v) && ('01234567890'.includes(v) || '09876543210'.includes(v)));
+const MG_STUDY = /ebs|메가스터디|megastudy|대성마이맥|이투스|etoos|인강|강의|사전|naverdic|클래스|classroom|classcard|classting|학원|학교|공부|study|스터디|수학|영어|교육|\.edu|edu\.|콴다|qanda|열품타|듀오링고|duolingo|말해보카|시대인재|독서|밀리의|리브로|노트/i;   // 공부 앱은 줄이자고 하지 않는다
+/** 밤 11시 ~ 아침 7시 : 전 서버에서 취침시간을 켠 161대가 가장 많이 쓰는 시각(2026-12-18) · 학원시간과 겹치면 시각을 직접 여쭙는다 */
+const MG_DT11 = () => ({ sch:'dt', wd:[1,2,3,4,5,6,7], s:'23:00', e:'07:00' });
+function mgDtOk(x){ const k = MG.a; MG.a = Object.assign({ kind:'sched' }, x || MG_DT11()); let r = null; try{ r = mgPlan(); }catch(e){} MG.a = k; return !!r && !r.err; }
+function mgTips(){
+  const p = ST.pol, w = mgWk(), o = [], lim = [1,2,3,4,5,6,7].map(i => Number(p['limit_day_' + i] ?? -1));
+  let off = {}; try{ off = JSON.parse(localStorage.getItem(mgTipKey()) || '{}') || {}; }catch(e){}
+  if(mgEasyPin(String(p.pin_plain || ''))) o.push({ k:'pin', i:'🔢', t:'쉬운 비밀번호 바꾸기', d:'아이가 맞힐 수 있습니다', say:'부모님 비밀번호를 <em>아이가 맞힐 수 있습니다</em>', ask:'새 번호로 바꿀까요?', go:() => mgGo(mgPwParent) });
+  if(p.play_store_blocked !== 'true' && !vendingAppBlocked() && !mgPlayLeft() && !J(p.pin_locked_apps, []).includes(VENDING_PKG)) o.push({ k:'play', i:'🔓', t:'새 앱 못 깔게 막기', d:'지금은 아이가 깔 수 있습니다', say:'지금은 아이가 <em>새 앱을 마음대로</em> 깔 수 있습니다', ask:'못 깔게 막을까요?', go:() => { MG.a.m = 1; mgAsk('play'); } });
+  if(p.daily_limit_enabled === 'true' && lim.every(v => v < 0)) o.push({ k:'lim0', i:'⏱', t:'하루 시간 정하기', d:'몇 시간인지 안 정하셔서 안 잠깁니다', say:'하루 시간을 켜 두셨는데 <em>몇 시간인지 비어</em> 있습니다', ask:'지금 정할까요?', go:() => { MG.a.scope = 'all'; mgGo(mgTimeDays); } });
+  if(p.dt_enabled === 'true' && ![1,2,3,4,5,6,7].some(i => dtParse(p['dt_day_' + i]))) o.push({ k:'dt0', i:'🌙', t:'취침시간 정하기', d:'몇 시인지 안 정하셔서 안 잠깁니다', say:'취침시간을 켜 두셨는데 <em>몇 시인지 비어</em> 있습니다', ask:'지금 정할까요?', go:() => { MG.a.sch = 'dt'; mgGo(mgSchDays); } });
+  if(w && w.n >= 4){
+    if(p.daily_limit_enabled !== 'true' && w.avg >= 120 && lim.some(v => v > 0)) o.push({ k:'lim', i:'⏱', t:'전에 정한 하루 시간 다시 켜기', d:mgWeekTxt(lim), say:'요즘 폰을 하루 <em>' + fmtMin(w.avg) + '</em>씩 씁니다', ask:'전에 정해 두신 시간으로 다시 켤까요?<br>' + mgWeekTxt(lim), log:'하루 시간 다시 켜기', go:() => { Object.assign(MG.a, { on:1, quick:0 }); mgAsk('limit'); } });
+    else if(p.daily_limit_enabled !== 'true' && w.avg >= 120 && lim.every(v => v < 0)){ const m = mgLess(w.avg, 60); o.push({ k:'lim', i:'⏱', t:'하루 ' + minLabel(m) + '으로 정하기', d:'지금은 정한 시간이 없습니다', say:'요즘 폰을 하루 <em>' + fmtMin(w.avg) + '</em>씩 씁니다', ask:'하루 ' + minLabel(m) + '으로 정할까요?', log:'하루 시간 정하기', go:() => { Object.assign(MG.a, { scope:'all', days:'all', m }); mgAsk('limit'); } }); }
+    const t = w.top.find(x => { if(x.m < 60 || (SPIKE_SKIP.has(x.p) && x.p !== 'com.google.android.youtube') || MG_STUDY.test(x.p + ' ' + x.n) || mgAutoApp(x.p) || !(ST.apps || []).some(a => a.app_package === x.p)) return false; const s = appStateOf(x.p); return !s.essential && !s.exempt && !s.isWl && !s.blocked && !s.isHid && s.m.mode !== 'WEEKLY'; });
+    const on = p.daily_limit_enabled === 'true' && lim.some(v => v >= 0), top = !on ? 1e9 : (limitSep() || !limitStrict()) ? 0 : Math.max(...lim.map(v => v < 0 ? 1e9 : v));   // 🔴 앱 시간을 따로 세는 폰은 앱 시간을 정하면 하루 최대가 늘어난다 → 안 권한다
+    if(t && mgLess(t.m, 30) < top){ const m = mgLess(t.m, 30); o.push({ k:'app:' + t.p, i:'🎯', t:esc(t.n) + ' 하루 ' + minLabel(m) + '으로 정하기', d:'지금은 하루 ' + fmtMin(t.m) + ' 씁니다', say:'요즘 ' + esc(t.n) + ' 앱을 하루 <em>' + fmtMin(t.m) + '</em>씩 씁니다', ask:'하루 ' + minLabel(m) + '으로 줄일까요?', log:t.n + ' 시간 정하기', go:() => { Object.assign(MG.a, { job:'time', pkg:t.p, scope:'app', days:'all', pm:m, pk:'time' }); mgGo(mgAppMin); } }); }
+  }
+  const nt = {}; [1,2,3,4,5,6,7].forEach(i => nt[i] = '23:00|07:00');
+  if(p.dt_enabled !== 'true' && !(p.dt2_enabled === 'true' && acWeekOverlap(nt, _acVals('dt2')))){   // 학원시간으로 이미 밤에 잠기는 집에는 「밤에도 쓸 수 있습니다」가 거짓
+    const old = [1,2,3,4,5,6,7].some(i => dtParse(p['dt_day_' + i])), ON = { sch:'dt', wd:[], on:1 }, ok = mgDtOk(old ? ON : null), tx = old ? mgSchTxt('dt', Object.assign({}, p, { dt_enabled:'true' })) : '';
+    o.push({ k:'dt', i:'🌙', t:old ? '전에 정한 취침시간 다시 켜기' : '밤에 저절로 잠그기', d:old ? tx : '지금은 밤에도 쓸 수 있습니다', say:'지금은 <em>밤에도 폰을</em> 쓸 수 있습니다',
+      ask:!ok ? '밤에 잠글 시간을 정할까요?' : old ? '전에 정해 두신 취침시간을 다시 켤까요?<br>' + tx : '밤 11시부터 아침 7시까지 잠글까요?',
+      yes:ok ? () => { Object.assign(MG.a, old ? ON : MG_DT11(), { quick:old ? 0 : 1 }); mgAsk('sched'); } : null,
+      go:() => { if(old && ok){ Object.assign(MG.a, ON); return mgAsk('sched'); } MG.a.sch = 'dt'; mgGo(mgSchDays); } });
+  }
+  return o.filter(x => !(Date.now() - Number(off[x.k] || 0) < 30 * 864e5));
+}
+function mgTipsOff(keys){ try{ const o = JSON.parse(localStorage.getItem(mgTipKey()) || '{}') || {}; keys.forEach(k => o[k] = Date.now()); localStorage.setItem(mgTipKey(), JSON.stringify(o)); }catch(e){} MG.skip = MG.skip || {}; keys.forEach(k => MG.skip[ST.code + k] = 1); toast('한 달 동안 다시 알려 드리지 않습니다'); mgRestart(); }
+function mgCheck(){
+  const w = mgWk(), TA = mgTips(), T = TA.slice(0, 3), a = (MG.a.h && MG.a.h.apps && MG.a.h.apps[0]) || '', today = liveUsedMin(), L = w ? w.top.slice(0, 3) : [], mx = Math.max(1, ...L.map(x => x.m)), d7 = w && w.n >= 3 && w.prev.n >= 3 ? w.avg - w.prev.m : 0;
+  const one = a ? '<br>' + mgNm(a) + ' : 오늘 ' + mgB(fmtMin(Number(LIVE_APPUSE[a]) || 0)) + (w && w.n ? ' · 하루 평균 ' + fmtMin((w.top.find(x => x.p === a) || { m:0 }).m) : '') : '';
+  return { q:w && w.n ? '요즘 하루 평균 ' + mgB(fmtMin(w.avg)) + ' 씁니다' : '오늘 ' + mgB(fmtMin(today)) + ' 썼습니다',
+    d:(Math.abs(d7) >= 10 ? '지난주보다 ' + (d7 > 0 ? mgR(fmtMin(d7) + ' 늘었습니다') : mgB(fmtMin(-d7) + ' 줄었습니다')) : '') + (Math.abs(d7) >= 10 ? one : one.replace('<br>', '')),
+    box:(L.length ? '<div class="mgrWk">' + L.map(x => '<div>' + appIcoHtml(x.p) + '<span><b>' + esc(x.n) + '</b><i><u style="width:' + Math.max(4, Math.round(x.m / mx * 100)) + '%"></u></i></span><em>' + fmtMin(x.m) + '</em></div>').join('') + '<small>지난 7일 하루 평균</small></div>' : '') +
+      (T.length ? '<div class="mgrTipT">눌러서 챙겨 주세요</div>' : '<div class="mgrTipT ok">지금은 더 챙기실 것이 없습니다 👍</div>'),
+    after:() => { if(L.length && !(ST.appMeta && ST.appMeta.code === ST.code && ST.appMeta.ready)) loadAppMeta().then(ok => { if(ok) document.querySelectorAll('.mgrWk>div').forEach((d, i) => { if(L[i] && d.firstElementChild) d.firstElementChild.outerHTML = appIcoHtml(L[i].p); }); }); },
+    opts:T.concat([ { i:'📊', t:'쓴 시간 자세히 보기', c:'lite', log:false, go:() => mgLeave(openHistory) } ], T.length ? [{ i:'👌', t:'이대로 괜찮습니다', c:'lite', log:false, go:() => mgTipsOff(T.map(x => x.k)) }] : []) };
+}
+
+// ══════════ 📨 아이 폰에 전달됐나 (86차) — 폰은 명령을 받으면 remote_commands.executed 를 true 로 바꾼다(전 서버 3일 975건 중 963건 · 테스트폰 0.5~1.4초) ══════════
+//   🔴 「받았다」이지 「적용이 끝났다」가 아니다 — 자녀앱 v117 은 받자마자 true 를 찍고 설정은 그 뒤에 내려받는다. 적용이 끝난 흔적은 서버에 안 남는다(테스트폰 실측) → 「적용됐습니다」라고 쓰지 않는다
+const MG_DOTS = '<span class="mgrDots"><i></i><i></i><i></i></span> ';
+function mgGotBox(first){ return '<div class="mgrGot"><div class="ok">' + (first || '✅ 저장했습니다') + '</div><div id="mgrGot2">' + (isOnline(ST.usage, ST.dev) ? MG_DOTS + '아이 폰에 보내고 있습니다' : '🕓 아이 폰이 지금 연결되어 있지 않습니다. 연결되면 저절로 적용됩니다') + '</div></div>'; }
+function mgWatch(){
+  const tk = MG.wt = (MG.wt || 0) + 1, code = ST.code, t0 = Date.now(), from = MG.savedAt || 0, on = isOnline(ST.usage, ST.dev), el = () => (MG.wt === tk && ST.code === code && !document.getElementById('scSub').classList.contains('hide') ? document.getElementById('mgrGot2') : null);
+  const tick = async () => {
+    if(!el()) return; const k = POKE_DONE[code]; let ok = false;
+    if(k && k.at >= from){ try{ const { data, error } = await clientFor(ST.server).from('remote_commands').select('executed').eq('child_device_id', k.dev).eq('command', 'SYNC_POLICIES').order('created_at', { ascending:false }).limit(1); ok = !error && !!data && !!data[0] && data[0].executed === true; }catch(e){} }
+    const x = el(), s = Date.now() - t0; if(!x) return; const sent = !!k && k.at >= from;
+    if(!sent && s > 5000 && !x.dataset.r){ x.dataset.r = 1; POKE_AT[code] = 0; pokeChild(code, ST.server); }   // 알리기가 실패했으면 한 번 더
+    if(ok){ x.className = 'ok'; x.textContent = '✅ 아이 폰에 전달됐습니다. 곧 바뀝니다'; return; }
+    if(s > 90000){ if(on) x.innerHTML = !sent ? '🕓 저장은 됐습니다. 조금 뒤 아이 폰에 저절로 적용됩니다' : '🕓 아이 폰에서 아직 답이 없습니다. 폰이 꺼졌거나 인터넷이 안 되면 ' + mgB('연결될 때 저절로') + ' 적용됩니다'; return; }
+    if(on && s > 20000 && !x.dataset.w){ x.dataset.w = 1; x.innerHTML = MG_DOTS + '조금 더 걸리고 있습니다. 기다리지 않으셔도 됩니다'; }
+    setTimeout(tick, s < 20000 ? 1500 : 5000);
+  };
+  setTimeout(tick, 900);
+}
+
+// ── 처음 질문 ──
+function mgNoServer(){ return { q:'지금 아이 폰 정보를 못 읽었습니다', d:'인터넷이 잠시 끊긴 것 같습니다. 잠시 뒤 다시 눌러 주세요.', end:true,
+  opts:[{ i:'🔄', t:'다시 해 보기', log:false, go:() => { mgUnwind(MG.base, () => { show('scMain'); openMgr(); }); } }, { i:'🏠', t:'처음 화면으로', log:false, go:mgExit }] }; }
+function mgKid(){
+  const L = kids();
+  return { q:'어느 아이 폰입니까?',
+    opts:L.map(k => ({ i:'👧', t:esc(k.name || '자녀'), d:k.code === ST.code ? '지금 보고 계신 폰' : '', log:k.name || '자녀',
+      go:() => k.code === ST.code ? mgGo(mgTop) : mgSwitch(k.code) })) };
+}
+function mgSwitch(code){
+  mgUnwind(MG.base, () => {
+    pickKid(code);
+    let n = 0; const t = setInterval(() => {
+      if(++n > 60) return clearInterval(t);
+      if(ST.code === code && Object.keys(ST.pol || {}).length && !document.getElementById('scMain').classList.contains('hide') &&
+         document.getElementById('load').classList.contains('hide')){ clearInterval(t); openMgr(true); }
+    }, 300);
+  });
+}
+function mgTop(){
+  const L = MG.asks = mgAsks().slice(0, 2); if(!L.length) return mgMenu();
+  return { q:'제가 먼저 살펴봤습니다', d:mgNowTxt(), top:true,
+    box:L.map((c, i) => '<div class="mgrCare"><div class="say">' + c.say + '</div><div class="ask">' + c.ask + '</div><div class="yn"><button class="y" onclick="mgAskPick(' + i + ',1)">네</button><button onclick="mgAskPick(' + i + ',0)">' + (c.noT || '괜찮습니다') + '</button></div></div>').join(''),
+    opts:[{ i:'🙋', t:'다른 일 부탁하기', log:false, go:() => mgGo(mgMenu) }] };
+}
+function mgAskPick(i, yes){
+  const c = (MG.asks || [])[i]; if(!c || MG.busy || Date.now() - MG.at < 350) return;
+  if(!yes) return c.no ? c.no() : mgSkip(c.k);
+  MG.a.log.push(c.log); MG.a.quick = 1; c.yes();
+}
+/** 이번에 들어와 있는 동안만 다시 안 여쭙는다 */
+function mgSkip(k){ (MG.skip = MG.skip || {})[ST.code + k] = 1; mgRestart(); }
+function mgNowTxt(){
+  const s = liveSummary();
+  return mgWho() + '님 폰 · ' + (isOnline(ST.usage, ST.dev) ? (s.lock ? mgR('지금 잠겨 있습니다') : mgB(/남음/.test(s.txt) ? esc(s.txt.replace('사용 가능 · ', '')) : '지금 쓸 수 있습니다')) : mgR('지금 꺼져 있거나 인터넷이 안 됩니다'));
+}
+/** 매니저가 먼저 여쭐 것 — 급한 것부터. 🔴 서버 값으로 확인되는 사실만 말한다(밤에 몇 시까지 썼는지 같은 것은 기록이 없다 → 쓰지 마라) */
+function mgAsks(){
+  const o = [], who = mgWho() + '님이 ', st = limitState(), fl = forceLockLeft().on, free = !fl && !liveDowntime() && !liveAcademy(), ap = appTimeRequests();
+  const more = (k, say, log, no) => o.push({ k, say, log, noT:'안 주기', ask:'오늘만 30분 더 줄까요?', no, yes:() => { MG.a.pm = 30; MG.a.pk = 'more'; mgGo(mgMoreAll); } });
+  if(timeRequestAgeMin() >= 0) more('req', who + '<em>시간을 더 달라고</em> 합니다', '아이가 시간을 더 달라고 함', () => mgNo(dismissTimeRequest));
+  Object.keys(ap).filter(k => appStateOf(k).bonusOk).forEach(k => o.push({ k:'req:' + k, say:who + mgNm(k) + ' <em>시간을 더 달라고</em> 합니다', ask:'오늘만 30분 더 줄까요?', noT:'안 주기', log:_appNm(k) + ' 시간을 더 달라고 함', no:() => mgNo(() => dismissAppTimeRequest(k)),
+    yes:() => { Object.assign(MG.a, { job:'more', pkg:k, pm:30, pk:'more' }); mgGo(mgMoreApp); } }));
+  const n = HUB_ON.chrome() ? (ST.reqs || []).filter(r => cleanReqAddr(r.domain) && !isTubeInstaHost(r.domain)).length : 0;
+  if(n) o.push({ k:'site', say:who + '<em>사이트 ' + n + '곳</em>을 열어 달라고 합니다', ask:'어떤 사이트인지 보시겠습니까?', noT:'나중에', log:'아이가 열어 달라는 사이트', yes:() => mgGo(mgSite) });
+  if(mgPlayLeft()) o.push({ k:'playleft', say:'새 앱을 깔 수 있게 <em>열어 두신 채</em>입니다', ask:'이제 다시 막을까요?', noT:'나중에', log:'새 앱 설치 다시 막기', yes:() => { MG.a.m = 1; mgAsk('play'); } });
+  if(fl) o.push({ k:'fl', say:'폰을 <em>잠가 두셨습니다</em>', ask:'지금 풀까요?', noT:'그대로 두기', log:'잠근 폰 풀기', yes:() => { MG.a.m = 0; mgAsk('lock'); } });
+  if(free && ST.usage && st.has && st.base > 0 && st.left <= 0 && !o.some(x => x.k === 'req')) more('over', '오늘 폰 시간을 <em>다 썼습니다</em>', '오늘 시간을 다 씀');
+  mgTips().forEach(t => o.push({ k:t.k, say:t.say, ask:t.ask, log:t.log || t.t, yes:t.yes || t.go, no:() => mgTipsOff([t.k]) }));
+  return o.filter(x => !(MG.skip || {})[ST.code + x.k]);
+}
+/** 부모님이 고르시는 단추 화면 */
+function mgMenu(){
+  // 🔴 순서는 감이 아니라 기록이다(2026-12-18 전 서버 2,940건) : 하루 시간 28% · 시간 더 주기 24% · 앱 풀기 21% · 앱 막기 13% · 지금 잠그기 10%. 여기에 단추를 더 얹지 마라 — 새 일은 「더 보기」(mgOther)에
+  const fl = forceLockLeft().on, rc = mgRecent()[0], w = mgWk(), dn = w && w.n >= 3 && w.prev.n >= 3 ? w.prev.m - w.avg : 0;
+  return { q:'무엇을 도와드릴까요?', tiles:true, top:true, d:mgNowTxt() + (dn >= 10 ? '<br>지난주보다 하루 ' + mgB(fmtMin(dn) + ' 줄었습니다') + ' 👍' : ''),
+    opts:[
+      { i:'➕', t:'시간 더 주기', go:mgMoreGo },
+      { i:'🔑', t:'막힌 것 풀기', go:() => mgGo(mgOpen) },
+      { i:'⏱', t:'하루 시간 정하기', go:() => mgGo(mgTime) },
+      { i:'🚫', t:'앱 막기', go:() => { MG.a.job = 'block'; mgGo(mgApp); } },
+      fl ? { i:'🔓', t:'잠근 폰 풀기', go:() => { MG.a.m = 0; mgAsk('lock'); } } : { i:'🔒', t:'지금 잠그기', go:() => mgGo(mgLock) },
+      { i:'📋', t:'더 보기', log:false, go:() => mgGo(mgOther) },
+      { i:'🎤', t:'말로 부탁하기', d:'예) 유튜브 30분 더 줘', wide:true, log:false, go:() => mgGo(mgVoice) } ].concat(rc ? [{ i:'🔁', t:esc(rc.t), d:'지난번에 하신 부탁', wide:true, log:rc.t, go:() => { MG.a = Object.assign({ log:[rc.t], quick:1 }, mgCopy(rc.a)); mgGo({ more:mgMoreAll, appmore:mgMoreApp, lock:mgLock }[rc.k]); } }] : []) };
+}
+/** 덜 쓰는 일은 한 칸 안쪽에 */
+function mgOther(){
+  const n = mgTips().length;
+  return { q:'어떤 부탁이십니까?', opts:[
+    { i:'🌙', t:'밤 · 학원시간에 잠그기', go:() => mgGo(mgSched) },
+    { i:'📊', t:'우리 아이 폰 살펴보기', d:n ? mgR('챙기실 것 ' + n + '가지') : '', go:() => mgGo(mgCheck) },
+    { i:'🛠', t:'폰이 이상합니다', go:() => mgGo(mgOdd) },
+    { i:'🏪', t:'매장에 연락하기', go:() => mgGo(mgStoreTop) },
+    { i:'🤔', t:'잘 모르겠습니다', d:'하나씩 여쭤보겠습니다', go:() => mgGo(mgWorry) } ] };
+}
+/** 🎤 말로 부탁하기 — 첫 화면에 칸을 늘어놓지 않고 따로 크게 */
+function mgVoice(){
+  const mic = mgMicOk();
+  return { q:mic ? '편하게 말씀해 주세요' : '말하듯이 적어 주세요', d:'예) 유튜브 30분 더 줘',
+    box:(mic ? '<button class="mgrBig" id="mgrMic" onclick="mgMic()"><em>🎤</em><span class="off">눌러서 말하기</span><span class="ing">듣고 있습니다…</span></button><div class="mgrOr">글로 적으셔도 됩니다</div>' : '') + mgBar(MG.tx, mgChips(), true) };
+}
+/** 더 주기는 78%가 「폰 전체」다 → 묻지 않고 바로. 폰에는 정한 시간이 없고 앱에만 있으면 앱 목록으로 */
+function mgMoreGo(){
+  if(limitState().has || !(ST.apps || []).some(a => appStateOf(a.app_package).bonusOk)) return mgGo(mgMoreAll);
+  MG.a.job = 'more'; mgGo(mgApp);
+}
+/** 매니저로 Play 스토어를 열고 아직 안 막았나 — 이 폰(브라우저)에만 적어 둔다 */
+const mgPlayKey = () => 'mg_play_open_' + ST.code;
+function mgPlayMark(on){ try{ if(on) localStorage.setItem(mgPlayKey(), '1'); else localStorage.removeItem(mgPlayKey()); }catch(e){} }
+function mgPlayLeft(){ try{ if(ST.pol.play_store_blocked === 'true') mgPlayMark(false); return localStorage.getItem(mgPlayKey()) === '1' && ST.pol.play_store_blocked !== 'true' && !vendingAppBlocked(); }catch(e){ return false; } }
+
+function mgWorry(){ return { q:'어떤 점이 가장 걱정되십니까?', opts:[
+  { i:'📱', t:'하루 종일 폰을 봅니다', go:() => { MG.a.scope = 'all'; mgGo(mgTimeDays); } },
+  { i:'🌙', t:'밤늦게까지 안 잡니다', go:() => { MG.a.sch = 'dt'; mgGo(mgSchDays); } },
+  { i:'🎮', t:'게임 · 영상만 봅니다', go:() => { MG.a.job = 'time'; mgGo(mgApp); } },
+  { i:'📚', t:'공부 · 학원 시간에 폰을 봅니다', go:() => { MG.a.sch = 'dt2'; mgGo(mgSchDays); } },
+  { i:'🔒', t:'지금 당장 못 쓰게 하고 싶습니다', go:() => mgGo(mgLock) },
+  { i:'🔎', t:'무엇을 하는지 보고 싶습니다', d:'폰 사용기록 화면으로 갑니다', go:() => mgLeave(openActivity) } ] }; }
+
+/** 폰이 처음부터 막아 두는 앱(다른 브라우저 · 갤럭시 스토어 · VPN 등) — 「막지 않음」으로 두면 자녀앱(AutoBlock)이 다시 막는다.
+ *  🔴 시간 제한·무제한이 걸린 동안은 auto_blocked_apps 에서 빠지므로(intentionallyAllowed) 이름으로도 본다. */
+function mgAutoApp(pkg){
+  return String(ST.pol.auto_blocked_apps || '').split(',').map(x => x.trim()).includes(pkg) ||
+    ['com.sec.android.app.samsungapps','com.samsung.android.game.gamehome','com.samsung.android.app.spage','com.samsung.android.voc','com.samsung.sree','com.naver.whale','com.microsoft.emmx',
+     'com.UCMobile.intl','mark.via.gp','com.duckduckgo.mobile.android','org.schabi.newpipe','com.github.libretube','free.rm.skytube.oss'].includes(pkg) ||
+    /browser|firefox|fenix|mozilla|opera|vivaldi|vanced|vpn/i.test(pkg);
+}
+/** 이 앱을 열어 줘도 지금은 폰 쪽 잠금 때문에 안 열리는 까닭 — 없으면 ''. after : 방금 정할 값까지 넣은 정책 */
+function mgAppStuck(pkg, after, bonus){
+  const p = after || ST.pol, s = appStateOf(pkg), st = limitState(), free = s.essential || s.limOnly;
+  if(st.fl.on) return '지금은 「폰 즉시 잠금」 중이라 풀린 뒤에 열립니다';
+  if(free || s.exempt) return '';
+  const skip = J(p.ignore_dt_apps, []).includes(pkg), dt = liveDowntime(), ac = liveAcademy();
+  if(!skip && dt) return '지금은 취침시간이라 ' + mgClk(dt.e) + '부터 열립니다';
+  if(!skip && ac) return '지금은 학원시간이라 ' + mgClk(ac.e) + '부터 열립니다';
+  if(bonus || s.ab > 0 || J(p.whitelist_apps, []).includes(pkg) || !st.has || st.left > 0) return '';
+  const w = parseRule(p['rule_' + pkg]).week[new Date().getDay()];
+  return w > s.used && (limitSep() || !limitStrict()) ? '' : '폰 전체 시간을 다 써서 오늘은 안 열립니다. 시간을 더 주시면 열립니다';
+}
+/** 저장한 값과 읽은 값이 같은가 — 자녀폰이 목록을 다른 순서로 다시 올릴 수 있어 순서는 안 본다 */
+function mgNorm(v){
+  v = String(v == null ? '' : v); const k = v.indexOf('|{');
+  try{
+    if(v[0] === '[') return JSON.stringify(JSON.parse(v).map(String).sort());
+    if(k > 0) return v.slice(0, k) + '|' + JSON.stringify(Object.entries(JSON.parse(v.slice(k + 1))).sort());
+  }catch(e){}
+  return v;
+}
+
+// ── 고르기 도구 ──
+const MG_MIN_ADD = [10, 15, 20, 30, 60], MG_MIN_DAY = [30, 60, 90, 120, 180], MG_MIN_APP = [10, 20, 30, 60, 120];   // 기록에서 많이 고르신 값(더 주기 10 · 30 · 15 · 20 · 60분 = 79%)
+function mgMinOpts(list, cb){
+  return list.map(m => ({ t:minLabel(m), go:() => cb(m) })).concat([{ t:'직접 정하기', c:'lite', log:false, go:() => mgWheelMin(cb) }]);
+}
+function mgWheelMin(cb){
+  MG.wcb = v => { MG.a.log.push(minLabel(v)); cb(v); };
+  openSheet('<div class="grip"></div><h3>시간을 정해 주세요</h3><div class="wheels">' + wheelHtml('whH', 0, 23, 1) + '<div class="wunit">시간</div>' +
+    wheelHtml('whM', 0, 59, 0, true) + '<div class="wunit">분</div></div><div class="btns"><button class="btn btn-g" onclick="closeSheet()">취소</button>' +
+    '<button class="btn btn-p" onclick="mgWheelMinOk()">완료</button></div>', () => { wheelInit('whH'); wheelInit('whM'); });
+}
+function mgWheelMinOk(){
+  const v = wheelVal('whH') * 60 + wheelVal('whM');
+  if(v < 5){ toast('5분 이상으로 정해 주세요'); return; }
+  closeSheet(); MG.wcb(v);
+}
+function mgClk(t){
+  const h = Number(String(t).split(':')[0]), m = Number(String(t).split(':')[1]) || 0, x = (h % 12) || 12;
+  const n = h === 0 ? '밤 12' : h < 6 ? '새벽 ' + x : h < 12 ? '아침 ' + x : h === 12 ? '낮 12' : h < 18 ? '오후 ' + x : h < 21 ? '저녁 ' + x : '밤 ' + x;
+  return n + '시' + (m ? ' ' + m + '분' : '');
+}
+function mgClkOpts(list, from, to, cur, cb){
+  return list.map(t => ({ t:mgClk(t), go:() => cb(t) })).concat([{ t:'직접 정하기', c:'lite', log:false, go:() => {
+    MG.wcb = t => { MG.a.log.push(mgClk(t)); cb(t); };
+    openSheet('<div class="grip"></div><h3>시각을 정해 주세요</h3><div class="wheels">' + wheelHtml('whH', from, to, cur, true) + '<div class="wunit">시</div>' +
+      wheelHtml('whM', 0, 59, 0, true) + '<div class="wunit">분</div></div><div class="btns"><button class="btn btn-g" onclick="closeSheet()">취소</button>' +
+      '<button class="btn btn-p" onclick="mgWheelClkOk()">완료</button></div>', () => { wheelInit('whH'); wheelInit('whM'); });
+  } }]);
+}
+function mgWheelClkOk(){ const t = p2(wheelVal('whH')) + ':' + p2(wheelVal('whM')); closeSheet(); MG.wcb(t); }
+
+// ── 앱 고르기 ──
+function mgAppList(){
+  return (ST.apps || []).filter(a => a.app_package && a.app_package !== 'com.example.studyphone' && !/launcher|systemui/i.test(a.app_package))
+    .map(a => ({ p:a.app_package, n:a.app_name || a.app_package, u:Number(LIVE_APPUSE[a.app_package]) || 0 }))
+    .sort((x, y) => y.u - x.u || x.n.localeCompare(y.n, 'ko'));
+}
+function mgApp(){
+  const Q = { block:'어떤 앱을 못 쓰게 할까요?', time:'어떤 앱의 시간을 정할까요?', more:'어떤 앱의 시간을 더 줄까요?', why:'어떤 앱이 안 됩니까?', inside:'어떤 앱 안에서 안 됩니까?', leak:'어떤 앱이 열립니까?' }[MG.a.job] || '어떤 앱입니까?';
+  MG.apps = mgAppList(); if(MG.a.job === 'more') MG.apps = MG.apps.filter(a => appStateOf(a.p).bonusOk).concat(MG.apps.filter(a => !appStateOf(a.p).bonusOk));
+  if(!MG.apps.length) return { q:'아이 폰의 앱 목록이 아직 없습니다', d:'아이 폰이 켜져 있고 인터넷이 되면 잠시 뒤 목록이 올라옵니다.', opts:[{ i:'🏠', t:'처음 화면으로', log:false, go:mgExit }] };
+  return { q:Q,
+    box:'<input id="mgrFind" class="mgrIn" type="text" placeholder="앱 이름 찾기" autocomplete="off" oninput="mgAppPaint()"><div id="mgrApps" class="card mgrApps"></div>',
+    after:() => { mgAppPaint(); loadAppMeta().then(() => { if(document.getElementById('mgrApps')) mgAppPaint(); }); } };
+}
+function mgAppPaint(){
+  const el = document.getElementById('mgrApps'), f = document.getElementById('mgrFind'); if(!el) return;
+  const q = ((f && f.value) || '').trim().toLowerCase();
+  const L = MG.apps.map((a, i) => ({ a, i })).filter(x => !q || x.a.n.toLowerCase().includes(q) || x.a.p.toLowerCase().includes(q));
+  el.innerHTML = L.length ? L.map(x => {
+    const s = appStateOf(x.a.p);
+    const st = s.blocked ? mgR('막혀 있음') : s.isHid ? mgR('아이콘 숨김') : s.t > 0 ? '하루 ' + minLabel(s.t) : s.isWl ? '무제한' : '';
+    return '<button class="mgrApp" onclick="mgAppPick(' + x.i + ')">' + appIcoHtml(x.a.p) + '<span><b>' + esc(x.a.n) + '</b><small>' +
+      (x.a.u ? '오늘 ' + fmtMin(x.a.u) : '오늘 안 씀') + (st ? ' · ' + st : '') + '</small></span><i>›</i></button>'; }).join('')
+    : '<div class="empty">그런 이름의 앱이 없습니다</div>';
+}
+function mgAppPick(i){
+  const a = MG.apps[i]; if(!a || MG.busy || Date.now() - MG.at < 350) return;
+  MG.a.log.push(a.n); MG.a.pkg = a.p;
+  mgGo({ block:mgBlock, time:mgAppTime, more:mgMoreApp, why:mgAppWhy, inside:mgInside, leak:mgBlock }[MG.a.job] || mgAppWhy);
+}
+/** 이 앱은 여기서 못 다루는 경우 — 안내 문구 또는 null */
+function mgAppStop(pkg, forOpen){
+  if(pkg === 'com.android.vending' && ST.pol.play_store_blocked === 'true')
+    return { q:'Play 스토어는 「새 앱 설치 막기」로 막혀 있습니다', d:'새 앱을 깔 때만 잠깐 여는 것이 좋습니다.',
+      opts:[{ i:'🆕', t:'새 앱을 깔려고 합니다', go:() => mgGo(mgInstall) }, { i:'🏠', t:'그대로 두기', log:false, go:mgExit }] };
+  if(forOpen && pkg === 'com.android.chrome') return { q:'크롬은 허락한 사이트만 열립니다', d:'앱이 아니라 <b>사이트</b>를 열어 주셔야 합니다. 어떤 사이트인지 여쭤보겠습니다.', opts:[{ i:'🌐', t:'사이트 열어 주기', go:() => mgGo(mgSite) }, { i:'🏠', t:'그대로 두기', log:false, go:mgExit }] };
+  return null;
+}
+
+// ── ➕ 시간 더 주기 ──
+function mgMore(){ return { q:'폰 전체입니까, 앱 하나입니까?', opts:[
+  { i:'📱', t:'폰 전체', d:'오늘 하루 시간을 늘립니다', go:() => mgGo(mgMoreAll) },
+  { i:'🎯', t:'앱 하나만', d:'그 앱의 오늘 시간만 늘립니다', go:() => { MG.a.job = 'more'; mgGo(mgApp); } } ] }; }
+function mgMoreAll(){
+  const st = limitState(), dt = liveDowntime(), ac = liveAcademy();
+  if(!MG.a.force && (st.fl.on || dt || ac)) return { q:'지금은 ' + mgR(st.fl.on ? '「폰 즉시 잠금」' : dt ? '취침시간' : '학원시간') + '이라 잠겨 있습니다',
+    d:'시간을 더 주셔도 이 잠금이 풀려야 쓸 수 있습니다. 어떻게 할까요?', opts:[
+      { i:'🔓', t:'잠긴 것 풀기', go:() => mgGo(mgWhy) },
+      { i:'➕', t:'시간만 더 주기', go:() => { MG.a.force = 1; mgGo(mgMoreAll); } } ] };
+  if(!st.has) return { q:'오늘은 하루 시간 제한이 없습니다', d:'아이가 폰을 못 쓰고 있습니까?', opts:[
+      { i:'🙋', t:'네, 못 씁니다', go:() => mgGo(mgWhy) }, { i:'👌', t:'아니요, 괜찮습니다', log:false, go:() => timeRequestAgeMin() >= 0 ? mgNo(dismissTimeRequest) : mgExit() } ] };
+  return { q:'얼마나 더 줄까요?', d:'지금 남은 시간 ' + mgB(st.left > 0 ? fmtMin(st.left) : '없음'), grid:true, pre:'bonus',
+    opts:mgMinOpts(MG_MIN_ADD, m => { MG.a.m = m; mgAsk('bonus'); }).concat(timeRequestAgeMin() >= 0 ? [{ t:'이번에는 안 주기', c:'lite', log:false, go:() => mgNo(dismissTimeRequest) }] : []).concat(MG.a.force || MG.a.quick || MG.a.said ? [] : [mgOneMore()]) };
+}
+const mgOneMore = () => ({ i:'🎯', t:'앱 하나만 더 주기', wide:true, go:() => { MG.a.job = 'more'; mgGo(mgApp); } });
+function mgMoreApp(){
+  const pkg = MG.a.pkg, s = appStateOf(pkg), stop = mgAppStop(pkg); if(stop) return stop;
+  if(s.blocked || s.isHid) return { q:mgNm(pkg) + ' 앱은 지금 막혀 있습니다', d:'시간을 더 주려면 먼저 막은 것을 풀어야 합니다.', opts:[
+      { i:'🔓', t:'막은 것 풀기', go:() => mgGo(mgUnblock) }, { i:'👌', t:'그대로 두기', log:false, go:mgExit } ] };
+  if(!s.bonusOk) return { q:mgNm(pkg) + ' 앱은 따로 정한 시간이 없습니다', d:'이 앱은 폰 전체 시간 안에서 씁니다. 폰 전체 시간을 더 줄까요?', opts:[
+      { i:'➕', t:'네, 폰 전체 시간 더 주기', go:() => mgGo(mgMoreAll) }, { i:'🔎', t:'이 앱이 왜 안 열리는지 보기', go:() => { delete MG.a.pm; mgGo(mgAppWhy); } } ] };
+  const stuck = MG.a.force ? '' : mgAppStuck(pkg, null, true);
+  if(stuck) return { q:mgR(esc(stuck)), d:'지금 바로 쓰게 하시려면 폰 잠금부터 풀어야 합니다. 어떻게 할까요?', opts:[
+      { i:'🔓', t:'잠긴 것 풀기', go:() => mgGo(mgWhy) },
+      { i:'➕', t:'시간만 더 주기', go:() => { MG.a.force = 1; mgGo(mgMoreApp); } } ] };
+  return { q:mgNm(pkg) + ' 시간을 얼마나 더 줄까요?', d:'오늘 ' + minLabel(s.total) + ' 중 ' + fmtMin(s.used) + ' 사용 · 남은 시간 ' + mgB(s.left > 0 ? fmtMin(s.left) : '없음'), grid:true, pre:'appbonus',
+    opts:mgMinOpts(MG_MIN_ADD, m => { MG.a.m = m; mgAsk('appbonus'); }).concat(appTimeRequests()[pkg] !== undefined ? [{ t:'이번에는 안 주기', c:'lite', log:false, go:() => mgNo(() => dismissAppTimeRequest(pkg)) }] : []) };
+}
+
+// ── 🔓 열어 주기 ──
+function mgOpen(){
+  const phone = { i:'📱', t:'폰 전체가 잠겼습니다', go:() => mgGo(mgWhy) }, app = { i:'🎯', t:'앱 하나가 안 열립니다', go:() => { MG.a.job = 'why'; mgGo(mgApp); } };
+  return { q:'무엇이 안 열립니까?', opts:(liveSummary().lock ? [phone, app] : [app, phone]).concat([ { i:'🌐', t:'사이트가 안 열립니다', go:() => mgGo(mgSite) }, { i:'📺', t:'유튜브 · 인스타 · 새 앱 쓰기', go:() => mgGo(mgAdd) } ]) };
+}
+/** 폰 전체가 왜 잠겼나 — 판정 순서는 liveSummary 와 같다(3-25b) */
+function mgWhy(){
+  const st = limitState(), dt = liveDowntime(), ac = liveAcademy(), keep = { i:'👌', t:'그대로 두기', c:'lite', log:false, go:mgExit };
+  if(st.fl.on) return { q:'부모님이 걸어 두신 ' + mgR('「폰 즉시 잠금」') + ' 때문입니다', d:esc(st.fl.txt) + '<br>지금 풀어 드릴까요?', opts:[
+    { i:'🔓', t:'네, 풀어 주세요', go:() => { MG.a.m = 0; mgAsk('lock'); } }, keep ] };
+  if(dt) return { q:'지금은 ' + mgR('취침시간') + '입니다', d:mgClk(dt.s) + '부터 ' + mgClk(dt.e) + '까지 잠깁니다. 어떻게 할까요?', opts:[
+    { i:'🕐', t:'취침시간 다시 정하기', go:() => { MG.a.sch = 'dt'; mgGo(mgSchDays); } },
+    { i:'🎯', t:'앱 하나만 취침시간에도 쓰게', d:'고르는 화면으로 갑니다', log:'앱 하나만 열기', go:() => mgLeave(openIgnoreDt) },
+    { i:'🌞', t:'취침시간 끄기', d:'다시 켜실 때까지 밤에도 안 잠깁니다', go:() => { MG.a.sch = 'dt'; mgAsk('schoff'); } }, keep ] };
+  if(ac) return { q:'지금은 ' + mgR('학원시간') + '입니다', d:mgClk(ac.s) + '부터 ' + mgClk(ac.e) + '까지 잠깁니다. 어떻게 할까요?', opts:[
+    { i:'⏳', t:'30분만 열기', go:() => { MG.a.m = 30; mgAsk('acopen'); } },
+    { i:'⏳', t:'1시간만 열기', go:() => { MG.a.m = 60; mgAsk('acopen'); } },
+    { i:'📅', t:'오늘은 학원 안 감', d:'오늘 하루만 안 잠급니다', go:() => { MG.a.m = -1; mgAsk('acopen'); } }, keep ] };
+  if(st.has && st.left <= 0) return { q:st.base === 0 && !st.bonus ? '오늘은 ' + mgR('사용 불가') + '로 정해 두신 요일입니다' : '오늘 시간을 ' + mgR('다 썼습니다'),
+    d:'얼마나 더 줄까요? 내일은 원래대로 돌아갑니다.', grid:true, pre:'bonus', opts:mgMinOpts(MG_MIN_ADD, m => { MG.a.m = m; mgAsk('bonus'); }) };
+  return { q:'폰 전체는 ' + mgB('잠겨 있지 않습니다'), d:esc(liveSummary().txt) + '<br>그러면 앱 하나만 안 열리는 것입니까?', opts:[
+    { i:'🎯', t:'네, 앱 하나가 안 열립니다', go:() => { MG.a.job = 'why'; mgGo(mgApp); } },
+    { i:'📱', t:'아니요, 폰이 정말 잠겨 있습니다', go:() => mgTopic('폰이 잠겨 안 풀림', '설정으로는 잠겨 있지 않습니다. 매장에서 확인해야 합니다.', mgResend) } ] };
+}
+function mgAppWhy(){
+  const pkg = MG.a.pkg, s = appStateOf(pkg), st = limitState(), stop = mgAppStop(pkg, true); if(stop) return stop;
+  const p = ST.pol, always = s.essential || s.limOnly;
+  if(s.blocked || s.isHid) return mgUnblock();
+  const night = !s.exempt && (liveDowntime() || liveAcademy()) && !J(p.ignore_dt_apps, []).includes(pkg);
+  if(st.fl.on || (!always && night)) return mgWhy();
+  if(s.bonusOk && s.left <= 0) return { q:mgNm(pkg) + ' 앱의 오늘 시간을 ' + mgR('다 썼습니다'), d:'하루 ' + minLabel(s.t) + '으로 정해 두셨습니다. 얼마나 더 줄까요?', grid:true, pre:'appbonus',
+    opts:mgMinOpts(MG_MIN_ADD, m => { MG.a.m = m; mgAsk('appbonus'); }) };
+  if(!always && !s.isWl && !s.exempt && st.has && st.left <= 0 && !(s.t > 0 && s.left > 0 && (limitSep() || !limitStrict()))) return mgWhy();
+  return { q:mgNm(pkg) + ' 앱은 ' + mgB('막혀 있지 않습니다'), d:'아이 폰에서 어떻게 됩니까?', opts:[
+    { i:'◻️', t:'눌러도 아예 안 열립니다', d:'설정을 다시 보내 보겠습니다', go:() => mgTopic(_appNm(pkg) + ' 앱이 안 열림', '설정으로는 막혀 있지 않습니다. 매장에서 확인해야 합니다.', mgResend) },
+    { i:'🔑', t:'열리는데 안에서 안 됩니다', d:'로그인 · 빈 화면 · 오류', go:() => mgGo(mgInside) } ] };
+}
+function mgUnblock(){
+  const pkg = MG.a.pkg, s = appStateOf(pkg), auto = s.auto && !s.inBl && s.m.mode !== 'BLOCK', stop = mgAppStop(pkg, true); if(stop) return stop;
+  const o = [], wd = new Date().getDay();
+  // 오늘만 0분인 요일제 앱 — 다른 요일 시간은 살려 둔다
+  if(s.m.mode === 'WEEKLY' && !s.inBl && !s.isHid && !s.auto) return { q:mgNm(pkg) + ' 앱은 ' + mgR(DAYS[wd] + '요일에 못 쓰게') + ' 정해 두셨습니다', d:'지금 : ' + mgB(mgWeekTxt(s.m.week, true)) + '<br>어떻게 할까요?', opts:[
+    { i:'⏱', t:DAYS[wd] + '요일에도 조금 쓰게', d:'매주 ' + DAYS[wd] + '요일에 적용됩니다 · 다른 요일은 그대로', go:() => { MG.a.days = 'one'; MG.a.day = wd; mgGo(mgAppMin); } },
+    { i:'📅', t:'요일별 시간을 다시 정하기', go:() => { MG.a.job = 'time'; mgGo(mgAppTime); } },
+    { i:'👌', t:'그대로 두기', c:'lite', log:false, go:mgExit } ] };
+  const web = auto || mgAutoApp(pkg), free = s.essential || s.limOnly || s.exempt;
+  if(!s.essential && !s.exempt) o.push({ i:'⏱', t:'하루에 정한 시간만 쓰게', d:'가장 많이 고르시는 방법입니다', go:() => { MG.a.job = 'time'; MG.a.days = 'all'; mgGo(mgAppMin); } });
+  o.push({ i:'🔓', t:web ? '시간 제한 없이 쓰게' : '막은 것만 풀기', d:web ? '하루 시간을 다 써도 열립니다 · 취침시간에는 잠깁니다' : free ? '하루 시간과 상관없이 씁니다' : '폰 전체 하루 시간 안에서 씁니다', go:() => { MG.a.mode = web ? 'UNLIMITED' : 'NONE'; mgAsk('appmode'); } });
+  o.push({ i:'👌', t:'그대로 막아 두기', c:'lite', log:false, go:mgExit });
+  return { q:mgNm(pkg) + ' 앱은 지금 ' + mgR('막혀 있습니다'), d:(auto ? '인터넷이 되는 앱이라 처음부터 막아 둔 앱입니다.' : s.isHid && !s.blocked ? '아이콘을 숨겨 둔 앱입니다.' : '못 쓰게 정해 두신 앱입니다.') + '<br>어떻게 열어 줄까요?', opts:o };
+}
+
+// ── 🌐 사이트 ──
+function mgSite(){
+  if(!HUB_ON.chrome()) return { q:'이 폰은 인터넷(크롬)을 안 쓰는 폰입니다', d:'사이트를 열려면 「공신폰 크롬」을 먼저 켜야 합니다. 켜는 것은 매장에서만 할 수 있습니다.', opts:[
+    { i:'📦', t:reqDone('chrome_requested') ? '신청하셨습니다 · 확인하기' : '크롬 켜기 신청하기', d:'부모님이 열어 준 사이트만 보입니다', log:'크롬 켜기 신청', go:() => { MG.a.add = 'chrome'; if(reqDone('chrome_requested')) mgGo(mgAdded); else mgAsk('req'); } }, { i:'👌', t:'괜찮습니다', c:'lite', log:false, go:mgExit } ] };
+  if(noOpenMismatch() && !MG.a.force) return { q:'사이트가 열리려면 ' + mgR('매장에서 한 가지를 더') + ' 바꿔야 합니다', d:'지금은 사이트를 열어 주셔도 대부분 안 열립니다. 오시지 않아도 매장에서 바꿔 드립니다.', opts:[
+    { i:'🏪', t:'매장에 바꿔 달라고 하기', go:() => mgTopic('인터넷 셋팅을 크롬용으로 바꾸기', '오시지 않아도 매장에서 바꿔 드립니다.') },
+    { i:'🌐', t:'그래도 사이트 열어 보기', c:'lite', go:() => { MG.a.force = 1; mgGo(mgSite); } } ] };
+  const R = (ST.reqs || []).filter(r => cleanReqAddr(r.domain) && !isTubeInstaHost(r.domain));
+  return { q:'어떤 사이트를 열어 줄까요?', d:R.length ? '아이가 열어 달라고 보낸 사이트가 ' + mgB(R.length + '건') + ' 있습니다.' : '주소를 적어 주세요. 예) ebs.co.kr',
+    opts:R.map(r => ({ i:'🙋', t:esc(r.domain), d:ago(r.requested_at) + ' 아이가 요청', log:r.domain, go:() => { MG.a.req = r.domain; mgSiteGo(r.domain); } })).concat(R.length ? [{ t:R.length > 1 ? '모두 안 열어 주기' : '안 열어 주기', c:'lite', log:'안 열어 주기', go:() => { MG.a.rd = R.map(r => r.domain); mgGo(mgSiteNo); } }] : []),
+    tail:'<div class="mgrAsk">' + (R.length ? '<div class="mgrD">다른 사이트라면 주소를 적어 주세요. 예) ebs.co.kr</div>' : '') +
+      '<input id="mgrAddr" class="mgrIn" type="text" placeholder="사이트 주소" autocapitalize="none" spellcheck="false" autocomplete="off">' +
+      '<button class="btn btn-p" style="margin-top:8px" onclick="mgSiteTyped()">이 사이트 열어 주기</button></div>' };
+}
+function mgSiteTyped(){
+  if(MG.busy) return;
+  const v = cleanReqAddr((document.getElementById('mgrAddr') || {}).value);
+  if(!v){ toast('주소를 다시 확인해 주세요 (예: ebs.co.kr)'); return; }
+  MG.a.log.push(v); MG.a.req = ''; mgSiteGo(v);
+}
+function mgSiteGo(v){
+  MG.a.addr = cleanReqAddr(v); const host = MG.a.addr.split('/')[0];
+  if(isTubeInstaHost(MG.a.addr)) return mgGo(mgSiteTube);
+  if(J(ST.pol.chrome_allowed_domains, []).some(x => x === MG.a.addr || x === host)) return mgGo(mgSiteHave);
+  if(MG.a.addr.includes('/')) return mgGo(mgSiteWide);
+  mgAsk('site');
+}
+function mgSiteTube(){ return { q:'유튜브 · 인스타그램은 크롬에서 안 열립니다', d:'유튜브는 「시내YouTube」, 인스타그램은 「시내디엠」 앱으로 씁니다.', opts:[
+  { i:'📦', t:'시내YouTube · 시내디엠 쓰기', go:() => mgGo(mgAdd) }, { i:'👌', t:'괜찮습니다', c:'lite', log:false, go:mgExit } ] }; }
+function mgSiteNo(){ const L = MG.a.rd || []; return { q:'아이가 보낸 요청을 지울까요?', d:mgB(L.length + '건') + ' · 사이트는 안 열립니다. 아이가 다시 요청할 수 있습니다.', noBack:true, opts:[
+  { i:'⭕', t:'네, 지워 주세요', c:'yes', slow:true, log:false, go:() => mgNo(() => mgReqDel(L)) }, { i:'↩️', t:'아니요', c:'lite', log:false, go:navBack } ] }; }
+async function mgReqDel(L){
+  loading(true);
+  try{
+    const r = await clientFor(ST.server).from('access_requests').delete().eq('device_code', ST.code).in('domain', L); if(r.error) throw r.error;
+    ST.reqs = (ST.reqs || []).filter(x => !L.includes(x.domain)); loading(false); toast('요청을 지웠습니다');
+  }catch(e){ loading(false); toast('못 지웠습니다. 잠시 뒤 다시 눌러 주세요'); }
+}
+function mgSiteHave(){
+  const a = MG.a.addr, host = a.split('/')[0], bad = J(ST.pol.chrome_dns_blocked, []), no = bad.includes(a) || bad.includes(host);
+  return { q:esc(a) + ' 은(는) 이미 열어 주신 사이트입니다', d:no ? '그런데 ' + mgR('매장 차단') + '에 걸려 있어서 안 열립니다. 이것은 매장에서만 풀 수 있습니다.' : '그런데도 안 열립니까?', opts:[
+    ...(no ? [] : [{ i:'📡', t:'아이 폰에 설정 다시 보내기', go:() => mgTopic('열어 준 사이트가 안 열림', MG_DNS, mgResend) }]),
+    { i:'🏪', t:no ? '매장에 풀어 달라고 하기' : '다시 보내도 안 열립니다', go:() => mgGo(mgSiteWhy) }, { i:'👌', t:'괜찮습니다', c:'lite', log:false, go:() => MG.a.req ? mgNo(() => mgReqDel([MG.a.req])) : mgExit() } ] };
+}
+const MG_DNS = '매장에서 막아 둔 주소에 걸린 것으로 보입니다. 공부에 필요한 곳은 풀어 드리고, 게임 · 우회 · 성인 사이트는 풀어 드리기 어렵습니다.';
+function mgSiteWhy(){ return { q:'어디에 쓰는 사이트입니까?', d:'알려 주시면 매장에서 더 빨리 풀어 드립니다.', opts:[['🏫', '학교 숙제 · 수업'], ['📚', '학원 · 인터넷 강의'], ['📖', '교재 QR'], ['✍️', '그 밖에']].map(x => ({ i:x[0], t:x[1], go:() => mgTopic('사이트 열어 주기 : ' + MG.a.addr, MG_DNS) })) }; }
+function mgSiteWide(){
+  const a = MG.a.addr, host = a.split('/')[0];
+  return { q:'어디까지 열어 줄까요?', d:'잘 모르시면 「이 주소만」이 안전합니다.', opts:[
+    { i:'🔗', t:'이 주소만', d:esc(a), log:'이 주소만', go:() => mgAsk('site') },
+    { i:'🌐', t:'사이트 전체', d:esc(host) + ' 의 모든 페이지', log:'사이트 전체', go:() => { MG.a.addr = host; mgAsk('site'); } } ] };
+}
+
+// ── 🚫 앱 막기 ──
+function mgBlock(){
+  const pkg = MG.a.pkg, s = appStateOf(pkg), stop = mgAppStop(pkg); if(stop) return stop;
+  if(s.inBl || s.auto || s.isHid || s.m.mode === 'BLOCK') return { q:mgNm(pkg) + ' 앱은 이미 ' + mgR('막혀 있습니다'), d:s.isHid ? '아이콘도 숨겨 두어서 홈 화면에 안 보입니다.' : '아이콘이 회색이고 눌러도 안 열립니다.', opts:[
+    { i:'👌', t:'알겠습니다', log:false, go:mgExit }, { i:'🔓', t:'반대로 열어 주기', go:() => mgGo(mgUnblock) }, { i:'😮', t:'그런데 아이가 쓰고 있습니다', go:() => mgTopic('막아 둔 앱을 쓰고 있음', '어떤 길로 열렸는지 매장에서 찾아 막아 드립니다.', mgResend) } ] };
+  return { q:mgNm(pkg) + ' 앱을 어떻게 할까요?', d:LIVE_APPUSE[pkg] ? '오늘 ' + fmtMin(LIVE_APPUSE[pkg]) + ' 썼습니다.' : '', opts:[
+    { i:'🚫', t:'아예 못 쓰게', d:'풀어 주실 때까지 계속 막습니다', go:() => mgGo(mgBlockIcon) },
+    ...(s.essential || s.exempt ? [] : [{ i:'⏱', t:'하루에 조금만 쓰게', d:'예) 하루 30분', go:() => { MG.a.days = 'all'; mgGo(mgAppMin); } }]) ] };
+}
+function mgBlockIcon(){
+  const pkg = MG.a.pkg, why = hideBlockReason(pkg);
+  return { q:'아이콘은 어떻게 할까요?', d:/dialer|contacts/.test(pkg) ? mgR('전화 · 연락처 앱을 막으면 아이가 전화를 걸 수 없습니다.') : '', opts:[
+    { i:'◻️', t:'회색으로 남겨 두기', d:'보이지만 눌러도 안 열립니다', go:() => { MG.a.mode = 'BLOCK'; mgAsk('appmode'); } },
+    ...(why ? [] : [{ i:'🫥', t:'아이콘까지 숨기기', d:'홈 화면에서 안 보입니다', go:() => { MG.a.mode = 'BLOCK_HIDE'; mgAsk('appmode'); } }]) ] };
+}
+
+// ── ⏱ 시간 정하기 ──
+function mgTime(){ return { q:'폰 전체 시간입니까, 앱 하나입니까?', opts:[
+  { i:'📱', t:'폰 전체', go:() => { MG.a.scope = 'all'; mgGo(mgTimeDays); } },
+  { i:'🎯', t:'앱 하나만', go:() => { MG.a.job = 'time'; mgGo(mgApp); } } ] }; }
+function mgLimNow(){ const p = ST.pol; return p.daily_limit_enabled === 'true' ? mgWeekTxt([1,2,3,4,5,6,7].map(i => Number(p['limit_day_' + i] ?? -1))) : '하루 시간 제한 꺼짐'; }
+/** 일~토 7칸 → 「매일 2시간」·「평일 1시간 · 주말 3시간」·「일 1시간 · …」 */
+function mgWeekTxt(w, app){
+  const minLabel = v => v < 0 ? (app ? '정한 시간 없음' : '제한 없음') : v === 0 ? '못 씀' : window.minLabel(v);   // 🔴 앱의 -1 은 무제한이 아니다(폰 전체 시간·취침에 같이 잠긴다)
+  if(w.every(v => v === w[0])) return w[0] < 0 ? '정한 시간 없음' : '매일 ' + minLabel(w[0]);
+  const wd = w.slice(1, 6);
+  if(wd.every(v => v === wd[0]) && w[0] === w[6]) return '평일 ' + minLabel(wd[0]) + ' · 주말 ' + minLabel(w[0]);
+  const g = []; [1,2,3,4,5,6,0].forEach(i => { const y = g.find(z => z.v === w[i]); if(y) y.n += '·' + DAYS[i]; else g.push({ n:DAYS[i], v:w[i] }); });
+  return g.map(x => x.n + ' ' + minLabel(x.v)).join(' / ');
+}
+function mgDaysOpts(next){ return [
+  { i:'📅', t:'매일 똑같이', go:() => { MG.a.days = 'all'; next(); } },
+  { i:'🏫', t:'평일과 주말을 다르게', d:'평일 먼저, 그다음 주말', go:() => { MG.a.days = 'two'; next(); } },
+  { i:'1️⃣', t:'요일 하루만 바꾸기', go:() => { MG.a.days = 'one'; mgGo(mgOneDay); } } ]; }
+function mgOneDay(){ return { q:'어느 요일입니까?', grid:true, opts:[1,2,3,4,5,6,0].map(d => ({ t:DAYS[d] + '요일', go:() => { MG.a.day = d; mgGo(MG.a.scope === 'all' ? mgTimeMin : mgAppMin); } })) }; }
+function mgTimeDays(){
+  const o = mgDaysOpts(() => mgGo(mgTimeMin));
+  if(ST.pol.daily_limit_enabled === 'true') o.push({ i:'♾️', t:'하루 시간 제한을 끄기', d:'시간으로는 안 잠깁니다', c:'lite', go:() => mgAsk('limoff') });
+  return { q:'어느 요일을 정할까요?', d:'지금 : ' + mgB(mgLimNow()), opts:o };
+}
+const mgSetNm = L => L.join() === '1,2,3,4,5' ? '평일(월~금)' : L.join() === '0,6' ? '주말(토 · 일)' : [1,2,3,4,5,6,0].filter(i => L.includes(i)).map(i => DAYS[i]).join('·') + '요일';
+function mgMinQ(list, what, done, pre){
+  const two = MG.a.days === 'two', second = two && MG.a.m1 != null;
+  const lab = MG.a.days === 'set' ? mgSetNm(MG.a.dset) : MG.a.days === 'one' ? DAYS[MG.a.day] + '요일' : two ? (second ? '주말(토 · 일)' : '평일(월~금)') : '매일';
+  return { q:(lab === '매일' ? '' : lab + '에는 ') + '하루 몇 시간으로 할까요?', d:what, grid:true, pre:two ? '' : pre, opts:mgMinOpts(list, m => {
+    if(two && !second){ MG.a.m1 = m; mgGo(MG.cur); } else { MG.a.m = m; done(); } }) };
+}
+/** 고른 답으로 일~토 7칸을 만든다 */
+function mgWeek(cur){
+  const a = MG.a, w = cur.slice();
+  if(a.days === 'one') w[a.day] = a.m;
+  else if(a.days === 'set') a.dset.forEach(i => w[i] = a.m);
+  else for(let i = 0; i < 7; i++) w[i] = a.days === 'two' ? (i === 0 || i === 6 ? a.m : a.m1) : a.m;
+  return w;
+}
+const mgDayHit = i => MG.a.days === 'one' ? MG.a.day === i : MG.a.days === 'set' ? MG.a.dset.includes(i) : true;   // 이번에 정한 요일인가
+function mgTimeMin(){ return mgMinQ(MG_MIN_DAY, '지금 : ' + mgB(mgLimNow()) + ' · 오늘 사용 ' + fmtMin(liveLimitBaseMin()), () => mgAsk('limit'), 'limit'); }
+function mgAppNow(s){ return s.isHid ? '막혀 있음 · 아이콘 숨김' : s.inBl || s.auto || s.m.mode === 'BLOCK' ? '막혀 있음' : s.isWl ? '하루 시간과 상관없이 사용' : s.m.mode === 'WEEKLY' ? mgWeekTxt(s.m.week, true) : '정한 시간 없음'; }
+function mgAppTime(){
+  const pkg = MG.a.pkg, s = appStateOf(pkg), stop = mgAppStop(pkg); if(stop) return stop;
+  MG.a.scope = 'app';
+  if(s.essential || s.exempt) return { q:mgNm(pkg) + ' 앱은 시간을 정할 수 없는 앱입니다', d:'꼭 필요한 앱이라 시간이 끝나도 안 잠기게 되어 있습니다.', opts:[
+    { i:'🎯', t:'다른 앱 고르기', log:false, go:navBack }, { i:'👌', t:'알겠습니다', c:'lite', log:false, go:mgExit } ] };
+  const o = mgDaysOpts(() => mgGo(mgAppMin));
+  if(s.m.mode === 'WEEKLY' && !s.blocked && !mgAutoApp(pkg)) o.push({ i:'♾️', t:'이 앱 시간 제한을 없애기', c:'lite', go:() => { MG.a.mode = 'NONE'; mgAsk('appmode'); } });
+  return { q:mgNm(pkg) + ' 앱은 어느 요일을 정할까요?', d:'지금 : ' + mgB(mgAppNow(s)), opts:o, ok:1 };
+}
+function mgAppMin(){
+  const pkg = MG.a.pkg, s = appStateOf(pkg);
+  return mgMinQ(MG_MIN_APP, mgNm(pkg) + ' · 지금 : ' + mgB(mgAppNow(s)) + (s.used ? ' · 오늘 사용 ' + fmtMin(s.used) : ''), () => mgAsk('apptime'), 'apptime');
+}
+
+// ── 🌙 정해진 시간에 잠그기 ──
+function mgSched(){ return { q:'언제 잠글까요?', opts:[
+  { i:'🌙', t:'밤에 잘 시간', d:'예) 밤 10시부터 아침 7시까지', go:() => { MG.a.sch = 'dt'; mgGo(mgSchDays); } },
+  { i:'🏫', t:'학원 · 공부 시간', d:'예) 오후 4시부터 저녁 7시까지', go:() => { MG.a.sch = 'dt2'; mgGo(mgSchDays); } } ] }; }
+const mgSchNm = k => k === 'dt' ? '취침시간' : '학원시간';
+function mgSchTxt(k, p){
+  p = p || ST.pol; if(p[k + '_enabled'] !== 'true') return '꺼짐';
+  const L = [2,3,4,5,6,7,1].map(i => ({ n:DAYS[i - 1], r:dtParse(p[k + '_day_' + i]) ? p[k + '_day_' + i] : '' }));
+  const t = r => r ? mgClk(r.split('|')[0]) + ' ~ ' + mgClk(r.split('|')[1]) : '안 잠금';
+  if(L.every(x => x.r === L[0].r)) return L[0].r ? '매일 ' + t(L[0].r) : '정한 요일 없음';
+  const g = []; L.forEach(x => { const y = g.find(z => z.r === x.r); if(y) y.n += '·' + x.n; else g.push({ n:x.n, r:x.r }); });
+  return g.map(x => x.n + ' ' + t(x.r)).join(' / ');
+}
+function mgSchDays(){
+  const k = MG.a.sch, ver = afVer();
+  if(k === 'dt2' && ver > 0 && ver < ACADEMY_MIN_VER) return { q:'아이 폰 앱이 아직 옛날 버전입니다', d:'폰을 켜 두시면 저절로 올라갑니다. 그 뒤에 학원시간을 쓸 수 있습니다.', opts:[{ i:'👌', t:'알겠습니다', log:false, go:mgExit }] };
+  const set = (d, t) => ({ t, go:() => { MG.a.wd = d; mgSchGo(); } });
+  const o = k === 'dt'
+    ? [Object.assign(set([1,2,3,4,5,6,7], '매일 밤'), { i:'📅' }), Object.assign(set([1,2,3,4,5], '학교 가기 전날 밤만'), { i:'🏫', d:'일 · 월 · 화 · 수 · 목 밤' })]
+    : [Object.assign(set([2,3,4,5,6], '평일 (월~금)'), { i:'🏫' }), Object.assign(set([1,2,3,4,5,6,7], '매일'), { i:'📅' })];
+  o.push({ i:'✅', t:'요일을 직접 고르기', log:false, go:() => { MG.a.wd = []; mgGo(mgSchPick); } });
+  if(ST.pol[k + '_enabled'] === 'true') o.push({ i:'🌞', t:mgSchNm(k) + '을 끄기', d:'다시 켜실 때까지 안 잠깁니다', c:'lite', go:() => mgAsk('schoff') });
+  return { q:(k === 'dt' ? '어느 날 밤에 잠글까요?' : '어느 요일에 잠글까요?'), d:'지금 ' + mgSchNm(k) + ' : ' + mgB(mgSchTxt(k)), opts:o };
+}
+function mgSchPick(){
+  const on = MG.a.wd || [];
+  return { q:'요일을 눌러서 골라 주세요', d:'여러 개 고르실 수 있습니다.' + (MG.a.sch === 'dt' ? ' 그날 밤부터 다음 날 아침까지 잠깁니다.' : ''),
+    box:'<div class="mgrDays">' + [2,3,4,5,6,7,1].map(i => '<button class="' + (on.includes(i) ? 'on' : '') + '" onclick="mgDay(' + i + ')">' + DAYS[i - 1] + '</button>').join('') + '</div>',
+    opts:on.length ? [{ i:'👉', t:'다 골랐습니다', log:[2,3,4,5,6,7,1].filter(i => on.includes(i)).map(i => DAYS[i - 1]).join('·') + '요일', go:mgSchGo }] : [] };
+}
+function mgDay(i){ const a = MG.a.wd; const k = a.indexOf(i); if(k >= 0) a.splice(k, 1); else a.push(i); MG.still = 1; mgDraw(); MG.at = 0; }
+/** 말로 이미 정한 시각은 다시 안 묻는다 */
+function mgSchGo(){ const A = MG.a; if(A.s === '00:00' && A.wd.length < 7){ delete A.s; delete A.e; } if(!A.s) mgGo(mgSchStart); else if(!A.e) mgGo(mgSchEnd); else mgAsk('sched'); }
+function mgSchStart(){
+  const night = MG.a.sch === 'dt', all = MG.a.wd.length === 7, cb = t => { MG.a.s = t; if(MG.a.e && !night && _hm2m(MG.a.e) <= _hm2m(t)) delete MG.a.e; mgSchGo(); };
+  return { q:'몇 시부터 잠글까요?', d:MG.a.e ? mgB(mgClk(MG.a.e)) + '에 풀립니다' : '', grid:true,
+    opts:night ? mgClkOpts(['20:00','21:00','22:00','23:00'].concat(all ? ['00:00'] : []), 17, 23, 22, cb) : mgClkOpts(['14:00','15:00','16:00','17:00','18:00','19:00'], 6, 22, 16, cb) };
+}
+function mgSchEnd(){
+  const night = MG.a.sch === 'dt', sh = Number(MG.a.s.split(':')[0]);
+  const list = night ? ['05:00','06:00','07:00','08:00','09:00'] : [1,2,3,4,5].map(i => sh + i).filter(h => h <= 23).map(h => p2(h) + ':00');
+  return { q:'몇 시에 풀까요?', d:mgB(mgClk(MG.a.s)) + '부터 잠깁니다', grid:true,
+    opts:mgClkOpts(list, night ? 4 : Math.min(sh, 23), night ? 12 : 23, night ? 7 : Math.min(sh + 2, 23), t => {
+      if(_hm2m(t) === _hm2m(MG.a.s) || (!night && _hm2m(t) < _hm2m(MG.a.s))){ MG.a.log.pop(); toast('시작보다 늦은 시각으로 정해 주세요'); return; }
+      MG.a.e = t; mgAsk('sched'); }) };
+}
+
+// ── 🔒 지금 잠그기 ──
+function mgLock(){
+  const ver = afVer(), fl = forceLockLeft(), at = (i, t, m, x) => Object.assign({ i, t, go:() => { MG.a.m = m; mgAsk('lock'); } }, x || {});
+  if(ver > 0 && ver < FORCE_LOCK_MIN_VER) return { q:'아이 폰 앱이 아직 옛날 버전입니다', d:'폰을 켜 두시면 저절로 올라갑니다. 그 뒤에 쓸 수 있습니다.', opts:[{ i:'👌', t:'알겠습니다', log:false, go:mgExit }] };
+  // 기록 : 「풀어 줄 때까지」 76% → 맨 위
+  return { q:'언제까지 잠글까요?', d:fl.on ? mgR('지금도 잠겨 있습니다') : '', pre:'lock', opts:(fl.on ? [at('🔓', '지금 풀기', 0)] : []).concat([ at('🔒', '풀어 줄 때까지', -1), at('⏱', '1시간 동안', 60), at('⏱', '2시간 동안', 120) ], ver > 0 && ver < 88 ? [] : [at('🌙', '오늘 밤 12시까지', -2)]) };
+}
+
+// ── 🛠 이상할 때 — 먼저 원인을 찾아 드리고, 안 되는 것만 매장으로 ──
+function mgOdd(){ return { q:'어떤 점이 이상합니까?', tiles:true, opts:[
+  { i:'🎯', t:'앱이 안 열림', go:() => mgGo(mgOpen) },
+  { i:'📞', t:'전화 · 카톡 문제', go:() => mgGo(mgCall) },
+  { i:'🚨', t:'막은 것이 열림', go:() => mgGo(mgLeak) },
+  { i:'🔧', t:'느림 · 고장', go:() => mgGo(mgBroken) },
+  { i:'🔢', t:'비밀번호를 모름', go:() => mgGo(mgPw) },
+  { i:'🔎', t:'폰을 잃어버림', go:() => mgGo(mgLost) },
+  { i:'✍️', t:'그 밖에', wide:true, go:() => mgGo(mgOddEtc) } ] }; }
+function mgOddEtc(){ return { q:'어떤 일입니까?', opts:[
+  { i:'📡', t:'바꾼 설정이 안 먹힙니다', go:() => mgTopic('바꾼 설정이 아이 폰에 안 먹힘', '아이 폰이 왜 설정을 못 받는지 매장에서 확인해야 합니다.', mgResend) },
+  { i:'⏱', t:'쓴 시간이 안 맞습니다', go:() => mgGo(mgCount) },
+  { i:'✍️', t:'직접 적어서 매장에 보내기', go:() => mgGo(mgEtc) } ] }; }
+/** 매장에 보낼 일의 이름(what) · 매장에서 해야 하는 까닭(why) 을 적어 두고 다음 질문으로. x : { urgent, need } */
+function mgTopic(what, why, next, x){ MG.a.st = Object.assign({ what, why }, x || {}); mgGo(next || mgStore); }
+function mgCount(){ return { q:'시간은 이렇게 셉니다', d:'화면이 켜져 있거나 소리가 나는 동안을 셉니다. 5분쯤 늦게 올라옵니다.<br>오늘 쓴 시간 ' + mgB(fmtMin(liveLimitBaseMin())) + (Math.abs(liveUsedMin() - liveLimitBaseMin()) >= 5 ? '<br>화면을 켠 시간 ' + mgB(fmtMin(liveUsedMin())) + (noAppCounted() ? '' : ' (홈 화면은 빼고 셉니다)') : ''), opts:[
+  { i:'📊', t:'앱마다 쓴 시간 보기', log:false, go:() => mgLeave(openHistory) }, { i:'🤔', t:'그래도 이상합니다', go:() => mgTopic('쓴 시간이 안 맞음', '매장에서 그날 기록을 자세히 보고 알려 드립니다.') }, { i:'👌', t:'알겠습니다', c:'lite', log:false, go:mgExit } ] }; }
+
+// ── 📞 전화 · 문자 ──
+function mgCall(){ return { q:'무엇이 안 됩니까?', opts:[
+  { i:'📤', t:'전화를 못 겁니다', go:() => { MG.a.call = 'out'; mgGo(mgCallWhy); } },
+  { i:'📥', t:'전화를 못 받습니다', go:() => { MG.a.call = 'in'; mgGo(mgCallWhy); } },
+  { i:'✉️', t:'문자가 안 됩니다', go:() => { MG.a.call = 'sms'; mgGo(mgCallWhy); } },
+  { i:'💬', t:'카톡이 안 됩니다', go:() => mgGo(mgKakao) } ] }; }
+const MG_COMM = { dt_phone_off:'취침 · 학원시간 전화', limit_phone_off:'하루 시간 끝난 뒤 전화', dt_sms_off:'취침 · 학원시간 문자', limit_sms_off:'하루 시간 끝난 뒤 문자', unknown_call_blocked:'저장 안 된 번호 전화' };
+/** 부모님이 켜 두신 설정 때문인지부터 본다 — 자녀앱(v117) applyCommsRestrictions 와 같은 조건
+ *  🔴 학원시간 : 거는 전화 · 문자는 「취침시간 끄기」를 따라가고, 받는 전화는 열려 있다. 받는 전화는 즉시 잠금 · 전화앱 막기와 상관없다 */
+function mgCallWhy(){
+  const p = ST.pol, inn = MG.a.call === 'in', sms = MG.a.call === 'sms', st = limitState(), dt = liveDowntime(), ac = liveAcademy(), x = sms ? 'sms' : 'phone', w = sms ? '문자' : '전화';
+  const keep = { i:'👌', t:'그대로 두기', c:'lite', log:false, go:mgExit };
+  const a = (ST.apps || []).find(v => (sms ? /^com\.(samsung\.android|google\.android\.apps)\.messaging$/ : /^com\.(samsung|google)\.android\.dialer$/).test(v.app_package));
+  if(a && !inn) MG.a.pkg = a.app_package;
+  if(st.fl.on && !inn) return mgWhy();
+  const keys = [];
+  if((dt || (ac && !inn)) && p['dt_' + x + '_off'] === 'true') keys.push('dt_' + x + '_off');
+  if(st.has && st.left <= 0 && p['limit_' + x + '_off'] === 'true') keys.push('limit_' + x + '_off');
+  if(keys.length) return { q:(keys[0][0] === 'd' ? (dt ? '취침시간에는 ' : '학원시간에는 ') : '하루 시간을 다 쓰면 ') + mgR(w + '도 막히게') + ' 되어 있습니다', d:'그래서 지금 ' + w + '가 안 됩니다. 풀어 드릴까요?', opts:[
+    { i:'🔓', t:'네, ' + w + '는 되게 해 주세요', go:() => { MG.a.ck = keys; mgAsk('comm'); } }, keep ] };
+  if(inn && !MG.a.known && p.unknown_call_blocked === 'true' && p.contacts_perm_ok !== 'false') return { q:mgR('저장 안 된 번호') + '는 안 울리게 되어 있습니다', d:'걸어 온 번호가 아이 폰에 저장되어 있습니까?', opts:[
+    { i:'➕', t:'저장 안 된 번호입니다', d:'그 번호만 받게 하는 화면으로 갑니다', go:() => mgLeave(openUnknownCall) },
+    { i:'📞', t:'모든 전화를 받게 하기', go:() => { MG.a.ck = ['unknown_call_blocked']; mgAsk('comm'); } },
+    { i:'🤔', t:'저장된 번호인데 안 울립니다', go:() => { MG.a.known = 1; mgGo(mgCallWhy); } } ] };
+  if(inn && !MG.a.ring && /^(silent|vibrate)$/.test(p.ringer_mode_now || '') && afVer() >= 43) return { q:'아이 폰이 지금 ' + mgR(p.ringer_mode_now === 'silent' ? '무음' : '진동') + '입니다', d:'그래서 벨소리가 안 납니다. 소리 나게 바꿀 수 있습니다.', opts:[
+    { i:'🔔', t:'소리 나게 바꾸기', d:'바꾸는 화면으로 갑니다', go:() => mgLeave(openStealth) },
+    { i:'🤔', t:'소리 문제가 아닙니다', d:'전화가 아예 안 옵니다', go:() => { MG.a.ring = 1; mgGo(mgCallWhy); } } ] };
+  if(a && !inn){
+    const s = appStateOf(a.app_package);
+    if(s.blocked || s.isHid || (s.bonusOk && s.left <= 0) || (sms && mgAppStuck(a.app_package))) return mgAppWhy();
+  }
+  MG.a.st = { what:MG.a.call === 'out' ? '전화를 못 겁니다' : inn ? '전화를 못 받습니다' : '문자가 안 됩니다', why:'설정으로는 막혀 있지 않습니다. 매장에서 폰을 확인해야 합니다.', urgent:true };
+  return { q:'설정으로는 ' + mgB('막혀 있지 않습니다'), d:'아이 폰 화면 맨 위에 안테나 표시가 보입니까?', opts:[
+    { i:'📶', t:'네, 보입니다', go:() => mgGo(mgReboot) },
+    { i:'🚫', t:'아니요. 「서비스 없음」으로 나옵니다', go:() => mgGo(mgUsim) },
+    { i:'🤔', t:'아이 폰이 옆에 없습니다', go:() => mgGo(mgStore) } ] };
+}
+function mgUsim(){ return { q:'유심이나 통신사 쪽 문제입니다', d:'1. 비행기 모드가 켜져 있으면 꺼 주세요<br>2. 폰을 껐다 켜 주세요<br>3. 요금이 밀려 정지된 것은 아닌지 봐 주세요', opts:[
+  { i:'😊', t:'이제 됩니다', log:false, go:mgExit }, { i:'😥', t:'그래도 안 됩니다', go:() => mgTopic('통신이 안 됨 (서비스 없음)', '유심이나 개통 상태를 매장에서 확인해야 합니다.', null, { urgent:true }) } ] }; }
+
+// ── 💬 카톡 ──
+function mgKakao(){
+  const p = ST.pol, has = (ST.apps || []).some(a => a.app_package === 'com.kakao.talk'), go = t => () => mgTopic('카톡 : ' + t, '앱 안쪽 문제라 매장에서 확인해야 합니다.', mgReboot);
+  const set = (on, t) => () => mgGo(on ? () => ({ q:t + ' ' + mgR('막혀 있습니다'), d:'고장이 아니라 막아 두신 것입니다.', opts:[
+      { i:'💬', t:'카톡 막기 화면 열기', log:false, go:() => mgLeave(openKakao) }, { i:'👌', t:'그대로 두기', c:'lite', log:false, go:mgExit } ] })
+    : () => { MG.a.st = { what:'카톡 : ' + t.slice(0, -1) + ' 안 됨', why:'설정으로는 막혀 있지 않습니다. 매장에서 확인해야 합니다.' }; return mgReboot(); });
+  return { q:'카톡에서 무엇이 안 됩니까?', opts:(has ? [{ i:'📱', t:'카톡이 아예 안 열립니다', go:() => { MG.a.pkg = 'com.kakao.talk'; mgGo(mgAppWhy); } }] : []).concat([
+    { i:'🔗', t:'링크를 눌러도 안 열립니다', go:set(afKakaoOn(p, 'kakao_inapp_browser_blocked'), '대화방 링크는') },
+    { i:'👥', t:'오픈채팅이 안 됩니다', go:afKakaoOn(p, 'open_chat_blocked') ? set(true, '오픈채팅 들어가기는') : set(afKakaoOn(p, 'kakao_openchat_create_blocked'), '오픈채팅 새로 만들기는') },
+    { i:'🔑', t:'로그인 · 인증이 안 됩니다', go:go('로그인 · 인증이 안 됨') },
+    { i:'🖼', t:'사진 · 파일이 안 보입니다', go:go('사진 · 파일이 안 보임') } ]) };
+}
+
+// ── 🚨 막은 것이 열림 ──
+function mgLeak(){
+  const go = t => () => mgTopic('막아 둔 것이 열림 : ' + t, '어떤 길로 열렸는지 매장에서 찾아 막아 드립니다. 화면을 찍은 사진이 있으면 같이 보내 주세요.', isOnline(ST.usage, ST.dev) ? mgStore : mgLeakOff);
+  return { q:'무엇이 열립니까?', tiles:true, opts:[
+    { i:'🎯', t:'막은 앱', go:() => { MG.a.job = 'leak'; mgGo(mgApp); } }, { i:'📺', t:'유튜브 · 영상', go:go('유튜브 · 영상') }, { i:'🎮', t:'게임', go:go('게임') },
+    { i:'🌐', t:'인터넷 검색', go:go('인터넷 검색') }, { i:'📷', t:'인스타 · SNS', go:go('인스타 · SNS') }, { i:'🤔', t:'잘 모르겠음', go:go('무엇인지 모름') } ] };
+}
+function mgLeakOff(){ return { q:'아이 폰이 ' + mgR('연결되어 있지 않습니다'), d:'마지막 연결 : ' + lastSeenText(ST.usage, ST.dev) + '<br>새로 막으신 설정이 아직 폰에 안 갔을 수 있습니다. 인터넷이 연결되면 저절로 막힙니다.', opts:[
+  { i:'👌', t:'연결된 뒤에 다시 보기', log:false, go:mgExit }, { i:'🏪', t:'매장에서 봐 주세요', go:() => mgGo(mgStore) } ] }; }
+
+// ── 🔑 비밀번호 ──
+function mgPw(){ return { q:'어떤 비밀번호입니까?', opts:[
+  { i:'📱', t:'아이 폰 화면 잠금 비밀번호', d:'폰을 켜면 나오는 비밀번호 · 패턴', go:() => mgTopic('아이 폰 화면 잠금 비밀번호를 모름', '오시지 않고도 풀 수 있는 폰인지 매장에서 확인해 드립니다. 폰은 켜 두시고, 비밀번호를 자꾸 틀리지 않게 해 주세요.', null, { urgent:true }) },
+  { i:'👪', t:'부모님 비밀번호 6자리', d:'이 화면에 들어올 때 쓰는 번호', go:() => mgGo(mgPwParent) },
+  { i:'✉️', t:'구글 · 카카오 같은 계정 비밀번호', d:'매장에서도 알 수 없습니다', go:() => mgGo(mgPwAcc) } ] }; }
+function mgPwParent(){ return { q:'여기서 새 번호로 바꾸실 수 있습니다', d:'지금 번호를 몰라도 됩니다. 다른 가족도 새 번호로 들어오셔야 합니다.', opts:[{ i:'🔢', t:'새 번호 정하기', log:false, go:() => mgLeave(openPinChange) }, { i:'👌', t:'그대로 두기', c:'lite', log:false, go:mgExit }] }; }
+function mgPwAcc(){ return { q:'계정 비밀번호는 그 회사에서만 바꿀 수 있습니다', d:'부모님 폰에서 구글이나 카카오에 들어가 「비밀번호 찾기」를 눌러 주세요.', opts:[
+  { i:'👌', t:'알겠습니다', log:false, go:mgExit }, { i:'😥', t:'해 봤는데 안 됩니다', go:() => mgTopic('계정 로그인이 안 됨', '어디에서 막히는지 매장에서 같이 봐 드립니다.') } ] }; }
+
+// ── 🔎 잃어버림 · 🔧 고장 ──
+function mgLost(){ return { q:'이 순서로 해 보세요', d:'폰이 켜져 있고 인터넷이 되어야 합니다.', opts:[
+  { i:'📍', t:'1. 위치 보기', d:locOn() ? '' : '위치 기능을 켜는 화면으로 갑니다', log:'위치 보기', go:() => mgLeave(openLoc) },
+  ...(afVer() >= 43 ? [{ i:'🔔', t:'2. 소리 켜고 전화 걸기', log:'소리 바꾸기', go:() => mgLeave(openStealth) }] : []),
+  { i:'🔒', t:(afVer() >= 43 ? '3' : '2') + '. 남이 못 쓰게 잠그기', log:'잠그기', go:() => mgGo(mgLock) },
+  { i:'🏪', t:'못 찾겠습니다', go:() => mgTopic('폰을 잃어버림', '통신사 고객센터에 분실 신고를 먼저 해 주세요. 그다음 할 일을 매장에서 알려 드립니다.', null, { urgent:true }) } ] }; }
+function mgBroken(){
+  const go = t => () => mgTopic('폰 고장 : ' + t, '고장은 매장에서 폰을 직접 봐야 합니다. 오시기 전에 먼저 연락 주시면 빠릅니다.');
+  return { q:'어디가 이상합니까?', tiles:true, opts:[ { i:'🐢', t:'느리거나 멈춤', wide:true, go:() => mgTopic('폰이 느리거나 멈춤', '', mgReboot) }, { i:'💥', t:'화면이 깨짐', go:go('화면이 깨짐') }, { i:'🔋', t:'충전이 안 됨', go:go('충전이 안 됨') }, { i:'⚫', t:'안 켜짐', go:go('안 켜짐') },
+    { i:'💧', t:'물에 빠짐', go:go('물에 빠짐') }, { i:'🔇', t:'소리 · 카메라', go:go('소리 · 카메라') }, { i:'✍️', t:'그 밖에', go:() => mgTopic('폰 고장', '고장은 매장에서 폰을 직접 봐야 합니다.', null, { need:'어디가 고장인지 적어 주세요' }) } ] };
+}
+
+// ── 📡 설정 다시 보내기 · 껐다 켜기 ──
+
+function mgResend(){
+  const on = isOnline(ST.usage, ST.dev);
+  return { q:on ? '아이 폰은 ' + mgB('켜져 있고 연결되어 있습니다') : '아이 폰이 ' + mgR('연결되어 있지 않습니다'),
+    d:on ? '설정을 다시 보낼까요? 보통 1분 안에 바뀝니다.' : '마지막 연결 : ' + lastSeenText(ST.usage, ST.dev) + '<br>아이 폰이 꺼졌거나 와이파이 · 데이터가 안 되는 상태입니다. 연결되면 저절로 바뀝니다.', opts:[
+    { i:'📡', t:on ? '네, 다시 보내 주세요' : '그래도 보내 두기', go:mgSendNow }, { i:'🛠', t:'해 봤는데 안 됩니다', go:() => mgGo(mgReboot) }, { i:'👌', t:'알겠습니다', c:'lite', log:false, go:mgExit } ] };
+}
+async function mgSendNow(){
+  MG.busy = true; loading(true); let err = '';
+  try{
+    const sb = clientFor(ST.server), d = await sb.from('child_devices').select('id').eq('device_code', ST.code).maybeSingle();
+    if(d.error || !d.data) throw new Error(d.error ? d.error.message : '기기를 못 찾았습니다');
+    const r = await sb.from('remote_commands').insert({ child_device_id:d.data.id, command:'SYNC_POLICIES', executed:false });
+    if(r.error) throw r.error;
+    POKE_DONE[ST.code] = { at:Date.now(), dev:d.data.id }; MG.savedAt = 0;
+  }catch(e){ err = String(e && e.message || e); }
+  loading(false); MG.busy = false; MG.a.err = err; mgGo(mgSent);
+}
+function mgSent(){ return MG.a.err
+  ? { q:'보내지 못했습니다', d:'인터넷이 잠시 끊긴 것 같습니다. 잠시 뒤 다시 해 주세요.', opts:[{ i:'🔄', t:'다시 보내기', log:false, go:mgSendNow }, { i:'🏠', t:'처음 화면으로', log:false, go:mgExit }] }
+  : { q:'아이 폰에 설정을 다시 보냈습니다', d:'아래에 「전달됐습니다」가 나오면 잠시 뒤 아이 폰을 봐 주세요. 이제 됩니까?', box:mgGotBox('📡 보냈습니다'), after:mgWatch, opts:[{ i:'😊', t:'네, 됩니다', log:false, go:mgExit }, { i:'🛠', t:'아니요, 안 됩니다', go:() => mgGo(mgReboot) }] }; }
+function mgReboot(){ return { q:'아이 폰을 껐다 켜 보셨습니까?', d:'폰이 이상할 때는 껐다 켜면 대부분 좋아집니다.', opts:[
+  { i:'🔌', t:'아직 안 해 봤습니다', d:'먼저 껐다 켜 주세요. 켠 뒤 3분만 기다려 주세요', go:() => mgGo(mgRebootDo) },
+  { i:'😥', t:'해 봤는데 그대로입니다', go:() => mgGo(mgStore) } ] }; }
+function mgRebootDo(){ return { q:'이렇게 해 주세요', d:'1. 아이 폰을 껐다 켭니다<br>2. 잠금을 한 번 풀어 줍니다<br>3. 3분 기다렸다가 다시 봅니다' + (ST.pol.power_off_blocked === 'true' ? '<br>' + mgR('지금 「전원 끄기 막기」가 켜져 있어 폰이 안 꺼질 수 있습니다.') : ''), opts:[
+  ...(ST.pol.power_off_blocked === 'true' ? [{ i:'🔌', t:'전원 끄기 막기 화면 열기', log:false, go:() => mgLeave(openLoc) }] : []),
+  { i:'😊', t:'알겠습니다', log:false, go:mgExit }, { i:'😥', t:'그래도 안 됩니다', go:() => mgGo(mgStore) } ] }; }
+// ── 🏪 매장 도움 받기 — 부모님이 직접 못 바꾸는 것만 ──
+function mgStoreTop(){ return { q:'어떤 일입니까?', opts:[
+  { i:'📺', t:'유튜브 · 인터넷 · 새 앱 쓰기', go:() => mgGo(mgAdd) },
+  { i:'🔧', t:'폰 고장', go:() => mgGo(mgBroken) },
+  { i:'💳', t:'요금 · 번호 · 기기변경', go:() => mgGo(mgMoney) },
+  { i:'✍️', t:'직접 적어서 보내기', go:() => mgGo(mgEtc) } ] }; }
+function mgMoney(){
+  const go = t => () => mgTopic(t, '요금과 개통은 매장에서만 확인할 수 있습니다.');
+  return { q:'무엇이 궁금하십니까?', tiles:true, opts:[ { i:'💳', t:'요금 · 요금제', go:go('요금 · 요금제 문의') }, { i:'📱', t:'기기변경', go:go('기기변경 문의') }, { i:'🔢', t:'번호 변경', go:go('번호 변경 문의') }, { i:'👧', t:'다른 아이 폰 상담', go:go('다른 아이 공신폰 상담') } ] };
+}
+function mgEtc(){ MG.a.st = { what:'기타 문의', why:'', need:'어떤 일인지 적어 주세요' }; return mgStore(); }
+
+
+// 📦 공신폰 크롬 · 시내YouTube · 시내디엠 — 매장 전산 「설치신청」에 바로 올라간다(카톡 안 해도 됨)
+const MG_ADD = [['chrome', 'chrome_requested', '🌐', '인터넷 사이트', '공신폰 크롬', '부모님이 열어 준 사이트만 보입니다'], ['tube', 'tube_install_requested', '📺', '유튜브 영상', '시내YouTube', '부모님이 허락한 영상만 보입니다'], ['dm', 'dm_install_requested', '💌', '인스타 DM', '시내디엠', '메시지만 되고 릴스는 막힙니다']];
+function mgAdd(){ return { q:'무엇을 쓰게 해 줄까요?', opts:MG_ADD.map(x => { const on = HUB_ON[x[0]](), did = reqDone(x[1]);
+  return { i:x[2], t:x[3], d:on ? mgB('이미 쓰고 있습니다') : did ? mgB('신청하셨습니다') + ' · 매장에서 확인 중' : x[5], go:() => { MG.a.add = x[0];
+    if(on) mgLeave({ chrome:openChromeHub, tube:openTubeHub, dm:openDmHub }[x[0]]); else if(did) mgGo(mgAdded); else mgAsk('req'); } }; }).concat([{ i:'🎯', t:'다른 앱', d:'새 앱을 까는 방법을 알려 드립니다', go:() => mgGo(mgInstall) }]) }; }
+const mgAddOf = () => MG_ADD.find(x => x[0] === MG.a.add) || MG_ADD[0];
+function mgAdded(){ const x = mgAddOf(); return { q:x[4] + ' 신청은 ' + mgB('이미 들어가 있습니다'), d:'매장에서 확인하고 연락드립니다. 급하시면 매장에 한 번 더 알려 주세요.', opts:[
+  { i:'👌', t:'기다리기', log:false, go:mgExit }, { i:'🏪', t:'매장에 알리기', go:() => mgTopic(x[4] + ' 설치 요청', '신청은 이미 들어가 있습니다. 매장에 한 번 더 알려 드립니다.') }, { i:'↩️', t:'신청 취소하기', c:'lite', go:() => mgAsk('reqoff') } ] }; }
+
+// 🆕 새 앱 — Play 스토어를 열고 → 깔고 → 다시 막는다
+function mgInstall(){
+  const bl = ST.pol.play_store_blocked === 'true' || vendingAppBlocked(), after = { i:'🎯', t:'깔았는데 안 열립니다', go:async () => { if(MG.busy) return; MG.busy = true; loading(true); await mgLists(); loading(false); MG.busy = false; MG.a.job = 'why'; mgGo(mgApp); } };
+  return bl ? { q:'새 앱은 이렇게 깝니다', d:'<b>1.</b> Play 스토어를 잠깐 엽니다<br><b>2.</b> 아이 폰에서 앱을 깝니다<br><b>3.</b> Play 스토어를 다시 막습니다<br>아이가 옆에 없을 때 하시는 것이 좋습니다.', opts:[
+      { i:'🔓', t:'Play 스토어 열어 주세요', go:() => { MG.a.m = 0; MG.a.pkg = VENDING_PKG; mgAsk('play'); } }, after, { i:'👌', t:'그만두기', c:'lite', log:false, go:mgExit } ] }
+    : { q:'지금 Play 스토어가 ' + mgR('열려 있습니다'), d:'아이 폰에서 바로 앱을 깔 수 있습니다. 다 까셨으면 꼭 다시 막아 주세요.', opts:[
+      { i:'🔒', t:'다 깔았습니다. 다시 막기', go:() => { MG.a.m = 1; mgAsk('play'); } }, { i:'😥', t:'안 깔립니다', go:() => mgGo(mgInstallNo) }, after, { i:'👌', t:'지금 깔겠습니다', c:'lite', log:false, go:mgExit } ] };
+}
+function mgInstallNo(){ return { q:'Play 스토어에서 어떻게 나옵니까?', opts:[
+  { i:'✉️', t:'구글 로그인을 하라고 합니다', go:() => mgGo(mgGoogle) },
+  { i:'⏳', t:'「설치」가 안 눌리거나 오류가 납니다', go:() => mgTopic('새 앱 설치가 안 됨', '매장에서 막아 둔 앱인지 확인해야 합니다. 깔려는 앱 이름을 같이 적어 주세요.', mgReboot) },
+  { i:'🗑', t:'깔면 저절로 지워집니다', go:() => mgTopic('앱을 깔면 저절로 지워짐', '매장에서 설치를 막아 둔 앱입니다. 매장에서만 풀 수 있습니다. 앱 이름을 같이 적어 주세요.') },
+  { i:'🙈', t:'Play 스토어가 안 보입니다', go:() => mgTopic('Play 스토어가 안 보임', '열어 두었는데 안 보이면 매장에서 확인해야 합니다.', mgReboot) } ] }; }
+function mgGoogle(){ return { q:'구글 계정은 부모님 폰에서 먼저 만드셔야 합니다', d:'1. 부모님 폰에서 새 구글 계정을 만듭니다<br>2. 생년월일은 ' + mgB('부모님 생년월일') + '로 넣습니다<br>3. 그 계정으로 아이 폰에 로그인합니다', opts:[
+  { i:'👌', t:'알겠습니다', log:false, go:mgExit }, { i:'😥', t:'해 봤는데 안 됩니다', go:() => mgTopic('구글 로그인이 안 됨', '패밀리링크가 걸려 있으면 로그인이 안 될 수 있습니다. 매장에서 같이 봐 드립니다.') } ] }; }
+
+// 🎯 앱은 열리는데 안에서 안 됨 — 대부분 매장 인터넷 차단(DNS)이라 부모님이 못 푼다
+function mgInside(){
+  const nm = mgNm(MG.a.pkg), raw = _appNm(MG.a.pkg), go = t => () => mgTopic(raw + ' : ' + t, '앱이 쓰는 인터넷 주소가 매장 차단에 걸렸을 수 있습니다. 이것은 매장에서만 풀 수 있습니다.');
+  return { q:nm + ' 앱 안에서 어떻게 됩니까?', opts:[
+    { i:'🔑', t:'로그인이 안 됩니다', go:go('로그인이 안 됨') },
+    { i:'⬜', t:'빈 화면이나 오류가 나옵니다', go:go('빈 화면 · 오류') },
+    { i:'🖼', t:'사진 · 영상이 안 나옵니다', go:go('사진 · 영상이 안 나옴') },
+    { i:'⬆️', t:'업데이트하라고 나옵니다', go:() => mgGo(mgInstall) },
+    { i:'🚪', t:'앱이 저절로 꺼집니다', go:() => mgTopic(raw + ' : 앱이 저절로 꺼짐', '매장에서 막아 둔 화면인지 확인해야 합니다.', mgReboot) } ] };
+}
+
+// ── 매장에 보내기 — 여기까지 온 답을 그대로 적어 준다(매장이 다시 안 물어봐도 되게) ──
+/** 매장 시간(한국시간) : 월~토 12~20시 · 일 12~19시 반 */
+function mgHours(){
+  const k = new Date(Date.now() + 9 * 36e5), m = k.getUTCHours() * 60 + k.getUTCMinutes(), sun = k.getUTCDay() === 0, end = sun ? 1170 : 1200;
+  return { open:m >= 720 && m < end, end:sun ? '저녁 7시 반' : '저녁 8시', next:m < 720 ? '오늘 낮 12시' : '내일 낮 12시' };
+}
+function mgStoreMsg(){
+  const A = MG.a, st = A.st || {}, v = afVer(), NL = String.fromCharCode(10), memo = String(A.memo || '').trim();
+  const L = (A.log || []).filter((x, i) => i || x !== memo), way = (L.length > 9 ? [L[0], '…'].concat(L.slice(-7)) : L).join(' → ');
+  return { fixed:st.what || '도움이 필요합니다', msg:(memo ? memo + NL : '') + (way ? '고른 순서 : ' + way : (memo ? '' : '-')) + (A.addr ? NL + '사이트 : ' + A.addr : '') + (A.pkg ? NL + '앱 : ' + _appNm(A.pkg) : '') +
+    (/막아 둔 (것|앱)/.test(st.what || '') && SPIKE_LIST.length ? NL + '갑자기 많이 쓴 앱 : ' + SPIKE_LIST.slice(0, 3).map(x => x.name + ' ' + x.min + '분').join(', ') : '') +
+    NL + '폰 상태 : ' + (isOnline(ST.usage, ST.dev) ? '연결됨' : '연결 안 됨(' + lastSeenText(ST.usage, ST.dev) + ')') + ' · ' + liveSummary().txt + (v ? ' · 앱 ' + v : '') + (HUB_ON.chrome() ? ' · 크롬 켜짐' : '') };
+}
+function mgStore(){
+  const st = MG.a.st || {}, h = mgHours(), need = st.need;
+  SKR = mgStoreMsg();
+  const kk = '<button class="btn btn-kakao mgrSend" onclick="mgSend(\'kakao\')">💬 카카오톡으로 보내기<small>채팅창을 길게 눌러 「붙여넣기」 하시면 됩니다</small></button>',
+    sms = '<button class="btn mgrSend mgrSms" onclick="mgSend(\'sms\')">✉️ 문자로 보내기<small>내용이 저절로 적힙니다</small></button>',
+    tel = h.open ? '<button class="btn mgrSend ' + (st.urgent ? 'mgrTelB' : 'btn-g') + '" onclick="mgSend(\'tel\')">📞 매장에 전화하기<small>' + h.end + '까지 받습니다</small></button>' : '';
+  return { q:need ? need : '매장에서 도와드릴 일입니다', d:(st.why ? st.why + '<br>' : '') + (h.open ? mgB('지금 매장이 열려 있습니다') : '지금은 쉬는 시간입니다. ' + mgB(h.next) + '부터 확인합니다'), box:
+    '<textarea id="mgrMemo" class="mgrIn" rows="' + (need ? 4 : 2) + '" maxlength="300" placeholder="' + (need ? '예) 학원 앱에서 숙제가 안 올라갑니다' : '더 하실 말씀 (안 적으셔도 됩니다)') + '" oninput="mgMemo(this.value)">' + esc(MG.a.memo || '') + '</textarea>' +
+    (st.urgent && h.open ? tel : '') + kk + sms + (st.urgent ? '' : tel) +
+    '<details class="mgrSee"><summary>보낼 내용 보기</summary><div class="skrPre"><span id="skrPreTx" style="white-space:pre-line">' + esc(skrText()) + '</span></div></details>',
+    opts:[{ i:'🏠', t:'처음 화면으로', c:'lite', log:false, go:mgExit }], store:true };
+}
+function mgMemo(v){ MG.a.memo = v; if(MG.snap) MG.snap.memo = v; SKR = mgStoreMsg(); skrPaintPre(); }
+/** 보내는 세 길 — 문자는 글이 미리 적힌다(카톡 채널은 카카오가 막아서 붙여넣기를 해야 한다) */
+function mgSend(how){
+  const st = MG.a.st || {};
+  if(MG.busy || Date.now() - MG.at < 600) return;   // 앞 화면에서 두 번 톡톡 누른 것 · 연달아 누른 것 막기
+  if(how !== 'tel' && st.need && !String(MG.a.memo || '').trim()){ toast('어떤 일인지 한 줄만 적어 주세요'); const m = document.getElementById('mgrMemo'); if(m) m.focus(); return; }
+  MG.at = Date.now() + 900;
+  SKR = mgStoreMsg();
+  try{ logSetting('매니저 : 매장 연결(' + { kakao:'카톡', sms:'문자', tel:'전화' }[how] + ') ' + (st.what || '')); }catch(e){}   // 무엇 때문에 매장에 오는지 셀 수 있게
+  if(how === 'kakao') return skrSendKakao();
+  location.href = how === 'tel' ? 'tel:01055443433' : 'sms:01055443433' + (/iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? '&' : '?') + 'body=' + encodeURIComponent(skrText());
+}
+
+// ── 바꿀 내용 만들기 — {t:이름, b:지금, a:바꾼 뒤, rows, log, warn[], now:지금 바로 잠기나} 또는 {err} ──
+function mgPlan(){
+  const A = MG.a, p = ST.pol, pkg = A.pkg, nm = pkg ? _appNm(pkg) : '';
+  const now = rows => { const x = Object.assign({}, p); rows.forEach(r => x[r.key] = String(r.value)); return x; };
+  if(A.kind === 'bonus'){
+    const r = bonusPlan(A.m); if(r.err) return r; const st = limitState(), left = Math.max(0, st.left);
+    return { t:'오늘 폰 시간', b:'남은 시간 ' + (left ? fmtMin(left) : '없음'), a:'남은 시간 ' + fmtMin(left + r.got), rows:r.rows, log:'오늘만 보너스 +' + minLabel(r.got) + ' 줬습니다', soft:true,
+      warn:['내일은 원래대로 돌아갑니다'].concat(r.got < A.m ? ['하루에 줄 수 있는 한도라 ' + minLabel(r.got) + '만 늘어납니다'] : []) };
+  }
+  if(A.kind === 'appbonus'){
+    const r = appBonusPlan(pkg, A.m); if(r.err) return r; const s = appStateOf(pkg), st = limitState(), w = ['내일은 원래대로 돌아갑니다'], stuck = mgAppStuck(pkg, null, true);
+    // 🔴 폰 전체 시간이 끝난 뒤에는 「이 앱에 준 보너스 분」만큼만 열린다(자녀앱 noteAppBonus) — 앱에 남은 시간이 더 길어도 그만큼 안 열린다
+    const only = st.has && st.left <= 0 && !limitSep() && limitStrict(), left = Math.max(0, s.left);
+    if(only) w.push('폰 전체 시간은 다 썼습니다. 이 앱만 열립니다');
+    if(stuck) w.push(stuck);
+    return { t:nm + ' 오늘 시간', b:only && !s.ab ? '잠김 (폰 전체 시간을 다 씀)' : '남은 시간 ' + (left ? fmtMin(left) : '없음'), a:only ? '이 앱만 최대 ' + fmtMin(Math.min(left + r.got, r.next)) + ' 더' : '남은 시간 ' + fmtMin(left + r.got), opens:true, rows:r.rows, log:nm + ' 오늘만 보너스 +' + minLabel(r.got) + ' 줬습니다', soft:true, warn:w };
+  }
+  if(A.kind === 'limit'){
+    const cur = [1,2,3,4,5,6,7].map(i => Number(p['limit_day_' + i] ?? -1)), w = A.on ? cur : mgWeek(cur);
+    const rows = w.map((v, i) => ({ key:'limit_day_' + (i + 1), value:String(v) })).filter((r, i) => w[i] !== cur[i]); rows.push({ key:'daily_limit_enabled', value:'true' });
+    const t = w[new Date().getDay()], used = liveLimitBaseMin();
+    return { t:'하루에 폰 쓸 시간', b:mgLimNow(), a:mgWeekTxt(w), rows, log:'하루에 폰 쓸 시간 : ' + mgWeekTxt(w) + '(으)로 바꿨습니다',
+      now:t >= 0 && t + getBonusToday() - used <= 0 && !liveSummary().lock ? '오늘 벌써 ' + fmtMin(used) + ' 써서' : '', warn:(!A.on && p.daily_limit_enabled !== 'true' && w.some((v, i) => v === cur[i] && v >= 0 && !mgDayHit(i)) ? ['전에 정해 두신 다른 요일 시간도 같이 켜집니다'] : []).concat(['시간을 다 쓰면 앱이 잠깁니다. 걸려 오는 전화는 받을 수 있습니다' + (p.limit_phone_off === 'true' ? ' (지금은 「전화 끄기」를 켜 두셔서 전화도 막힙니다)' : '')]) };
+  }
+  if(A.kind === 'limoff') return { t:'하루 시간 제한', b:mgLimNow(), a:'꺼짐', rows:[{ key:'daily_limit_enabled', value:'false' }], log:'하루 시간 제한을 껐습니다', warn:['다시 켜실 때까지 시간으로는 안 잠깁니다'] };
+  if(A.kind === 'appmode'){
+    const s = appStateOf(pkg), why = /HIDE/.test(A.mode) ? hideBlockReason(pkg) : ''; if(why) return { err:why };
+    const L = { BLOCK:'아예 못 씀 (회색 아이콘)', BLOCK_HIDE:'아예 못 씀 (아이콘 숨김)', NONE:s.essential || s.limOnly || s.exempt ? '막지 않음 · 하루 시간과 상관없이 사용' : '막지 않음 · 폰 전체 시간 안에서 사용', UNLIMITED:'시간 제한 없이 사용' };
+    const rows = appModeRows(pkg, A.mode), opens = /NONE|UNLIMITED/.test(A.mode), warn = [], stuck = opens ? mgAppStuck(pkg, now(rows)) : '';
+    if(A.mode === 'NONE' && s.inBl && s.m.mode !== 'BLOCK') warn.push('매장에서 막아 둔 앱입니다. 풀어도 괜찮은지 한 번 더 봐 주세요');
+    if(s.m.mode === 'WEEKLY') warn.push('요일마다 정해 두신 시간(' + mgWeekTxt(s.m.week, true) + ')은 없어집니다');
+    if(A.mode === 'BLOCK' && s.isHid) warn.push('숨겨 둔 아이콘이 회색으로 다시 보입니다');
+    if(opens && mgAutoApp(pkg)) warn.push('이 앱을 열면 인터넷을 보거나 새 앱을 깔 수 있습니다. 꼭 필요할 때만 열어 주세요');
+    if(stuck) warn.push(stuck);
+    return { t:nm, b:mgAppNow(s), a:L[A.mode], rows, opens, log:nm + ' → ' + ({ BLOCK:'즉시 차단', BLOCK_HIDE:'즉시 차단 + 앱 아이콘 숨기기', UNLIMITED:'일일한도 중 무제한', NONE:'제한 없음' }[A.mode]) + '으로 바꿨습니다', warn };
+  }
+  if(A.kind === 'apptime'){
+    const s = appStateOf(pkg), shut = s.inBl || s.auto || s.isHid || s.m.mode === 'BLOCK';
+    // 🔴 「요일 하루만」은 나머지 요일을 건드리지 않는다 — 아예 막혀 있던 앱이면 나머지 요일은 계속 못 쓰게(0분)
+    const w = mgWeek(shut ? [0,0,0,0,0,0,0] : s.m.week), t = w[new Date().getDay()], warn = [], rows = appWeekRows(pkg, w), stuck = s.blocked || s.isHid ? mgAppStuck(pkg, now(rows)) : '';
+    if(shut && /^(one|set)$/.test(A.days)) warn.push('다른 요일에는 지금처럼 계속 못 씁니다');
+    if(!shut && s.isWl) warn.push('지금까지는 하루 시간과 상관없이 쓰던 앱입니다. 이제 하루 시간이 끝나면 같이 잠길 수 있습니다');
+    if((s.blocked || s.isHid) && mgAutoApp(pkg)) warn.push('이 앱을 열면 인터넷을 보거나 새 앱을 깔 수 있습니다. 꼭 필요할 때만 열어 주세요');
+    if(stuck && t > 0) warn.push(stuck);
+    if(!s.limOnly) warn.push(limitSep() ? '폰 전체 시간과 따로 셉니다' : '폰 전체 시간 안에서 같이 셉니다');
+    if(t > 0 && s.used >= t + s.ab) warn.push('오늘 벌써 ' + fmtMin(s.used) + ' 써서 이 앱은 지금 바로 잠깁니다');
+    return { t:nm + ' 하루 시간', b:mgAppNow(s), a:mgWeekTxt(w, true), rows, opens:(s.blocked || s.isHid) && t > 0, log:nm + ' 시간 제한 : ' + mgWeekTxt(w, true) + '(으)로 바꿨습니다', warn };
+  }
+  if(A.kind === 'sched'){
+    const k = A.sch, val = A.s + '|' + A.e, v = _acVals(k); A.wd.forEach(i => v[i] = val);
+    const o = k === 'dt' ? 'dt2' : 'dt', hit = p[o + '_enabled'] === 'true' ? acWeekOverlap(v, _acVals(o)) : null;
+    if(hit) return { err:mgSchNm(o) + '과 겹칩니다', errd:mgSchNm(k) + ' ' + DAYS[hit.a.day - 1] + '요일 ' + _acSegTxt(hit.a) + '<br>' + mgSchNm(o) + ' ' + DAYS[hit.b.day - 1] + '요일 ' + _acSegTxt(hit.b) + '<br>시각을 바꿔서 다시 골라 주세요.' };
+    const rows = A.wd.map(i => ({ key:k + '_day_' + i, value:val })); rows.push({ key:k + '_enabled', value:'true' });
+    const was = p[k + '_enabled'] === 'true', rest = [1,2,3,4,5,6,7].filter(i => !A.wd.includes(i) && dtParse(p[k + '_day_' + i])), warn = [];
+    if(!A.on && !was && rest.length) warn.push('전에 정해 두신 ' + rest.map(i => DAYS[i - 1]).join('·') + '요일도 같이 켜집니다');
+    warn.push(k === 'dt' ? (p.dt_phone_off === 'true' ? '「전화 끄기」를 켜 두셔서 잠긴 동안 전화도 막힙니다' : '잠긴 동안에도 전화와 알람은 됩니다') : '시간이 되면 저절로 잠기고 저절로 풀립니다');
+    return { t:mgSchNm(k), b:mgSchTxt(k), a:mgSchTxt(k, now(rows)), rows, log:mgSchNm(k) + ' : ' + mgSchTxt(k, now(rows)) + '(으)로 바꿨습니다', warn, now:afInDt(now(rows), k + '_day_') && !liveSummary().lock && !(k === 'dt2' && (String(p.dt2_skip_today || '').trim() === _acToday() || _acUnlockLeft().on)) ? '지금이 그 시간이라' : '' };
+  }
+  if(A.kind === 'schoff') return { t:mgSchNm(A.sch), b:mgSchTxt(A.sch), a:'꺼짐', rows:[{ key:A.sch + '_enabled', value:'false' }], log:mgSchNm(A.sch) + '을 껐습니다', warn:['오늘만이 아니라 다시 켜실 때까지 계속 안 잠깁니다', '시각은 지워지지 않습니다'] };
+  if(A.kind === 'acopen') return A.m < 0
+    ? { t:'오늘 학원시간', b:liveAcademy() ? '지금 잠겨 있음' : '시간이 되면 잠김', a:'오늘은 안 잠금', rows:[{ key:'dt2_skip_today', value:_acToday() }], log:'오늘 학원시간 쉬기로 했습니다', warn:['내일은 원래대로 잠깁니다'] }
+    : { t:'오늘 학원시간', b:'잠금', a:A.m + '분 동안 열림', rows:[{ key:'dt2_unlock_until', value:String(Date.now() + A.m * 60000) }], log:'학원시간 ' + A.m + '분 열어 줬습니다', soft:true, warn:[A.m + '분 뒤에 다시 잠깁니다'] };
+  if(A.kind === 'lock'){
+    const fl = forceLockLeft(), m = A.m, mid = new Date(); mid.setHours(24, 0, 0, 0);
+    const until = m === 0 ? 0 : m === -1 ? Date.now() + FOREVER_MS : m === -2 ? mid.getTime() : m === -3 ? A.till : Date.now() + m * 60000, te = new Date(A.till || 0), tc = mgClk(p2(te.getHours()) + ':' + p2(te.getMinutes())), tm = m === -3 ? Math.max(1, Math.round((A.till - Date.now()) / 60000)) : m;
+    if(m === -3 && !(A.till > Date.now())) return { err:'그 시각이 이미 지났습니다' };
+    if(m !== 0 && m !== -1 && fl.on && fl.until > until) return { err:'이미 더 길게 잠겨 있습니다', errd:esc(fl.txt) };
+    return { t:'폰 잠금', b:fl.on ? '잠겨 있음 · ' + fl.txt : '즉시 잠금 안 함', a:m === 0 ? '즉시 잠금 풀기' : m === -1 ? '풀어 주실 때까지 잠금' : m === -2 ? '오늘 밤 12시까지 잠금' : m === -3 ? tc + '까지 잠금 (' + minLabel(tm) + ')' : '지금부터 ' + minLabel(m) + ' 잠금',
+      rows:[{ key:'force_lock_until', value:String(Math.round(until)) }], log:m === 0 ? '즉시잠금 해제' : m === -1 ? '즉시잠금 (해제할 때까지)' : m === -2 ? '밤 12시까지 잠갔습니다' : '폰 즉시 잠금 ' + minLabel(tm), soft:true,
+      warn:m === -1 ? ['저절로 안 풀립니다. 부모님이 직접 풀어 주셔야 합니다'] : m === 0 ? [] : ['시간이 지나면 저절로 풀립니다 · 긴급전화는 됩니다'] };
+  }
+  if(A.kind === 'site'){
+    const L = J(p.chrome_allowed_domains, []), n = L.slice(); if(!n.includes(A.addr)) n.push(A.addr);
+    return { t:'열어 준 사이트', b:L.length + '개', a:A.addr + ' 추가', rows:[{ key:'chrome_allowed_domains', value:JSON.stringify(n) }], log:'열어 준 사이트 추가 : ' + A.addr, warn:['매장에서 막아 둔 곳이면 열어 주셔도 안 열릴 수 있습니다. 그때는 매장에 연결해 드립니다'], req:A.req };
+  }
+  if(A.kind === 'req' || A.kind === 'reqoff'){
+    const x = mgAddOf(), on = A.kind === 'req';
+    return { t:x[4], b:on ? '안 쓰고 있음' : '매장에 신청해 둠', a:on ? '매장에 신청' : '신청 취소', rows:[{ key:x[1], value:on ? 'true' : 'false' }], log:x[4] + (on ? ' 설치 신청' : ' 설치 신청 취소'),
+      q:on ? '매장에 신청해 드릴까요?' : '신청을 취소할까요?', yes:on ? '네, 신청해 주세요' : '네, 취소해 주세요', done:on ? '신청했습니다' : '신청을 취소했습니다',
+      doneD:on ? '매장에서 확인하고 연락드립니다. 매장에 오지 않으셔도 됩니다.' : '', warn:on ? ['바로 되는 것은 아닙니다. 매장에서 확인하고 연락드린 뒤 넣어 드립니다'] : [] };
+  }
+  if(A.kind === 'play') return A.m
+    ? { t:'Play 스토어', b:p.play_store_blocked === 'true' ? '막혀 있음' : '열려 있음', a:'막기', rows:[{ key:'play_store_blocked', value:'true' }], log:'Play 스토어를 막았습니다', warn:['이미 깔린 앱은 그대로 쓸 수 있습니다'] }
+    : { t:'Play 스토어', b:p.play_store_blocked === 'true' || vendingAppBlocked() ? '막혀 있음' : '열려 있음', a:'열기', rows:[{ key:'play_store_blocked', value:'false' }].concat(vendingAppBlocked() ? appModeRows(VENDING_PKG, 'NONE') : []), opens:true, log:'Play 스토어를 열었습니다',
+        warn:['저절로 다시 막히지 않습니다. 앱을 깔고 나면 꼭 다시 막아 주세요'].concat(mgAppStuck(VENDING_PKG, Object.assign({}, p, { ['rule_' + VENDING_PKG]:'0||0' })) || []),
+        doneD:'아이 폰에서 앱을 까신 뒤 아래 「다시 막기」를 눌러 주세요. 안 보이면 아이 폰을 한 번 껐다 켜 주세요.' };
+  if(A.kind === 'comm'){
+    const K = A.ck || [], nm2 = K.map(k => MG_COMM[k]).join(' · '), sms = /sms/.test(K[0]), stuck = sms && pkg ? mgAppStuck(pkg) : '';   // 🔴 문자 앱은 「문자 끄기」를 꺼도 취침 · 하루 시간에 같이 잠긴다
+    return { t:nm2, b:K.some(k => p[k] === 'true') ? '막힘' : '막지 않음', a:'막지 않음', rows:K.map(k => ({ key:k, value:'false' })), opens:sms && !!pkg, log:nm2 + ' 막기를 풀었습니다', warn:['오늘만이 아니라 앞으로 계속 안 막습니다'].concat(stuck ? [stuck] : []) };
+  }
+  return { err:'다시 골라 주세요' };
+}
+/** 확인 단계로 — 지금 바로 잠기는 일이면 그것부터 한 번 더 여쭤본다 */
+function mgAsk(kind){ MG.a.kind = kind; const pl = mgPlan(); mgGo(!pl.err && pl.now ? mgNowAsk : mgConfirm); }
+function mgNowAsk(){ const pl = mgPlan(); return { q:(pl.now || '이렇게 하시면') + ' ' + mgR('지금 바로 폰이 잠깁니다'), d:'아이가 쓰던 중이면 바로 멈춥니다. 괜찮으십니까?', opts:[
+  { i:'👌', t:'네, 괜찮습니다', go:() => mgGo(mgConfirm) }, { i:'↩️', t:'아니요, 다시 고르기', c:'lite', log:false, go:navBack } ] }; }
+function mgConfirm(){
+  const pl = MG.plan = mgPlan(); if(MG.a.note && pl.warn && /^(limit|apptime|sched)$/.test(MG.a.kind)) pl.warn = [MG.a.note].concat(pl.warn);
+  if(pl.err) return { q:pl.err, d:pl.errd || '', opts:[{ i:'↩️', t:'앞 질문으로', log:false, go:navBack }, { i:'🏠', t:'그만두기', c:'lite', log:false, go:mgExit }] };
+  return { q:pl.q || (MG.a.said ? '이렇게 하면 됩니까?' : '이렇게 바꿔 드릴까요?'), noBack:true, box:mgCard(pl), opts:[
+    { i:'⭕', t:pl.yes || '네, 바꿔 주세요', c:'yes', slow:true, log:false, go:mgApply }, ...((MG.a.said || MG.a.quick) && MG_AGAIN[MG.a.kind] && (MG.a.m > 0 || MG.a.m === -3 || (MG.a.quick && MG.a.kind === 'sched')) ? [{ i:'⏱', t:'시간만 다시 고르기', c:'lite', log:false, go:mgAgainMin }] : []), { i:'↩️', t:'아니요, 다시 고르기', c:'lite', log:false, go:navBack } ] };
+}
+/** 말로 정한 시간이 틀렸을 때 — 시간을 고르는 질문만 다시 연다 */
+const MG_AGAIN = { bonus:mgMoreAll, appbonus:mgMoreApp, limit:mgTimeMin, apptime:mgAppMin, lock:mgLock, sched:mgSchStart };
+function mgAgainMin(){ const A = MG.a; ['pm', 'm', 'm1', 'till', 's', 'e'].forEach(k => delete A[k]); A.force = 1; mgGo(MG_AGAIN[A.kind]); }
+function mgCard(pl){
+  return '<div class="mgrPlan"><div class="mgrPT">' + mgWho() + '님 폰 · ' + esc(pl.t) + '</div>' +
+    '<div class="mgrPR"><i>지금</i><span>' + esc(pl.b) + '</span></div><div class="mgrPA">▼</div><div class="mgrPR aft"><i>바꾼 뒤</i><span>' + esc(pl.a) + '</span></div>' +
+    (pl.warn && pl.warn.length ? '<div class="mgrPW">' + pl.warn.map(x => '<div>· ' + esc(x) + '</div>').join('') + '</div>' : '') + '</div>';
+}
+
+// ── 바꾸기 · 확인 · 되돌리기 ──
+/** 서버에 없던 값으로 되돌릴 때 쓰는 「안 정함」 값 */
+function mgEmpty(k){
+  if(/^limit_day_/.test(k)) return '-1';
+  if(/^dt2?_day_/.test(k)) return '미설정';
+  if(/^rule_/.test(k)) return '0||0';
+  if(/_enabled$|_requested$|_blocked$|_off$/.test(k)) return 'false';
+  if(/_apps$|_domains$/.test(k)) return '[]';
+  if(k === 'bonus_today') return _todayYmd() + '|0';
+  if(k === 'app_bonus_today') return _todayYmd() + '|{}';
+  if(k === 'force_lock_until' || k === 'dt2_unlock_until') return '0';
+  return '';
+}
+async function mgRead(keys){
+  const { data, error } = await clientFor(ST.server).from('policies').select('key,value').eq('device_code', ST.code).in('key', keys);
+  if(error) throw error;
+  const o = {}; (data || []).forEach(r => o[r.key] = String(r.value)); return o;
+}
+const mgNotReq = r => r.key !== 'time_request' && r.key !== 'app_time_request';   // 아이 요청 칸은 폰이 언제든 새로 적는다 → 확인 · 되돌리기에서 뺀다
+async function mgSave(rows){
+  POKE_AT[ST.code] = 0; MG.savedAt = Date.now();   // 이번 저장이 폰에 전달됐는지 볼 수 있게 꼭 한 번 알린다(연타 방지에 걸리면 옛 명령을 보고 「전달됐다」고 한다)
+  await savePol(rows);
+  const chk = rows.filter(mgNotReq), keys = chk.map(r => r.key);
+  for(let i = 0; i < 2; i++){
+    const got = await mgRead(keys);
+    if(chk.every(r => mgNorm(got[r.key]) === mgNorm(r.value))) return true;
+    await new Promise(res => setTimeout(res, 1200));
+  }
+  return false;
+}
+async function mgApply(){
+  if(MG.busy) return;
+  const shown = MG.plan, code = ST.code; if(!shown || !shown.rows) return;
+  MG.busy = true; loading(true);
+  let res;
+  try{
+    if(!await liveReload()) throw new Error('아이 폰 정보를 못 읽었습니다');
+    if(ST.code !== code) throw new Error('다른 아이로 바뀌었습니다');
+    const pl = mgPlan();                                   // 🔴 저장 직전 값으로 다시 만든다(그 사이 매장·아이 폰이 바꾼 것)
+    if(pl.err || (!pl.soft && pl.b !== shown.b)){
+      loading(false); MG.busy = false; toast('그 사이 설정이 바뀌었습니다 · 다시 확인해 주세요'); mgDraw(); return;
+    }
+    if(MG.a.kind === 'appbonus' && appTimeRequests()[MG.a.pkg] !== undefined) pl.rows.push({ key:'app_time_request', value:await appTimeRequestWithout(MG.a.pkg) });   // 아이 요청도 같이 지운다(grantAppTimeRequest 와 같게)
+    const prev = pl.rows.filter(mgNotReq).map(r => ({ key:r.key, value:ST.pol[r.key] == null ? mgEmpty(r.key) : String(ST.pol[r.key]) }));
+    const ok = await mgSave(pl.rows);
+    if(pl.req){ try{ const d = await clientFor(ST.server).from('access_requests').delete().eq('device_code', ST.code).eq('domain', pl.req);
+      if(!d.error) ST.reqs = (ST.reqs || []).filter(r => r.domain !== pl.req); else console.warn('요청 지우기 실패:', d.error.message); }catch(e){ console.warn('요청 지우기 실패:', e && e.message); } }
+    logSetting('매니저 : ' + pl.log);
+    MG.undo = { code, rows:prev, set:pl.rows.filter(mgNotReq).map(r => ({ key:r.key, value:String(r.value) })), t:pl.t, req:pl.req, ask:pl.rows.some(r => !mgNotReq(r)) };
+    if(MG.a.kind === 'play') mgPlayMark(!MG.a.m);
+    if(ok) mgRemember();
+    res = { ok, pl };
+  }catch(e){ console.warn('매니저 저장 실패:', e && e.name, e && e.message); res = { fail:String((e && e.message) || e) }; MG.undo = null; }
+  loading(false); MG.res = res;
+  mgUnwind(MG.base + 1, () => { MG.busy = false; MG.cur = null; MG.tx = ''; mgGo(mgResult); });   // 「뒤로」로 확인 화면에 돌아가 두 번 바꾸는 것 막기
+}
+function mgResult(){
+  const r = MG.res || {}, again = { i:'🙋', t:'다른 것도 부탁하기', log:false, go:() => { MG.a = { log:[] }; MG.undo = null; MG.cur = null; mgGo(mgTop); } }, home = { i:'🏠', t:MG.a.kind === 'play' && !MG.a.m && r.ok ? 'Play 스토어를 열어 둔 채 나가기' : '다 됐습니다', log:false, go:mgExit };
+  if(r.fail) return { end:true, noLog:true, q:'바꾸지 못했습니다', d:'인터넷이 잠시 끊긴 것 같습니다. 잠시 뒤 다시 부탁해 주세요.<br><small>(' + esc(r.fail) + ')</small>', opts:[again, home] };
+  const s = liveSummary(), opened = ['bonus', 'lock', 'acopen', 'schoff'].includes(MG.a.kind) && !(MG.a.kind === 'lock' && MG.a.m !== 0);
+  const stuck = r.pl.opens ? mgAppStuck(MG.a.pkg, null, MG.a.kind === 'appbonus') : '', still = (opened && s.lock) || !!stuck;
+  return { end:true, noLog:true, q:r.ok ? mgB(r.pl.done || '바꿔 드렸습니다') : '저장은 했는데 확인이 안 됩니다',
+    d:(r.ok ? '' : '잠시 뒤 설정을 한 번 더 봐 주세요.<br>') + (r.pl.doneD || '') +
+      (still ? (r.pl.doneD ? '<br>' : '') + mgR(stuck ? esc(stuck) : '그런데 아직 잠겨 있습니다 : ' + esc(s.txt)) : '') + '',
+    box:(r.ok ? '<div class="mgrPlan"><div class="mgrPT">' + mgWho() + '님 폰 · ' + esc(r.pl.t) + '</div><div class="mgrPR aft one"><span>' + esc(r.pl.a) + '</span></div></div>' : mgCard(Object.assign({}, r.pl, { warn:[] }))) + (r.ok && !r.pl.done ? mgGotBox() : ''), after:r.ok && !r.pl.done ? mgWatch : null,
+    opts:(still ? [{ i:'🔓', t:'이것도 풀기', log:false, go:() => { MG.a = { log:['아직 잠겨 있음'] }; MG.undo = null; MG.cur = null; mgGo(mgWhy); } }] : []).concat(mgNext(r), [home, again], MG.undo ? [{ i:'↩️', t:'방금 바꾼 것 되돌리기', c:'lite', log:false, slow:true, go:mgUndo }] : []) };
+}
+/** 바꾼 뒤에 이어질 일 — 새 앱 깔기는 다시 막기 · 사이트는 안 열리면 매장 · 설치 신청은 빨리 알리기 */
+function mgNext(r){
+  const k = MG.a.kind, addr = MG.a.addr, add = MG.a.add, go = (log, a, f) => () => { MG.a = Object.assign({ log:[log] }, a); MG.undo = null; MG.cur = null; f(); };
+  if(!r.ok) return [];
+  if(k === 'play' && !MG.a.m) return [{ i:'🔒', t:'다 깔았습니다. 다시 막기', c:'yes', log:false, go:go('새 앱을 다 깔았음', { m:1 }, () => mgAsk('play')) }, { i:'😥', t:'안 깔립니다', log:false, go:go('새 앱이 안 깔림', {}, () => mgGo(mgInstallNo)) }];
+  if(k === 'site') return [{ i:'😥', t:'해 봤는데 안 열립니다', log:false, go:go('사이트를 열어 줬는데 안 열림', { addr }, () => mgGo(mgSiteHave)) }];
+  if(k === 'req') return [{ i:'🏪', t:'매장에 바로 알리기', d:'급하실 때만 눌러 주세요', log:false, go:go('설치 신청함', { add }, () => mgTopic(mgAddOf()[4] + ' 설치 요청', '신청은 이미 들어갔습니다. 매장에 한 번 더 알려 드립니다.')) }];
+  return [];
+}
+async function mgUndo(){
+  const u = MG.undo; if(!u || MG.busy) return;
+  MG.busy = true; loading(true); let r;
+  try{
+    if(u.code !== ST.code) throw new Error('다른 아이로 바뀌었습니다');
+    const cur = await mgRead(u.set.map(x => x.key));
+    if(!u.set.every(x => mgNorm(cur[x.key]) === mgNorm(x.value))) r = { q:'되돌리지 않았습니다', d:'그 사이 다른 곳에서 설정이 또 바뀌었습니다. 해당 화면에서 직접 확인해 주세요.' };
+    else { const ok = await mgSave(u.rows); logSetting('매니저 : ' + u.t + ' 되돌리기'); r = ok ? { q:mgB('원래대로 되돌렸습니다'), d:'바꾸기 전 설정으로 돌아갔습니다.' + (u.req || u.ask ? ' 아이가 보냈던 부탁은 다시 나타나지 않습니다.' : '') } : { q:'되돌렸는데 확인이 안 됩니다', d:'잠시 뒤 설정을 한 번 더 봐 주세요.' }; }
+  }catch(e){ r = { q:'되돌리지 못했습니다', d:'잠시 뒤 다시 해 주세요.<br><small>(' + esc(String((e && e.message) || e)) + ')</small>', keep:true }; }
+  if(!r.keep) MG.undo = null;
+  loading(false); MG.busy = false;
+  MG.cur = () => ({ end:true, noLog:true, q:r.q, d:r.d, opts:(r.keep ? [{ i:'🔄', t:'다시 되돌리기', log:false, go:mgUndo }] : []).concat([{ i:'🏠', t:'처음 화면으로', log:false, go:mgExit }, { i:'🙋', t:'다른 것 부탁하기', log:false, go:() => { MG.a = { log:[] }; MG.cur = null; mgGo(mgTop); } }]) });
+  mgDraw();
+}
+
 const REQ_META = {
   tube_install_requested: { t:'시내YouTube', msg:'시내유튜브 설치 요청',
     d:'부모님이 허락한 영상만 보는 유튜브입니다.' },
