@@ -1321,45 +1321,53 @@
   .afCard.mgrCard{background:linear-gradient(135deg,#10B981 0%,#059669 55%,#0F766E 100%);box-shadow:0 8px 22px rgba(5,150,105,.30);animation:none}
   .afCard.mgrCard .afS{color:#ECFDF5}
   .mgrCard .afIco img{width:40px;height:40px;object-fit:contain}
-  .mgrLog{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-  .mgrLog span{background:#E0F2FE;color:#075985;font-size:13px;font-weight:800;border-radius:999px;padding:4px 11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}
+  .mgrLog{font-size:14.5px;font-weight:700;color:#475467;line-height:1.5;margin:0 2px 10px;word-break:keep-all;overflow-wrap:anywhere}
+  .mgrHot{background:#FFF7ED;border:2px solid #FDBA74;border-radius:18px;padding:12px;margin:0 0 14px}.mgrHotT{font-size:15px;font-weight:800;color:#C2410C;margin:0 2px 9px}.mgrOpt.hot{border-color:#FDBA74}
   .mgrSay{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px}
   .mgrFace{flex:0 0 46px;height:46px;border-radius:50%;background:#D1FAE5;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .mgrImg{width:40px;height:40px;object-fit:contain}
   .mgrBub{flex:1;min-width:0;background:#fff;border:1.5px solid #A7F3D0;border-radius:6px 18px 18px 18px;padding:13px 15px;box-shadow:0 2px 8px rgba(16,24,40,.06)}
-  .mgrQ{font-size:19px;font-weight:800;color:#101828;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
-  .mgrD{font-size:14.5px;color:#475467;line-height:1.65;margin-top:6px;word-break:keep-all;overflow-wrap:anywhere}
+  .mgrQ{font-size:21px;font-weight:800;color:#101828;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+  .mgrD{font-size:16px;color:#344054;line-height:1.65;margin-top:6px;word-break:keep-all;overflow-wrap:anywhere}
   .mgrOpts{display:grid;gap:9px}
   .mgrOpts.two{grid-template-columns:1fr 1fr}
-  .mgrOpt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid #D0D5DD;background:#fff;border-radius:16px;padding:12px 14px;min-height:60px;font-family:inherit;cursor:pointer;box-sizing:border-box}
+  .mgrOpt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid #D0D5DD;background:#fff;border-radius:16px;padding:13px 14px;min-height:66px;font-family:inherit;cursor:pointer;box-sizing:border-box;color:#101828}
   .mgrOpts.two .mgrOpt{justify-content:center;text-align:center}
+  .mgrOpts.tiles{grid-template-columns:1fr 1fr}
+  .mgrOpts.tiles .mgrOpt{flex-direction:column;justify-content:center;gap:5px;text-align:center;padding:11px 8px;min-height:104px}
+  .mgrOpts.tiles .mgrOpt em{font-size:25px;flex:none;width:44px;height:44px;line-height:44px;border-radius:50%;background:#E0F2FE}
+  .mgrOpts.tiles .mgrOpt:nth-child(6n+1) em{background:#DCFCE7}.mgrOpts.tiles .mgrOpt:nth-child(6n+2) em{background:#FEF3C7}.mgrOpts.tiles .mgrOpt:nth-child(6n+3) em{background:#FEE2E2}.mgrOpts.tiles .mgrOpt:nth-child(6n+4) em{background:#DBEAFE}.mgrOpts.tiles .mgrOpt:nth-child(6n+5) em{background:#EDE9FE}
+  .mgrOpt[class~=wide] em{flex:none}
+  .mgrOpts.tiles .mgrOpt.wide{grid-column:1/-1;flex-direction:row;min-height:64px;gap:12px;text-align:left}
   .mgrOpt:active{background:#ECFDF5;border-color:#10B981}
   .mgrOpt em{font-style:normal;font-size:23px;flex:0 0 28px;text-align:center}
   .mgrOpt span{min-width:0}
-  .mgrOpt b{display:block;font-size:16.5px;font-weight:800;color:#101828;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
-  .mgrOpt small{display:block;font-size:13px;color:#667085;margin-top:2px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
-  .mgrOpt.yes{background:#059669;border-color:#059669}.mgrOpt.yes b{color:#fff}
+  .mgrOpt b{display:block;font-size:18px;font-weight:800;color:#101828;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+  .mgrOpt small{display:block;font-size:14.5px;color:#475467;margin-top:2px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}.mgrOpt small b{display:inline;font-size:inherit}
+  .mgrOpt.yes{background:#059669;border-color:#059669}.mgrOpt.yes b,.mgrOpt.yes small{color:#fff}
   .mgrOpt.lite{background:#F9FAFB}.mgrOpt.lite b{color:#475467}
-  .mgrFoot{display:flex;justify-content:space-between;gap:8px;margin:14px 0 0}
-  .mgrFoot button{border:0;background:transparent;color:#475467;font-size:14.5px;font-weight:800;padding:11px 8px;font-family:inherit;cursor:pointer}
-  .mgrSafe{text-align:center;font-size:12.5px;color:#667085;margin:6px 0 10px;word-break:keep-all}
-  .mgrIn{width:100%;box-sizing:border-box;border:1.5px solid #D0D5DD;border-radius:14px;padding:13px;font-size:16px;font-family:inherit;background:#fff;margin:0 0 10px}
+  .mgrFoot{display:flex;gap:9px;margin:16px 0 0}
+  .mgrFoot button{flex:1;border:1.5px solid #D0D5DD;background:#F2F4F7;border-radius:14px;color:#344054;font-size:16px;font-weight:800;padding:13px 8px;font-family:inherit;cursor:pointer}
+  .mgrSafe{text-align:center;font-size:14px;color:#475467;margin:12px 0 10px;word-break:keep-all}
+  .mgrIn{width:100%;box-sizing:border-box;border:1.5px solid #D0D5DD;border-radius:14px;padding:14px;font-size:17px;font-family:inherit;background:#fff;margin:0 0 10px;resize:none}
+  .mgrSend{display:block;width:100%;font-size:18px;font-weight:800;padding:13px 10px;margin:0 0 9px;line-height:1.4}.mgrSend small{display:block;font-size:14px;font-weight:600;margin-top:1px}
+  .mgrSms{background:#2563EB;color:#fff}.mgrTelB{background:#059669;color:#fff}
   .mgrIn:focus{border-color:#10B981;outline:0}
   .mgrAsk{margin-top:14px}.mgrAsk .mgrIn{margin:8px 0 0}
   .mgrApps{padding:2px 0;max-height:56vh;overflow:auto}
   .mgrApp{display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid #F2F4F7;background:transparent;padding:11px 13px;text-align:left;font-family:inherit;cursor:pointer}
-  .mgrApp span{flex:1;min-width:0}.mgrApp b{display:block;font-size:15.5px;font-weight:800;color:#101828;overflow-wrap:anywhere}.mgrApp small{font-size:12.8px;color:#667085}.mgrApp small b{display:inline;font-size:inherit}.mgrApp i{font-style:normal;color:#98A2B3;font-size:20px}
+  .mgrApp span{flex:1;min-width:0}.mgrApp b{display:block;font-size:17px;font-weight:800;color:#101828;overflow-wrap:anywhere}.mgrApp small{font-size:14px;color:#475467}.mgrApp small b{display:inline;font-size:inherit}.mgrApp i{font-style:normal;color:#98A2B3;font-size:20px}
   .mgrDays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 0 12px}
   .mgrDays button{border:1.5px solid #D0D5DD;background:#fff;border-radius:12px;padding:13px 0;font-size:16px;font-weight:800;color:#344054;font-family:inherit;cursor:pointer}
   .mgrDays button.on{background:#059669;border-color:#059669;color:#fff}
   .mgrPlan{background:#fff;border:2px solid #10B981;border-radius:16px;padding:14px 15px;margin:0 0 14px}
-  .mgrPT{font-size:15px;font-weight:800;color:#065F46;margin-bottom:10px;overflow-wrap:anywhere}
+  .mgrPT{font-size:16.5px;font-weight:800;color:#065F46;margin-bottom:10px;overflow-wrap:anywhere}
   .mgrPR{display:flex;gap:10px;align-items:center;background:#F2F4F7;border-radius:12px;padding:10px 12px}
-  .mgrPR i{font-style:normal;flex:0 0 52px;font-size:12.5px;font-weight:800;color:#667085}
-  .mgrPR span{flex:1;min-width:0;font-size:15.5px;font-weight:800;color:#344054;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
-  .mgrPR.aft{background:#D1FAE5}.mgrPR.aft i{color:#047857}.mgrPR.aft span{color:#065F46;font-size:17px}
+  .mgrPR i{font-style:normal;flex:0 0 56px;font-size:14px;font-weight:800;color:#475467}
+  .mgrPR span{flex:1;min-width:0;font-size:16.5px;font-weight:800;color:#344054;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  .mgrPR.aft{background:#D1FAE5}.mgrPR.aft i{color:#047857}.mgrPR.aft span{color:#065F46;font-size:19px}
   .mgrPA{text-align:center;color:#10B981;font-size:13px;line-height:1;padding:5px 0}
-  .mgrPW{margin-top:10px;font-size:13.5px;color:#92400E;background:#FFFBEB;border-radius:10px;padding:9px 11px;line-height:1.6;font-weight:600;word-break:keep-all}
+  .mgrPW{margin-top:10px;font-size:15px;color:#92400E;background:#FFFBEB;border-radius:10px;padding:9px 11px;line-height:1.6;font-weight:600;word-break:keep-all}
   .skrLbl{font-size:14.5px;font-weight:800;margin:14px 2px 8px;color:#101828}
   .skrTa{width:100%;box-sizing:border-box;border:1.5px solid #D0D5DD;border-radius:14px;padding:12px;background:#fff;font-size:16px;min-height:110px;resize:vertical;line-height:1.55;font-family:inherit}
   .skrTa:focus{border-color:#EAB308;outline:0}
@@ -1677,7 +1685,7 @@
     <div class="afCard mgrCard" onclick="openMgr()">
       <div class="afIco"><img src="img/i-doumi.webp" alt=""></div>
       <div class="grow"><div class="afT" data-newrev="84">AI 매니저한테 부탁하기</div>
-        <div class="afS">답만 누르시면 대신 바꿔 드립니다</div></div>
+        <div class="afS">누르기만 하시면 대신 바꿔 드리고, 안 되는 것은 매장에 연결해 드립니다</div></div>
       <div class="afArw">›</div>
     </div>
 
@@ -2525,7 +2533,7 @@ async function enterMain(){
 //   ※ PIN 통과 후에만 기록한다 (코드만 아는 사람이 연동 표시를 남기지 못하게)
 const WEB_VER = '1.0';
 // 🆕 배포할 때마다 여기만 고치면 전산 표시가 바뀝니다. (부모앱 VERSION_LABEL 과 같은 역할)
-const WEB_LABEL = '12월17일 84차 테스트판 · 매니저한테 부탁하기';
+const WEB_LABEL = '12월17일 85차 테스트판 · 매니저 더 쉽게 · 매장 연결';
 // 🆕 2026-10-06 : 기록이 실패했는지 기억한다. 실패했으면 다음에 앱으로 돌아올 때 다시 시도한다.
 //   ※ 예전에는 실패를 조용히 삼켜서(아래 catch), 한 번 실패하면 전산에 **영원히 「미연동」**으로 남았다.
 //      부모님은 멀쩡히 쓰고 계신데 매장에만 안 뜨는 상태가 된다. 실제로 그런 문의가 있었다.
@@ -4801,7 +4809,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 84;
+const PW_REV = 85;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -8873,7 +8881,7 @@ async function liveReload(){
       sb.from('app_usage_history').select('app_package,minutes').eq('device_code',ST.code).eq('date',today)
     ]);
     if(polR.data){ const o={}; polR.data.forEach(r=>o[r.key]=r.value); ST.pol=o; }
-    if(devR.data) ST.dev=devR.data;
+    if(devR.data) ST.dev=Object.assign({}, ST.dev, devR.data);   // 85차 : 통째로 바꾸면 시내YouTube 열쇠(yt_token)가 사라져 허락 · 추가가 안 됐다
     ST.usage = useR.data;
     LIVE_APPUSE = {};
     (appR.data||[]).forEach(r=>{ LIVE_APPUSE[r.app_package] = (LIVE_APPUSE[r.app_package]||0) + (Number(r.minutes)||0); });
@@ -11782,6 +11790,9 @@ function skrSendKakao(){
 //     (공정위가 AI 가 아닌 기능에 AI 이름을 붙인 광고를 시정한 사례가 있다 · 2025-11)
 //   ▸ 🔴 저장 값은 손으로 바꾸는 화면과 같은 함수를 쓴다 : bonusPlan · appBonusPlan · appModeRows · appWeekRows(3-13)
 //   ▸ 🔴 값을 넣으면 스위치도 같이 켠다(⏰ 규칙) · 저장 직전에 서버를 다시 읽는다(그 사이 매장·자녀폰이 바꾼 값 지키기)
+//   ▸ 🆕 85차 (대표점장 「40~50대가 쓰기 쉽게 · 매니저가 못 하는 것은 매장에 연결」) : 첫 화면 큰 단추 8개 + 「먼저 봐 주실 일」 · 글씨 크게 · 말 짧게
+//     매장에서만 되는 일(인터넷 차단 · 크롬 켜기 · 시내YouTube · 시내디엠 · 화면 잠금 비밀번호 · 고장 · 요금)은 원인을 먼저 본 뒤 mgTopic → mgStore 로
+//     크롬 · 시내YouTube · 시내디엠은 손으로 하는 신청(REQ_META)과 같은 키를 켠다 → 전산 「설치신청」에 뜬다. 🔴 켠다고 바로 깔리지 않는다
 //   ▸ 첫 질문 순서 = 최근 30일 부모님이 많이 바꾼 순서(시간 더 주기 · 풀기 · 막기 · 앱별 시간 · 하루 한도 · 잠그기)
 // ══════════════════════════════════════════════════════════════════════════
 const MG_NAME = 'AI 매니저한테 부탁하기';
@@ -11796,12 +11807,24 @@ function mgWho(){ return esc((ST.dev && ST.dev.child_name) || ST.name || '자녀
 async function openMgr(skipKid){
   if(MG.busy) return;
   MG.busy = true; loading(true);
-  let ok = false; try{ ok = await liveReload(); }catch(e){}
+  let ok = false; try{ ok = await liveReload(); if(ok) await mgLists(); }catch(e){}
   loading(false); MG.busy = false;
   MG.base = navStack.length; MG.cur = null; MG.a = { log:[] }; MG.plan = null; MG.undo = null;
   if(!ok) return mgGo(mgNoServer);
   mgGo(!skipKid && kids().length > 1 ? mgKid : mgTop);
 }
+/** 앱 목록 · 아이가 보낸 사이트 부탁을 다시 읽는다(liveReload 는 안 읽는다 → 방금 깐 앱이 안 보였다) */
+async function mgLists(){
+  try{
+    const sb = clientFor(ST.server), code = ST.code;
+    const [a, q] = await Promise.all([sb.from('installed_apps').select('app_package,app_name').eq('device_code', code), sb.from('access_requests').select('domain,requested_at').eq('device_code', code)]);
+    if(code !== ST.code) return;
+    if(!a.error && (a.data || []).length) ST.apps = a.data.sort((x, y) => (x.app_name || '').localeCompare(y.app_name || '', 'ko'));
+    if(!q.error) ST.reqs = q.data || [];
+  }catch(e){ console.warn('매니저 목록 읽기 실패:', e && e.message); }
+}
+/** 아이 부탁을 이번에는 안 들어준다 — 손 화면 「오늘은 그만」과 같다 */
+async function mgNo(f){ if(MG.busy) return; MG.busy = true; await f(); MG.busy = false; mgRestart(); }
 /** 다음 질문으로 — 폰 「뒤로」를 누르면 바로 앞 질문으로 돌아간다 */
 function mgGo(fn){
   if(MG.cur){ const prev = MG.cur, a = MG.snap; navPush(() => { MG.a = mgCopy(a); MG.cur = prev; mgDraw(); }); }
@@ -11812,20 +11835,26 @@ function mgDraw(){
   const s = MG.spec = MG.cur();
   const log = MG.a.log || [];
   const h = '<div class="mgrWrap">' +
-    (log.length && !s.noLog ? '<div class="mgrLog">' + log.map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' : '') +
+    (log.length && !s.noLog ? '<div class="mgrLog">고르신 것 : ' + log.map(x => esc(x)).join(' › ') + '</div>' : '') +
     '<div class="mgrSay"><div class="mgrFace">' + icoImg('doumi', 'mgrImg') + '</div>' +
       '<div class="mgrBub"><div class="mgrQ">' + s.q + '</div>' + (s.d ? '<div class="mgrD">' + s.d + '</div>' : '') + '</div></div>' +
     (s.box || '') +
-    (s.opts && s.opts.length ? '<div class="mgrOpts' + (s.grid ? ' two' : '') + '">' + s.opts.map((o, i) =>
-      '<button class="mgrOpt' + (o.c ? ' ' + o.c : '') + '" onclick="mgPick(' + i + ')">' +
-        (o.i ? '<em>' + o.i + '</em>' : '') + '<span><b>' + o.t + '</b>' + (o.d ? '<small>' + o.d + '</small>' : '') + '</span></button>').join('') + '</div>' : '') +
+    mgOptsHtml(s) +
     (s.tail || '') +
-    (s.end ? '' : '<div class="mgrFoot">' + (navStack.length > MG.base + 1 ? '<button onclick="navBack()">‹ 앞 질문으로</button>' : '<span></span>') +
-      (log.length ? '<button onclick="mgRestart()">처음부터 다시</button>' : '') + '</div>') +
-    (s.end ? '' : '<div class="mgrSafe">「네, 바꿔 주세요」를 누르시기 전에는 아무것도 바뀌지 않습니다</div>') + '</div>';
+    (s.end ? '' : '<div class="mgrFoot">' + (navStack.length > MG.base + 1 ? '<button onclick="navBack()">‹ 앞 질문</button>' : '') +
+      (log.length ? '<button onclick="mgRestart()">처음부터</button>' : '') + '</div>') +
+    (s.end || s.store ? '' : '<div class="mgrSafe">마지막에 한 번 더 여쭤봅니다. 편하게 누르셔도 됩니다</div>') + '</div>';
   openSub(MG_NAME, h);
   MG.at = Date.now();
   if(s.after) s.after();
+}
+/** 답 단추 — hot : 맨 위 「먼저 봐 주실 일」 · tiles : 두 줄로 놓는 큰 그림 단추 · grid : 숫자 · 시각 */
+function mgOptsHtml(s){
+  const L = (s.opts || []).map((o, i) => ({ o, i })), hot = L.filter(x => x.o.hot), rest = L.filter(x => !x.o.hot);
+  const one = x => '<button class="mgrOpt' + (x.o.c ? ' ' + x.o.c : '') + (x.o.hot ? ' hot' : '') + (x.o.wide ? ' wide' : '') + '" onclick="mgPick(' + x.i + ')">' +
+    (x.o.i ? '<em>' + x.o.i + '</em>' : '') + '<span><b>' + x.o.t + '</b>' + (x.o.d ? '<small>' + x.o.d + '</small>' : '') + '</span></button>';
+  return (hot.length ? '<div class="mgrHot"><div class="mgrHotT">먼저 봐 주실 일</div><div class="mgrOpts">' + hot.map(one).join('') + '</div></div>' : '') +
+    (rest.length ? '<div class="mgrOpts' + (s.tiles ? ' tiles' : s.grid ? ' two' : '') + '">' + rest.map(one).join('') + '</div>' : '');
 }
 function mgPick(i){
   const s = MG.spec, o = s && s.opts && s.opts[i];
@@ -11867,25 +11896,43 @@ function mgSwitch(code){
   });
 }
 function mgTop(){
-  const s = liveSummary();
-  return { q:'안녕하세요. 무엇을 도와드릴까요?',
-    d:mgWho() + '님 폰 · ' + (s.lock ? mgR(esc(s.txt)) : mgB(esc(s.txt))) + '<br>버튼만 누르시면 제가 대신 바꿔 드립니다.',
-    opts:[
-      { i:'➕', t:'시간을 더 주고 싶습니다', d:'오늘만 더 쓰게 하기', go:() => mgGo(mgMore) },
-      { i:'🔓', t:'막힌 것을 열어 주고 싶습니다', d:'폰 · 앱 · 사이트가 안 열릴 때', go:() => mgGo(mgOpen) },
-      { i:'🚫', t:'앱을 못 쓰게 하고 싶습니다', d:'게임 · 영상 · 메신저', go:() => { MG.a.job = 'block'; mgGo(mgApp); } },
-      { i:'⏱', t:'사용 시간을 정하고 싶습니다', d:'폰 전체 또는 앱마다 하루 몇 시간', go:() => mgGo(mgTime) },
-      { i:'🌙', t:'정해진 시간에 잠그고 싶습니다', d:'밤 · 학원 · 공부 시간', go:() => mgGo(mgSched) },
-      { i:'🔒', t:'지금 바로 잠그고 싶습니다', d:'밥 먹을 때 · 잠깐 못 쓰게', go:() => mgGo(mgLock) },
-      { i:'🛠', t:'폰이 이상합니다', d:'안 열림 · 설정이 안 바뀜 · 느림', go:() => mgGo(mgOdd) },
-      { i:'🤔', t:'잘 모르겠습니다', d:'걱정되는 점부터 여쭤보겠습니다', go:() => mgGo(mgWorry) } ] };
+  const s = liveSummary(), hot = mgHot(s), on = isOnline(ST.usage, ST.dev);
+  return { q:'무엇을 도와드릴까요?',
+    d:mgWho() + '님 폰 · ' + (on ? (s.lock ? mgR('지금 잠겨 있습니다') : mgB(/남음/.test(s.txt) ? esc(s.txt.replace('사용 가능 · ', '')) : '지금 쓸 수 있습니다')) : mgR('지금 꺼져 있거나 인터넷이 안 됩니다') + '<br>바꿔 두시면 켜질 때 적용됩니다.'),
+    opts:hot.concat([
+      { i:'➕', t:'시간 더 주기', d:'오늘만 더 쓰게', go:() => mgGo(mgMore) },
+      { i:'🔑', t:'막힌 것 열기', d:'폰 · 앱 · 사이트', go:() => mgGo(mgOpen) },
+      { i:'🚫', t:'앱 막기', d:'게임 · 영상 · 메신저', go:() => { MG.a.job = 'block'; mgGo(mgApp); } },
+      { i:'⏱', t:'쓰는 시간 정하기', d:'하루 몇 시간', go:() => mgGo(mgTime) },
+      { i:'🌙', t:'밤 · 학원에 잠그기', d:'정해진 시간마다', go:() => mgGo(mgSched) },
+      { i:'🔒', t:'지금 잠그기', d:'바로 못 쓰게', go:() => mgGo(mgLock) },
+      { i:'🛠', t:'폰이 이상할 때', d:'안 됨 · 고장 · 분실', go:() => mgGo(mgOdd) },
+      { i:'🏪', t:'매장 도움 받기', d:'유튜브 · 고장 · 요금', go:() => mgGo(mgStoreTop) },
+      { i:'🤔', t:'잘 모르겠습니다', d:'하나씩 여쭤보겠습니다', wide:true, go:() => mgGo(mgWorry) } ]), tiles:true };
 }
+/** 먼저 봐 주실 일 — 아이 부탁 · 지금 잠김 (많아도 3개) */
+function mgHot(s){
+  const o = [], age = timeRequestAgeMin(), ap = appTimeRequests(), ago2 = m => m < 1 ? '방금 보냈습니다' : fmtMin(m) + ' 전에 보냈습니다';
+  if(age >= 0) o.push({ i:'🙋', t:'아이가 시간을 더 달라고 합니다', d:ago2(age), hot:true, log:'아이가 시간을 더 달라고 함', go:() => mgGo(mgMoreAll) });
+  Object.keys(ap).filter(k => appStateOf(k).bonusOk).forEach(k => o.push({ i:'🙋', t:mgNm(k) + ' 시간을 더 달라고 합니다', d:ago2(ap[k]), hot:true, log:_appNm(k) + ' 시간을 더 달라고 함',
+    go:() => { MG.a.job = 'more'; MG.a.pkg = k; mgGo(mgMoreApp); } }));
+  const n = HUB_ON.chrome() ? (ST.reqs || []).filter(r => cleanReqAddr(r.domain) && !isTubeInstaHost(r.domain)).length : 0;
+  if(n) o.push({ i:'🌐', t:'아이가 열어 달라는 사이트 ' + n + '건', d:'눌러서 확인해 주세요', hot:true, log:'아이가 열어 달라는 사이트', go:() => mgGo(mgSite) });
+  if(mgPlayLeft()) o.push({ i:'🔓', t:'Play 스토어가 열려 있습니다', d:'앱을 다 까셨으면 눌러서 다시 막기', hot:true, log:'Play 스토어 다시 막기', go:() => { MG.a.m = 1; mgAsk('play'); } });
+  if(s.lock) o.push({ i:'🔒', t:'지금 폰이 잠겨 있습니다', d:esc(s.txt.replace('지금 잠김 · ', '')) + ' · 눌러서 풀기', hot:true, log:'지금 폰이 잠겨 있음', go:() => mgGo(mgWhy) });
+  return o.slice(0, 3);
+}
+/** 매니저로 Play 스토어를 열고 아직 안 막았나 — 이 폰(브라우저)에만 적어 둔다 */
+const mgPlayKey = () => 'mg_play_open_' + ST.code;
+function mgPlayMark(on){ try{ if(on) localStorage.setItem(mgPlayKey(), '1'); else localStorage.removeItem(mgPlayKey()); }catch(e){} }
+function mgPlayLeft(){ try{ if(ST.pol.play_store_blocked === 'true') mgPlayMark(false); return localStorage.getItem(mgPlayKey()) === '1' && ST.pol.play_store_blocked !== 'true' && !vendingAppBlocked(); }catch(e){ return false; } }
+
 function mgWorry(){ return { q:'어떤 점이 가장 걱정되십니까?', opts:[
-  { i:'📱', t:'폰을 하루 종일 봅니다', go:() => { MG.a.scope = 'all'; mgGo(mgTimeDays); } },
+  { i:'📱', t:'하루 종일 폰을 봅니다', go:() => { MG.a.scope = 'all'; mgGo(mgTimeDays); } },
   { i:'🌙', t:'밤늦게까지 안 잡니다', go:() => { MG.a.sch = 'dt'; mgGo(mgSchDays); } },
   { i:'🎮', t:'게임 · 영상만 봅니다', go:() => { MG.a.job = 'time'; mgGo(mgApp); } },
   { i:'📚', t:'공부 · 학원 시간에 폰을 봅니다', go:() => { MG.a.sch = 'dt2'; mgGo(mgSchDays); } },
-  { i:'😡', t:'지금 당장 못 쓰게 하고 싶습니다', go:() => mgGo(mgLock) },
+  { i:'🔒', t:'지금 당장 못 쓰게 하고 싶습니다', go:() => mgGo(mgLock) },
   { i:'🔎', t:'무엇을 하는지 보고 싶습니다', d:'폰 사용기록 화면으로 갑니다', go:() => mgLeave(openActivity) } ] }; }
 
 /** 폰이 처음부터 막아 두는 앱(다른 브라우저 · 갤럭시 스토어 · VPN 등) — 「막지 않음」으로 두면 자녀앱(AutoBlock)이 다시 막는다.
@@ -11956,10 +12003,10 @@ function mgAppList(){
     .sort((x, y) => y.u - x.u || x.n.localeCompare(y.n, 'ko'));
 }
 function mgApp(){
-  const Q = { block:'어떤 앱을 못 쓰게 할까요?', time:'어떤 앱의 시간을 정할까요?', more:'어떤 앱의 시간을 더 줄까요?', why:'어떤 앱이 안 열립니까?' }[MG.a.job] || '어떤 앱입니까?';
+  const Q = { block:'어떤 앱을 못 쓰게 할까요?', time:'어떤 앱의 시간을 정할까요?', more:'어떤 앱의 시간을 더 줄까요?', why:'어떤 앱이 안 됩니까?', inside:'어떤 앱 안에서 안 됩니까?', leak:'어떤 앱이 열립니까?' }[MG.a.job] || '어떤 앱입니까?';
   MG.apps = mgAppList();
   if(!MG.apps.length) return { q:'아이 폰의 앱 목록이 아직 없습니다', d:'아이 폰이 켜져 있고 인터넷이 되면 잠시 뒤 목록이 올라옵니다.', opts:[{ i:'🏠', t:'처음 화면으로', log:false, go:mgExit }] };
-  return { q:Q, d:'오늘 많이 쓴 앱이 위에 있습니다. 앱을 눌러 주세요.',
+  return { q:Q, d:'오늘 많이 쓴 앱이 위에 있습니다.',
     box:'<input id="mgrFind" class="mgrIn" type="text" placeholder="앱 이름 찾기" autocomplete="off" oninput="mgAppPaint()"><div id="mgrApps" class="card mgrApps"></div>',
     after:() => { mgAppPaint(); loadAppMeta().then(() => { if(document.getElementById('mgrApps')) mgAppPaint(); }); } };
 }
@@ -11977,14 +12024,14 @@ function mgAppPaint(){
 function mgAppPick(i){
   const a = MG.apps[i]; if(!a || MG.busy || Date.now() - MG.at < 350) return;
   MG.a.log.push(a.n); MG.a.pkg = a.p;
-  mgGo({ block:mgBlock, time:mgAppTime, more:mgMoreApp, why:mgAppWhy }[MG.a.job] || mgAppWhy);
+  mgGo({ block:mgBlock, time:mgAppTime, more:mgMoreApp, why:mgAppWhy, inside:mgInside, leak:mgBlock }[MG.a.job] || mgAppWhy);
 }
 /** 이 앱은 여기서 못 다루는 경우 — 안내 문구 또는 null */
 function mgAppStop(pkg, forOpen){
   if(pkg === 'com.android.vending' && ST.pol.play_store_blocked === 'true')
-    return { q:'Play 스토어는 「새 앱 설치 막기」로 막혀 있습니다', d:'여기를 열면 아이가 새 앱을 마음대로 깔 수 있습니다. 앱 하나만 필요하시면 부모님이 잠깐 열어 깔아 주시고 다시 막아 주세요.',
-      opts:[{ i:'🛡️', t:'Play 스토어 막기 화면 열기', log:false, go:() => mgLeave(openSecurity) }, { i:'🏠', t:'그대로 두겠습니다', log:false, go:mgExit }] };
-  if(forOpen && pkg === 'com.android.chrome') return { q:'크롬은 허락한 사이트만 열립니다', d:'앱이 아니라 <b>사이트</b>를 열어 주셔야 합니다. 어떤 사이트인지 여쭤보겠습니다.', opts:[{ i:'🌐', t:'사이트 열어 주기', go:() => mgGo(mgSite) }, { i:'🏠', t:'그대로 두겠습니다', log:false, go:mgExit }] };
+    return { q:'Play 스토어는 「새 앱 설치 막기」로 막혀 있습니다', d:'새 앱을 깔 때만 잠깐 여는 것이 좋습니다.',
+      opts:[{ i:'🆕', t:'새 앱을 깔려고 합니다', go:() => mgGo(mgInstall) }, { i:'🏠', t:'그대로 두기', log:false, go:mgExit }] };
+  if(forOpen && pkg === 'com.android.chrome') return { q:'크롬은 허락한 사이트만 열립니다', d:'앱이 아니라 <b>사이트</b>를 열어 주셔야 합니다. 어떤 사이트인지 여쭤보겠습니다.', opts:[{ i:'🌐', t:'사이트 열어 주기', go:() => mgGo(mgSite) }, { i:'🏠', t:'그대로 두기', log:false, go:mgExit }] };
   return null;
 }
 
@@ -11996,50 +12043,52 @@ function mgMoreAll(){
   const st = limitState(), dt = liveDowntime(), ac = liveAcademy();
   if(!MG.a.force && (st.fl.on || dt || ac)) return { q:'지금은 ' + mgR(st.fl.on ? '「폰 즉시 잠금」' : dt ? '취침시간' : '학원시간') + '이라 잠겨 있습니다',
     d:'시간을 더 주셔도 이 잠금이 풀려야 쓸 수 있습니다. 어떻게 할까요?', opts:[
-      { i:'🔓', t:'잠긴 것을 풀겠습니다', go:() => mgGo(mgWhy) },
-      { i:'➕', t:'시간만 더 주겠습니다', go:() => { MG.a.force = 1; mgGo(mgMoreAll); } } ] };
+      { i:'🔓', t:'잠긴 것 풀기', go:() => mgGo(mgWhy) },
+      { i:'➕', t:'시간만 더 주기', go:() => { MG.a.force = 1; mgGo(mgMoreAll); } } ] };
   if(!st.has) return { q:'오늘은 하루 시간 제한이 없습니다', d:'시간을 더 주지 않으셔도 계속 쓸 수 있습니다. 그런데 아이가 못 쓰고 있습니까?', opts:[
-      { i:'🙋', t:'네, 못 쓰고 있습니다', go:() => mgGo(mgWhy) }, { i:'👌', t:'아니요, 괜찮습니다', log:false, go:mgExit } ] };
+      { i:'🙋', t:'네, 못 씁니다', go:() => mgGo(mgWhy) }, { i:'👌', t:'아니요, 괜찮습니다', log:false, go:mgExit } ] };
   return { q:'얼마나 더 줄까요?', d:'오늘 남은 시간 ' + mgB(st.left > 0 ? fmtMin(st.left) : '없음') + ' · 내일은 원래대로 돌아갑니다', grid:true,
-    opts:mgMinOpts(MG_MIN_ADD, m => { MG.a.m = m; mgAsk('bonus'); }) };
+    opts:mgMinOpts(MG_MIN_ADD, m => { MG.a.m = m; mgAsk('bonus'); }).concat(timeRequestAgeMin() >= 0 ? [{ t:'이번에는 안 주기', c:'lite', log:false, go:() => mgNo(dismissTimeRequest) }] : []) };
 }
 function mgMoreApp(){
   const pkg = MG.a.pkg, s = appStateOf(pkg), stop = mgAppStop(pkg); if(stop) return stop;
   if(s.blocked || s.isHid) return { q:mgNm(pkg) + ' 앱은 지금 막혀 있습니다', d:'시간을 더 주려면 먼저 막은 것을 풀어야 합니다.', opts:[
-      { i:'🔓', t:'막은 것을 풀겠습니다', go:() => mgGo(mgUnblock) }, { i:'👌', t:'그대로 두겠습니다', log:false, go:mgExit } ] };
+      { i:'🔓', t:'막은 것 풀기', go:() => mgGo(mgUnblock) }, { i:'👌', t:'그대로 두기', log:false, go:mgExit } ] };
   if(!s.bonusOk) return { q:mgNm(pkg) + ' 앱은 따로 정한 시간이 없습니다', d:'이 앱은 폰 전체 시간 안에서 씁니다. 폰 전체 시간을 더 줄까요?', opts:[
-      { i:'➕', t:'네, 폰 전체 시간을 더 주겠습니다', go:() => mgGo(mgMoreAll) }, { i:'🔎', t:'이 앱이 왜 안 열리는지 봐 주세요', go:() => mgGo(mgAppWhy) } ] };
+      { i:'➕', t:'네, 폰 전체 시간 더 주기', go:() => mgGo(mgMoreAll) }, { i:'🔎', t:'이 앱이 왜 안 열리는지 보기', go:() => mgGo(mgAppWhy) } ] };
   const stuck = MG.a.force ? '' : mgAppStuck(pkg, null, true);
   if(stuck) return { q:mgR(esc(stuck)), d:'지금 바로 쓰게 하시려면 폰 잠금부터 풀어야 합니다. 어떻게 할까요?', opts:[
-      { i:'🔓', t:'잠긴 것을 풀겠습니다', go:() => mgGo(mgWhy) },
-      { i:'➕', t:'시간만 더 주겠습니다', go:() => { MG.a.force = 1; mgGo(mgMoreApp); } } ] };
+      { i:'🔓', t:'잠긴 것 풀기', go:() => mgGo(mgWhy) },
+      { i:'➕', t:'시간만 더 주기', go:() => { MG.a.force = 1; mgGo(mgMoreApp); } } ] };
   return { q:mgNm(pkg) + ' 시간을 얼마나 더 줄까요?', d:'오늘 ' + minLabel(s.total) + ' 중 ' + fmtMin(s.used) + ' 사용 · 남은 시간 ' + mgB(s.left > 0 ? fmtMin(s.left) : '없음'), grid:true,
-    opts:mgMinOpts(MG_MIN_APP, m => { MG.a.m = m; mgAsk('appbonus'); }) };
+    opts:mgMinOpts(MG_MIN_APP, m => { MG.a.m = m; mgAsk('appbonus'); }).concat(appTimeRequests()[pkg] !== undefined ? [{ t:'이번에는 안 주기', c:'lite', log:false, go:() => mgNo(() => dismissAppTimeRequest(pkg)) }] : []) };
 }
 
 // ── 🔓 열어 주기 ──
 function mgOpen(){ return { q:'무엇이 안 열립니까?', opts:[
-  { i:'📱', t:'폰 전체가 잠겼습니다', d:'앱이 전부 회색이거나 잠금 화면이 뜹니다', go:() => mgGo(mgWhy) },
+  { i:'📱', t:'폰 전체가 잠겼습니다', d:'앱이 전부 회색이거나 잠금 화면이 나옵니다', go:() => mgGo(mgWhy) },
   { i:'🎯', t:'앱 하나가 안 열립니다', go:() => { MG.a.job = 'why'; mgGo(mgApp); } },
   { i:'🌐', t:'인터넷 사이트가 안 열립니다', go:() => mgGo(mgSite) },
-  { i:'🤔', t:'잘 모르겠습니다', d:'제가 지금 상태를 확인하겠습니다', go:() => mgGo(mgWhy) } ] }; }
+  { i:'📺', t:'유튜브 · 인스타를 보게 하기', d:'매장에 설치를 신청합니다', go:() => mgGo(mgAdd) },
+  { i:'🤔', t:'잘 모르겠습니다', d:'지금 왜 잠겼는지 봐 드립니다', go:() => mgGo(mgWhy) } ] }; }
 /** 폰 전체가 왜 잠겼나 — 판정 순서는 liveSummary 와 같다(3-25b) */
 function mgWhy(){
-  const st = limitState(), dt = liveDowntime(), ac = liveAcademy(), keep = { i:'👌', t:'그대로 두겠습니다', c:'lite', log:false, go:mgExit };
+  const st = limitState(), dt = liveDowntime(), ac = liveAcademy(), keep = { i:'👌', t:'그대로 두기', c:'lite', log:false, go:mgExit };
   if(st.fl.on) return { q:'부모님이 걸어 두신 ' + mgR('「폰 즉시 잠금」') + ' 때문입니다', d:esc(st.fl.txt) + '<br>지금 풀어 드릴까요?', opts:[
-    { i:'🔓', t:'네, 지금 풀겠습니다', go:() => { MG.a.m = 0; mgAsk('lock'); } }, keep ] };
+    { i:'🔓', t:'네, 풀어 주세요', go:() => { MG.a.m = 0; mgAsk('lock'); } }, keep ] };
   if(dt) return { q:'지금은 ' + mgR('취침시간') + '입니다', d:mgClk(dt.s) + '부터 ' + mgClk(dt.e) + '까지 잠깁니다. 어떻게 할까요?', opts:[
-    { i:'🕐', t:'취침시간을 다시 정하겠습니다', go:() => { MG.a.sch = 'dt'; mgGo(mgSchDays); } },
-    { i:'🌞', t:'취침시간을 끄겠습니다', d:'다시 켜실 때까지 밤에도 안 잠깁니다', go:() => { MG.a.sch = 'dt'; mgAsk('schoff'); } }, keep ] };
+    { i:'🕐', t:'취침시간 다시 정하기', go:() => { MG.a.sch = 'dt'; mgGo(mgSchDays); } },
+    { i:'🎯', t:'앱 하나만 취침시간에도 쓰게', d:'고르는 화면으로 갑니다', log:'앱 하나만 열기', go:() => mgLeave(openIgnoreDt) },
+    { i:'🌞', t:'취침시간 끄기', d:'다시 켜실 때까지 밤에도 안 잠깁니다', go:() => { MG.a.sch = 'dt'; mgAsk('schoff'); } }, keep ] };
   if(ac) return { q:'지금은 ' + mgR('학원시간') + '입니다', d:mgClk(ac.s) + '부터 ' + mgClk(ac.e) + '까지 잠깁니다. 어떻게 할까요?', opts:[
-    { i:'⏳', t:'30분만 열어 주겠습니다', go:() => { MG.a.m = 30; mgAsk('acopen'); } },
-    { i:'⏳', t:'1시간만 열어 주겠습니다', go:() => { MG.a.m = 60; mgAsk('acopen'); } },
-    { i:'📅', t:'오늘은 학원에 안 갑니다', d:'오늘 하루만 안 잠급니다', go:() => { MG.a.m = -1; mgAsk('acopen'); } }, keep ] };
+    { i:'⏳', t:'30분만 열기', go:() => { MG.a.m = 30; mgAsk('acopen'); } },
+    { i:'⏳', t:'1시간만 열기', go:() => { MG.a.m = 60; mgAsk('acopen'); } },
+    { i:'📅', t:'오늘은 학원 안 감', d:'오늘 하루만 안 잠급니다', go:() => { MG.a.m = -1; mgAsk('acopen'); } }, keep ] };
   if(st.has && st.left <= 0) return { q:st.base === 0 && !st.bonus ? '오늘은 ' + mgR('사용 불가') + '로 정해 두신 요일입니다' : '오늘 시간을 ' + mgR('다 썼습니다'),
     d:'얼마나 더 줄까요? 내일은 원래대로 돌아갑니다.', grid:true, opts:mgMinOpts(MG_MIN_ADD, m => { MG.a.m = m; mgAsk('bonus'); }) };
   return { q:'폰 전체는 ' + mgB('잠겨 있지 않습니다'), d:esc(liveSummary().txt) + '<br>그러면 앱 하나만 안 열리는 것입니까?', opts:[
     { i:'🎯', t:'네, 앱 하나가 안 열립니다', go:() => { MG.a.job = 'why'; mgGo(mgApp); } },
-    { i:'📱', t:'아니요, 폰이 정말 잠겨 있습니다', go:() => mgGo(mgResend) } ] };
+    { i:'📱', t:'아니요, 폰이 정말 잠겨 있습니다', go:() => mgTopic('폰이 잠겨 안 풀림', '설정으로는 잠겨 있지 않습니다. 매장에서 확인해야 합니다.', mgResend) } ] };
 }
 function mgAppWhy(){
   const pkg = MG.a.pkg, s = appStateOf(pkg), st = limitState(), stop = mgAppStop(pkg, true); if(stop) return stop;
@@ -12050,9 +12099,9 @@ function mgAppWhy(){
   if(s.bonusOk && s.left <= 0) return { q:mgNm(pkg) + ' 앱의 오늘 시간을 ' + mgR('다 썼습니다'), d:'하루 ' + minLabel(s.t) + '으로 정해 두셨습니다. 얼마나 더 줄까요?', grid:true,
     opts:mgMinOpts(MG_MIN_APP, m => { MG.a.m = m; mgAsk('appbonus'); }) };
   if(!always && !s.isWl && !s.exempt && st.has && st.left <= 0 && !(s.t > 0 && s.left > 0 && (limitSep() || !limitStrict()))) return mgWhy();
-  return { q:mgNm(pkg) + ' 앱은 ' + mgB('막혀 있지 않습니다'), d:'설정으로는 열려야 하는 앱입니다. 아이 폰에 설정이 덜 전해졌을 수 있습니다.', opts:[
-    { i:'📡', t:'아이 폰에 설정을 다시 보내 주세요', go:() => mgGo(mgResend) },
-    { i:'🛠', t:'그래도 안 열립니다', go:() => mgGo(mgReboot) } ] };
+  return { q:mgNm(pkg) + ' 앱은 ' + mgB('막혀 있지 않습니다'), d:'아이 폰에서 어떻게 됩니까?', opts:[
+    { i:'◻️', t:'눌러도 아예 안 열립니다', d:'설정을 다시 보내 보겠습니다', go:() => mgTopic(_appNm(pkg) + ' 앱이 안 열림', '설정으로는 막혀 있지 않습니다. 매장에서 확인해야 합니다.', mgResend) },
+    { i:'🔑', t:'열리는데 안에서 안 됩니다', d:'로그인 · 빈 화면 · 오류', go:() => mgGo(mgInside) } ] };
 }
 function mgUnblock(){
   const pkg = MG.a.pkg, s = appStateOf(pkg), auto = s.auto && !s.inBl && s.m.mode !== 'BLOCK', stop = mgAppStop(pkg, true); if(stop) return stop;
@@ -12061,18 +12110,21 @@ function mgUnblock(){
   if(s.m.mode === 'WEEKLY' && !s.inBl && !s.isHid && !s.auto) return { q:mgNm(pkg) + ' 앱은 ' + mgR(DAYS[wd] + '요일에 못 쓰게') + ' 정해 두셨습니다', d:'지금 : ' + mgB(mgWeekTxt(s.m.week, true)) + '<br>어떻게 할까요?', opts:[
     { i:'⏱', t:DAYS[wd] + '요일에도 조금 쓰게', d:'매주 ' + DAYS[wd] + '요일에 적용됩니다 · 다른 요일은 그대로', go:() => { MG.a.days = 'one'; MG.a.day = wd; mgGo(mgAppMin); } },
     { i:'📅', t:'요일별 시간을 다시 정하기', go:() => { MG.a.job = 'time'; mgGo(mgAppTime); } },
-    { i:'👌', t:'그대로 두겠습니다', c:'lite', log:false, go:mgExit } ] };
+    { i:'👌', t:'그대로 두기', c:'lite', log:false, go:mgExit } ] };
   const web = auto || mgAutoApp(pkg), free = s.essential || s.limOnly || s.exempt;
   if(!s.essential && !s.exempt) o.push({ i:'⏱', t:'하루에 정한 시간만 쓰게', d:'가장 많이 고르시는 방법입니다', go:() => { MG.a.job = 'time'; MG.a.days = 'all'; mgGo(mgAppMin); } });
   o.push({ i:'🔓', t:web ? '시간 제한 없이 쓰게' : '막은 것만 풀기', d:web ? '하루 시간을 다 써도 열립니다 · 취침시간에는 잠깁니다' : free ? '하루 시간과 상관없이 씁니다' : '폰 전체 하루 시간 안에서 씁니다', go:() => { MG.a.mode = web ? 'UNLIMITED' : 'NONE'; mgAsk('appmode'); } });
-  o.push({ i:'👌', t:'그대로 막아 두겠습니다', c:'lite', log:false, go:mgExit });
+  o.push({ i:'👌', t:'그대로 막아 두기', c:'lite', log:false, go:mgExit });
   return { q:mgNm(pkg) + ' 앱은 지금 ' + mgR('막혀 있습니다'), d:(auto ? '인터넷이 되는 앱이라 처음부터 막아 둔 앱입니다.' : s.isHid && !s.blocked ? '아이콘을 숨겨 둔 앱입니다.' : '못 쓰게 정해 두신 앱입니다.') + '<br>어떻게 열어 줄까요?', opts:o };
 }
 
 // ── 🌐 사이트 ──
 function mgSite(){
-  if(!HUB_ON.chrome()) return { q:'이 폰은 인터넷(크롬)을 안 쓰는 폰입니다', d:'사이트를 열려면 「공신폰 크롬」을 먼저 켜야 합니다. 매장에서 확인하고 켜 드립니다.', opts:[
-    { i:'🌐', t:'크롬 안내 화면 보기', log:false, go:() => mgLeave(openChromeHub) }, { i:'👌', t:'괜찮습니다', log:false, go:mgExit } ] };
+  if(!HUB_ON.chrome()) return { q:'이 폰은 인터넷(크롬)을 안 쓰는 폰입니다', d:'사이트를 열려면 「공신폰 크롬」을 먼저 켜야 합니다. 켜는 것은 매장에서만 할 수 있습니다.', opts:[
+    { i:'📦', t:reqDone('chrome_requested') ? '신청하셨습니다 · 확인하기' : '크롬 켜기 신청하기', d:'부모님이 열어 준 사이트만 보입니다', log:'크롬 켜기 신청', go:() => { MG.a.add = 'chrome'; if(reqDone('chrome_requested')) mgGo(mgAdded); else mgAsk('req'); } }, { i:'👌', t:'괜찮습니다', c:'lite', log:false, go:mgExit } ] };
+  if(noOpenMismatch() && !MG.a.force) return { q:'사이트가 열리려면 ' + mgR('매장에서 한 가지를 더') + ' 바꿔야 합니다', d:'지금은 사이트를 열어 주셔도 대부분 안 열립니다. 오시지 않아도 매장에서 바꿔 드립니다.', opts:[
+    { i:'🏪', t:'매장에 바꿔 달라고 하기', go:() => mgTopic('인터넷 셋팅을 크롬용으로 바꾸기', '오시지 않아도 매장에서 바꿔 드립니다.') },
+    { i:'🌐', t:'그래도 사이트 열어 보기', c:'lite', go:() => { MG.a.force = 1; mgGo(mgSite); } } ] };
   const R = (ST.reqs || []).filter(r => cleanReqAddr(r.domain) && !isTubeInstaHost(r.domain)).slice(0, 6);
   return { q:'어떤 사이트를 열어 줄까요?', d:R.length ? '아이가 열어 달라고 보낸 사이트가 ' + mgB(R.length + '건') + ' 있습니다.' : '주소를 적어 주세요. 예) ebs.co.kr',
     opts:R.map(r => ({ i:'🙋', t:esc(r.domain), d:ago(r.requested_at) + ' 아이가 요청', log:r.domain, go:() => { MG.a.req = r.domain; mgSiteGo(r.domain); } })),
@@ -12093,13 +12145,16 @@ function mgSiteGo(v){
   if(MG.a.addr.includes('/')) return mgGo(mgSiteWide);
   mgAsk('site');
 }
-function mgSiteTube(){ return { q:'유튜브 · 인스타그램은 크롬에서 안 열립니다', d:'유튜브는 「시내YouTube」, 인스타그램은 「시내디엠」 앱으로 쓰실 수 있습니다.', opts:[
-  { i:'📺', t:'시내YouTube 안내 보기', log:false, go:() => mgLeave(openTubeHub) }, { i:'💌', t:'시내디엠 안내 보기', log:false, go:() => mgLeave(openDmHub) }, { i:'👌', t:'괜찮습니다', c:'lite', log:false, go:mgExit } ] }; }
+function mgSiteTube(){ return { q:'유튜브 · 인스타그램은 크롬에서 안 열립니다', d:'유튜브는 「시내YouTube」, 인스타그램은 「시내디엠」 앱으로 씁니다.', opts:[
+  { i:'📦', t:'시내YouTube · 시내디엠 쓰기', go:() => mgGo(mgAdd) }, { i:'👌', t:'괜찮습니다', c:'lite', log:false, go:mgExit } ] }; }
 function mgSiteHave(){
   const a = MG.a.addr, host = a.split('/')[0], bad = J(ST.pol.chrome_dns_blocked, []), no = bad.includes(a) || bad.includes(host);
-  return { q:esc(a) + ' 은(는) 이미 열어 주신 사이트입니다', d:no ? '그런데 매장 기본 차단에 걸려 있어서 안 열립니다. 공부에 꼭 필요한 곳이면 매장에서 확인해 드립니다.' : '그래도 안 열리면 아이 폰에 설정을 다시 보내 보겠습니다.', opts:[
-    no ? { i:'💬', t:'매장에 확인 부탁하기', go:() => mgGo(mgStore) } : { i:'📡', t:'설정 다시 보내기', go:() => mgGo(mgResend) }, { i:'👌', t:'괜찮습니다', c:'lite', log:false, go:mgExit } ] };
+  return { q:esc(a) + ' 은(는) 이미 열어 주신 사이트입니다', d:no ? '그런데 ' + mgR('매장 차단') + '에 걸려 있어서 안 열립니다. 이것은 매장에서만 풀 수 있습니다.' : '그런데도 안 열립니까?', opts:[
+    ...(no ? [] : [{ i:'📡', t:'아이 폰에 설정 다시 보내기', go:() => mgTopic('열어 준 사이트가 안 열림', MG_DNS, mgResend) }]),
+    { i:'🏪', t:no ? '매장에 풀어 달라고 하기' : '다시 보내도 안 열립니다', go:() => mgGo(mgSiteWhy) }, { i:'👌', t:'괜찮습니다', c:'lite', log:false, go:mgExit } ] };
 }
+const MG_DNS = '매장에서 막아 둔 주소에 걸린 것으로 보입니다. 공부에 필요한 곳은 풀어 드리고, 게임 · 우회 · 성인 사이트는 풀어 드리기 어렵습니다.';
+function mgSiteWhy(){ return { q:'어디에 쓰는 사이트입니까?', d:'알려 주시면 매장에서 더 빨리 풀어 드립니다.', opts:[['🏫', '학교 숙제 · 수업'], ['📚', '학원 · 인터넷 강의'], ['📖', '교재 QR'], ['✍️', '그 밖에']].map(x => ({ i:x[0], t:x[1], go:() => mgTopic('사이트 열어 주기 : ' + MG.a.addr, MG_DNS) })) }; }
 function mgSiteWide(){
   const a = MG.a.addr, host = a.split('/')[0];
   return { q:'어디까지 열어 줄까요?', d:'잘 모르시면 「이 주소만」이 안전합니다.', opts:[
@@ -12111,7 +12166,7 @@ function mgSiteWide(){
 function mgBlock(){
   const pkg = MG.a.pkg, s = appStateOf(pkg), stop = mgAppStop(pkg); if(stop) return stop;
   if(s.inBl || s.auto || s.isHid || s.m.mode === 'BLOCK') return { q:mgNm(pkg) + ' 앱은 이미 ' + mgR('막혀 있습니다'), d:s.isHid ? '아이콘도 숨겨 두어서 홈 화면에 안 보입니다.' : '아이콘이 회색이고 눌러도 안 열립니다.', opts:[
-    { i:'👌', t:'알겠습니다', log:false, go:mgExit }, { i:'🔓', t:'반대로 열어 주겠습니다', go:() => mgGo(mgUnblock) }, { i:'😮', t:'그런데 아이가 쓰고 있습니다', go:() => mgGo(mgResend) } ] };
+    { i:'👌', t:'알겠습니다', log:false, go:mgExit }, { i:'🔓', t:'반대로 열어 주기', go:() => mgGo(mgUnblock) }, { i:'😮', t:'그런데 아이가 쓰고 있습니다', go:() => mgTopic('막아 둔 앱을 쓰고 있음', '어떤 길로 열렸는지 매장에서 찾아 막아 드립니다.', mgResend) } ] };
   return { q:mgNm(pkg) + ' 앱을 어떻게 할까요?', d:LIVE_APPUSE[pkg] ? '오늘 ' + fmtMin(LIVE_APPUSE[pkg]) + ' 썼습니다.' : '', opts:[
     { i:'🚫', t:'아예 못 쓰게', d:'풀어 주실 때까지 계속 막습니다', go:() => mgGo(mgBlockIcon) },
     ...(s.essential || s.exempt ? [] : [{ i:'⏱', t:'하루에 조금만 쓰게', d:'예) 하루 30분', go:() => { MG.a.days = 'all'; mgGo(mgAppMin); } }]) ] };
@@ -12139,13 +12194,13 @@ function mgWeekTxt(w, app){
 }
 function mgDaysOpts(next){ return [
   { i:'📅', t:'매일 똑같이', go:() => { MG.a.days = 'all'; next(); } },
-  { i:'🏫', t:'평일과 주말을 다르게', d:'평일 먼저 여쭤보고 주말을 여쭤봅니다', go:() => { MG.a.days = 'two'; next(); } },
+  { i:'🏫', t:'평일과 주말을 다르게', d:'평일 먼저, 그다음 주말', go:() => { MG.a.days = 'two'; next(); } },
   { i:'1️⃣', t:'요일 하루만 바꾸기', go:() => { MG.a.days = 'one'; mgGo(mgOneDay); } } ]; }
 function mgOneDay(){ return { q:'어느 요일입니까?', grid:true, opts:[1,2,3,4,5,6,0].map(d => ({ t:DAYS[d] + '요일', go:() => { MG.a.day = d; mgGo(MG.a.scope === 'all' ? mgTimeMin : mgAppMin); } })) }; }
 function mgTimeDays(){
   const o = mgDaysOpts(() => mgGo(mgTimeMin));
   if(ST.pol.daily_limit_enabled === 'true') o.push({ i:'♾️', t:'하루 시간 제한을 끄기', d:'시간으로는 안 잠깁니다', c:'lite', go:() => mgAsk('limoff') });
-  return { q:'요일마다 어떻게 정할까요?', d:'지금 : ' + mgB(mgLimNow()), opts:o };
+  return { q:'어느 요일을 정할까요?', d:'지금 : ' + mgB(mgLimNow()), opts:o };
 }
 function mgMinQ(list, what, done){
   const two = MG.a.days === 'two', second = two && MG.a.m1 != null;
@@ -12166,10 +12221,10 @@ function mgAppTime(){
   const pkg = MG.a.pkg, s = appStateOf(pkg), stop = mgAppStop(pkg); if(stop) return stop;
   MG.a.scope = 'app';
   if(s.essential || s.exempt) return { q:mgNm(pkg) + ' 앱은 시간을 정할 수 없는 앱입니다', d:'꼭 필요한 앱이라 시간이 끝나도 안 잠기게 되어 있습니다.', opts:[
-    { i:'🎯', t:'다른 앱을 고르겠습니다', log:false, go:navBack }, { i:'👌', t:'알겠습니다', c:'lite', log:false, go:mgExit } ] };
+    { i:'🎯', t:'다른 앱 고르기', log:false, go:navBack }, { i:'👌', t:'알겠습니다', c:'lite', log:false, go:mgExit } ] };
   const o = mgDaysOpts(() => mgGo(mgAppMin));
   if(s.m.mode === 'WEEKLY' && !s.blocked && !mgAutoApp(pkg)) o.push({ i:'♾️', t:'이 앱 시간 제한을 없애기', c:'lite', go:() => { MG.a.mode = 'NONE'; mgAsk('appmode'); } });
-  return { q:mgNm(pkg) + ' 시간을 요일마다 어떻게 정할까요?', d:'지금 : ' + mgB(mgAppNow(s)), opts:o };
+  return { q:mgNm(pkg) + ' 앱은 어느 요일을 정할까요?', d:'지금 : ' + mgB(mgAppNow(s)), opts:o };
 }
 function mgAppMin(){
   const pkg = MG.a.pkg, s = appStateOf(pkg);
@@ -12232,21 +12287,115 @@ function mgLock(){
   return { q:'얼마나 잠글까요?', d:(fl.on ? mgR('지금도 잠겨 있습니다 · ' + esc(fl.txt)) + '<br>' : '') + '잠긴 동안에도 긴급전화는 됩니다.', grid:true, opts:o };
 }
 
-// ── 🛠 이상할 때 ──
-function mgOdd(){ return { q:'어떤 점이 이상합니까?', opts:[
-  { i:'🎯', t:'앱이 안 열립니다', go:() => { MG.a.job = 'why'; mgGo(mgApp); } },
-  { i:'🌐', t:'사이트가 안 열립니다', go:() => mgGo(mgSite) },
-  { i:'📡', t:'설정을 바꿨는데 아이 폰이 그대로입니다', go:() => mgGo(mgResend) },
-  { i:'⏱', t:'사용 시간이 안 맞는 것 같습니다', go:() => mgGo(mgCount) },
-  { i:'🐢', t:'폰이 느리거나 멈춥니다', go:() => mgGo(mgReboot) },
-  { i:'💬', t:'그 밖에', go:() => mgGo(mgReboot) } ] }; }
-function mgCount(){ return { q:'시간은 이렇게 셉니다', d:'· 화면이 켜져 있는 동안만 셉니다' + (noAppCounted() ? '' : ' (홈 화면만 보던 시간은 뺍니다)') + '<br>· 5분마다 올라와서 조금 늦게 보입니다<br>· 오늘 하루 시간에서 빠진 시간 ' + mgB(fmtMin(liveLimitBaseMin())) + ' · 화면을 켠 시간 ' + mgB(fmtMin(liveUsedMin())), opts:[
-  { i:'📊', t:'앱마다 쓴 시간 보기', log:false, go:() => mgLeave(openHistory) }, { i:'👌', t:'알겠습니다', log:false, go:mgExit }, { i:'🤔', t:'그래도 이상합니다', go:() => mgGo(mgStore) } ] }; }
+// ── 🛠 이상할 때 — 먼저 원인을 찾아 드리고, 안 되는 것만 매장으로 ──
+function mgOdd(){ return { q:'어떤 점이 이상합니까?', tiles:true, opts:[
+  { i:'🎯', t:'앱이 안 됨', go:() => { MG.a.job = 'why'; mgGo(mgApp); } },
+  { i:'🌐', t:'사이트가 안 열림', go:() => mgGo(mgSite) },
+  { i:'📞', t:'전화 · 문자 안 됨', go:() => mgGo(mgCall) },
+  { i:'💬', t:'카톡이 안 됨', go:() => mgGo(mgKakao) },
+  { i:'📡', t:'설정이 안 바뀜', go:() => mgTopic('바꾼 설정이 아이 폰에 안 먹힘', '아이 폰이 왜 설정을 못 받는지 매장에서 확인해야 합니다.', mgResend) },
+  { i:'🐢', t:'느리거나 멈춤', go:() => mgTopic('폰이 느리거나 멈춤', '', mgReboot) },
+  { i:'🚨', t:'막은 것이 열림', go:() => mgGo(mgLeak) },
+  { i:'⏱', t:'쓴 시간이 안 맞음', go:() => mgGo(mgCount) },
+  { i:'🔢', t:'비밀번호를 모름', go:() => mgGo(mgPw) },
+  { i:'🔎', t:'폰을 잃어버림', go:() => mgGo(mgLost) },
+  { i:'🔧', t:'폰 고장', go:() => mgGo(mgBroken) },
+  { i:'✍️', t:'그 밖에', go:() => mgGo(mgEtc) } ] }; }
+/** 매장에 보낼 일의 이름(what) · 매장에서 해야 하는 까닭(why) 을 적어 두고 다음 질문으로. x : { urgent, need } */
+function mgTopic(what, why, next, x){ MG.a.st = Object.assign({ what, why }, x || {}); mgGo(next || mgStore); }
+function mgCount(){ return { q:'시간은 이렇게 셉니다', d:'· 화면이 켜진 동안만 셉니다' + (noAppCounted() ? '' : ' (홈 화면만 본 시간은 안 셉니다)') + '<br>· 음악이나 영상 소리가 계속 나면 화면을 꺼도 셉니다<br>· 5분마다 올라와서 조금 늦습니다<br>· 오늘 쓴 것으로 계산된 시간 ' + mgB(fmtMin(liveLimitBaseMin())) + '<br>· 화면을 켠 시간 ' + mgB(fmtMin(liveUsedMin())), opts:[
+  { i:'📊', t:'앱마다 쓴 시간 보기', log:false, go:() => mgLeave(openHistory) }, { i:'🤔', t:'그래도 이상합니다', go:() => mgTopic('쓴 시간이 안 맞음', '매장에서 그날 기록을 자세히 보고 알려 드립니다.') }, { i:'👌', t:'알겠습니다', c:'lite', log:false, go:mgExit } ] }; }
+
+// ── 📞 전화 · 문자 ──
+function mgCall(){ return { q:'무엇이 안 됩니까?', opts:[
+  { i:'📤', t:'전화를 못 겁니다', go:() => { MG.a.call = 'out'; mgGo(mgCallWhy); } },
+  { i:'📥', t:'전화를 못 받습니다', go:() => { MG.a.call = 'in'; mgGo(mgCallWhy); } },
+  { i:'✉️', t:'문자가 안 됩니다', go:() => { MG.a.call = 'sms'; mgGo(mgCallWhy); } } ] }; }
+const MG_COMM = { dt_phone_off:'취침 · 학원시간 전화', limit_phone_off:'하루 시간 끝난 뒤 전화', dt_sms_off:'취침 · 학원시간 문자', limit_sms_off:'하루 시간 끝난 뒤 문자', unknown_call_blocked:'저장 안 된 번호 전화' };
+/** 부모님이 켜 두신 설정 때문인지부터 본다 — 자녀앱(v117) applyCommsRestrictions 와 같은 조건
+ *  🔴 학원시간 : 거는 전화 · 문자는 「취침시간 끄기」를 따라가고, 받는 전화는 열려 있다. 받는 전화는 즉시 잠금 · 전화앱 막기와 상관없다 */
+function mgCallWhy(){
+  const p = ST.pol, inn = MG.a.call === 'in', sms = MG.a.call === 'sms', st = limitState(), dt = liveDowntime(), ac = liveAcademy(), x = sms ? 'sms' : 'phone', w = sms ? '문자' : '전화';
+  const keep = { i:'👌', t:'그대로 두기', c:'lite', log:false, go:mgExit };
+  const a = (ST.apps || []).find(v => (sms ? /^com\.(samsung\.android|google\.android\.apps)\.messaging$/ : /^com\.(samsung|google)\.android\.dialer$/).test(v.app_package));
+  if(a && !inn) MG.a.pkg = a.app_package;
+  if(st.fl.on && !inn) return mgWhy();
+  const keys = [];
+  if((dt || (ac && !inn)) && p['dt_' + x + '_off'] === 'true') keys.push('dt_' + x + '_off');
+  if(st.has && st.left <= 0 && p['limit_' + x + '_off'] === 'true') keys.push('limit_' + x + '_off');
+  if(keys.length) return { q:(keys[0][0] === 'd' ? (dt ? '취침시간에는 ' : '학원시간에는 ') : '하루 시간을 다 쓰면 ') + mgR(w + '도 막히게') + ' 되어 있습니다', d:'그래서 지금 ' + w + '가 안 됩니다. 풀어 드릴까요?', opts:[
+    { i:'🔓', t:'네, ' + w + '는 되게 해 주세요', go:() => { MG.a.ck = keys; mgAsk('comm'); } }, keep ] };
+  if(inn && !MG.a.known && p.unknown_call_blocked === 'true' && p.contacts_perm_ok !== 'false') return { q:mgR('저장 안 된 번호') + '는 안 울리게 되어 있습니다', d:'걸어 온 번호가 아이 폰에 저장되어 있습니까?', opts:[
+    { i:'➕', t:'저장 안 된 번호입니다', d:'그 번호만 받게 하는 화면으로 갑니다', go:() => mgLeave(openUnknownCall) },
+    { i:'📞', t:'모든 전화를 받게 하기', go:() => { MG.a.ck = ['unknown_call_blocked']; mgAsk('comm'); } },
+    { i:'🤔', t:'저장된 번호인데 안 울립니다', go:() => { MG.a.known = 1; mgGo(mgCallWhy); } } ] };
+  if(inn && !MG.a.ring && /^(silent|vibrate)$/.test(p.ringer_mode_now || '') && afVer() >= 43) return { q:'아이 폰이 지금 ' + mgR(p.ringer_mode_now === 'silent' ? '무음' : '진동') + '입니다', d:'그래서 벨소리가 안 납니다. 소리 나게 바꿀 수 있습니다.', opts:[
+    { i:'🔔', t:'소리 나게 바꾸기', d:'바꾸는 화면으로 갑니다', go:() => mgLeave(openStealth) },
+    { i:'🤔', t:'소리 문제가 아닙니다', d:'전화가 아예 안 옵니다', go:() => { MG.a.ring = 1; mgGo(mgCallWhy); } } ] };
+  if(a && !inn){
+    const s = appStateOf(a.app_package);
+    if(s.blocked || s.isHid || (s.bonusOk && s.left <= 0) || (sms && mgAppStuck(a.app_package))) return mgAppWhy();
+  }
+  MG.a.st = { what:MG.a.call === 'out' ? '전화를 못 겁니다' : inn ? '전화를 못 받습니다' : '문자가 안 됩니다', why:'설정으로는 막혀 있지 않습니다. 매장에서 폰을 확인해야 합니다.', urgent:true };
+  return { q:'설정으로는 ' + mgB('막혀 있지 않습니다'), d:'아이 폰 화면 맨 위에 안테나 표시가 보입니까?', opts:[
+    { i:'📶', t:'네, 보입니다', go:() => mgGo(mgReboot) },
+    { i:'🚫', t:'아니요. 「서비스 없음」으로 나옵니다', go:() => mgGo(mgUsim) },
+    { i:'🤔', t:'아이 폰이 옆에 없습니다', go:() => mgGo(mgStore) } ] };
+}
+function mgUsim(){ return { q:'유심이나 통신사 쪽 문제입니다', d:'1. 비행기 모드가 켜져 있으면 꺼 주세요<br>2. 폰을 껐다 켜 주세요<br>3. 요금이 밀려 정지된 것은 아닌지 봐 주세요', opts:[
+  { i:'😊', t:'이제 됩니다', log:false, go:mgExit }, { i:'😥', t:'그래도 안 됩니다', go:() => mgTopic('통신이 안 됨 (서비스 없음)', '유심이나 개통 상태를 매장에서 확인해야 합니다.', null, { urgent:true }) } ] }; }
+
+// ── 💬 카톡 ──
+function mgKakao(){
+  const p = ST.pol, has = (ST.apps || []).some(a => a.app_package === 'com.kakao.talk'), go = t => () => mgTopic('카톡 : ' + t, '앱 안쪽 문제라 매장에서 확인해야 합니다.', mgReboot);
+  const set = (on, t) => () => mgGo(on ? () => ({ q:t + ' ' + mgR('막혀 있습니다'), d:'고장이 아닙니다. 모르는 사람이나 인터넷으로 나가는 길을 막는 기능입니다.', opts:[
+      { i:'💬', t:'카톡 막기 화면 열기', log:false, go:() => mgLeave(openKakao) }, { i:'👌', t:'그대로 두기', c:'lite', log:false, go:mgExit } ] })
+    : () => { MG.a.st = { what:'카톡 : ' + t.slice(0, -1) + ' 안 됨', why:'설정으로는 막혀 있지 않습니다. 매장에서 확인해야 합니다.' }; return mgReboot(); });
+  return { q:'카톡에서 무엇이 안 됩니까?', opts:(has ? [{ i:'📱', t:'카톡이 아예 안 열립니다', go:() => { MG.a.pkg = 'com.kakao.talk'; mgGo(mgAppWhy); } }] : []).concat([
+    { i:'🔗', t:'링크를 눌러도 안 열립니다', go:set(afKakaoOn(p, 'kakao_inapp_browser_blocked'), '대화방 링크는') },
+    { i:'👥', t:'오픈채팅이 안 됩니다', go:afKakaoOn(p, 'open_chat_blocked') ? set(true, '오픈채팅 들어가기는') : set(afKakaoOn(p, 'kakao_openchat_create_blocked'), '오픈채팅 새로 만들기는') },
+    { i:'🔑', t:'로그인 · 인증이 안 됩니다', go:go('로그인 · 인증이 안 됨') },
+    { i:'🖼', t:'사진 · 파일이 안 보입니다', go:go('사진 · 파일이 안 보임') } ]) };
+}
+
+// ── 🚨 막은 것이 열림 ──
+function mgLeak(){
+  const go = t => () => mgTopic('막아 둔 것이 열림 : ' + t, '어떤 길로 열렸는지 매장에서 찾아 막아 드립니다. 화면을 찍은 사진이 있으면 같이 보내 주세요.', isOnline(ST.usage, ST.dev) ? mgStore : mgLeakOff);
+  return { q:'무엇이 열립니까?', tiles:true, opts:[
+    { i:'🎯', t:'막은 앱', go:() => { MG.a.job = 'leak'; mgGo(mgApp); } }, { i:'📺', t:'유튜브 · 영상', go:go('유튜브 · 영상') }, { i:'🎮', t:'게임', go:go('게임') },
+    { i:'🌐', t:'인터넷 검색', go:go('인터넷 검색') }, { i:'📷', t:'인스타 · SNS', go:go('인스타 · SNS') }, { i:'🤔', t:'잘 모르겠음', go:go('무엇인지 모름') } ] };
+}
+function mgLeakOff(){ return { q:'아이 폰이 ' + mgR('연결되어 있지 않습니다'), d:'마지막 연결 : ' + lastSeenText(ST.usage, ST.dev) + '<br>새로 막으신 설정이 아직 폰에 안 갔을 수 있습니다. 인터넷이 연결되면 저절로 막힙니다.', opts:[
+  { i:'👌', t:'연결된 뒤에 다시 보기', log:false, go:mgExit }, { i:'🏪', t:'매장에서 봐 주세요', go:() => mgGo(mgStore) } ] }; }
+
+// ── 🔑 비밀번호 ──
+function mgPw(){ return { q:'어떤 비밀번호입니까?', opts:[
+  { i:'📱', t:'아이 폰 화면 잠금 비밀번호', d:'폰을 켜면 나오는 비밀번호 · 패턴', go:() => mgTopic('아이 폰 화면 잠금 비밀번호를 모름', '오시지 않고도 풀 수 있는 폰인지 매장에서 확인해 드립니다. 폰은 켜 두시고, 비밀번호를 자꾸 틀리지 않게 해 주세요.', null, { urgent:true }) },
+  { i:'👪', t:'부모님 비밀번호 6자리', d:'이 화면에 들어올 때 쓰는 번호', go:() => mgGo(mgPwParent) },
+  { i:'✉️', t:'구글 · 카카오 같은 계정 비밀번호', d:'매장에서도 알 수 없습니다', go:() => mgGo(mgPwAcc) } ] }; }
+function mgPwParent(){ return { q:'여기서 새 번호로 바꾸실 수 있습니다', d:'지금 번호를 몰라도 됩니다.<br>· 아이 폰 시내모바일 앱의 번호도 같이 바뀝니다<br>· 다른 가족도 다음부터 새 번호로 들어오셔야 합니다', opts:[{ i:'🔢', t:'새 번호 정하기', log:false, go:() => mgLeave(openPinChange) }, { i:'👌', t:'그대로 두기', c:'lite', log:false, go:mgExit }] }; }
+function mgPwAcc(){ return { q:'계정 비밀번호는 그 회사에서만 바꿀 수 있습니다', d:'부모님 폰에서 구글이나 카카오에 들어가 「비밀번호 찾기」를 눌러 주세요.', opts:[
+  { i:'👌', t:'알겠습니다', log:false, go:mgExit }, { i:'😥', t:'해 봤는데 안 됩니다', go:() => mgTopic('계정 로그인이 안 됨', '어디에서 막히는지 매장에서 같이 봐 드립니다.') } ] }; }
+
+// ── 🔎 잃어버림 · 🔧 고장 ──
+function mgLost(){ return { q:'이 순서로 해 보세요', d:'폰이 켜져 있고 인터넷이 되어야 합니다.', opts:[
+  { i:'📍', t:'1. 위치 보기', d:locOn() ? '지금 어디 있는지 봅니다' : '위치 기능이 꺼져 있습니다 · 켜는 화면으로 갑니다', log:'위치 보기', go:() => mgLeave(openLoc) },
+  ...(afVer() >= 43 ? [{ i:'🔔', t:'2. 소리 나게 바꾸고 전화 걸기', d:'무음이면 소리로 바꿀 수 있습니다', log:'소리 바꾸기', go:() => mgLeave(openStealth) }] : []),
+  { i:'🔒', t:(afVer() >= 43 ? '3' : '2') + '. 남이 못 쓰게 잠그기', log:'잠그기', go:() => mgGo(mgLock) },
+  { i:'🏪', t:'못 찾겠습니다', d:'매장에 연결해 드립니다', go:() => mgTopic('폰을 잃어버림', '통신사 고객센터에 분실 신고를 먼저 해 주세요. 그다음 할 일을 매장에서 알려 드립니다.', null, { urgent:true }) } ] }; }
+function mgBroken(){
+  const go = t => () => mgTopic('폰 고장 : ' + t, '고장은 매장에서 폰을 직접 봐야 합니다. 오시기 전에 먼저 연락 주시면 빠릅니다.');
+  return { q:'어디가 고장입니까?', tiles:true, opts:[ { i:'💥', t:'화면이 깨짐', go:go('화면이 깨짐') }, { i:'🔋', t:'충전이 안 됨', go:go('충전이 안 됨') }, { i:'⚫', t:'안 켜짐', go:go('안 켜짐') },
+    { i:'💧', t:'물에 빠짐', go:go('물에 빠짐') }, { i:'🔇', t:'소리 · 카메라', go:go('소리 · 카메라') }, { i:'✍️', t:'그 밖에', go:() => mgTopic('폰 고장', '고장은 매장에서 폰을 직접 봐야 합니다.', null, { need:'어디가 고장인지 적어 주세요' }) } ] };
+}
+
+// ── 📡 설정 다시 보내기 · 껐다 켜기 ──
+
 function mgResend(){
   const on = isOnline(ST.usage, ST.dev);
   return { q:on ? '아이 폰은 ' + mgB('켜져 있고 연결되어 있습니다') : '아이 폰이 ' + mgR('연결되어 있지 않습니다'),
-    d:on ? '설정을 한 번 더 보내 드릴까요? 보통 1분 안에 바뀝니다.' : '마지막 연결 : ' + lastSeenText(ST.usage, ST.dev) + '<br>아이 폰이 꺼졌거나 와이파이 · 데이터가 안 되는 상태입니다. 연결되면 저절로 바뀝니다.', opts:[
-    { i:'📡', t:on ? '네, 다시 보내 주세요' : '그래도 보내 두기', go:mgSendNow }, { i:'🛠', t:'이미 해 봤는데 안 됩니다', go:() => mgGo(mgReboot) }, { i:'👌', t:'알겠습니다', c:'lite', log:false, go:mgExit } ] };
+    d:on ? '아이 폰에 지금 설정을 다시 알려 드릴까요? 보통 1분 안에 바뀝니다.' : '마지막 연결 : ' + lastSeenText(ST.usage, ST.dev) + '<br>아이 폰이 꺼졌거나 와이파이 · 데이터가 안 되는 상태입니다. 연결되면 저절로 바뀝니다.', opts:[
+    { i:'📡', t:on ? '네, 다시 보내 주세요' : '그래도 보내 두기', go:mgSendNow }, { i:'🛠', t:'해 봤는데 안 됩니다', go:() => mgGo(mgReboot) }, { i:'👌', t:'알겠습니다', c:'lite', log:false, go:mgExit } ] };
 }
 async function mgSendNow(){
   MG.busy = true; loading(true); let err = '';
@@ -12265,15 +12414,97 @@ function mgReboot(){ return { q:'아이 폰을 껐다 켜 보셨습니까?', d:'
   { i:'🔌', t:'아직 안 해 봤습니다', d:'먼저 껐다 켜 주세요. 켠 뒤 3분만 기다려 주세요', go:() => mgGo(mgRebootDo) },
   { i:'😥', t:'해 봤는데 그대로입니다', go:() => mgGo(mgStore) } ] }; }
 function mgRebootDo(){ return { q:'이렇게 해 주세요', d:'1. 아이 폰을 껐다 켭니다<br>2. 잠금을 한 번 풀어 줍니다<br>3. 3분 기다렸다가 다시 봅니다' + (ST.pol.power_off_blocked === 'true' ? '<br>' + mgR('지금 「전원 끄기 막기」가 켜져 있어 폰이 안 꺼질 수 있습니다.') : ''), opts:[
-  ...(ST.pol.power_off_blocked === 'true' ? [{ i:'🔌', t:'전원 끄기 막기 화면 열기', log:false, go:() => mgLeave(openSecurity) }] : []),
+  ...(ST.pol.power_off_blocked === 'true' ? [{ i:'🔌', t:'전원 끄기 막기 화면 열기', log:false, go:() => mgLeave(openLoc) }] : []),
   { i:'😊', t:'알겠습니다', log:false, go:mgExit }, { i:'😥', t:'그래도 안 됩니다', go:() => mgGo(mgStore) } ] }; }
-/** 마지막 길 — 여기까지 온 답을 그대로 적어 매장에 보낸다(매장이 다시 안 물어봐도 되게) */
+// ── 🏪 매장 도움 받기 — 부모님이 직접 못 바꾸는 것만 ──
+function mgStoreTop(){ return { q:'어떤 일입니까?', d:'부모님이 하실 수 있는 일이면 방법을 알려 드리고, 아니면 매장에 연결해 드립니다.', tiles:true, opts:[
+  { i:'📦', t:'인터넷 · 유튜브 · 인스타 쓰기', go:() => mgGo(mgAdd) },
+  { i:'🆕', t:'새 앱 깔기', go:() => mgGo(mgInstall) },
+  { i:'🌐', t:'열어 줘도 안 되는 사이트 · 앱', go:() => mgGo(mgStillNo) },
+  { i:'🔢', t:'화면 비밀번호 모름', go:() => mgGo(mgPw) },
+  { i:'🔧', t:'폰 고장', go:() => mgGo(mgBroken) },
+  { i:'💳', t:'요금 · 번호 · 기기변경', go:() => mgGo(mgMoney) },
+  { i:'✍️', t:'그 밖에', d:'직접 적어서 보내기', wide:true, go:() => mgGo(mgEtc) } ] }; }
+function mgMoney(){
+  const go = t => () => mgTopic(t, '요금과 개통은 매장에서만 확인할 수 있습니다.');
+  return { q:'무엇이 궁금하십니까?', tiles:true, opts:[ { i:'💳', t:'요금 · 요금제', go:go('요금 · 요금제 문의') }, { i:'📱', t:'기기변경', go:go('기기변경 문의') }, { i:'🔢', t:'번호 변경', go:go('번호 변경 문의') }, { i:'👧', t:'다른 아이 폰 상담', go:go('다른 아이 공신폰 상담') } ] };
+}
+function mgEtc(){ MG.a.st = { what:'기타 문의', why:'적어 주신 내용을 매장에 그대로 보내 드립니다.', need:'어떤 일인지 적어 주세요' }; return mgStore(); }
+function mgStillNo(){ return { q:'무엇이 안 됩니까?', opts:[
+  { i:'🌐', t:'사이트가 안 열립니다', go:() => mgGo(mgSite) }, { i:'🎯', t:'앱이 열리는데 안에서 안 됩니다', d:'로그인 · 빈 화면 · 오류', go:() => { MG.a.job = 'inside'; mgGo(mgApp); } } ] }; }
+
+// 📦 공신폰 크롬 · 시내YouTube · 시내디엠 — 매장 전산 「설치신청」에 바로 올라간다(카톡 안 해도 됨)
+const MG_ADD = [['chrome', 'chrome_requested', '🌐', '인터넷 사이트', '공신폰 크롬', '부모님이 열어 준 사이트만 보입니다'], ['tube', 'tube_install_requested', '📺', '유튜브 영상', '시내YouTube', '부모님이 허락한 영상만 보입니다'], ['dm', 'dm_install_requested', '💌', '인스타 DM', '시내디엠', '메시지만 되고 릴스는 막힙니다']];
+function mgAdd(){ return { q:'무엇을 쓰게 해 줄까요?', opts:MG_ADD.map(x => { const on = HUB_ON[x[0]](), did = reqDone(x[1]);
+  return { i:x[2], t:x[3], d:on ? mgB('이미 쓰고 있습니다') : did ? mgB('신청하셨습니다') + ' · 매장에서 확인 중' : x[5], go:() => { MG.a.add = x[0];
+    if(on) mgLeave({ chrome:openChromeHub, tube:openTubeHub, dm:openDmHub }[x[0]]); else if(did) mgGo(mgAdded); else mgAsk('req'); } }; }).concat([{ i:'🎯', t:'다른 앱', d:'새 앱을 까는 방법을 알려 드립니다', go:() => mgGo(mgInstall) }]) }; }
+const mgAddOf = () => MG_ADD.find(x => x[0] === MG.a.add) || MG_ADD[0];
+function mgAdded(){ const x = mgAddOf(); return { q:x[4] + ' 신청은 ' + mgB('이미 들어가 있습니다'), d:'매장에서 확인하고 연락드립니다. 급하시면 매장에 한 번 더 알려 주세요.', opts:[
+  { i:'👌', t:'기다리기', log:false, go:mgExit }, { i:'🏪', t:'매장에 알리기', go:() => mgTopic(x[4] + ' 설치 요청', '신청은 이미 들어가 있습니다. 매장에 한 번 더 알려 드립니다.') }, { i:'↩️', t:'신청 취소하기', c:'lite', go:() => mgAsk('reqoff') } ] }; }
+
+// 🆕 새 앱 — Play 스토어를 열고 → 깔고 → 다시 막는다
+function mgInstall(){
+  const bl = ST.pol.play_store_blocked === 'true' || vendingAppBlocked(), after = { i:'🎯', t:'깔았는데 안 열립니다', go:async () => { if(MG.busy) return; MG.busy = true; loading(true); await mgLists(); loading(false); MG.busy = false; MG.a.job = 'why'; mgGo(mgApp); } };
+  return bl ? { q:'새 앱은 이렇게 깝니다', d:'<b>1.</b> Play 스토어를 잠깐 엽니다<br><b>2.</b> 아이 폰에서 앱을 깝니다<br><b>3.</b> Play 스토어를 다시 막습니다<br>아이가 옆에 없을 때 하시는 것이 좋습니다.', opts:[
+      { i:'🔓', t:'Play 스토어 열어 주세요', go:() => { MG.a.m = 0; MG.a.pkg = VENDING_PKG; mgAsk('play'); } }, after, { i:'👌', t:'그만두기', c:'lite', log:false, go:mgExit } ] }
+    : { q:'지금 Play 스토어가 ' + mgR('열려 있습니다'), d:'아이 폰에서 바로 앱을 깔 수 있습니다. 다 까셨으면 꼭 다시 막아 주세요.', opts:[
+      { i:'🔒', t:'다 깔았습니다. 다시 막기', go:() => { MG.a.m = 1; mgAsk('play'); } }, { i:'😥', t:'안 깔립니다', go:() => mgGo(mgInstallNo) }, after, { i:'👌', t:'지금 깔겠습니다', c:'lite', log:false, go:mgExit } ] };
+}
+function mgInstallNo(){ return { q:'Play 스토어에서 어떻게 나옵니까?', opts:[
+  { i:'✉️', t:'구글 로그인을 하라고 합니다', go:() => mgGo(mgGoogle) },
+  { i:'⏳', t:'「설치」가 안 눌리거나 오류가 납니다', go:() => mgTopic('새 앱 설치가 안 됨', '매장에서 막아 둔 앱인지 확인해야 합니다. 깔려는 앱 이름을 같이 적어 주세요.', mgReboot) },
+  { i:'🗑', t:'깔면 저절로 지워집니다', go:() => mgTopic('앱을 깔면 저절로 지워짐', '매장에서 설치를 막아 둔 앱입니다. 매장에서만 풀 수 있습니다. 앱 이름을 같이 적어 주세요.') },
+  { i:'🙈', t:'Play 스토어가 안 보입니다', go:() => mgTopic('Play 스토어가 안 보임', '열어 두었는데 안 보이면 매장에서 확인해야 합니다.', mgReboot) } ] }; }
+function mgGoogle(){ return { q:'구글 계정은 부모님 폰에서 먼저 만드셔야 합니다', d:'1. 부모님 폰에서 새 구글 계정을 만듭니다<br>2. 생년월일은 ' + mgB('부모님 생년월일') + '로 넣습니다<br>3. 그 계정으로 아이 폰에 로그인합니다', opts:[
+  { i:'👌', t:'알겠습니다', log:false, go:mgExit }, { i:'😥', t:'해 봤는데 안 됩니다', go:() => mgTopic('구글 로그인이 안 됨', '패밀리링크가 걸려 있으면 로그인이 안 될 수 있습니다. 매장에서 같이 봐 드립니다.') } ] }; }
+
+// 🎯 앱은 열리는데 안에서 안 됨 — 대부분 매장 인터넷 차단(DNS)이라 부모님이 못 푼다
+function mgInside(){
+  const nm = mgNm(MG.a.pkg), raw = _appNm(MG.a.pkg), go = t => () => mgTopic(raw + ' : ' + t, '앱이 쓰는 인터넷 주소가 매장 차단에 걸렸을 수 있습니다. 이것은 매장에서만 풀 수 있습니다.');
+  return { q:nm + ' 앱 안에서 어떻게 됩니까?', opts:[
+    { i:'🔑', t:'로그인이 안 됩니다', go:go('로그인이 안 됨') },
+    { i:'⬜', t:'빈 화면이나 오류가 나옵니다', go:go('빈 화면 · 오류') },
+    { i:'🖼', t:'사진 · 영상이 안 나옵니다', go:go('사진 · 영상이 안 나옴') },
+    { i:'⬆️', t:'업데이트하라고 나옵니다', go:() => mgGo(mgInstall) },
+    { i:'🚪', t:'앱이 저절로 꺼집니다', go:() => mgTopic(raw + ' : 앱이 저절로 꺼짐', '매장에서 막아 둔 화면인지 확인해야 합니다.', mgReboot) } ] };
+}
+
+// ── 매장에 보내기 — 여기까지 온 답을 그대로 적어 준다(매장이 다시 안 물어봐도 되게) ──
+/** 매장 시간(한국시간) : 월~토 12~20시 · 일 12~19시 반 */
+function mgHours(){
+  const k = new Date(Date.now() + 9 * 36e5), m = k.getUTCHours() * 60 + k.getUTCMinutes(), sun = k.getUTCDay() === 0, end = sun ? 1170 : 1200;
+  return { open:m >= 720 && m < end, end:sun ? '저녁 7시 반' : '저녁 8시', next:m < 720 ? '오늘 낮 12시' : '내일 낮 12시' };
+}
+function mgStoreMsg(){
+  const A = MG.a, st = A.st || {}, v = afVer(), NL = String.fromCharCode(10), memo = String(A.memo || '').trim();
+  const L = A.log || [], way = (L.length > 9 ? [L[0], '…'].concat(L.slice(-7)) : L).join(' → ');
+  return { fixed:st.what || '도움이 필요합니다', msg:(memo ? memo + NL : '') + (way ? '고른 순서 : ' + way : (memo ? '' : '-')) + (A.addr ? NL + '사이트 : ' + A.addr : '') + (A.pkg ? NL + '앱 : ' + _appNm(A.pkg) : '') +
+    (/막아 둔 (것|앱)/.test(st.what || '') && SPIKE_LIST.length ? NL + '갑자기 많이 쓴 앱 : ' + SPIKE_LIST.slice(0, 3).map(x => x.name + ' ' + x.min + '분').join(', ') : '') +
+    NL + '폰 상태 : ' + (isOnline(ST.usage, ST.dev) ? '연결됨' : '연결 안 됨(' + lastSeenText(ST.usage, ST.dev) + ')') + ' · ' + liveSummary().txt + (v ? ' · 앱 ' + v : '') + (HUB_ON.chrome() ? ' · 크롬 켜짐' : '') };
+}
 function mgStore(){
-  SKR = { msg:MG.a.log.join(' → '), fixed:'매니저로 해결이 안 됨' };
-  return { q:'제가 대신 해결하기 어려운 일입니다', d:'지금까지 고르신 내용을 매장에 보내 드리면 바로 확인하겠습니다.', box:
-    '<div class="skrPre"><span class="skrPh">이렇게 보내집니다</span><span id="skrPreTx" style="white-space:pre-line">' + esc(skrText()) + '</span></div>' +
-    '<button class="btn btn-kakao" style="margin-top:12px" onclick="skrSendKakao()">💬 카카오톡으로 보내기</button>' +
-    '<div class="mgrD" style="margin:8px 2px 0">누르시면 내용이 복사되고 매장 채팅창이 열립니다. 채팅창을 길게 눌러 <b>붙여넣기</b> 해 주세요.</div>', opts:[{ i:'🏠', t:'처음 화면으로', c:'lite', log:false, go:mgExit }] };
+  const st = MG.a.st || {}, h = mgHours(), need = st.need;
+  SKR = mgStoreMsg();
+  const kk = '<button class="btn btn-kakao mgrSend" onclick="mgSend(\'kakao\')">💬 카카오톡으로 보내기<small>채팅창을 길게 눌러 「붙여넣기」 하시면 됩니다</small></button>',
+    sms = '<button class="btn mgrSend mgrSms" onclick="mgSend(\'sms\')">✉️ 문자로 보내기<small>내용이 저절로 적힙니다</small></button>',
+    tel = h.open ? '<button class="btn mgrSend ' + (st.urgent ? 'mgrTelB' : 'btn-g') + '" onclick="mgSend(\'tel\')">📞 매장에 전화하기<small>' + h.end + '까지 받습니다</small></button>' : '';
+  return { q:need ? need : '매장에서 도와드릴 일입니다', d:(st.why || '여기서는 바꿀 수 없는 일입니다.') + '<br>' + (h.open ? mgB('지금 매장이 열려 있습니다') : '지금은 매장이 쉬는 시간입니다. 남겨 주시면 ' + mgB(h.next) + '부터 확인합니다'), box:
+    '<textarea id="mgrMemo" class="mgrIn" rows="' + (need ? 4 : 2) + '" maxlength="300" placeholder="' + (need ? '예) 학원 앱에서 숙제가 안 올라갑니다' : '더 하실 말씀 (안 적으셔도 됩니다)') + '" oninput="mgMemo(this.value)">' + esc(MG.a.memo || '') + '</textarea>' +
+    (st.urgent && h.open ? tel : '') + kk + sms + (st.urgent ? '' : tel) +
+    '<div class="skrPre"><span class="skrPh">매장에 이렇게 보내집니다</span><span id="skrPreTx" style="white-space:pre-line">' + esc(skrText()) + '</span></div>',
+    opts:[{ i:'🏠', t:'처음 화면으로', c:'lite', log:false, go:mgExit }], store:true };
+}
+function mgMemo(v){ MG.a.memo = v; if(MG.snap) MG.snap.memo = v; SKR = mgStoreMsg(); skrPaintPre(); }
+/** 보내는 세 길 — 문자는 글이 미리 적힌다(카톡 채널은 카카오가 막아서 붙여넣기를 해야 한다) */
+function mgSend(how){
+  const st = MG.a.st || {};
+  if(MG.busy || Date.now() - MG.at < 600) return;   // 앞 화면에서 두 번 톡톡 누른 것 · 연달아 누른 것 막기
+  if(how !== 'tel' && st.need && !String(MG.a.memo || '').trim()){ toast('어떤 일인지 한 줄만 적어 주세요'); const m = document.getElementById('mgrMemo'); if(m) m.focus(); return; }
+  MG.at = Date.now() + 900;
+  SKR = mgStoreMsg();
+  try{ logSetting('매니저 : 매장 연결(' + { kakao:'카톡', sms:'문자', tel:'전화' }[how] + ') ' + (st.what || '')); }catch(e){}   // 무엇 때문에 매장에 오는지 셀 수 있게
+  if(how === 'kakao') return skrSendKakao();
+  location.href = how === 'tel' ? 'tel:01055443433' : 'sms:01055443433' + (/iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? '&' : '?') + 'body=' + encodeURIComponent(skrText());
 }
 
 // ── 바꿀 내용 만들기 — {t:이름, b:지금, a:바꾼 뒤, rows, log, warn[], now:지금 바로 잠기나} 또는 {err} ──
@@ -12348,19 +12579,34 @@ function mgPlan(){
   }
   if(A.kind === 'site'){
     const L = J(p.chrome_allowed_domains, []), n = L.slice(); if(!n.includes(A.addr)) n.push(A.addr);
-    return { t:'열어 준 사이트', b:L.length + '개', a:A.addr + ' 추가', rows:[{ key:'chrome_allowed_domains', value:JSON.stringify(n) }], log:'열어 준 사이트 추가 : ' + A.addr, warn:['매장 기본 차단에 걸린 곳은 열어 주셔도 안 열립니다'], req:A.req };
+    return { t:'열어 준 사이트', b:L.length + '개', a:A.addr + ' 추가', rows:[{ key:'chrome_allowed_domains', value:JSON.stringify(n) }], log:'열어 준 사이트 추가 : ' + A.addr, warn:['매장에서 막아 둔 곳이면 열어 주셔도 안 열릴 수 있습니다. 그때는 매장에 연결해 드립니다'], req:A.req };
+  }
+  if(A.kind === 'req' || A.kind === 'reqoff'){
+    const x = mgAddOf(), on = A.kind === 'req';
+    return { t:x[4], b:on ? '안 쓰고 있음' : '매장에 신청해 둠', a:on ? '매장에 신청' : '신청 취소', rows:[{ key:x[1], value:on ? 'true' : 'false' }], log:x[4] + (on ? ' 설치 신청' : ' 설치 신청 취소'),
+      q:on ? '매장에 신청해 드릴까요?' : '신청을 취소할까요?', yes:on ? '네, 신청해 주세요' : '네, 취소해 주세요', done:on ? '신청했습니다' : '신청을 취소했습니다',
+      doneD:on ? '매장에서 확인하고 연락드립니다. 매장에 오지 않으셔도 됩니다.' : '', warn:on ? ['바로 되는 것은 아닙니다. 매장에서 확인하고 연락드린 뒤 넣어 드립니다'] : [] };
+  }
+  if(A.kind === 'play') return A.m
+    ? { t:'Play 스토어', b:p.play_store_blocked === 'true' ? '막혀 있음' : '열려 있음', a:'막기', rows:[{ key:'play_store_blocked', value:'true' }], log:'Play 스토어를 막았습니다', warn:['이미 깔린 앱은 그대로 쓸 수 있습니다'] }
+    : { t:'Play 스토어', b:p.play_store_blocked === 'true' || vendingAppBlocked() ? '막혀 있음' : '열려 있음', a:'열기', rows:[{ key:'play_store_blocked', value:'false' }].concat(vendingAppBlocked() ? appModeRows(VENDING_PKG, 'NONE') : []), opens:true, log:'Play 스토어를 열었습니다',
+        warn:['저절로 다시 막히지 않습니다. 앱을 깔고 나면 꼭 다시 막아 주세요'].concat(mgAppStuck(VENDING_PKG, Object.assign({}, p, { ['rule_' + VENDING_PKG]:'0||0' })) || []),
+        doneD:'아이 폰에서 앱을 까신 뒤 아래 「다시 막기」를 눌러 주세요. 안 보이면 아이 폰을 한 번 껐다 켜 주세요.' };
+  if(A.kind === 'comm'){
+    const K = A.ck || [], nm2 = K.map(k => MG_COMM[k]).join(' · '), sms = /sms/.test(K[0]), stuck = sms && pkg ? mgAppStuck(pkg) : '';   // 🔴 문자 앱은 「문자 끄기」를 꺼도 취침 · 하루 시간에 같이 잠긴다
+    return { t:nm2, b:K.some(k => p[k] === 'true') ? '막힘' : '막지 않음', a:'막지 않음', rows:K.map(k => ({ key:k, value:'false' })), opens:sms && !!pkg, log:nm2 + ' 막기를 풀었습니다', warn:['오늘만이 아니라 앞으로 계속 안 막습니다'].concat(stuck ? [stuck] : []) };
   }
   return { err:'다시 골라 주세요' };
 }
 /** 확인 단계로 — 지금 바로 잠기는 일이면 그것부터 한 번 더 여쭤본다 */
 function mgAsk(kind){ MG.a.kind = kind; const pl = mgPlan(); mgGo(!pl.err && pl.now ? mgNowAsk : mgConfirm); }
 function mgNowAsk(){ const pl = mgPlan(); return { q:(pl.now || '이렇게 하시면') + ' ' + mgR('지금 바로 폰이 잠깁니다'), d:'아이가 쓰던 중이면 바로 멈춥니다. 괜찮으십니까?', opts:[
-  { i:'👌', t:'네, 괜찮습니다', go:() => mgGo(mgConfirm) }, { i:'↩️', t:'아니요, 다시 고르겠습니다', c:'lite', log:false, go:navBack } ] }; }
+  { i:'👌', t:'네, 괜찮습니다', go:() => mgGo(mgConfirm) }, { i:'↩️', t:'아니요, 다시 고르기', c:'lite', log:false, go:navBack } ] }; }
 function mgConfirm(){
   const pl = MG.plan = mgPlan();
-  if(pl.err) return { q:pl.err, d:pl.errd || '', opts:[{ i:'↩️', t:'앞 질문으로 돌아가기', log:false, go:navBack }, { i:'🏠', t:'그만두기', c:'lite', log:false, go:mgExit }] };
-  return { q:'이렇게 바꿔 드릴까요?', box:mgCard(pl), opts:[
-    { i:'⭕', t:'네, 바꿔 주세요', c:'yes', slow:true, log:false, go:mgApply }, { i:'↩️', t:'아니요, 다시 고르겠습니다', c:'lite', log:false, go:navBack } ] };
+  if(pl.err) return { q:pl.err, d:pl.errd || '', opts:[{ i:'↩️', t:'앞 질문으로', log:false, go:navBack }, { i:'🏠', t:'그만두기', c:'lite', log:false, go:mgExit }] };
+  return { q:pl.q || '이렇게 바꿔 드릴까요?', box:mgCard(pl), opts:[
+    { i:'⭕', t:pl.yes || '네, 바꿔 주세요', c:'yes', slow:true, log:false, go:mgApply }, { i:'↩️', t:'아니요, 다시 고르기', c:'lite', log:false, go:navBack } ] };
 }
 function mgCard(pl){
   return '<div class="mgrPlan"><div class="mgrPT">' + mgWho() + '님 폰 · ' + esc(pl.t) + '</div>' +
@@ -12374,7 +12620,7 @@ function mgEmpty(k){
   if(/^limit_day_/.test(k)) return '-1';
   if(/^dt2?_day_/.test(k)) return '미설정';
   if(/^rule_/.test(k)) return '0||0';
-  if(/_enabled$/.test(k)) return 'false';
+  if(/_enabled$|_requested$|_blocked$|_off$/.test(k)) return 'false';
   if(/_apps$|_domains$/.test(k)) return '[]';
   if(k === 'bonus_today') return _todayYmd() + '|0';
   if(k === 'app_bonus_today') return _todayYmd() + '|{}';
@@ -12386,9 +12632,10 @@ async function mgRead(keys){
   if(error) throw error;
   const o = {}; (data || []).forEach(r => o[r.key] = String(r.value)); return o;
 }
+const mgNotReq = r => r.key !== 'time_request' && r.key !== 'app_time_request';   // 아이 요청 칸은 폰이 언제든 새로 적는다 → 확인 · 되돌리기에서 뺀다
 async function mgSave(rows){
   await savePol(rows);
-  const chk = rows.filter(r => r.key !== 'time_request'), keys = chk.map(r => r.key);
+  const chk = rows.filter(mgNotReq), keys = chk.map(r => r.key);
   for(let i = 0; i < 2; i++){
     const got = await mgRead(keys);
     if(chk.every(r => mgNorm(got[r.key]) === mgNorm(r.value))) return true;
@@ -12408,27 +12655,38 @@ async function mgApply(){
     if(pl.err || (!pl.soft && pl.b !== shown.b)){
       loading(false); MG.busy = false; toast('그 사이 설정이 바뀌었습니다 · 다시 확인해 주세요'); mgDraw(); return;
     }
-    const prev = pl.rows.filter(r => r.key !== 'time_request').map(r => ({ key:r.key, value:ST.pol[r.key] == null ? mgEmpty(r.key) : String(ST.pol[r.key]) }));
+    if(MG.a.kind === 'appbonus' && appTimeRequests()[MG.a.pkg] !== undefined) pl.rows.push({ key:'app_time_request', value:await appTimeRequestWithout(MG.a.pkg) });   // 아이 요청도 같이 지운다(grantAppTimeRequest 와 같게)
+    const prev = pl.rows.filter(mgNotReq).map(r => ({ key:r.key, value:ST.pol[r.key] == null ? mgEmpty(r.key) : String(ST.pol[r.key]) }));
     const ok = await mgSave(pl.rows);
     if(pl.req){ try{ const d = await clientFor(ST.server).from('access_requests').delete().eq('device_code', ST.code).eq('domain', pl.req);
       if(!d.error) ST.reqs = (ST.reqs || []).filter(r => r.domain !== pl.req); else console.warn('요청 지우기 실패:', d.error.message); }catch(e){ console.warn('요청 지우기 실패:', e && e.message); } }
     logSetting('매니저 : ' + pl.log);
-    MG.undo = { code, rows:prev, set:pl.rows.filter(r => r.key !== 'time_request').map(r => ({ key:r.key, value:String(r.value) })), t:pl.t, req:pl.req };
+    MG.undo = { code, rows:prev, set:pl.rows.filter(mgNotReq).map(r => ({ key:r.key, value:String(r.value) })), t:pl.t, req:pl.req, ask:pl.rows.some(r => !mgNotReq(r)) };
+    if(MG.a.kind === 'play') mgPlayMark(!MG.a.m);
     res = { ok, pl };
   }catch(e){ console.warn('매니저 저장 실패:', e && e.name, e && e.message); res = { fail:String((e && e.message) || e) }; MG.undo = null; }
   loading(false); MG.res = res;
   mgUnwind(MG.base + 1, () => { MG.busy = false; MG.cur = null; mgGo(mgResult); });   // 「뒤로」로 확인 화면에 돌아가 두 번 바꾸는 것 막기
 }
 function mgResult(){
-  const r = MG.res || {}, again = { i:'🙋', t:'다른 것도 부탁하겠습니다', log:false, go:() => { MG.a = { log:[] }; MG.undo = null; MG.cur = null; mgGo(mgTop); } }, home = { i:'🏠', t:'이제 됐습니다', log:false, go:mgExit };
+  const r = MG.res || {}, again = { i:'🙋', t:'다른 것도 부탁하기', log:false, go:() => { MG.a = { log:[] }; MG.undo = null; MG.cur = null; mgGo(mgTop); } }, home = { i:'🏠', t:MG.a.kind === 'play' && !MG.a.m && r.ok ? 'Play 스토어를 열어 둔 채 나가기' : '다 됐습니다', log:false, go:mgExit };
   if(r.fail) return { end:true, noLog:true, q:'바꾸지 못했습니다', d:'인터넷이 잠시 끊긴 것 같습니다. 잠시 뒤 다시 부탁해 주세요.<br><small>(' + esc(r.fail) + ')</small>', opts:[again, home] };
   const on = isOnline(ST.usage, ST.dev), s = liveSummary(), opened = ['bonus', 'lock', 'acopen', 'schoff'].includes(MG.a.kind) && !(MG.a.kind === 'lock' && MG.a.m !== 0);
   const stuck = r.pl.opens ? mgAppStuck(MG.a.pkg, null, MG.a.kind === 'appbonus') : '', still = (opened && s.lock) || !!stuck;
-  return { end:true, noLog:true, q:r.ok ? mgB('바꿔 드렸습니다') : '저장은 했는데 확인이 안 됩니다',
-    d:(r.ok ? '' : '잠시 뒤 설정을 한 번 더 봐 주세요.<br>') + (on ? '1분 안에 아이 폰에 적용됩니다.' : '아이 폰이 지금 연결되어 있지 않습니다. 연결되면 바로 적용됩니다.') +
-      (still ? '<br>' + mgR(stuck ? esc(stuck) : '그런데 아직 잠겨 있습니다 : ' + esc(s.txt)) : '') + '<br>더 부탁하실 것이 있습니까?',
+  return { end:true, noLog:true, q:r.ok ? mgB(r.pl.done || '바꿔 드렸습니다') : '저장은 했는데 확인이 안 됩니다',
+    d:(r.ok ? '' : '잠시 뒤 설정을 한 번 더 봐 주세요.<br>') + (r.pl.done ? (r.pl.doneD || '') : (on ? '1분 안에 아이 폰에 적용됩니다.' : '아이 폰이 지금 연결되어 있지 않습니다. 연결되면 바로 적용됩니다.') + (r.pl.doneD ? '<br>' + r.pl.doneD : '')) +
+      (still ? '<br>' + mgR(stuck ? esc(stuck) : '그런데 아직 잠겨 있습니다 : ' + esc(s.txt)) : '') + '',
     box:mgCard(Object.assign({}, r.pl, { warn:[] })),
-    opts:(still ? [{ i:'🔓', t:'이것도 풀겠습니다', log:false, go:() => { MG.a = { log:['아직 잠겨 있음'] }; MG.undo = null; MG.cur = null; mgGo(mgWhy); } }] : []).concat([home, again], MG.undo ? [{ i:'↩️', t:'방금 바꾼 것 되돌리기', c:'lite', log:false, slow:true, go:mgUndo }] : []) };
+    opts:(still ? [{ i:'🔓', t:'이것도 풀기', log:false, go:() => { MG.a = { log:['아직 잠겨 있음'] }; MG.undo = null; MG.cur = null; mgGo(mgWhy); } }] : []).concat(mgNext(r), [home, again], MG.undo ? [{ i:'↩️', t:'방금 바꾼 것 되돌리기', c:'lite', log:false, slow:true, go:mgUndo }] : []) };
+}
+/** 바꾼 뒤에 이어질 일 — 새 앱 깔기는 다시 막기 · 사이트는 안 열리면 매장 · 설치 신청은 빨리 알리기 */
+function mgNext(r){
+  const k = MG.a.kind, addr = MG.a.addr, add = MG.a.add, go = (log, a, f) => () => { MG.a = Object.assign({ log:[log] }, a); MG.undo = null; MG.cur = null; f(); };
+  if(!r.ok) return [];
+  if(k === 'play' && !MG.a.m) return [{ i:'🔒', t:'다 깔았습니다. 다시 막기', c:'yes', log:false, go:go('새 앱을 다 깔았음', { m:1 }, () => mgAsk('play')) }, { i:'😥', t:'안 깔립니다', log:false, go:go('새 앱이 안 깔림', {}, () => mgGo(mgInstallNo)) }];
+  if(k === 'site') return [{ i:'😥', t:'해 봤는데 안 열립니다', log:false, go:go('사이트를 열어 줬는데 안 열림', { addr }, () => mgGo(mgSiteHave)) }];
+  if(k === 'req') return [{ i:'🏪', t:'매장에 바로 알리기', d:'급하실 때만 눌러 주세요', log:false, go:go('설치 신청함', { add }, () => mgTopic(mgAddOf()[4] + ' 설치 요청', '신청은 이미 들어갔습니다. 매장에 한 번 더 알려 드립니다.')) }];
+  return [];
 }
 async function mgUndo(){
   const u = MG.undo; if(!u || MG.busy) return;
@@ -12437,11 +12695,11 @@ async function mgUndo(){
     if(u.code !== ST.code) throw new Error('다른 아이로 바뀌었습니다');
     const cur = await mgRead(u.set.map(x => x.key));
     if(!u.set.every(x => mgNorm(cur[x.key]) === mgNorm(x.value))) r = { q:'되돌리지 않았습니다', d:'그 사이 다른 곳에서 설정이 또 바뀌었습니다. 해당 화면에서 직접 확인해 주세요.' };
-    else { const ok = await mgSave(u.rows); logSetting('매니저 : ' + u.t + ' 되돌리기'); r = ok ? { q:mgB('원래대로 되돌렸습니다'), d:'바꾸기 전 설정으로 돌아갔습니다.' + (u.req ? ' 아이가 보냈던 사이트 요청은 다시 나타나지 않습니다.' : '') } : { q:'되돌렸는데 확인이 안 됩니다', d:'잠시 뒤 설정을 한 번 더 봐 주세요.' }; }
+    else { const ok = await mgSave(u.rows); logSetting('매니저 : ' + u.t + ' 되돌리기'); r = ok ? { q:mgB('원래대로 되돌렸습니다'), d:'바꾸기 전 설정으로 돌아갔습니다.' + (u.req || u.ask ? ' 아이가 보냈던 부탁은 다시 나타나지 않습니다.' : '') } : { q:'되돌렸는데 확인이 안 됩니다', d:'잠시 뒤 설정을 한 번 더 봐 주세요.' }; }
   }catch(e){ r = { q:'되돌리지 못했습니다', d:'잠시 뒤 다시 해 주세요.<br><small>(' + esc(String((e && e.message) || e)) + ')</small>', keep:true }; }
   if(!r.keep) MG.undo = null;
   loading(false); MG.busy = false;
-  MG.cur = () => ({ end:true, noLog:true, q:r.q, d:r.d, opts:(r.keep ? [{ i:'🔄', t:'다시 되돌리기', log:false, go:mgUndo }] : []).concat([{ i:'🏠', t:'처음 화면으로', log:false, go:mgExit }, { i:'🙋', t:'다른 것을 부탁하겠습니다', log:false, go:() => { MG.a = { log:[] }; MG.cur = null; mgGo(mgTop); } }]) });
+  MG.cur = () => ({ end:true, noLog:true, q:r.q, d:r.d, opts:(r.keep ? [{ i:'🔄', t:'다시 되돌리기', log:false, go:mgUndo }] : []).concat([{ i:'🏠', t:'처음 화면으로', log:false, go:mgExit }, { i:'🙋', t:'다른 것 부탁하기', log:false, go:() => { MG.a = { log:[] }; MG.cur = null; mgGo(mgTop); } }]) });
   mgDraw();
 }
 
