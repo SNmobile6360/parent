@@ -1685,6 +1685,8 @@
     <div class="pane" id="pane_home">
     <!-- 🔔 2026-11-21 : 「새 폰이 ○○ 위치를 보려고 합니다 [허락][막기]」 — 대기 요청이 있을 때만 (locHomeCheck) -->
     <div id="locReqBox"></div>
+    <!-- 📱 91차 : 분실 모드 켜짐 빨간 띠 (lostHomeBar) -->
+    <div id="lostHomeBar"></div>
     <!-- 🎛️ 2026-11-24 (26차) 기능 모아보기 — 홈 맨 위 (afPaintCards) -->
     <!-- 🙋 79차 : 아이 요청 N건 (요청 있을 때만 · paintReqTop) -->
     <div id="reqTopBox"></div>
@@ -3546,6 +3548,7 @@ function paintHomeExtras(){
   if (b) b.innerHTML = addBoxHtml(false);   // 🔀 4차 : 이미 쓰는 것은 아래 「공신폰 앱 관리」에서 본다
   paintAppHubs();
   homeLocPreview();
+  try{ lostHomeBar(); }catch(e){}   // 📱 91차
 }
 
 
@@ -4829,7 +4832,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 90;
+const PW_REV = 91;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -10508,6 +10511,7 @@ function locHtml(){
   h += '<div class="lmCard" id="lmCard">' + locCardInner() + '</div>';
 
   h += locStateNote();
+  h += lostCardHtml();   // 📱 91차 분실 모드
 
   // ② 날짜 — 서버에 7일치가 남아 있다
   h += '<div class="sec">날짜별 동선</div><div class="chips">';
@@ -10640,6 +10644,100 @@ function locNavTap(){
   const fresh = t && (Date.now() - t.getTime()) < 60000;
   if (!today || fresh || !lnSupported()){ locOpenNaver(Number(P.lat), Number(P.lng)); return; }
   locNowStart('nav');
+}
+
+// ══════════ 📱 분실 모드 (2026-12-20 · 91차 · 자녀앱 v119) ══════════
+//  ▸ 켜고 끄기 = 정책 lost_mode 'on'/'off' (다른 설정처럼 savePol) · 🔴 저절로 안 꺼진다(대표점장 「부모님이 끄기 전까지 계속」)
+//  ▸ 소리 울리기 = 서버 함수 loc_lost_ring(부모 열쇠 · 서명) · 폰은 분실 모드가 켜져 있을 때만 울린다
+//  ▸ 폰이 올리는 상태 = lost_status {on, at, bat, wifi:[{s,l}], wifi_at, ev}
+//  🔴 와이파이 이름은 바깥 세상이 정한 글자다 — 반드시 esc() 로 찍는다.
+function lostSupported(){ return ST.pol?.lost_mode_ok === 'true'; }
+function lostOn(){ return String(ST.pol?.lost_mode || '').toLowerCase() === 'on'; }
+function lostStatus(){ try{ const o = JSON.parse(ST.pol?.lost_status || 'null'); return (o && typeof o === 'object') ? o : null; }catch(e){ return null; } }
+function lostSince(){ const t = POL_RECENT?.lost_mode?.t; return t || null; }
+function lostCardHtml(){
+  let h = '<div class="sec">📱 분실 모드' + newBadge(91) + '</div>';
+  if (!lostSupported()){
+    return h + '<div class="card"><div class="val" style="line-height:1.6">아이 폰이 새 버전(v119)으로 업데이트되면 쓸 수 있습니다.</div></div>';
+  }
+  if (!lostOn()){
+    return h + '<div class="card" style="border-left:4px solid #F04438">' +
+      '<div class="val" style="line-height:1.7;margin-bottom:10px">폰을 잃어버렸을 때 켜 주세요. 켜 두면 아래 일이 일어납니다.</div>' +
+      '<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;font-size:14px;line-height:1.5">' +
+        '<div>📍 위치를 1분마다 확인합니다(30분 뒤부터 10분마다)</div>' +
+        '<div>📶 주변 와이파이 이름을 보여 드립니다</div>' +
+        '<div>🔒 잠금화면에 「분실된 휴대폰입니다 · 연락 010-5544-3433」이 뜹니다</div>' +
+        '<div>🔋 전원 끄기와 비행기 모드를 막습니다</div>' +
+        '<div>🔔 [소리 울리기]로 무음이어도 큰 소리를 낼 수 있습니다</div>' +
+      '</div>' +
+      '<div class="val" style="color:#B42318;margin-bottom:10px">부모님이 끄실 때까지 계속 켜져 있습니다.</div>' +
+      '<button class="btn" style="background:#D92D20;color:#fff;width:100%" onclick="lostSet(true)">분실 모드 켜기</button></div>';
+  }
+  const s = lostStatus();
+  const sinceTxt = lostSince() ? ' · ' + esc(ago(new Date(lostSince()).toISOString())) + '부터' : '';
+  h += '<div class="card" style="border-left:4px solid #D92D20;background:#FEF3F2">';
+  h += '<div class="ttl" style="color:#B42318;font-size:16px">🔴 분실 모드 켜짐' + sinceTxt + '</div>';
+  if (s && s.at){
+    const bat = Number(s.bat);
+    const batClr = bat >= 0 && bat <= 15 ? '#D92D20' : bat <= 40 ? '#DC6803' : '#039855';
+    h += '<div class="val" style="margin:8px 0">🔋 배터리 <b style="color:' + batClr + '">' + (bat >= 0 ? bat + '%' : '모름') + '</b>' +
+         ' · 아이 폰 소식 ' + esc(ago(new Date(Number(s.at)).toISOString())) +
+         (s.ev === 'shutdown' ? ' · <b style="color:#D92D20">전원이 꺼졌습니다(마지막 소식)</b>' : '') + '</div>';
+    const w = Array.isArray(s.wifi) ? s.wifi : [];
+    if (w.length){
+      h += '<div class="val" style="margin:6px 0 4px">📶 주변 와이파이' + (s.wifi_at ? ' (' + esc(ago(new Date(Number(s.wifi_at)).toISOString())) + ')' : '') + ' — 가까운 순</div>';
+      h += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">' +
+        w.slice(0, 12).map(x => '<span style="background:#fff;border:1px solid #FDA29B;border-radius:999px;padding:3px 10px;font-size:13px">' + esc(String(x.s || '')) + '</span>').join('') + '</div>';
+    } else if (s.wifi_on === false){
+      h += '<div class="val" style="margin:6px 0">📶 아이 폰의 와이파이가 꺼져 있어 주변 이름을 볼 수 없습니다.</div>';
+    }
+  } else {
+    h += '<div class="val" style="margin:8px 0">아이 폰에서 아직 소식이 없습니다. 폰이 켜져 있고 인터넷에 연결되면 1분 안에 옵니다.</div>';
+  }
+  h += '<div style="display:flex;gap:8px;margin-top:10px">' +
+       '<button class="btn" style="flex:1;background:#DC6803;color:#fff" onclick="lostRing(\'ring\')">🔔 소리 울리기</button>' +
+       '<button class="btn" style="flex:1" onclick="lostRing(\'stop\')">소리 멈추기</button></div>';
+  h += '<button class="btn" style="width:100%;margin-top:8px" onclick="lostSet(false)">찾았습니다 · 분실 모드 끄기</button>';
+  h += '</div>';
+  return h;
+}
+async function lostSet(on){
+  const nm = (ST.dev?.child_name || '아이');
+  const msg = on
+    ? nm + ' 폰의 분실 모드를 켤까요?\n\n· 위치를 자주 확인하고 잠금화면에 매장 연락처가 뜹니다\n· 전원 끄기와 비행기 모드가 막힙니다\n· 부모님이 끄실 때까지 계속 켜져 있습니다'
+    : nm + ' 폰의 분실 모드를 끌까요?\n잠금화면 문구와 전원 · 비행기 모드가 원래대로 돌아갑니다.';
+  if (!confirm(msg)) return;
+  loading(true);
+  try{ await savePol([{ key:'lost_mode', value: on ? 'on' : 'off' }]); }
+  catch(e){ loading(false); toast('저장하지 못했습니다: ' + (e.message || e)); return; }
+  loading(false);
+  toast(on ? '분실 모드를 켰습니다 — 아이 폰이 켜져 있으면 1분 안에 바뀝니다' : '분실 모드를 껐습니다');
+  try{ paintHomeExtras(); }catch(e){}
+  if (document.getElementById('sTitle')?.textContent === '어디 있는지') openLoc(LOC.day);
+}
+async function lostRing(action){
+  if (action === 'ring' && !confirm('아이 폰에서 2분 동안 큰 소리가 납니다. 무음이어도 울립니다.\n수업 중이면 곤란할 수 있습니다. 울릴까요?')) return;
+  const code = ST.code, server = ST.server;
+  loading(true);
+  let r;
+  try{ r = await locRpc(server, 'loc_lost_ring', { p_device:code, p_action:action }, locTokenOf(code)); }
+  catch(e){ loading(false); toast(e.status === 404 ? '이 서버에는 아직 준비가 안 됐습니다 — 매장에 문의해 주세요' : '보내지 못했습니다: ' + e.message); return; }
+  loading(false);
+  if (typeof r === 'string'){ try{ r = JSON.parse(r); }catch(e){} }
+  if (r && r.ok === true){ toast(action === 'ring' ? '🔔 아이 폰에 울리라고 보냈습니다 (2분)' : '소리를 멈추라고 보냈습니다'); return; }
+  const err = r && r.err;
+  if (err === 'WAIT') toast('방금 보냈습니다 — ' + (Number(r.wait_sec) || 20) + '초 뒤에 다시 눌러 주세요');
+  else if (err === 'DAILY') toast('오늘은 더 울릴 수 없습니다(하루 30번까지)');
+  else if (err === 'NOT_ALLOWED'){ toast('열쇠를 다시 확인하겠습니다'); openLoc(LOC.day); }
+  else toast('보내지 못했습니다' + (err ? ' (' + err + ')' : ''));
+}
+/** 홈 맨 위 빨간 띠 — 켜 둔 걸 잊지 않게 (저절로 꺼지지 않으므로) */
+function lostHomeBar(){
+  const b = document.getElementById('lostHomeBar'); if (!b) return;
+  b.innerHTML = (lostSupported() && lostOn())
+    ? '<div class="card tap" style="background:#FEF3F2;border-left:4px solid #D92D20" onclick="openLoc()">' +
+      '<div class="ttl" style="color:#B42318">🔴 분실 모드 켜짐 · 찾으셨으면 꺼 주세요 ›</div></div>'
+    : '';
 }
 
 // ══════════ 📍 지금 위치 받기 (2026-11-21 · 설계서 1-0 · 1-1 · ★-2 #3 #12 #13 #14) ══════════
