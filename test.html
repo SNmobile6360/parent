@@ -10670,13 +10670,16 @@ function lostCardHtml(){
         '<div>🔋 전원 끄기와 비행기 모드를 막습니다</div>' +
         '<div>🔔 [소리 울리기]로 무음이어도 큰 소리를 낼 수 있습니다</div>' +
       '</div>' +
-      '<div class="val" style="color:#B42318;margin-bottom:10px">부모님이 끄실 때까지 계속 켜져 있습니다.</div>' +
+      '<div class="val" style="color:#B42318;margin-bottom:10px">부모님이 끄실 때까지 계속 켜져 있습니다.' + (ST.pol?.location_tracking_enabled === 'true' ? '' : '<br>⚠️ 위치 확인이 꺼져 있으면 위치와 와이파이는 받을 수 없습니다(잠금화면 · 전원 막기 · 소리는 됩니다).') + '</div>' +
       '<button class="btn" style="background:#D92D20;color:#fff;width:100%" onclick="lostSet(true)">분실 모드 켜기</button></div>';
   }
   const s = lostStatus();
   const sinceTxt = lostSince() ? ' · ' + esc(ago(new Date(lostSince()).toISOString())) + '부터' : '';
   h += '<div class="card" style="border-left:4px solid #D92D20;background:#FEF3F2">';
   h += '<div class="ttl" style="color:#B42318;font-size:16px">🔴 분실 모드 켜짐' + sinceTxt + '</div>';
+  if (s && s.loc === false){
+    h += '<div class="val" style="margin:8px 0;color:#B42318;font-weight:700">⚠️ 아이 폰의 위치 확인이 꺼져 있어 위치와 주변 와이파이를 받을 수 없습니다. 위 「어디 있는지」에서 위치 확인을 먼저 켜 주세요.</div>';
+  }
   if (s && s.at){
     const bat = Number(s.bat);
     const batClr = bat >= 0 && bat <= 15 ? '#D92D20' : bat <= 40 ? '#DC6803' : '#039855';
