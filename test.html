@@ -2569,7 +2569,7 @@ async function enterMain(){
 //   ※ PIN 통과 후에만 기록한다 (코드만 아는 사람이 연동 표시를 남기지 못하게)
 const WEB_VER = '1.0';
 // 🆕 배포할 때마다 여기만 고치면 전산 표시가 바뀝니다. (부모앱 VERSION_LABEL 과 같은 역할)
-const WEB_LABEL = '12월20일 95차 테스트판 · 유튜브 재생목록 한 번에 추가';
+const WEB_LABEL = '12월20일 97차 테스트판 · 유튜브 재생목록 한 번에 추가';
 // 🆕 2026-10-06 : 기록이 실패했는지 기억한다. 실패했으면 다음에 앱으로 돌아올 때 다시 시도한다.
 //   ※ 예전에는 실패를 조용히 삼켜서(아래 catch), 한 번 실패하면 전산에 **영원히 「미연동」**으로 남았다.
 //      부모님은 멀쩡히 쓰고 계신데 매장에만 안 뜨는 상태가 된다. 실제로 그런 문의가 있었다.
@@ -3583,6 +3583,18 @@ let TUBE = { videos:[], reqs:[] };
 function tubeInstalled(){ return (ST.apps||[]).some(a=>a.app_package===TUBE_PKG); }
 function tubeToken(){ return ST.dev?.yt_token || null; }
 
+/** 🆕 97차 : 서버는 한 번에 1000줄까지만 준다(지운 영상도 줄로 남는다) → 끝까지 나눠 읽는다. 안 그러면 나중에 넣은 영상이 통째로 안 보인다 */
+async function tubeListAll(sb, code, token){
+  const all = [];
+  for (let from = 0; from < 10000; from += 1000){
+    const { data, error } = await sb.rpc('yt_list', { p_device_id:code, p_token:token }).range(from, from + 999);
+    if (error) return { data:null, error:error };
+    all.push(...(data||[]));
+    if ((data||[]).length < 1000) break;
+  }
+  return { data:all, error:null };
+}
+
 /** 메인 화면을 새로고침할 때 같이 불린다. 실패해도 나머지 화면은 그대로 뜬다. */
 async function loadTube(){
   TUBE = { videos:[], reqs:[], err:null };
@@ -3591,12 +3603,11 @@ async function loadTube(){
   try{
     const sb=clientFor(ST.server);
     const [v,r] = await Promise.all([
-      sb.rpc('yt_list',         { p_device_id:ST.code, p_token:tubeToken() }),
+      tubeListAll(sb, ST.code, tubeToken()),
       sb.rpc('yt_request_list', { p_device_id:ST.code, p_token:tubeToken() })
     ]);
     // 🔴 2026-11-12 : 오류를 「영상 0개」로 삼키지 않는다 — 📖 공부 시간·요청 숨김이 이 목록에 기댄다 (3-10)
     if (v.error || r.error) throw (v.error || r.error);
-    TUBE.rows   = (v.data||[]).length;   // 🆕 95차 : 지운 것까지 센 줄 수 (한 번에 1000줄 한도 · TUBE_MAX)
     TUBE.videos = (v.data||[]).filter(x=>!x.deleted_at);
     TUBE.reqs   = (r.data||[]).filter(x=>x.status==='pending');
     // 🆕 2026-11-12 : 이미 볼 수 있는 영상의 요청은 숨긴다(📖 공부 시간이 먼저 넣었거나 다른 곳에서 넣은 경우)
@@ -3776,11 +3787,11 @@ function openTube(){
     <div class="sec">📖 QR 학업 영상 1~3시간 허용</div>
     ${studyCardHtml()}
     ${searchCardHtml()}
-    <div class="sec">영상 직접 추가${newBadge(95)}</div>
+    <div class="sec">영상 직접 추가${newBadge(97)}</div>
     <div class="card"><div class="field"><label>유튜브 주소 (영상 또는 재생목록)</label>
       <input id="tubeUrl" type="text" placeholder="https://youtu.be/..." autocapitalize="none" spellcheck="false"></div>
       <button class="btn btn-p" onclick="tubeAdd()">추가하기</button>
-      <div class="kkhint"><span class="rtChip rtBlu">재생목록 주소</span>를 넣으시면 안의 영상이 <b>한 번에</b> 들어갑니다 (문제집 듣기 QR 등)<br>퍼가기가 막힌 영상은 허락해도 재생되지 않습니다. 추가할 때 미리 걸러집니다.</div></div>
+      <div class="kkhint"><span class="rtChip rtBlu">재생목록 주소</span>를 넣으시면 안의 영상이 <b>한 번에</b> 들어갑니다<br><b>문제집 듣기 QR</b> : 부모님 폰으로 찍기 → 유튜브에서 <b>공유 → 링크 복사</b> → 위 칸에 붙여넣기<br>퍼가기가 막힌 영상은 허락해도 재생되지 않습니다. 추가할 때 미리 걸러집니다.</div></div>
     ${tplGroupsHtml()}
     <div class="sec">볼 수 있는 영상 (${vids.length}개)</div>
     <div class="card">${vidBody}</div>
@@ -3838,7 +3849,7 @@ async function tubeAddOne(id){
 //  ▸ 제목과 「재생되는 영상인지」는 하나씩 넣을 때와 같은 tubeFetchInfo 로 본다.
 //  ▸ 🔴 넣는 순서는 **끝 번호부터 거꾸로 · 하나씩 차례로** — 시내YouTube 앱은 나중에 들어온 영상을 맨 위에 놓는다
 //    (SyncManager.pull 의 list.add(0, …) · yt_list 는 updated_at 순). 동시에 넣으면 아이 화면에서 순서가 섞인다.
-//  ▸ 🔴 서버는 한 번에 1000줄까지만 준다(지운 영상도 센다) → TUBE_MAX 에서 멈춘다.
+//  ▸ 한 아이에게 동시에 넣어 둘 수 있는 개수 = TUBE_MAX (지운 영상은 안 센다 · 97차). 문제집 한 회가 60개쯤이라 지난 회를 지우며 쓸 수 있어야 한다.
 const TUBE_MAX = 900;
 let TPL = null;          // 지금 보고 있는 재생목록 { list, title, channel, rows, have, bad, fail, cut, code, server, token }
 let TPL_BUSY = false;    // 넣는 중 — 두 번 눌러도 한 번만
@@ -3983,8 +3994,9 @@ function tplPick(i, on){
 async function tplAdd(){
   const L = TPL; if (!L || TPL_BUSY) return;
   const pick = L.rows.filter(r => r.on); if (!pick.length) return;
-  if ((TUBE.rows || 0) + pick.length > TUBE_MAX){
-    alert('시내YouTube 에는 영상을 모두 ' + TUBE_MAX + '개까지 넣을 수 있습니다.\n앞으로 ' + Math.max(0, TUBE_MAX - (TUBE.rows || 0)) + '개 더 넣으실 수 있습니다. (지운 영상도 셉니다)');
+  const nowN = (TUBE.videos || []).length;
+  if (nowN + pick.length > TUBE_MAX){
+    alert('시내YouTube 에는 영상을 ' + TUBE_MAX + '개까지 넣어 둘 수 있습니다.\n지금 ' + nowN + '개가 들어 있어 ' + Math.max(0, TUBE_MAX - nowN) + '개 더 넣으실 수 있습니다.\n다 본 재생목록을 「모두 삭제」로 지우신 뒤 넣어 주세요.');
     return;
   }
   TPL_BUSY = true;
@@ -4027,7 +4039,7 @@ function tplLive(code){
 function tplGroupsHtml(){
   const g = tplLive(ST.code); if (!g.length) return '';
   return '<div class="sec">넣으신 재생목록 (' + g.length + '개)</div><div class="card">' +
-    g.map((b, i) => '<div class="item"><div class="grow" style="min-width:0"><div class="nm">' + esc(b.t) + '</div>' +
+    g.map((b, i) => '<div class="item"><div class="grow" style="min-width:0"><div class="nm" style="white-space:normal;line-height:1.4">' + esc(b.t) + '</div>' +
       '<div class="sm">영상 ' + b.ids.length + '개</div></div><button class="x" onclick="tplDrop(' + i + ')">모두 삭제</button></div>').join('') +
     '<div class="kkhint">이 폰에서 넣으신 재생목록만 보입니다</div></div>';
 }
@@ -4222,6 +4234,8 @@ function closeSub(){ navBack(); }
 //  ▸ 안 읽은 표시 : localStorage 'news_seen' = 마지막으로 본 가장 새 날짜. 저장이 막힌 브라우저면 NEW 가 늘 보일 뿐이다.
 // ══════════════════════════════════════════════════════════════════
 const NEWS = [
+  {d:'2026-12-20', tag:'시내YouTube', t:'유튜브 재생목록 한 번에 추가',
+   b:'문제집 듣기 QR처럼 영상이 여러 개인 재생목록 : 주소 하나로 한 번에 추가\n빼고 싶은 영상은 체크 풀기 · 다 본 재생목록은 「모두 삭제」\n더보기 → 시내YouTube → 「영상 직접 추가」에 주소 붙여넣기'},
   {d:'2026-12-20', tag:'부모 앱', t:'「분실 모드」 추가',
    b:'폰을 잃어버렸을 때 켜는 기능 : 잠금화면에 매장 연락처 표시 · 전원 끄기와 비행기 모드 막기\n[소리 울리기] : 무음이어도 2분 동안 큰 소리\n부모님이 끄실 때까지 계속 켜져 있음 · 켜 둔 동안 홈 맨 위에 빨간 칸\n「어디 있는지」 화면 안에 있음 (위치 확인을 켜신 집에 보임)'},
   {d:'2026-12-18', tag:'부모 앱', t:'「AI 매니저한테 부탁하기」 추가',
@@ -5081,7 +5095,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 96;
+const PW_REV = 97;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
