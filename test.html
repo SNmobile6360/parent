@@ -5095,7 +5095,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 97;
+const PW_REV = 98;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -10943,7 +10943,8 @@ function lostOn(){ return String(ST.pol?.lost_mode || '').toLowerCase() === 'on'
 function lostStatus(){ try{ const o = JSON.parse(ST.pol?.lost_status || 'null'); return (o && typeof o === 'object') ? o : null; }catch(e){ return null; } }
 function lostSince(){ const t = POL_RECENT?.lost_mode?.t; return t || null; }
 // 📞 96차 (2026-12-20 대표점장 「연락을 부모번호로」) 잠금화면 연락처 — 정책 lost_phone · 자녀앱 v122 가 lost_phone_ok 를 올린 폰만
-//   ① 전산 「부모 전화번호」(child_devices.parent_phone) → ② 「문자로 받기」 번호(policies.parent_phone) → ③ 직접 적기 · 비우면 매장 번호
+//   ① 전산 「부모 전화번호」(child_devices.parent_phone) → ② 「문자로 받기」 번호(policies.parent_phone) → ③ 둘 다 없으면 직접 적기 · 비우면 매장 번호
+//   ④ 번호가 채워져 있어도 언제든 직접 고치기(98차 [✏️ 번호 고치기] · 대표점장 12-21) — 고친 번호가 다음부터 맨 먼저 나온다
 //   🔴 잠금화면은 누구나 본다 → 켜기 전에 반드시 번호를 보여 드리고 부모님이 고치실 수 있게 한다(몰래 정하지 않는다).
 const LOST_STORE = '010-5544-3433';
 function lostPhoneOk(){ return ST.pol?.lost_phone_ok === 'true'; }
@@ -10967,12 +10968,20 @@ function lostTelBox(){
   if (!lostPhoneOk()) return '<div class="val" style="line-height:1.6;margin-bottom:10px">🔒 잠금화면에는 <b>매장 번호(' + LOST_STORE + ')</b>가 뜹니다. 아이 폰이 새 버전으로 업데이트되면 부모님 번호로 띄우실 수 있습니다.</div>';
   const k = lostPhonePick();
   return '<div class="field" style="margin-bottom:10px"><label>🔒 잠금화면에 띄울 연락처</label>' +
-    '<input id="lostTel" type="tel" inputmode="numeric" maxlength="16" placeholder="부모님 번호" value="' + (k.n ? esc(lostTelFmt(k.n)) : '') + '">' +
+    '<div style="display:flex;gap:8px;align-items:stretch"><input id="lostTel" type="tel" inputmode="numeric" maxlength="16" placeholder="부모님 번호" style="flex:1;min-width:0" value="' + (k.n ? esc(lostTelFmt(k.n)) : '') + '" oninput="lostTelMark()">' +
+    (k.n ? '<button type="button" onclick="lostTelEdit()" style="flex:none;border:1px solid #F79009;background:#FFF4E5;color:#B54708;font-weight:700;font-size:14px;border-radius:12px;padding:0 12px;white-space:nowrap">✏️ 번호 고치기</button>' : '') + '</div>' +
     '<div class="val" style="line-height:1.6;margin-top:6px">' +
-    (k.n ? '<span style="display:inline-block;background:#EFF4FF;color:#1D4ED8;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:4px">' + k.src + '</span><br>'
+    (k.n ? '<span id="lostTelSrc" style="display:inline-block;background:#EFF4FF;color:#1D4ED8;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:4px">' + k.src + '</span><br>'
          : '<span style="display:inline-block;background:#FFF4E5;color:#B54708;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:4px">번호를 적어 주세요</span><br>') +
-    '폰을 주운 분이 보고 전화하는 번호입니다. <b>잠금화면에 그대로 보이니</b> 맞는지 확인해 주세요. 비워 두시면 매장 번호가 뜹니다.</div></div>';
+    '폰을 주운 분이 보고 전화하는 번호입니다. <b>잠금화면에 그대로 보이니</b> 맞는지 확인해 주세요. 다른 번호로 고치셔도 되고, 비워 두시면 매장 번호가 뜹니다.</div></div>';
 }
+/** [✏️ 번호 고치기] — 칸을 열고 번호를 통째로 골라 둔다(바로 새 번호를 치면 바뀐다) */
+function lostTelEdit(){ const i = document.getElementById('lostTel'); if (!i) return; i.focus(); try{ i.setSelectionRange(0, i.value.length); }catch(e){ try{ i.select(); }catch(_){} } }
+/** 손으로 고치면 「매장에 등록된 번호」 표시를 「직접 고친 번호」로 */
+function lostTelMark(){ const t = document.getElementById('lostTelSrc'), i = document.getElementById('lostTel'); if (!t || !i) return;
+  const same = lostDg(i.value) === lostPhonePick().n;
+  t.textContent = same ? lostPhonePick().src : (lostDg(i.value) ? '직접 고친 번호' : '매장 번호가 뜹니다');
+  t.style.background = same ? '#EFF4FF' : '#FFF4E5'; t.style.color = same ? '#1D4ED8' : '#B54708'; }
 /** 칸에 적힌 번호 — 이상하면 null (토스트까지) */
 function lostTelRead(){
   const d = lostDg(document.getElementById('lostTel')?.value);
