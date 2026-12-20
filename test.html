@@ -1287,6 +1287,22 @@
   .realT{font-size:12.5px;font-weight:800;color:#475467;margin-top:6px;line-height:1.4}
   /* 🆕 54차 : 📱 자녀폰 실제화면 접기 + 색 칩 */
   .realF{margin:6px 0 12px}
+  /* 📍 92차 (2026-12-20 대표점장 「위치 화면 너무 길다 · 설명은 접고 기능은 눈에 띄게」) */
+  .locJump{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}
+  .locJump button{border:0;border-radius:14px;padding:12px 10px;text-align:left;cursor:pointer;font:inherit;box-shadow:0 2px 6px rgba(16,24,40,.08)}
+  .locJump .jT{display:block;font-size:15px;font-weight:800;color:#1D2939}
+  .locJump .jS{display:inline-block;margin-top:5px;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 9px;background:#fff}
+  .locJump .jRed{background:#FEF3F2}.locJump .jRed .jS{color:#B42318}
+  .locJump .jGrn{background:#ECFDF3}.locJump .jGrn .jS{color:#067647}
+  .locJump .jOrg{background:#FFF6ED}.locJump .jOrg .jS{color:#C4320A}
+  .locJump .jBlu{background:#EFF8FF}.locJump .jBlu .jS{color:#175CD3}
+  .locJump .jOn .jS{background:#D92D20;color:#fff}
+  details.locFold{background:#fff;border:1px solid #E4E7EC;border-radius:14px;margin:0 0 12px;overflow:hidden}
+  details.locFold>summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:800;font-size:14.5px;color:#344054;display:flex;align-items:center;gap:6px}
+  details.locFold>summary::-webkit-details-marker{display:none}
+  details.locFold>summary::after{content:'펼치기 ▾';margin-left:auto;font-size:12px;color:#667085;font-weight:700}
+  details.locFold[open]>summary::after{content:'접기 ▴'}
+  details.locFold>.locFoldB{padding:0 12px 12px}
   .realF>summary{display:inline-block;list-style:none;cursor:pointer;font-size:12.5px;font-weight:800;color:#fff;background:#E11D48;border-radius:999px;padding:5px 12px;box-shadow:0 2px 6px rgba(225,29,72,.35)}
   .realF>summary::-webkit-details-marker{display:none}
   .realF>summary::after{content:' ▾'}
@@ -4832,7 +4848,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 91;
+const PW_REV = 92;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -10511,7 +10527,8 @@ function locHtml(){
   h += '<div class="lmCard" id="lmCard">' + locCardInner() + '</div>';
 
   h += locStateNote();
-  h += lostCardHtml();   // 📱 91차 분실 모드
+  if (lostSupported() && lostOn()) h += lostCardHtml();   // 📱 켜져 있으면 맨 위(급함)
+  h += locJumpHtml();   // 📍 92차 기능 바로가기 4개
 
   // ② 날짜 — 서버에 7일치가 남아 있다
   h += '<div class="sec">날짜별 동선</div><div class="chips">';
@@ -10525,7 +10542,7 @@ function locHtml(){
   h += locTrailHtml();
 
   if (LOC.events.length){
-    h += '<div class="sec">도착 · 출발 기록</div><div class="card">';
+    h += '<details class="locFold"><summary>🏁 도착 · 출발 기록 ' + LOC.events.length + '건</summary><div class="locFoldB"><div class="card" style="margin:0">';
     h += LOC.events.map(e => {
       // 📍 2026-11-21 : zone_id 로 지금 이름을 찾는다(이름을 고친 장소) · 없으면 기록 당시 이름
       const zz = e.zone_id ? (LOC.zones || []).find(z => String(z.id) === String(e.zone_id)) : null;
@@ -10535,11 +10552,12 @@ function locHtml(){
         '<div class="ttl">' + esc(zn) + (e.event === 'ENTER' ? '에 도착했습니다' : '에서 나왔습니다') + '</div>' +
         '<div class="val">' + esc(ago(e.happened_at)) + '</div></div></div>';
     }).join('');
-    h += '</div>';
+    h += '</div></div></details>';
   }
+  if (!(lostSupported() && lostOn())) h += lostCardHtml();   // 📱 꺼져 있으면 여기(기능 칸)
 
   // ③ 장소(세이프존)
-  h += '<div class="sec">🏫 자주 가는 장소 (세이프존)</div>';
+  h += '<div class="sec" id="locSecZone">🏫 자주 가는 장소 (세이프존)</div>';
   h += '<div class="card tap" onclick="openZones()"><div class="row">' +
        '<div class="ic has3d">' + icoImg('loc') + '</div><div class="grow">' +
        '<div class="ttl">' + (LOC.zones.length ? '등록한 장소 ' + LOC.zones.length + '곳 · 고치기 · 더 등록하기' : '집·학교·학원을 등록해 보세요') + '</div>' +
@@ -10552,21 +10570,22 @@ function locHtml(){
   if (LOC.ts && Array.isArray(LOC.ts.tokens)){
     const act = LOC.ts.tokens.filter(t => t.status === 'active').length;
     const pend = LOC.ts.tokens.filter(t => t.status === 'pending').length;
-    h += '<div class="sec">🔐 누가 볼 수 있나요</div>' +
+    h += '<details class="locFold"><summary>🔐 누가 볼 수 있나요 · 폰 ' + act + '대' + (pend ? ' · 허락 기다림 ' + pend : '') + '</summary><div class="locFoldB">' +
          '<div class="card tap" onclick="openLocPhones()"><div class="row"><div class="ic" style="background:#EFF4FF">📱</div><div class="grow">' +
          '<div class="ttl">' + esc(nm) + ' 위치를 볼 수 있는 폰 ' + act + '대</div>' +
          '<div class="val">' + (pend ? '허락 기다리는 폰 ' + pend + '대 · ' : '') + '보기 · 끊기</div></div><div class="chev">›</div></div></div>';
     h += locEventsHtml(LOC.ts);
+    h += '</div></details>';
   }
 
   // 🔌 전원 끄기 막기 (2026-11-10 대표점장 요청 — 자녀앱 새 버전이 필요하다)
-  h += '<div class="sec">🔌 <b style="color:#DC2626">전원</b> 끄기 막기</div>' + locPowerHtml();
+  h += '<div class="sec" id="locSecPower">🔌 <b style="color:#DC2626">전원</b> 끄기 막기</div>' + locPowerHtml();
 
   h += '<div class="sec" id="locSmsSec">📵 아이 폰 인터넷이 끊겼을 때 — 문자로 받기</div>' + locSmsHtml();
 
-  h += '<div class="sec">위치 확인 끄기</div>' +
+  h += '<details class="locFold" style="margin-top:8px"><summary>⚙️ 위치 확인 끄기</summary><div class="locFoldB">' +
        '<div class="note">끄면 자녀폰이 <b>위치를 더 이상 보내지 않습니다.</b> 지금까지의 기록은 7일 뒤 자동으로 지워집니다.</div>' +
-       '<button class="btn btn-d" onclick="locTurnOff()">위치 확인 끄기</button>';
+       '<button class="btn btn-d" onclick="locTurnOff()">위치 확인 끄기</button></div></details>';
   return h;
 }
 
@@ -10656,22 +10675,23 @@ function lostOn(){ return String(ST.pol?.lost_mode || '').toLowerCase() === 'on'
 function lostStatus(){ try{ const o = JSON.parse(ST.pol?.lost_status || 'null'); return (o && typeof o === 'object') ? o : null; }catch(e){ return null; } }
 function lostSince(){ const t = POL_RECENT?.lost_mode?.t; return t || null; }
 function lostCardHtml(){
-  let h = '<div class="sec">📱 분실 모드' + newBadge(91) + '</div>';
+  let h = '<div class="sec" id="locSecLost">📱 분실 모드' + newBadge(91) + '</div>';
   if (!lostSupported()){
     return h + '<div class="card"><div class="val" style="line-height:1.6">아이 폰이 새 버전(v119)으로 업데이트되면 쓸 수 있습니다.</div></div>';
   }
   if (!lostOn()){
-    return h + '<div class="card" style="border-left:4px solid #F04438">' +
-      '<div class="val" style="line-height:1.7;margin-bottom:10px">폰을 잃어버렸을 때 켜 주세요. 켜 두면 아래 일이 일어납니다.</div>' +
-      '<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;font-size:14px;line-height:1.5">' +
+    const ex = '<div style="display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5">' +
         '<div>📍 위치를 1분마다 확인합니다(30분 뒤부터 10분마다)</div>' +
         '<div>📶 주변 와이파이 이름을 보여 드립니다</div>' +
         '<div>🔒 잠금화면에 「분실된 휴대폰입니다 · 연락 010-5544-3433」이 뜹니다</div>' +
         '<div>🔋 전원 끄기와 비행기 모드를 막습니다</div>' +
         '<div>🔔 [소리 울리기]로 무음이어도 큰 소리를 낼 수 있습니다</div>' +
-      '</div>' +
-      '<div class="val" style="color:#B42318;margin-bottom:10px">부모님이 끄실 때까지 계속 켜져 있습니다.' + (ST.pol?.location_tracking_enabled === 'true' ? '' : '<br>⚠️ 위치 확인이 꺼져 있으면 위치와 와이파이는 받을 수 없습니다(잠금화면 · 전원 막기 · 소리는 됩니다).') + '</div>' +
-      '<button class="btn" style="background:#D92D20;color:#fff;width:100%" onclick="lostSet(true)">분실 모드 켜기</button></div>';
+        (ST.pol?.location_tracking_enabled === 'true' ? '' : '<div style="color:#B42318">⚠️ 위치 확인이 꺼져 있으면 위치와 와이파이는 받을 수 없습니다(잠금화면 · 전원 막기 · 소리는 됩니다).</div>') +
+      '</div>';
+    return h + '<div class="card" style="border-left:4px solid #F04438">' +
+      '<div class="val" style="line-height:1.6;margin-bottom:10px">폰을 잃어버렸을 때 켜 주세요. <b style="color:#B42318">부모님이 끄실 때까지 계속 켜져 있습니다.</b></div>' +
+      '<button class="btn" style="background:#D92D20;color:#fff;width:100%" onclick="lostSet(true)">분실 모드 켜기</button></div>' +
+      dscWrap(ex, '켜면 무엇이 달라지나요', 'loc_lost', false);
   }
   const s = lostStatus();
   const sinceTxt = lostSince() ? ' · ' + esc(ago(new Date(lostSince()).toISOString())) + '부터' : '';
@@ -10733,6 +10753,21 @@ async function lostRing(action){
   else if (err === 'DAILY') toast('오늘은 더 울릴 수 없습니다(하루 30번까지)');
   else if (err === 'NOT_ALLOWED'){ toast('열쇠를 다시 확인하겠습니다'); openLoc(LOC.day); }
   else toast('보내지 못했습니다' + (err ? ' (' + err + ')' : ''));
+}
+/** 📍 92차 : 위치 화면 「기능」 바로가기 4개 — 켜짐·꺼짐을 색으로 · 누르면 그 칸으로 */
+function locJumpGo(id){ const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }
+function locJumpHtml(){
+  const p = ST.pol || {};
+  const lost = lostSupported() ? (lostOn() ? '🔴 켜짐' : '꺼짐') : '업데이트 뒤';
+  const zn = (LOC.zones || []).length;
+  const pow = Number(p.app_version_code || 0) >= POWER_OFF_MIN_VER ? (p.power_off_blocked === 'true' ? '켜짐' : '꺼짐') : '업데이트 뒤';
+  const sms = p.sms_fallback_enabled === 'true' ? '켜짐' : '꺼짐';
+  const b = (cls, on, id, t, st) => '<button class="' + cls + (on ? ' jOn' : '') + '" onclick="locJumpGo(\'' + id + '\')"><span class="jT">' + t + '</span><span class="jS">' + st + '</span></button>';
+  return '<div class="sec">기능</div><div class="locJump">' +
+    b('jRed', lostSupported() && lostOn(), 'locSecLost', '📱 분실 모드', lost) +
+    b('jGrn', false, 'locSecZone', '🏫 세이프존', zn ? zn + '곳 등록' : '등록 안 함') +
+    b('jOrg', false, 'locSecPower', '🔌 전원 끄기 막기', pow) +
+    b('jBlu', false, 'locSmsSec', '✉️ 문자로 받기', sms) + '</div>';
 }
 /** 홈 맨 위 빨간 띠 — 켜 둔 걸 잊지 않게 (저절로 꺼지지 않으므로) */
 function lostHomeBar(){
@@ -11062,7 +11097,7 @@ function locTrailHtml(){
   const runs = locRuns();
   if (!runs.length) return '<div class="note">이 날은 위치가 흐리게만 잡혀서(오차 300m 넘음) 동선을 그릴 수 없습니다.</div>';
   let h = '<div class="card tl">';
-  h += runs.slice().reverse().map((r, i) => {
+  const rowsTl = runs.slice().reverse().map((r, i) => {
     const same = locHm(r.from) === locHm(r.to);
     const time = same ? locHm(r.from) : locHm(r.from) + ' ~ ' + locHm(r.to);
     const dur  = r.min >= 1 ? ' <span class="tlM">' + fmtMin(r.min) + '</span>' : '';
@@ -11077,7 +11112,9 @@ function locTrailHtml(){
       '<div class="tlT">' + time + '</div>' +
       '<div class="tlD' + cls + '"></div>' +
       '<div class="tlP">' + nm + dur + '</div>' + reg + '</div>';
-  }).join('');
+  });
+  h += rowsTl.slice(0, 5).join('');
+  if (rowsTl.length > 5) h += '<details class="locFold" style="margin:6px 0 0;border:0"><summary>이전 동선 ' + (rowsTl.length - 5) + '개 더 보기</summary>' + rowsTl.slice(5).join('') + '</details>';
   h += '</div>';
   h += '<div class="lmHint" style="margin:-4px 4px 4px">줄을 누르면 지도가 그 자리로 움직입니다. 10분 넘게 머문 곳은 <b>「장소로 등록」</b>을 눌러 「집」·「학원」처럼 이름을 붙일 수 있습니다. 이동 기록은 <b>7일</b> 뒤 자동으로 지워집니다.</div>';
   return h;
@@ -11105,18 +11142,19 @@ function locPowerHtml(){
   const ver = Number(p.app_version_code || 0);
   const ready = ver >= POWER_OFF_MIN_VER;
   const on = p.power_off_blocked === 'true';
-  let h = '<div class="xbox"><div class="xi">' + icoImg('power', '') + '</div><div class="xt">' +
+  const xPow = '<div class="xbox"><div class="xi">' + icoImg('power', '') + '</div><div class="xt">' +
     '<div class="xh">아이가 폰 <b>전원을 못 끄게</b> 막습니다</div>' +
     '<div class="xd">전원이 꺼지면 <b>위치도, 시간 제한도 전부 멈춥니다.</b> 켜 두면 전원 버튼을 길게 눌러 「전원 끄기」 메뉴가 떠도 <b>바로 닫힙니다.</b></div>' +
     '<div class="xwhen">⚠️ 이것만은 못 막습니다 — 배터리가 다 닳을 때 · 버튼 두 개를 7초 넘게 꾹 누르는 「강제 재시작」. ' +
     '그래도 다시 켜지면 공신폰 앱이 저절로 다시 돌아갑니다. 긴급전화는 전화 앱에서 그대로 걸 수 있습니다.</div>' +
     '</div></div>';
-  h += '<div class="card"><div class="row"><div class="grow"><div class="ttl"><b style="color:#DC2626">전원</b> 끄기 막기</div><div class="val">' +
+  let h = '<div class="card"><div class="row"><div class="grow"><div class="ttl"><b style="color:#DC2626">전원</b> 끄기 막기</div><div class="val">' +
        (!ready ? '자녀앱 업데이트 뒤에 켤 수 있습니다' : (on ? '켜짐 — 아이가 전원을 끌 수 없습니다' : '꺼짐 — 아이가 전원을 끌 수 있습니다')) +
        '</div></div><label class="sw' + (ready ? '' : ' dis') + '"><input type="checkbox" ' + (on ? 'checked ' : '') + (ready ? '' : 'disabled ') +
        'onchange="locTogglePower(this.checked)"><i></i></label></div></div>';
   if (!ready) h += '<div class="note">🛠 <b>다음 자녀앱 업데이트에 들어갑니다.</b> 지금 아이 폰은 이 기능을 아직 모릅니다. 업데이트가 끝나면 이 스위치를 켤 수 있습니다.</div>';
   if (ready) h += poffOkHtml();
+  h += dscWrap(xPow, '전원 끄기 막기는 이런 것입니다', 'loc_power', false);   // 📍 92차 설명은 접기
   return h;
 }
 // ══════════ 🏫 35차 (2026-12-02) 「끌 수 있는 시간」 — 전원 끄기 막기를 켜 둬도 이 시간엔 끌 수 있습니다 ══════════
@@ -11202,16 +11240,16 @@ function locSmsHtml(){
   const tel = (p.parent_phone || '').trim();
   // 🔴 실제 문자는 **이름이 아니라 기기코드**를 쓴다 — 인터넷이 없을 때 보내서 이름을 못 읽는다(`LocationSms.who`).
   const nm = '자녀 휴대폰(' + esc(ST.code || '') + ')';
-  let h = '<div class="xbox"><div class="xi">' + icoImg('sms', '') + '</div><div class="xt">' +
+  let x = '<div class="xbox"><div class="xi">' + icoImg('sms', '') + '</div><div class="xt">' +
     '<div class="xh">인터넷이 끊겨도 <b>문자로</b> 아이 위치를 받습니다</div>' +
     '<div class="xd">지하·데이터 소진·비행기 모드로 아이 폰 인터넷이 끊기면 이 화면의 지도가 멈춥니다. ' +
     '그럴 때 <b>아이 폰이 부모님께 문자를 직접</b> 보냅니다. 문자는 인터넷이 아니라 <b>전화망</b>으로 가서 받을 수 있습니다.</div>' +
     '</div></div>';
-  h += '<div class="flow3">' +
+  x += '<div class="flow3">' +
     '<div><b>📵</b>아이 폰<br>인터넷이 끊깁니다</div><i>›</i>' +
     '<div><b>⏱</b>30분이<br>지나면</div><i>›</i>' +
     '<div><b>✉️</b>부모님께<br>문자 1통</div></div>';
-  h += '<div class="sec">이런 문자가 옵니다</div>' +
+  x += '<div class="sec">이런 문자가 옵니다</div>' +
     '<div class="smsb"><div class="smsf">보낸 사람 · 아이 폰 번호</div>' +
     '[시내모바일] ' + nm + '이 32분째 인터넷에 연결되지 않고 있습니다.<br>마지막 위치 (15:05)<br>' +
     '<span class="smsl">https://map.naver.com/p/?lng=…</span></div>' +
@@ -11222,15 +11260,15 @@ function locSmsHtml(){
 
   // ✉️ 2026-11-21 : 「위치」라고 문자를 보내면 아이 폰이 답장한다 (설계서 2-1 · 2-2 ⑤ · 그림 3)
   //   ⚠️ 답장 모양은 자녀앱 다음 버전 문구(연결코드 끝 4자리)에 맞췄다 — 자녀앱 문구가 바뀌면 여기도(3-13).
-  h += '<div class="sec">✉️ 지금 위치가 궁금할 때 — 「위치」라고 문자 보내기</div>' +
+  x += '<div class="sec">✉️ 지금 위치가 궁금할 때 — 「위치」라고 문자 보내기</div>' +
     '<div class="smsb lxMe"><div class="smsf">부모님 → 아이 폰</div>위치</div>' +
     '<div class="smsb"><div class="smsf">아이 폰 → 부모님 · 답장</div>[시내모바일] 자녀 휴대폰(…' + esc(String(ST.code || '').slice(-4)) +
     ') 지금 위치 (21:31 · 약 8m 오차)<br><span class="smsl">https://map.naver.com/p/?lng=…</span></div>' +
     '<div class="lmHint" style="margin:2px 4px 8px">아이 폰 인터넷이 끊겨 있어도 <b>아이 폰 번호로 「위치」라고 문자</b>를 보내면, ' +
-    '아이 폰이 GPS 로 위치를 잡아 <b>최대 90초 안에</b> 문자로 답합니다. <b>아래 ①에 저장한 번호</b>에서 보낸 「위치」에만 답합니다 ' +
+    '아이 폰이 GPS 로 위치를 잡아 <b>최대 90초 안에</b> 문자로 답합니다. <b>위 ①에 저장한 번호</b>에서 보낸 「위치」에만 답합니다 ' +
     '(다른 번호에는 아무 답도 안 합니다). 부모님 문자앱에서 직접 보내셔도 됩니다.</div>' +
-    '<div class="card">' + locSmsAskHtml() + '</div>';
-  h += '<div class="sec">켜는 법 — 두 단계</div>';
+    '';
+  let h = '';   // 📍 92차 : 번호 · 스위치 · 물어보기 버튼 먼저, 설명은 접기
   if(on && !tel){
     h += '<div class="note warn">⚠️ <b>켜져 있는데 번호가 비어 있습니다.</b> 아래 ①에 번호를 넣어야 문자가 갑니다.</div>';
   }
@@ -11241,7 +11279,9 @@ function locSmsHtml(){
        (on ? (tel ? '켜짐 · ' + esc(tel) + ' 로 보냅니다' : '켜짐 · 번호 없습니다') : (tel ? '꺼짐 — 켜면 ' + esc(tel) + ' 로 보냅니다' : '꺼짐 — 먼저 ①에 번호를 넣어 주세요')) +
        '</div></div><label class="sw"><input type="checkbox" ' + (on ? 'checked' : '') +
        ' onchange="locToggleSms(this.checked)"><i></i></label></div></div>' +
+       '<div class="sec" style="margin-top:12px">✉️ 지금 위치를 문자로 물어보기</div><div class="card">' + locSmsAskHtml() + '</div>' +
        '<div class="note">💬 문자 요금은 <b>아이 폰 요금제</b>에서 나갑니다. 매장에서 전부 문자 무제한으로 개통해 드리고 있습니다.</div>';
+  h += dscWrap(x, '문자로 받기는 이런 것입니다 · 오는 문자 예시', 'loc_sms', false);
   return h;
 }
 
