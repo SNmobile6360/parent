@@ -2564,7 +2564,7 @@ async function enterMain(){
 //   ※ PIN 통과 후에만 기록한다 (코드만 아는 사람이 연동 표시를 남기지 못하게)
 const WEB_VER = '1.0';
 // 🆕 배포할 때마다 여기만 고치면 전산 표시가 바뀝니다. (부모앱 VERSION_LABEL 과 같은 역할)
-const WEB_LABEL = '12월21일 99차 · 분실 모드 누구나';
+const WEB_LABEL = '12월21일 101차 · 보너스 시간 정확히 · 분실 모드 누구나';
 // 🔔 도착·출발 알림을 고객께 여는 스위치 — 서버 sn_loc_flags.zone_push 를 켜는 날 고객판도 true 로(켜기 전 : 위치기반서비스 신고 확인). 알림을 말하는 글은 전부 이 값을 본다.
 const ZONE_PUSH_READY = false;
 // 🆕 2026-10-06 : 기록이 실패했는지 기억한다. 실패했으면 다음에 앱으로 돌아올 때 다시 시도한다.
@@ -3141,7 +3141,7 @@ function initInstall(){
 async function refreshAll(manual){
   loading(true);
   try{
-    const sb=clientFor(ST.server);
+    const sb=clientFor(ST.server), code0=ST.code;
     const today=new Date().toLocaleDateString('en-CA');
     const [polR,devR,useR,reqR,appR] = await Promise.all([
       sb.from('policies').select('key,value').eq('device_code',ST.code),
@@ -3151,9 +3151,11 @@ async function refreshAll(manual){
       sb.from('access_requests').select('domain,requested_at').eq('device_code',ST.code),
       sb.from('installed_apps').select('app_package,app_name').eq('device_code',ST.code)
     ]);
+    if(ST.code !== code0) return;   // 그 사이 다른 자녀를 열었다(그쪽이 다시 읽는다)
     ST.pol={}; (polR.data||[]).forEach(r=>ST.pol[r.key]=r.value);
     ST.dev=devR.data||ST.dev; ST.usage=useR.data; ST.reqs=reqR.data||[];
     ST.apps=(appR.data||[]).sort((a,b)=>(a.app_name||'').localeCompare(b.app_name||'','ko'));
+    await limitEvLoad(sb, code0);   // ⏱ 100차
     await loadTube();          // 📺 2026-09-22 : 시내YouTube 요청·목록 (앱이 깔린 폰만)
     paintMain();
     if(manual){ toast('최신 정보로 새로고침했습니다'); locHomeCheck(true); }
@@ -4132,7 +4134,9 @@ async function savePol(rows){
   const payload = rows.map(r=>({ device_code:ST.code, key:r.key, value:String(r.value) }));
   const { error } = await clientFor(ST.server).from('policies').upsert(payload,{ onConflict:'device_code,key' });
   if(error) throw error;
+  const bn0 = getBonusToday();
   payload.forEach(r=> ST.pol[r.key]=r.value);
+  if(payload.some(r => r.key === 'bonus_today') && getBonusToday() > bn0){ LIM_GAVE = { code:ST.code, at:Date.now() }; if(LIM_EV.code === ST.code) LIM_EV.ev = ''; }   // ⏱ 100차 : 늘렸을 때만
   try{ const t=Date.now(); payload.forEach(r=>{ POL_RECENT[r.key]={ v:r.value, t }; }); }catch(e){}   // 🆕 33차 (refreshStatusIn)
   pokeChild(ST.code, ST.server);     // 🔔 저장했다고 자녀폰에 알린다 (아래 설명)
 }
@@ -4231,6 +4235,8 @@ function closeSub(){ navBack(); }
 //  ▸ 안 읽은 표시 : localStorage 'news_seen' = 마지막으로 본 가장 새 날짜. 저장이 막힌 브라우저면 NEW 가 늘 보일 뿐이다.
 // ══════════════════════════════════════════════════════════════════
 const NEWS = [
+  {d:'2026-12-21', tag:'부모 앱', t:'「오늘만 더 주기」 시간이 더 들어가던 오류 수정',
+   b:'앱별 시간을 하루 한도와 따로 세는 방식(2번)에서 +10분이 더 길게 들어가던 것 수정\n하루 시간이 남았는데 「소진」으로 나오던 것도 함께 수정'},
   {d:'2026-12-21', tag:'부모 앱', t:'분실 모드 : 위치 확인을 안 켜신 집에서도 사용 가능',
    b:'잠금화면에 연락처 표시 · 전원 끄기 막기 · 소리 울리기 가능 (위치는 안 나옴)\nAI 매니저에게 「폰을 잃어버렸습니다」라고 하셔도 바로 안내'},
   ...(ZONE_PUSH_READY ? [{d:'2026-12-21', tag:'부모 앱', t:'자주 가는 장소 : 도착 · 출발 알림',
@@ -5107,7 +5113,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 99;
+const PW_REV = 101;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -6323,6 +6329,7 @@ async function dismissAppTimeRequest(pkg){
 
 /** 시간을 준다 — 오늘 보너스에 **더한다**(덮어쓰지 않는다) + 요청을 지운다. */
 async function grantTimeRequest(mins){
+  if(!await bonusFresh()) return;
   loading(true);
   try{
     // 🆕 2026-11-30 (33차) : 한도가 끝난 뒤에도 쌓인 시간(통화·따로 시간을 준 앱)만큼 먼저 채워 「지금부터 N분」이 되게
@@ -6379,7 +6386,7 @@ function limitState(){
   const trustOver = has && liveLimitUsedMin() !== null && !!ST.usage;
   return { on, base, bonus, used, has, total,
            left: has ? total - used : null,
-           over: trustOver ? Math.max(0, used - total) : 0,
+           over: trustOver ? (limitNow() || { fill:0 }).fill : 0,
            fl: forceLockLeft() };
 }
 /** 84차 : 보너스 계산 한 곳 — giveBonus(손으로) 와 매니저가 같이 쓴다. {err} 또는 {st,fill,next,got,rows} */
@@ -6395,6 +6402,7 @@ function bonusPlan(m){
 }
 /** 하루 시간 보너스 더 주기 — m 분. 넘겨 쓴 만큼 먼저 채운다. */
 async function giveBonus(m, after){
+  if(!await bonusFresh()) return;
   const pl = bonusPlan(m);
   if(pl.err){ toast(pl.err); return; }
   const { st, fill, next, got } = pl;
@@ -6411,6 +6419,7 @@ async function giveBonus(m, after){
 }
 /** 준 보너스에서 m 분 회수 — 0 아래로는 안 간다. */
 async function takeBonus(m){
+  if(!await bonusFresh()) return;
   const st = limitState();
   if(st.bonus <= 0){ toast('오늘 준 보너스가 없습니다 — 지금 바로 그만 쓰게 하려면 「폰 즉시 잠금」을 써 주세요'); return; }
   const take = Math.min(m, st.bonus), next = st.bonus - take;
@@ -6526,6 +6535,7 @@ function appBonusPlan(pkg, m){
   return { next, got, rows:[{key:'app_bonus_today', value:_todayYmd() + '|' + JSON.stringify(cur)}] };
 }
 async function appGiveBonus(pkg, m){
+  if(!await bonusFresh()) return;
   const pl = appBonusPlan(pkg, m);
   if(pl.err){ toast(pl.err); return; }
   const { next, got } = pl;
@@ -6538,6 +6548,7 @@ async function appGiveBonus(pkg, m){
   }catch(e){ loading(false); toast('실패: '+e.message); }
 }
 async function appTakeBonus(pkg, m){
+  if(!await bonusFresh()) return;
   const cur = getAppBonusToday(), have = Number(cur[pkg])||0;
   if(have <= 0){ toast('이 앱에 오늘 준 보너스가 없습니다'); return; }
   const take = Math.min(m, have), next = have - take;
@@ -9124,11 +9135,82 @@ function liveUsedMin(){
 //   (10-16·10-21 작업과 같은 제약).
 // ⚠️ **`'0'` 과 「없음」을 구분해야 한다.** `Number('0')||null` 로 쓰면 **0분이 「없음」이 되어**
 //   아침마다 ① 로 되돌아간다. 그래서 문자열이 비었는지를 먼저 본다.
-function liveLimitUsedMin(){
-  const raw = ST.pol?.limit_used_min_today;
-  if(raw === undefined || raw === null || raw === '') return null;
-  const n = Number(raw);
-  return Number.isFinite(n) && n >= 0 ? Math.floor(n) : null;
+function liveLimitUsedMin(){   // ⏱ 100차 : 2번 방식은 앱별 시간 앱을 뺀 값(limitNow)
+  const n = limitNow();
+  return n ? n.used : null;
+}
+
+// ⏱ 100차 (2026-12-21) : 하루 한도 「2번」(앱별 시간 따로)인 폰은 앱별 시간 앱을 **빼고** 잠그는데, 폰이 올리는 limit_used_min_today 는 빼기 전 값이다
+//   → 보너스 「+10분」이 39분으로 들어가고(조정훈 F/T8BG-MAZF) 「시간 소진」이 잘못 떴다.
+//   ▸ 폰이 limit_timed_min_today(따로 센 분 · 자녀앱 v122 부터)를 올리면 그 값, 없으면 오늘 앱별 기록으로 어림하고
+//     잠김은 폰이 남긴 기록(lock.limit / unlock.limit)으로, 넘겨 쓴 분은 「한도 끝난 뒤 화면 켠 시간」 안에서만 본다.
+//   🔴 전산 _limCalc · _limTimedUsed 와 같은 계산이다 — 한쪽만 고치지 마라(3-13).
+let LIM_EV = { code:'', ev:'', use:null }, LIM_GAVE = { code:'', at:0 };
+function limitSepReal(p){ p = p || ST.pol || {}; return limitModeReal(p) && limitAppMode(p) === '2'; }
+function limCalc(o){
+  const raw = Math.max(0, Math.floor(Number(o.raw) || 0)), T = o.total;
+  if(!o.sep || o.exact){
+    const u = Math.max(0, raw - (o.sep ? (o.timed || 0) : 0));
+    return { used:u, out: T === 0 || (T > 0 && u >= T), fill: T >= 0 ? Math.max(0, u - T) : 0 };
+  }
+  const est = Math.max(0, raw - (o.timed || 0));
+  const est2 = Math.max(est, Math.min(raw, o.other || 0));
+  if(!(T >= 0)) return { used:est2, out:false, fill:0 };
+  const out = T === 0 || o.ev === 'lock' || (o.timed != null && o.ev !== 'unlock' && est >= T);
+  const up = Math.min(Math.max(0, raw - T), o.after >= 0 ? o.after : Infinity);
+  return { used: out ? Math.max(est2, T) : Math.min(est2, T - 1), out, fill: !out ? 0 : est >= T ? est2 - T : up };
+}
+function limitTimedUsedMin(){
+  const p = ST.pol || {}, t = p.limit_timed_min_today;
+  if(t !== undefined && t !== null && t !== '' && Number(t) >= 0) return Math.floor(Number(t));
+  const use = LIM_EV.code === ST.code ? LIM_EV.use : null; if(!use) return null;
+  const free = new Set([...J(p.whitelist_apps,[]), ...J(p.time_exempt_apps,[])]), wd = new Date().getDay();
+  return Object.keys(p).filter(k => k.startsWith('rule_') && !free.has(k.slice(5))).reduce((s, k) => {
+    const m = parseRule(p[k]); return s + (m.mode === 'WEEKLY' && m.week[wd] > 0 ? (Number(use[k.slice(5)]) || 0) : 0); }, 0);
+}
+/** 앱별 시간이 없는 앱들로 쓴 분 — 어림값이 너무 작아지지 않게 받쳐 준다. 홈 화면은 「앱 없이 켜 둔 시간」을 깎는 집만 */
+function limitOtherUsedMin(){
+  const p = ST.pol || {}, use = LIM_EV.code === ST.code ? LIM_EV.use : null; if(!use) return 0;
+  const free = new Set([...J(p.whitelist_apps,[]), ...J(p.time_exempt_apps,[])]), wd = new Date().getDay();
+  return Object.keys(use).filter(k => { const m = parseRule(p['rule_' + k]);
+    return !free.has(k) && k !== 'com.example.studyphone' && !(m.mode === 'WEEKLY' && m.week[wd] > 0) && (p.limit_noapp_counts === 'true' || !/launcher|systemui/.test(k)); })
+    .reduce((s, k) => s + (Number(use[k]) || 0), 0);
+}
+/** 지금 하루 한도 계산 — 폰이 깎은 값을 안 올리는 옛 폰은 null */
+function limitNow(){
+  const p = ST.pol || {}, raw = p.limit_used_min_today;
+  if(raw === undefined || raw === null || raw === '' || !(Number(raw) >= 0)) return null;
+  const t = p.limit_timed_min_today;
+  return limCalc({ total:liveTodayLimit(), raw, sep:limitSepReal(p), exact: t !== undefined && t !== null && t !== '' && Number(t) >= 0,
+    timed:limitTimedUsedMin(), other:limitOtherUsedMin(), after:parseInt(p.after_limit_screen_min_today, 10), ev: LIM_EV.code === ST.code ? LIM_EV.ev : '' });
+}
+/** 2번 방식 폰만 : 오늘 앱별 사용시간 + 마지막 잠김·풀림 기록. 읽었으면 true · 못 읽으면 한 번 더 해 보고 false */
+async function limitEvLoad(sb, code){
+  if(!limitSepReal()) return true;
+  for(let i = 0; i < 2; i++) try{
+    const [u, e] = await Promise.all([
+      sb.from('app_usage_history').select('app_package,minutes').eq('device_code',code).eq('date',new Date().toLocaleDateString('en-CA')),
+      sb.from('activity_log').select('at,code').eq('device_code',code).gte('at', new Date(new Date().setHours(0,0,0,0)).toISOString())
+        .in('code',['lock.limit','unlock.limit']).order('at',{ascending:false}).limit(1)
+    ]);
+    if(u.error || e.error) throw (u.error || e.error);
+    if(ST.code !== code) return false;
+    const use = {}; (u.data||[]).forEach(r => { use[r.app_package] = (use[r.app_package]||0) + (Number(r.minutes)||0); });
+    const r = (e.data||[])[0];
+    let ev = !r ? '' : r.code === 'lock.limit' ? 'lock' : 'unlock';
+    if(ev === 'lock' && LIM_GAVE.code === code && Date.now() - LIM_GAVE.at < 180000 && new Date(r.at).getTime() < LIM_GAVE.at) ev = '';   // 보너스를 준 직후 3분은 옛 잠김을 안 믿는다
+    LIM_EV = { code, ev, use };
+    return true;
+  }catch(x){ console.warn('하루 한도 기록 못 읽음:', x && x.message); }
+  return false;
+}
+/** 보너스를 주고 빼기 직전에 지금 값을 다시 읽는다 — 화면을 열어 둔 사이 쓴 시간·매장이 준 보너스를 옛 값으로 덮지 않게. 못 읽으면 false */
+async function bonusFresh(){
+  loading(true);
+  const ok = await liveReload();
+  loading(false);
+  if(!ok) toast('지금 사용시간을 못 읽어서 보너스를 바꾸지 않았습니다. 잠시 뒤 다시 눌러 주세요');
+  return ok;
 }
 
 /** 한도 판정에 쓸 값 — ② 가 있으면 ②, 없으면 ①. 「잠김」 판정과 큰 숫자가 **같은 값**을 쓴다. */
@@ -9190,7 +9272,7 @@ async function openLive(){
 // 로딩 화면 없이 조용히 다시 읽는다 (30초마다 도는 거라 깜빡이면 안 된다)
 async function liveReload(){
   try{
-    const sb=clientFor(ST.server);
+    const sb=clientFor(ST.server), code0=ST.code;
     const today=new Date().toLocaleDateString('en-CA');
     const [polR,devR,useR,appR] = await Promise.all([
       sb.from('policies').select('key,value').eq('device_code',ST.code),
@@ -9199,6 +9281,7 @@ async function liveReload(){
       // 앱별 「오늘 얼마나 썼나」 — 남은 시간을 보여주려면 필요하다
       sb.from('app_usage_history').select('app_package,minutes').eq('device_code',ST.code).eq('date',today)
     ]);
+    if(ST.code !== code0) return false;
     if(polR.data){ const o={}; polR.data.forEach(r=>o[r.key]=r.value); ST.pol=o; }
     if(devR.data) ST.dev=Object.assign({}, ST.dev, devR.data);   // 85차 : 통째로 바꾸면 시내YouTube 열쇠(yt_token)가 사라져 허락 · 추가가 안 됐다
     ST.usage = useR.data;
@@ -9208,6 +9291,8 @@ async function liveReload(){
     //   🔴 supabase-js 는 HTTP 오류에 throw 하지 않고 {data:null,error} 를 준다. error 를 안 보면
     //      **서버가 죽은 것이 「0분 썼음」으로 보이고**, 도우미가 「시간 남았습니다」라고 거짓말한다.
     //      (CLAUDE.md 3-10 — 에러를 안 받으면 「우리 고장」이 「고객 잘못」으로 보인다)
+    const limOk = await limitEvLoad(sb, code0);   // ⏱ 100차
+    if(!limOk) return false;
     if(polR.error || appR.error){
       console.warn('liveReload 쿼리 오류:', polR.error?.message, appR.error?.message);
       return false;
@@ -9401,7 +9486,7 @@ function paintLive(){
   //   🔴 큰 숫자·막대·남은 시간은 전부 `used`(폰이 깎은 값) — 28일·13대 사고의 해답(8-22). 한 군데만 바꾸면 또 갈라진다.
   const tips = [];
   if (hasPhoneCut && exemptGap >= 1)
-    tips.push((noAppCounted() ? '시간 미차감 앱(전화·문자 등)' : '홈 화면·시간 미차감 앱(전화·문자 등)')
+    tips.push((noAppCounted() ? (limitSep() ? '앱별 시간을 따로 세는 앱·시간 미차감 앱' : '시간 미차감 앱(전화·문자 등)') : (limitSep() ? '홈 화면·앱별 시간을 따로 세는 앱·시간 미차감 앱' : '홈 화면·시간 미차감 앱(전화·문자 등)'))
       + ' <b>' + fmtMin(exemptGap) + '</b> 제외 <span style="color:#98A2B3">(화면 켠 시간 전체 ' + fmtMin(screenMin) + ')</span>');
   if (lim > 0 && timed.length)
     tips.push('앱별 시간(' + timed.slice(0,3).map(t => '<b>' + esc(appNm(t.pkg)) + '</b> ' + fmtMin(t.min)).join(' · ') + (timed.length > 3 ? ' 외 ' + (timed.length - 3) + '개' : '') + ')'
