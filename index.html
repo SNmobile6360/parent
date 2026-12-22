@@ -2564,7 +2564,7 @@ async function enterMain(){
 //   ※ PIN 통과 후에만 기록한다 (코드만 아는 사람이 연동 표시를 남기지 못하게)
 const WEB_VER = '1.0';
 // 🆕 배포할 때마다 여기만 고치면 전산 표시가 바뀝니다. (부모앱 VERSION_LABEL 과 같은 역할)
-const WEB_LABEL = '12월21일 101차 · 보너스 시간 정확히 · 분실 모드 누구나';
+const WEB_LABEL = '12월22일 104차 · 남은 시간 바로 맞추기';
 // 🔔 도착·출발 알림을 고객께 여는 스위치 — 서버 sn_loc_flags.zone_push 를 켜는 날 고객판도 true 로(켜기 전 : 위치기반서비스 신고 확인). 알림을 말하는 글은 전부 이 값을 본다.
 const ZONE_PUSH_READY = false;
 // 🆕 2026-10-06 : 기록이 실패했는지 기억한다. 실패했으면 다음에 앱으로 돌아올 때 다시 시도한다.
@@ -4137,6 +4137,7 @@ async function savePol(rows){
   const bn0 = getBonusToday();
   payload.forEach(r=> ST.pol[r.key]=r.value);
   if(payload.some(r => r.key === 'bonus_today') && getBonusToday() > bn0){ LIM_GAVE = { code:ST.code, at:Date.now() }; if(LIM_EV.code === ST.code) LIM_EV.ev = ''; }   // ⏱ 100차 : 늘렸을 때만
+  if(payload.some(r => /^(limit_day_|limit_app_mode$|daily_limit_enabled$)/.test(r.key))){ LIM_GAVE = { code:ST.code, at:Date.now() }; if(LIM_EV.code === ST.code) LIM_EV.ev = ''; }   // ⏱ 104차 : 한도를 바꾼 직후에도 폰의 옛 「잠김」 기록을 믿지 않는다
   try{ const t=Date.now(); payload.forEach(r=>{ POL_RECENT[r.key]={ v:r.value, t }; }); }catch(e){}   // 🆕 33차 (refreshStatusIn)
   pokeChild(ST.code, ST.server);     // 🔔 저장했다고 자녀폰에 알린다 (아래 설명)
 }
@@ -5113,7 +5114,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 101;
+const PW_REV = 104;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -9145,20 +9146,24 @@ function liveLimitUsedMin(){   // ⏱ 100차 : 2번 방식은 앱별 시간 앱�
 //   ▸ 폰이 limit_timed_min_today(따로 센 분 · 자녀앱 v122 부터)를 올리면 그 값, 없으면 오늘 앱별 기록으로 어림하고
 //     잠김은 폰이 남긴 기록(lock.limit / unlock.limit)으로, 넘겨 쓴 분은 「한도 끝난 뒤 화면 켠 시간」 안에서만 본다.
 //   🔴 전산 _limCalc · _limTimedUsed 와 같은 계산이다 — 한쪽만 고치지 마라(3-13).
-let LIM_EV = { code:'', ev:'', use:null }, LIM_GAVE = { code:'', at:0 };
+let LIM_EV = { code:'', ev:'', evAt:0, rawAt:0, use:null }, LIM_GAVE = { code:'', at:0 };
 function limitSepReal(p){ p = p || ST.pol || {}; return limitModeReal(p) && limitAppMode(p) === '2'; }
 function limCalc(o){
   const raw = Math.max(0, Math.floor(Number(o.raw) || 0)), T = o.total;
   if(!o.sep || o.exact){
-    const u = Math.max(0, raw - (o.sep ? (o.timed || 0) : 0));
-    return { used:u, out: T === 0 || (T > 0 && u >= T), fill: T >= 0 ? Math.max(0, u - T) : 0 };
+    // ⏱ 104차 : base = 폰이 올린 그대로 · u = 그 뒤 더 쓴 분을 보탠 값. 보탠 값만으로는 「잠김」을 지어내지 않는다 — 폰이 올린 값이 다 찼거나, 폰이 그 뒤에 잠갔다고 남겼을 때만
+    const u = Math.max(0, raw - (o.sep ? (o.timed || 0) : 0)), base = o.base >= 0 ? o.base : u;
+    const out = T === 0 || (T > 0 && (base >= T || (o.ev === 'lock' && (o.evAt > o.rawAt || base >= T - 1))));
+    // 넘겨 쓴 분은 폰이 올린 값으로 넘긴 것 + 잠긴 뒤(또는 값을 올린 뒤) 지난 시간까지만 — 보너스가 더 들어가지 않게
+    const cap = Math.max(0, base - T) + Math.max(0, Math.floor(((o.useAt || 0) - Math.max(o.ev === 'lock' ? o.evAt || 0 : 0, o.rawAt || 0)) / 60000)) + 1;
+    return { used: T > 0 ? (out ? Math.max(u, T) : Math.min(u, T - 1)) : u, out, fill: out ? Math.min(Math.max(0, u - T), cap) : 0 };
   }
-  const est = Math.max(0, raw - (o.timed || 0));
-  const est2 = Math.max(est, Math.min(raw, o.other || 0));
+  const est2 = Math.max(0, raw - (o.timed || 0), Math.min(raw, o.other || 0));   // 보여 주는 값(104차 : 그 뒤 더 쓴 분까지)
   if(!(T >= 0)) return { used:est2, out:false, fill:0 };
+  const r0 = o.raw0 >= 0 ? o.raw0 : raw, est = Math.max(0, r0 - (o.timed || 0));   // 잠김 · 넘겨 쓴 분은 폰이 올린 그대로 본다
   const out = T === 0 || o.ev === 'lock' || (o.timed != null && o.ev !== 'unlock' && est >= T);
-  const up = Math.min(Math.max(0, raw - T), o.after >= 0 ? o.after : Infinity);
-  return { used: out ? Math.max(est2, T) : Math.min(est2, T - 1), out, fill: !out ? 0 : est >= T ? est2 - T : up };
+  const up = Math.min(Math.max(0, r0 - T), o.after >= 0 ? o.after : Infinity);
+  return { used: out ? Math.max(est2, T) : Math.min(est2, T - 1), out, fill: !out ? 0 : est >= T ? Math.max(est, Math.min(r0, o.other || 0)) - T : up };
 }
 function limitTimedUsedMin(){
   const p = ST.pol || {}, t = p.limit_timed_min_today;
@@ -9176,30 +9181,56 @@ function limitOtherUsedMin(){
     return !free.has(k) && k !== 'com.example.studyphone' && !(m.mode === 'WEEKLY' && m.week[wd] > 0) && (p.limit_noapp_counts === 'true' || !/launcher|systemui/.test(k)); })
     .reduce((s, k) => s + (Number(use[k]) || 0), 0);
 }
+/** ⏱ 104차 (2026-12-22 · 조정훈 F/T8BG-MAZF 「네이버 30분을 썼는데 3분」) : 폰은 limit_used_min_today 를 **설정을 저장하거나 앱이 다시 켜질 때만** 올린다(v124 까지).
+ *   그 뒤 더 쓴 시간은 5분마다 올라오는 화면 켠 시간 · 앱별 기록으로 보탠다. 두 값 중 **작은 쪽**까지만 — 같은 때 올라온 20대로 재니 실제보다 많은 건 최대 1분이었다.
+ *   화면 켠 시간에서는 「한도 안 깎는 앱」·(안 깎는 집의) 홈 화면을 빼고, 어제 올라온 값이면 0 부터 센다.
+ *   돌려주는 값 = { raw, timed(null = 폰이 안 올림), raw0·timed0 = 폰이 올린 그대로 }
+ *   🔴 전산 _limFresh 와 같은 계산이다 — 한쪽만 고치지 마라(3-13). */
+function limFresh(o){
+  const old = o.rawAt > 0 && o.rawAt < o.day0, raw0 = old ? 0 : o.raw, timed0 = o.timed === null ? null : old ? 0 : o.timed;
+  const same = { raw:raw0, timed:timed0, raw0, timed0 };
+  if(o.live || !o.use || !(o.rawAt > 0) || !(o.useAt > o.rawAt)) return same;   // live = v125 부터는 폰이 5분마다 정확한 값을 올린다 → 보태지 않는다
+  let cnt = 0, off = 0, tm = 0;
+  for(const k in o.use){ const m = Number(o.use[k]) || 0;
+    if(o.free.has(k) || (!o.noapp && /launcher|systemui/.test(k))) off += m;
+    else if(k !== 'com.example.studyphone'){ cnt += m; if(o.isTimed(k)) tm += m; } }
+  // 낮에 「한도 안 깎는 앱」을 바꾼 날은 지금 설정으로 하루를 다시 세면 틀린다 → 폰이 값을 올린 뒤 **지난 시간**보다 많이 보태지 않는다
+  const late = Math.min(Math.max(0, Math.min(o.screen - off, cnt) - raw0), Math.floor((o.useAt - Math.max(o.rawAt, o.day0)) / 60000) + 1);
+  return { raw:raw0 + late, timed: timed0 === null ? null : timed0 + Math.min(late, Math.max(0, tm - timed0)), raw0, timed0 };
+}
 /** 지금 하루 한도 계산 — 폰이 깎은 값을 안 올리는 옛 폰은 null */
 function limitNow(){
-  const p = ST.pol || {}, raw = p.limit_used_min_today;
-  if(raw === undefined || raw === null || raw === '' || !(Number(raw) >= 0)) return null;
-  const t = p.limit_timed_min_today;
-  return limCalc({ total:liveTodayLimit(), raw, sep:limitSepReal(p), exact: t !== undefined && t !== null && t !== '' && Number(t) >= 0,
-    timed:limitTimedUsedMin(), other:limitOtherUsedMin(), after:parseInt(p.after_limit_screen_min_today, 10), ev: LIM_EV.code === ST.code ? LIM_EV.ev : '' });
+  const p = ST.pol || {}, r = p.limit_used_min_today, t = p.limit_timed_min_today;
+  if(r === undefined || r === null || r === '' || !(Number(r) >= 0)) return null;
+  const mine = LIM_EV.code === ST.code, wd = new Date().getDay(), sep = limitSepReal(p), exact = t !== undefined && t !== null && t !== '' && Number(t) >= 0;
+  const uAt = ST.usage && ST.usage.updated_at ? new Date(ST.usage.updated_at).getTime() || 0 : 0;
+  const F = limFresh({ raw:Math.floor(Number(r)), timed: exact ? Math.floor(Number(t)) : null, day0:new Date().setHours(0,0,0,0),
+    rawAt: mine ? LIM_EV.rawAt : 0, useAt:uAt,
+    use: mine ? LIM_EV.use : null, screen:liveUsedMin(), noapp: p.limit_noapp_counts === 'true', live: Number(p.app_version_code) >= 125,
+    free:new Set([...J(p.whitelist_apps,[]), ...J(p.time_exempt_apps,[])]), isTimed:k => { const m = parseRule(p['rule_' + k]); return m.mode === 'WEEKLY' && m.week[wd] > 0; } });
+  return limCalc({ total:liveTodayLimit(), raw:F.raw, sep, exact, base: Math.max(0, F.raw0 - (sep ? F.timed0 || 0 : 0)),
+    timed: exact ? F.timed : limitTimedUsedMin(), other:limitOtherUsedMin(), after:parseInt(p.after_limit_screen_min_today, 10),
+    ev: mine ? LIM_EV.ev : '', evAt: mine ? LIM_EV.evAt : 0, rawAt: mine ? LIM_EV.rawAt : 0, raw0:F.raw0, useAt:uAt });
 }
-/** 2번 방식 폰만 : 오늘 앱별 사용시간 + 마지막 잠김·풀림 기록. 읽었으면 true · 못 읽으면 한 번 더 해 보고 false */
+/** 오늘 앱별 사용시간 + 마지막 잠김·풀림 기록 + 폰이 깎은 값을 올린 때(104차 : 1번 방식도). 읽었으면 true · 못 읽으면 한 번 더 해 보고 false */
 async function limitEvLoad(sb, code){
-  if(!limitSepReal()) return true;
+  { const v = (ST.pol || {}).limit_used_min_today; if(v === undefined || v === null || v === '') return true; }   // 옛 폰은 화면 켠 시간으로 본다
   for(let i = 0; i < 2; i++) try{
-    const [u, e] = await Promise.all([
+    const [u, e, k] = await Promise.all([
       sb.from('app_usage_history').select('app_package,minutes').eq('device_code',code).eq('date',new Date().toLocaleDateString('en-CA')),
       sb.from('activity_log').select('at,code').eq('device_code',code).gte('at', new Date(new Date().setHours(0,0,0,0)).toISOString())
-        .in('code',['lock.limit','unlock.limit']).order('at',{ascending:false}).limit(1)
+        .in('code',['lock.limit','unlock.limit']).order('at',{ascending:false}).limit(1),
+      sb.from('policies').select('key,value,updated_at').eq('device_code',code).in('key',['limit_used_min_today','limit_timed_min_today'])
     ]);
-    if(u.error || e.error) throw (u.error || e.error);
+    if(u.error || e.error || k.error) throw (u.error || e.error || k.error);
     if(ST.code !== code) return false;
     const use = {}; (u.data||[]).forEach(r => { use[r.app_package] = (use[r.app_package]||0) + (Number(r.minutes)||0); });
     const r = (e.data||[])[0];
     let ev = !r ? '' : r.code === 'lock.limit' ? 'lock' : 'unlock';
     if(ev === 'lock' && LIM_GAVE.code === code && Date.now() - LIM_GAVE.at < 180000 && new Date(r.at).getTime() < LIM_GAVE.at) ev = '';   // 보너스를 준 직후 3분은 옛 잠김을 안 믿는다
-    LIM_EV = { code, ev, use };
+    let rawAt = 0;
+    (k.data||[]).forEach(x => { ST.pol[x.key] = x.value; if(x.key === 'limit_used_min_today') rawAt = new Date(x.updated_at).getTime() || 0; });   // 값과 올린 때를 같은 순간 것으로
+    LIM_EV = { code, ev, evAt: r ? new Date(r.at).getTime() || 0 : 0, rawAt, use };
     return true;
   }catch(x){ console.warn('하루 한도 기록 못 읽음:', x && x.message); }
   return false;
