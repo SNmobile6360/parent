@@ -2398,7 +2398,7 @@ async function verifyPin(){
         toast(`비밀번호가 맞지 않습니다 (${left}번 남음)`); }
     }
   }catch(e){ loading(false); pinBusy=false; pinBuf=''; drawPin(); const m=srvErr(e).message; toast(m);
-    document.getElementById('pinMsg').innerHTML='<b style="color:#B42318">🔌 '+esc(m)+'</b><br>비밀번호가 틀린 것이 아닙니다'; if(/너무 여러 번/.test(m)) document.getElementById('pinMsg').textContent=m; }
+    document.getElementById('pinMsg').innerHTML='<b style="color:#B42318">🔌 '+esc(m)+'</b><br>비밀번호가 맞는지 아직 확인하지 못했습니다'; if(/너무 여러 번/.test(m)) document.getElementById('pinMsg').textContent=m; }
 }
 
 // ══════════ 자녀 목록 (갤럭시 부모앱 MainActivity 목록 화면과 동일) ══════════
@@ -3199,7 +3199,7 @@ async function refreshAll(manual){
     await loadTube();          // 📺 2026-09-22 : 시내YouTube 요청·목록 (앱이 깔린 폰만)
     paintMain();
     if(manual){ toast('최신 정보로 새로고침했습니다'); locHomeCheck(true); }
-  }catch(e){ const m=srvErr(e).message; toast(m); srvDown(m); try{ paintMain(); }catch(_){} }
+  }catch(e){ const m=srvErr(e).message; toast(m); srvDown(m); if(Object.keys(ST.pol).length) try{ paintMain(); }catch(_){} }
   loading(false);
 }
 
@@ -3740,7 +3740,7 @@ function studyAdd(h){
  *  자녀앱 StudyPass : QR 로 연 크롬만 · 쇼츠·라이브·오락 제목 제외 · 크롬 SNS·영상·게임·웹툰·검색 제외(TEMP_DENY_ROOTS) · 크롬 유튜브·인스타는 늘 막힘 */
 function qrSafeBox(){
   return '<div class="qrSafe"><div class="qsT">🛡️ 열리는 건 <b>학업 영상 · 학습 사이트</b>뿐입니다</div>'
-    + '<div class="qsR"><span class="rtChip rtGrn">✅ 열림</span> 아이가 <b>교재 QR 을 찍어서</b> 연 영상 · 학습 사이트 — <b>사이트는 켜 둔 시간까지만</b> 열리고, 넣은 영상은 지우실 때까지 남습니다</div>'
+    + '<div class="qsR"><span class="rtChip rtGrn">✅ 열림</span> 아이가 <b>교재 QR 을 찍어서</b> 연 영상 · 학습 사이트 — <b>사이트는 켜 둔 시간까지만</b> 열리고, QR 로 들어온 영상은 지우실 때까지 남습니다</div>'
     + '<div class="qsR"><span class="rtChip rtRed">🚫 이때도 안 열림</span> <b>유튜브 · 인스타 · SNS · 게임 · 웹툰 · 검색</b> 사이트, 쇼츠 · 라이브, 주소를 직접 친 영상</div>'
     + '<div class="qsR"><span class="rtChip rtBlu">👀 확인</span> QR 로 들어온 영상은 시내YouTube 「볼 수 있는 영상」에 <b>📖 표시</b>로 남아 언제든 보고 지우실 수 있습니다</div></div>';
 }
@@ -4192,11 +4192,13 @@ function srvErr(e){
 /** 화면 맨 위 빨간 띠 — 서버에서 못 읽어 왔을 때만 */
 function srvDown(msg){
   let b = document.getElementById('srvDown');
-  if(!msg){ if(b) b.remove(); return; }
+  if(!msg){ if(b) b.remove(); const w0 = document.querySelector('#scMain > .wrap'); if(w0) w0.style.display = ''; return; }
   if(!b){ b = document.createElement('div'); b.id = 'srvDown'; b.setAttribute('role','alert');
     b.style.cssText = 'background:#FEF3F2;border:1.5px solid #FDA29B;color:#B42318;border-radius:14px;padding:13px 15px;margin:10px 14px;font-size:14px;line-height:1.6';
     const m = document.getElementById('scMain'); m.insertBefore(b, m.children[1] || null); }
-  b.innerHTML = '<b>🔌 ' + esc(msg) + '</b><br>아래 내용은 마지막으로 읽은 것이라 지금과 다를 수 있습니다.<br><button class="btn btn-p" style="margin-top:9px" onclick="refreshAll(true)">다시 불러오기</button>';
+  // 한 번도 못 읽었으면 아래 칸을 그리지 않는다 — 빈 값으로 그리면 「0분 · 꺼짐」처럼 거짓이 된다
+  const never = !Object.keys(ST.pol || {}).length, wrap = document.querySelector('#scMain > .wrap'); if(wrap) wrap.style.display = never ? 'none' : '';
+  b.innerHTML = '<b>🔌 ' + esc(msg) + '</b><br>' + (never ? '아이 폰 설정을 아직 읽지 못했습니다. 설정은 그대로 지켜지고 있습니다.' : '아래 내용은 마지막으로 읽은 것이라 지금과 다를 수 있습니다.') + '<br><button class="btn btn-p" style="margin-top:9px" onclick="refreshAll(true)">다시 불러오기</button>';
 }
 async function savePol(rows){
   const payload = rows.map(r=>({ device_code:ST.code, key:r.key, value:String(r.value) }));
@@ -4235,12 +4237,13 @@ async function savePol(rows){
 //   여기서 toast 를 띄우면 부모님이 저장이 안 된 줄 안다.
 let POKE_AT = {};
 let POKE_DONE = {};                // 🆕 86차 : 마지막으로 알린 시각 · 기기 id — 매니저가 「아이 폰이 받았습니다」를 확인할 때 본다
-const POKE_EVERY_MS = 8000;
+const POKE_EVERY_MS = 8000, POKE_LATE = {};
 
 async function pokeChild(code, server){
   try{
     const now = Date.now();
-    if (now - (POKE_AT[code] || 0) < POKE_EVERY_MS) return;   // 연타 방지
+    if (now - (POKE_AT[code] || 0) < POKE_EVERY_MS){   // 연타 방지 — 111차 : 마지막 저장은 8초 뒤에 꼭 한 번 알린다(안 알리면 실시간이 끊긴 폰은 둘째 저장을 모른다)
+      clearTimeout(POKE_LATE[code]); POKE_LATE[code] = setTimeout(() => pokeChild(code, server), POKE_EVERY_MS - (now - POKE_AT[code]) + 200); return; }
     POKE_AT[code] = now;
     const sb = clientFor(server);
     // ⚠️ remote_commands 는 device_code 가 아니라 child_devices.id(UUID) 로 건다
@@ -4827,7 +4830,7 @@ const FEATURES = [
         '<b>화면이 켜져 있는 시간</b>을 셉니다. 어떤 앱을 쓰든 줄어듭니다. <b>홈 화면만 보던 시간</b>(앱 없이 켜 둔 시간)은 최신 공신폰 앱부터 <b>기본으로 안 깎습니다</b> — 사용기록 맨 아래에서 바꿀 수 있습니다.',
         '다 쓰면 앱이 잠기고, 자녀에게 「오늘은 다 썼습니다」 안내가 뜹니다.'],
   when:['가장 먼저 정하시는 기능입니다. 이것만 걸어도 하루 사용량이 눈에 띄게 줄어듭니다.'],
-  note:['⚠️ <b>앱별 시간을 정해 둔 앱은 고르신 방식대로 셉니다.</b> 하루 1시간 + 크롬 30분이면 1번은 <b>하루 최대 1시간</b>(크롬은 그중 30분까지), 2번은 <b>하루 최대 1시간 30분</b>입니다. 하루 시간이 끝난 뒤 그 앱만 더 주려면 「오늘만 이 앱 보너스」를 쓰세요.',
+  note:['⚠️ <b>앱별 시간을 정해 둔 앱은 고르신 방식대로 셉니다.</b> 하루 1시간 + 크롬 30분이면 「전부 잠금」(1번)은 <b>하루 최대 1시간</b>(크롬은 그중 30분까지), 「앱별 시간 따로」(2번)는 <b>하루 최대 1시간 30분</b>입니다. 안 고르셨으면 1번입니다. 하루 시간이 끝난 뒤 그 앱만 더 주려면 「오늘만 이 앱 보너스」를 쓰세요.',
         '한도를 다 써도 <b>전화와 알람</b>은 쓸 수 있습니다(「전화 끄기」를 켜시면 전화는 막힙니다). 문자 앱은 같이 잠기므로, 계속 쓰게 하시려면 메시지 앱을 「일일한도 중 무제한」으로 정해 주세요.'],
   art:{ kind:'bar', t1:'40분 / 2시간', t2:'2시간 / 2시간', lc:'쓰는 중', rc:'다 쓰면 잠깁니다', alt:'하루 한도 막대' } },
 
@@ -4901,7 +4904,7 @@ const FEATURES = [
   what:['앱 이름 옆 <b>「⏱ 시간 제한」</b>은 요일마다 몇 분, <b>「설정」</b>은 <b>즉시 차단 · 일일한도 중 무제한</b>을 정합니다.',
         '「즉시 차단 + 앱 아이콘 숨기기」를 고르면 <b>아이콘 자체가 사라집니다</b> — 앱이 있는 줄도 모르게 됩니다.'],
   when:['게임은 막고 싶지만 카톡은 열어두고 싶을 때입니다. 유튜브만 하루 30분처럼 정하고 싶을 때입니다.'],
-  note:['⚠️ <b>시간 제한을 걸어둔 앱은 고르신 방식대로 셉니다.</b> 하루 1시간 + 유튜브 30분이면 1번은 <b>하루 최대 1시간</b>(유튜브는 그중 30분까지), 2번은 <b>하루 최대 1시간 30분</b>입니다.',
+  note:['⚠️ <b>시간 제한을 걸어둔 앱은 고르신 방식대로 셉니다.</b> 하루 1시간 + 유튜브 30분이면 「전부 잠금」(1번)은 <b>하루 최대 1시간</b>(유튜브는 그중 30분까지), 「앱별 시간 따로」(2번)는 <b>하루 최대 1시간 30분</b>입니다. 안 고르셨으면 1번입니다.',
         '숨긴 앱을 되돌리려면 이 화면에서 그 앱을 찾아 숨김을 풀어주세요.'],
   art:{ kind:'grid', hi:1, st:'time', lc:'제한 없음', rc:'하루 30분', alt:'앱별 시간 제한' } },
 
@@ -4944,7 +4947,7 @@ const FEATURES = [
 { k:'ignoredt', t:'🌙 취침시간 "도중"에도 쓰게 할 앱', sub:'취침시간 "도중"에도 쓰게 할 앱',
   one:'취침시간에도 쓸 수 있게 열어둘 앱을 고릅니다.',
   what:['취침시간에는 전화 · 알람 말고는 앱이 거의 다 잠기는데, 여기 넣은 앱만 <b>예외로 열립니다.</b>'],
-  when:['밤에도 알람 앱이나 독서 앱은 열어두고 싶을 때입니다.'],
+  when:['밤에도 독서 앱이나 메시지 앱은 열어두고 싶을 때입니다.'],
   note:['많이 넣으면 취침시간의 뜻이 없어집니다. 꼭 필요한 것만 넣어주세요.',
         '알람 앱은 넣지 않아도 알람이 울립니다.'],
   art:{ kind:'grid', hi:2, st:'on', others:'lock', lc:'취침 — 다 잠깁니다', rc:'고른 앱만 열립니다', rok:true, alt:'취침 허용 앱' } },
@@ -5027,7 +5030,7 @@ const FEATURES = [
         '맨 위 막대는 <b>화면을 켠 시간</b>입니다. 「한도 제외」 앱과 (스위치가 꺼져 있으면) <b>앱 없이 켜 둔 시간</b>은 하루 한도를 안 깎습니다.'],
   when:['「오늘 왜 벌써 다 썼지?」가 궁금할 때입니다.'],
   note:['<b>「앱 없이 켜 둔 시간」</b>은 홈 화면만 보거나 알림창을 내렸을 때처럼, 특정 앱이 아닌 시간입니다. 한도에서 깎을지는 그 칸의 <b>스위치</b>로 정합니다 (기본 : 안 깎음).',
-        '<b>「한도 안 깎음」</b> 배지가 붙은 앱은 시간이 깎이지 않은 앱입니다 (한도 제외 앱 · 일일한도 중 무제한 앱). 앱별 시간을 정해 둔 앱은 1번 방식이면 <b>하루 한도도 같이 깎이고</b>, 2번 방식이면 따로 셉니다.'],
+        '<b>「한도 안 깎음」</b> 배지가 붙은 앱은 시간이 깎이지 않은 앱입니다 (한도 제외 앱 · 일일한도 중 무제한 앱). 앱별 시간을 정해 둔 앱은 「전부 잠금」(1번)이면 <b>하루 한도도 같이 깎이고</b>, 「앱별 시간 따로」(2번)면 따로 셉니다.'],
   art:{ kind:'bar', t1:'월요일 — 1시간 12분', t2:'화요일 — 2시간', lc:'날짜별로', rc:'앱별로 봅니다', alt:'사용기록' } },
 
 { k:'pin', t:'🔢 비밀번호 변경', sub:'비밀번호 변경',
@@ -5138,7 +5141,8 @@ const AF = [
  { k:'chrome', ico:'🌐', t:'공신폰 크롬 · 열어 준 사이트', kind:'go', open:'openChromeHub',
    st:p => { if (!HUB_ON.chrome()) return '꺼져 있습니다 — 크롬(인터넷)을 못 씁니다 · 누르면 켜기 신청을 할 수 있습니다';
      const n = (ST.reqs || []).length;
-     return '허락한 ' + J(p.chrome_allowed_domains, []).length + '개 사이트만 열립니다' + (n ? ' · 아이 요청 ' + n + '건이 와 있습니다' : ''); } },
+     const al = J(p.chrome_allowed_domains, []).length;   // 111차 : 0개면 막는 것이 아니라 제한 없이 열린다(매장이 일부러 그렇게 해 드리는 집이 있다)
+     return (al ? '허락한 ' + al + '개 사이트만 열립니다' : '사이트 제한 없음 · 인터넷이 전부 열려 있습니다') + (n ? ' · 아이 요청 ' + n + '건이 와 있습니다' : ''); } },
  { k:'tube', ico:'📺', t:'시내YouTube · 허용 영상 관리', kind:'go', open:'openTubeHub',
    st:p => { if (!HUB_ON.tube()) return '아이 폰에 없습니다 — 누르면 알아보고 신청할 수 있습니다';
      if (TUBE.err) return '쓰고 있습니다 — 영상 목록은 눌러서 확인해 주세요';
@@ -5314,7 +5318,7 @@ const XP = {
     how:['아래 <b>「하루 한도 사용」</b> 스위치를 켭니다',
          '요일을 눌러 시간을 정합니다 — 예) 평일 1시간 · 주말 2시간'],
     w:['<b>화면이 켜져 있으면</b> 셉니다 — 전화·설정 같은 앱까지. 화면을 끄면 멈춥니다(음악 · 영상 소리가 나는 동안은 계속 셉니다). <b>홈 화면만 보던 시간</b>은 기본으로 안 깎습니다(사용기록 맨 아래에서 바꿉니다).',
-       '<b>앱별 시간을 따로 준 앱</b>은 고르신 방식대로 셉니다. 하루 1시간 + 유튜브 30분이면 1번은 <b>하루 최대 1시간</b>(유튜브는 그중 30분까지), 2번은 <b>하루 최대 1시간 30분</b>입니다.',
+       '<b>앱별 시간을 따로 준 앱</b>은 고르신 방식대로 셉니다. 하루 1시간 + 유튜브 30분이면 「전부 잠금」(1번)은 <b>하루 최대 1시간</b>(유튜브는 그중 30분까지), 「앱별 시간 따로」(2번)는 <b>하루 최대 1시간 30분</b>입니다. 안 고르셨으면 1번입니다.',
        '오래 통화하는 날엔 통화만으로 한도가 찰 수 있습니다. 계속 쓰게 할 앱은 <a class="xl" onclick="openApps()">앱 관리 ›</a> 에서 <b>♾️ 일일한도 중 무제한</b>으로 바꿔 주세요.'] },
 
   dt:{ h:'밤 <b>몇 시부터 몇 시까지</b>는 폰을 쉬게 합니다',
@@ -5394,7 +5398,7 @@ const XP = {
     w:['스위치가 꺼져 있으면 목록에 넣어도 <b>지울 수 있습니다.</b>'] },
 
   pinlock:{ h:'고른 앱을 열 때마다 <b>부모님 비밀번호</b>를 묻습니다',
-    d:'아예 막는 게 아니라 <b>부모님이 옆에서 비밀번호를 넣어 주면</b> 열립니다. 한 번 열면 그 앱을 쓰는 동안은 다시 안 묻고, <b>다른 앱이나 홈 화면으로 나갔다 오면</b> 다시 묻습니다.',
+    d:'아예 막는 게 아니라 <b>부모님이 옆에서 비밀번호를 넣어 주면</b> 열립니다. 한 번 열면 <b>5분 동안</b>은 다시 묻지 않습니다. 5분이 안 됐어도 <b>다른 앱이나 홈 화면으로 나갔다 오면</b> 다시 묻습니다.',
     f:[['👆','아이가 그 앱을<br>누르면'],['🔑','비밀번호를<br>묻습니다'],['🖼️','부모님이 넣으면<br>열립니다']],
     ex:() => realShot('r-pinlock.jpg','비밀번호 건 앱(계산기)을 열 때'), exT:'실제 자녀폰 화면',
     how:['아래 목록에서 잠글 앱을 <b>「추가」</b>합니다 — 예) 갤러리 · 사진'],
@@ -5480,7 +5484,7 @@ const XP = {
   hist:{ h:'날짜마다 <b>어떤 앱을 몇 분</b> 썼는지 봅니다',
     d:'막대 하나가 하루입니다. 막대를 누르면 그날 쓴 앱이 <b>많이 쓴 순서</b>대로 나옵니다.',
     f:[['📊','막대 =<br>그날 화면 켠 시간'],['👆','막대를<br>누르면'],['📋','그날 앱별<br>사용시간']],
-    w:['<b>파란 줄</b> = 하루 한도를 깎은 앱(2번 방식이면 앱별 시간을 정한 앱은 따로 셉니다) · <b>회색 「한도 안 깎음」</b> = 일일한도 중 무제한 · 한도 제외 앱',
+    w:['<b>파란 줄</b> = 하루 한도를 깎은 앱(「앱별 시간 따로」 방식이면 앱별 시간을 정한 앱은 따로 셉니다) · <b>회색 「한도 안 깎음」</b> = 일일한도 중 무제한 · 한도 제외 앱',
        '<b>🏠 앱 없이 켜 둔 시간</b> = 홈 화면 · 알림창을 보거나 화면을 켜 둔 채 둔 시간입니다. 한도에서 깎을지는 <b>그 칸의 스위치</b>로 정합니다.'] },
 
   pin:{ h:'부모님만 아는 <b>6자리 비밀번호</b>를 바꿉니다',
@@ -5800,12 +5804,12 @@ function mkBar(used, limit, full){
 }
 /** ⏱ 일일 시간 한도 · 앱별 시간 제한 */
 function mockLimitHtml(){
-  const six = st => [['kakao', st], ['tube', st], ['game', st], ['photo', st], ['call', st, st === 'lock' ? '받기 OK' : ''], ['sms', st]];
+  const six = st => [['kakao', st], ['tube', st], ['game', st], ['photo', st], ['call', st, st === 'lock' ? '전화 OK' : ''], ['sms', st]];
   return mkPair(
     mkPhone({ time:'19:20', top: mkBar('40분', '1시간'), apps: six('on') }),
     mkPhone({ time:'20:05', top: mkBar('1시간', '1시간', true), apps: six('lock'), toast:'⏰ 오늘은 다 썼습니다<br>내일 다시 쓸 수 있습니다' }),
     '아직 20분 남았습니다', '앱을 그대로 쓸 수 있습니다',
-    '1시간을 다 쓰면 잠깁니다', '전화 받기는 됩니다 · 밤 12시에 0분부터 다시', false) +
+    '1시간을 다 쓰면 잠깁니다', '전화와 알람은 됩니다 · 밤 12시에 0분부터 다시', false) +
     '<div class="xcap">그림입니다 — 강력 모드를 켜면 앱만 잠기는 대신 <b>화면 전체</b>가 잠깁니다(아래 🔒 강력 모드)</div>';
 }
 /** 🌙 취침시간 "도중"에도 쓰게 할 앱 */
@@ -6378,6 +6382,7 @@ async function appTimeRequestWithout(pkg){
 /** 그 앱에 시간을 준다 — 앱 보너스에 **더하고**(다 쓴 뒤 더 쌓인 만큼 먼저 채움) 그 앱 요청을 지운다. 한 번에 저장. */
 async function grantAppTimeRequest(pkg, mins){
   if(!PKG_RE.test(pkg)) return;
+  if(!await bonusFresh()) return;   // 111차 : 다른 앱에 방금 준 보너스를 옛 값으로 덮지 않게
   const s = appStateOf(pkg);
   if(!s.bonusOk){ toast("이 앱은 지금 시간 제한이 없거나 차단 중이라 시간을 줄 수 없습니다"); return; }
   const cur = getAppBonusToday();
@@ -6587,7 +6592,7 @@ function appStatusHtml(pkg){
   if(s.limOnly && !(s.t > 0))   // 🆕 75차 : 전화·연락처·설정 — 하루 한도·취침은 안 걸리고 앱별 시간만 걸린다
     return /settings/.test(pkg)
       ? box('blue', '하루 한도 미적용 앱', '이 앱에 시간을 정하면 그 시간만큼만 사용 · 강력 모드를 켠 폰은 한도·취침 잠금 때 설정 앱도 잠깁니다')
-      : box('blue', '하루 한도 · 취침 시간에도 사용 가능', '이 앱에 시간을 정하면 그 시간만큼만 사용 · 걸려 오는 전화 받기 · 112 · 119는 항상 가능');
+      : box('blue', /contacts/.test(pkg) ? '하루 한도 · 취침 시간에도 사용 가능 (강력 모드를 켜면 잠깁니다)' : '하루 한도 · 취침 시간에도 사용 가능', '이 앱에 시간을 정하면 그 시간만큼만 사용 · 걸려 오는 전화 받기 · 112 · 119는 항상 가능');
   if(s.exempt)
     return box('blue', '시간 미차감 앱 (매장 설정)', '하루 한도·앱 시간 미적용 · 차단만 가능');
   if(s.isWl)
@@ -7812,7 +7817,7 @@ async function approveReq(d, allowAs){
     const allow=J(ST.pol.chrome_allowed_domains,[]);
     if(!allow.includes(add)) allow.push(add);
     await savePol([{key:'chrome_allowed_domains', value:JSON.stringify(allow)}]);
-    await clientFor(ST.server).from('access_requests').delete().eq('device_code',ST.code).eq('domain',d);
+    { const { error } = await clientFor(ST.server).from('access_requests').delete().eq('device_code',ST.code).eq('domain',d); if(error) throw srvErr(error); }
     ST.reqs=(ST.reqs||[]).filter(r=>r.domain!==d);
     loading(false); toast(add+' 차단을 풀었습니다'); openReq();
   }catch(e){ loading(false); toast('실패: '+e.message); }
@@ -7820,7 +7825,7 @@ async function approveReq(d, allowAs){
 async function rejectReq(d){
   loading(true);
   try{
-    await clientFor(ST.server).from('access_requests').delete().eq('device_code',ST.code).eq('domain',d);
+    { const { error } = await clientFor(ST.server).from('access_requests').delete().eq('device_code',ST.code).eq('domain',d); if(error) throw srvErr(error); }
     ST.reqs=(ST.reqs||[]).filter(r=>r.domain!==d);
     loading(false); toast('거절했습니다'); openReq();
   }catch(e){ loading(false); toast('실패: '+e.message); }
@@ -7932,7 +7937,7 @@ function openAllow(){
   const reqd = reqDone('chrome_requested');
   const state = chromeOn
     ? `<div class="bignote on"><div class="bt">✅ 지금 자녀폰 크롬이 켜져 있습니다</div>
-         아래 목록에 있는 사이트만 열립니다. 새로 넣으면 자녀폰에 곧 적용됩니다.</div>`
+         ${allow.length ? '아래 목록에 있는 사이트만 열립니다. 새로 넣으면 자녀폰에 곧 적용됩니다.' : '<b>지금은 넣은 사이트가 없어 인터넷이 제한 없이 열립니다.</b> 사이트를 하나라도 넣으시면 그때부터 넣은 사이트만 열립니다.'}</div>`
     : `<div class="bignote off"><div class="bt">⛔ 지금 자녀폰 크롬이 꺼져 있습니다</div>
          그래서 사이트를 넣어도 <b>아직은 열리지 않습니다.</b><br>
          크롬 켜기는 <b>매장에서만</b> 할 수 있습니다. 아래 버튼을 누르면 매장이 확인하고 켜 드립니다.
@@ -7942,7 +7947,7 @@ function openAllow(){
   openSub('열어 준 사이트', `
     <div class="xbox"><div class="xi">${icoImg('allow','')}</div><div class="xt">
       <div class="xh">자녀폰 인터넷(크롬)은 <b>여기 적힌 사이트만</b> 열립니다</div>
-      <div class="xd">나머지 인터넷은 전부 막혀 있습니다. 학교·숙제·인강 사이트를 넣어 주시면 그 사이트만 열립니다.</div>
+      <div class="xd">${allow.length ? '나머지 인터넷은 전부 막혀 있습니다. ' : ''}학교·숙제·인강 사이트를 넣어 주시면 그 사이트만 열립니다.</div>
     </div></div>
 
     <div class="sec">누가 무엇을 바꿀 수 있나요?</div>
@@ -8167,6 +8172,7 @@ ${_g.desc}
   try{
     await freshPol(['chrome_allowed_domains']);
     const allow=J(ST.pol.chrome_allowed_domains,[]).filter(x=>x!==d);
+    if(!allow.length && !confirm('마지막 사이트입니다. 지우면 막히는 것이 아니라 인터넷이 제한 없이 전부 열립니다. 그래도 지울까요?')){ loading(false); return; }
     await savePol([{key:'chrome_allowed_domains', value:JSON.stringify(allow)}]);
     loading(false); toast(d+' 삭제했습니다'); openAllow();
   }catch(e){ loading(false); toast('실패: '+e.message); }
@@ -8345,7 +8351,7 @@ function openAppTime(pkg, from){
   }
   openSub((app.app_name||pkg) + ' · 시간 제한', `
     <div id="appStatus">${appStatusHtml(pkg)}</div>
-    <div class="note">요일별 이 앱 사용시간 · 선택 즉시 저장<br>${stA.limOnly?"하루 한도와 따로 계산 · 정한 시간만큼만 사용":"하루 한도 안에서 같이 차감"}${(stA.exempt||stA.essential)?' · <b>이 앱은 시간 제한 미적용 (위 안내)</b>':''}</div>
+    <div class="note">요일별 이 앱 사용시간 · 선택 즉시 저장<br>${stA.limOnly?"하루 한도와 따로 계산 · 정한 시간만큼만 사용":ST.pol.daily_limit_enabled!=='true'?"하루 한도가 꺼져 있어 이 앱 시간만 봅니다":limitSep()?"하루 한도와 따로 계산":"하루 한도 안에서 같이 차감"}${(stA.exempt||stA.essential)?' · <b>이 앱은 시간 제한 미적용 (위 안내)</b>':''}</div>
     <div class="card">${rows}</div>
     ${appBonusCard(pkg)}
     <button class="btn btn-g" onclick="closeSub()">뒤로</button>`,
@@ -8413,11 +8419,12 @@ async function setAppMode(pkg, mode){
   }
   // 🆕 33차 : 막힌 앱을 「제한 없음」·「일일한도 중 무제한」으로 바꾸면 막기가 풀린다 → 한 번 묻는다
   //   (기본 막기 앱은 「제한 없음」으로는 안 풀린다 — 자녀앱 AutoBlock 이 계속 막는다 · 「일일한도 중 무제한」만 푼다)
+  loading(true); try{ await freshPol(APP_LISTS); }catch(e){ loading(false); toast(e.message); return; } loading(false);   // 111차 : 서버 값을 먼저 읽고 묻는다
   if(mode==='UNLIMITED' && !confirmOpenBlocked(pkg, '「일일한도 중 무제한」으로 바꾸면')) return;
   if(mode==='NONE'){ const s=appStateOf(pkg); if((s.inBl||s.m.mode==='BLOCK') && !confirm('지금 차단 중인 앱.' + String.fromCharCode(10, 10) + '「제한 없음」으로 바꾸면 차단 해제. 계속?')) return; }   // 🆕 44차 : 짧게
   loading(true);
   try{
-    await freshPol(APP_LISTS); await savePol(appModeRows(pkg, mode));
+    await savePol(appModeRows(pkg, mode));
     loading(false); toast('저장 완료 · 자녀폰 즉시 반영'); openAppMode(pkg);
     logSetting(_appNm(pkg) + ' → ' + ({ BLOCK:'즉시 차단', BLOCK_HIDE:'즉시 차단 + 앱 아이콘 숨기기', HIDE:'앱 아이콘 숨기기', UNLIMITED:'일일한도 중 무제한', NONE:'제한 없음' }[mode] || mode) + '으로 바꿨습니다');   // 🧾 34차 · 41차 새 이름
   }catch(e){ loading(false); toast('실패: '+e.message); }
@@ -8455,10 +8462,11 @@ async function awSheetSave(pkg, i){
 }
 async function saveAppWeek(pkg, week){
   // 🆕 33차 : 막힌 앱에 시간을 주면 막기가 풀린다(blocked_apps 에서 빠지고 · 기본 막기도 「일부러 허용」으로 본다) → 한 번 묻는다
+  loading(true); try{ await freshPol(APP_LISTS); }catch(e){ loading(false); toast(e.message); appWeekReopen(pkg); return; } loading(false);
   if(!week.every(v=>v===0) && !confirmOpenBlocked(pkg, '시간 제한을 정하면')) { appWeekReopen(pkg); return; }
   loading(true);
   try{
-    await freshPol(APP_LISTS); await savePol(appWeekRows(pkg, week));
+    await savePol(appWeekRows(pkg, week));
     loading(false); toast('저장 완료 · 자녀폰 즉시 반영'); appWeekReopen(pkg);
     logSetting(_appNm(pkg) + ' 시간 제한을 바꿨습니다');   // 🧾 34차 · 41차
   }catch(e){ loading(false); toast('실패: '+e.message); }
@@ -8565,7 +8573,7 @@ function commsOffCard(scope){
   const onP = p[kP]==='true', onS = p[kS]==='true';
   const pic = gaPair(
     gaFull({ emo:'📞', txt:'전화 됩니다', sub:'끄기 전', bg:'#F4F7FC' }),
-    gaFull({ emo:'📵', txt:'전화 · 문자 막힙니다', sub:'112 · 119 · SOS 번호만', bg:'#FFF1E6', fg:'#C2410C' }),
+    gaFull({ emo:'📵', txt:'전화 · 문자 막힙니다', sub:'걸기 112·119 · 받기 SOS 번호만', bg:'#FFF1E6', fg:'#C2410C' }),
     '끄기 전', '켜면', false, '전화·문자 끄기 전후');
   const row = (k,on,t,d)=>`<div class="xsw"><div class="grow"><div class="ttl">${t}</div><div class="val">${d}</div>
       <span class="xst ${on?'on':''}">${on?'켜짐 — 막고 있습니다':'꺼짐'}</span></div>
@@ -9375,7 +9383,7 @@ function liveSummary(){
 
 async function openLive(){
   loading(true);
-  await liveReload();
+  if(!await liveReload()) toast('서버와 연결이 끊겨 조금 전 내용을 보여 드립니다');
   // 🆕 2026-11-10 : 앱 이름 옆에 아이콘. 🔴 앱 목록이 비어 있을 때 한 번 읽힌 빈 결과가 남아 있으면 다시 읽는다
   try{ const M = ST.appMeta; await loadAppMeta(!!(M && M.code === ST.code && !Object.keys(M.icons||{}).length && (ST.apps||[]).length)); }catch(e){}          // 앱별 「오늘 쓴 시간」까지 읽어야 남은 시간이 나온다
   loading(false);
@@ -9390,7 +9398,7 @@ function liveTimer(){
     if(!t || t.textContent!=='실시간 제한 상태'){ clearInterval(LIVE_TIMER); LIVE_TIMER=null; return; }
     // 화면을 켜둔 채 주머니에 넣어도 계속 돌던 문제 — 안 보이면 서버를 치지 않는다 (2026-08-31)
     if(document.hidden) return;
-    await liveReload();
+    if(!await liveReload()) return;   // 못 읽었으면 화면을 그대로 둔다
     const y0 = window.scrollY;   // 109차 : 다시 그릴 때 맨 위로 튀던 것 — 보던 자리를 지킨다
     if((document.getElementById('sTitle')||{}).textContent !== '실시간 제한 상태') return;   // 읽는 사이 다른 화면으로 갔으면 다시 끌고 오지 않는다
     paintLive(); window.scrollTo(0, y0);
@@ -9410,6 +9418,7 @@ async function liveReload(){
       sb.from('app_usage_history').select('app_package,minutes').eq('device_code',ST.code).eq('date',today)
     ]);
     if(ST.code !== code0) return false;
+    { const bad = [polR,devR,useR,appR].find(r => r.error); if(bad){ console.warn('liveReload 오류:', bad.error.message); srvDown(srvErr(bad.error).message); return false; } }   // 111차 : 못 읽었으면 있던 값을 0 으로 덮지 않는다
     if(polR.data){ const o={}; polR.data.forEach(r=>o[r.key]=r.value); ST.pol=o; }
     if(devR.data) ST.dev=Object.assign({}, ST.dev, devR.data);   // 85차 : 통째로 바꾸면 시내YouTube 열쇠(yt_token)가 사라져 허락 · 추가가 안 됐다
     ST.usage = useR.data;
@@ -11910,6 +11919,8 @@ async function poffWrite(map, logText){
   if (Number(ST.pol?.app_version_code || 0) < POFF_OK_MIN_VER){ toast('자녀앱 업데이트 뒤에 쓸 수 있습니다'); return; }
   loading(true);
   try{
+    const seen = JSON.stringify(poffVals()); await freshPol([1,2,3,4,5,6,7].map(d => 'poff_ok_day_' + d));
+    if (JSON.stringify(poffVals()) !== seen){ loading(false); POFF_SEL = null; toast('그 사이 다른 곳에서 바뀌었습니다 · 지금 값을 확인하고 다시 저장해 주세요'); openLoc(LOC.day); return; }
     const rows = []; for (let d = 1; d <= 7; d++) rows.push({ key:'poff_ok_day_' + d, value: map[d] || '미설정' });
     await savePol(rows); loading(false);
     if (!Object.keys(map).length) POFF_SEL = null;   // 모두 지웠으면 다음에 그릴 때 월~금 기본으로
@@ -14019,7 +14030,7 @@ function mgEmpty(k){
 }
 async function mgRead(keys){
   const { data, error } = await clientFor(ST.server).from('policies').select('key,value').eq('device_code', ST.code).in('key', keys);
-  if(error) throw error;
+  if(error) throw srvErr(error);
   const o = {}; (data || []).forEach(r => o[r.key] = String(r.value)); return o;
 }
 const mgNotReq = r => r.key !== 'time_request' && r.key !== 'app_time_request';   // 아이 요청 칸은 폰이 언제든 새로 적는다 → 확인 · 되돌리기에서 뺀다
@@ -14028,7 +14039,7 @@ async function mgSave(rows){
   await savePol(rows);
   const chk = rows.filter(mgNotReq), keys = chk.map(r => r.key);
   for(let i = 0; i < 2; i++){
-    const got = await mgRead(keys);
+    let got; try{ got = await mgRead(keys); }catch(e){ await new Promise(res => setTimeout(res, 1200)); continue; }   // 111차 : 저장은 됐다 — 확인만 못 한 것을 「바꾸지 못했습니다」라고 하지 않는다
     if(chk.every(r => mgNorm(got[r.key]) === mgNorm(r.value))) return true;
     await new Promise(res => setTimeout(res, 1200));
   }
