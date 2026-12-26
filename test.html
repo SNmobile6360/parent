@@ -1553,6 +1553,32 @@
   /* 실시간 제한 상태 : 그림 뺀 큰 카드 · 잠기는 조건 칸 */
   .lvx{padding:15px 16px}
   .why4 > div{font-weight:700;font-size:12.3px;padding:10px 3px 8px}
+  /* 109차 : 쓸 수 있는 앱 · 잠긴 앱 (접었다 폈다) */
+  .laFold{border-radius:14px;border:1.5px solid #ABEFC6;background:#F6FEF9;margin-top:10px;overflow:hidden}
+  .laFold.no{border-color:#FDA29B;background:#FFFBFA}
+  .laHd{display:flex;align-items:center;gap:10px;width:100%;padding:12px 13px;border:0;background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer}
+  .laHd .grow{flex:1 1 auto;min-width:0}
+  .laFold:first-child{margin-top:0}
+  .laPv i{font-style:normal;white-space:nowrap}
+  .laDn{width:100%;border:1px solid #D0D5DD;background:#fff;border-radius:11px;padding:11px;font:inherit;font-size:13.5px;font-weight:800;color:#475467;cursor:pointer}
+  .laNm{display:inline-block;border-radius:9px;padding:4px 10px;font-size:14.5px;font-weight:800;background:#DCFAE6;color:#067647}
+  .laFold.no .laNm{background:#FEE4E2;color:#B42318}
+  .laPv{font-size:13.6px;font-weight:700;color:#344054;margin-top:7px;line-height:1.5;word-break:keep-all}
+  .laCv{flex:0 0 auto;font-size:13px;font-weight:800;color:#475467;background:#fff;border:1px solid #D0D5DD;border-radius:9px;padding:6px 9px;white-space:nowrap}
+  .laBd{padding:0 13px 13px;display:flex;flex-wrap:wrap;gap:7px}
+  .laBd.shut{display:none}
+  .laAp{display:inline-flex;align-items:center;gap:6px;border-radius:12px;padding:5px 10px 5px 6px;font-size:13.5px;font-weight:700;background:#fff;border:1px solid #ABEFC6;color:#05603A;max-width:100%}
+  .laAp.no{border-color:#FDDCD8;color:#7A271A}
+  .laAp.sms{background:#FEE4E2;border:2px solid #F04438;color:#B42318;font-weight:900}
+  .laAp .aico,.laAp .aico-x,.laAp .laHm{width:24px;height:24px;border-radius:7px;flex:0 0 auto;margin:0}
+  .laAp.no .aico{filter:grayscale(1);opacity:.6}
+  .laAp .laHm{display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+  .laAp em{font-style:normal;font-size:11.5px;font-weight:800;color:#667085;background:#F2F4F7;border-radius:6px;padding:1px 6px;white-space:nowrap}
+  .laNt{font-size:13px;color:#667085;font-weight:600;margin-top:10px;line-height:1.55}
+  .laLk{display:block;width:100%;text-align:left;border:0;margin-top:9px;background:#EFF6FF;border-radius:12px;padding:12px 13px;font:inherit;font-size:14px;font-weight:800;color:#1D4ED8;cursor:pointer}
+  .laTb{display:flex;gap:6px;margin-top:2px}
+  .laTb button{flex:1;border:0;font:inherit;font-size:13px;font-weight:800;padding:10px 2px;border-radius:11px;background:#F2F4F7;color:#475467;cursor:pointer}
+  .laTb button.on{background:#1B3A8F;color:#fff}
   /* 🙋 79차 : 아이 요청이 있으면 홈 맨 위에 빨간 칸 — 손님 「허용요청 알림을 눌러도 어디 있는지 못 찾는다」(새 화면·옛날 화면 둘 다) */
   .reqTop{display:flex;align-items:center;gap:12px;background:#FEF3F2;border:2px solid #F04438;border-radius:16px;padding:14px;margin:0 0 12px;cursor:pointer}
   .reqTop:active{transform:scale(.99)}
@@ -2569,7 +2595,7 @@ async function enterMain(){
 //   ※ PIN 통과 후에만 기록한다 (코드만 아는 사람이 연동 표시를 남기지 못하게)
 const WEB_VER = '1.0';
 // 🆕 배포할 때마다 여기만 고치면 전산 표시가 바뀝니다. (부모앱 VERSION_LABEL 과 같은 역할)
-const WEB_LABEL = '12월26일 108차 테스트판 · 앱 없이 켜 둔 시간 겹침 뺌';
+const WEB_LABEL = '12월26일 109차 테스트판 · 쓸 수 있는 앱 · 잠긴 앱';
 // 🔔 도착·출발 알림을 고객께 여는 스위치 — 서버 sn_loc_flags.zone_push 를 켜는 날 고객판도 true 로(켜기 전 : 위치기반서비스 신고 확인). 알림을 말하는 글은 전부 이 값을 본다.
 const ZONE_PUSH_READY = true;
 // 🆕 2026-10-06 : 기록이 실패했는지 기억한다. 실패했으면 다음에 앱으로 돌아올 때 다시 시도한다.
@@ -4737,6 +4763,7 @@ const FEATURES = [
 { k:'live', t:'🟢 실시간 제한 상태', sub:'실시간 제한 상태',
   one:'잠김 여부 · 사유 · 해제 시각',
   what:['자녀폰이 <b>지금</b> 어떤 상태인지 한 화면에 모아 보여드립니다. 오늘 쓴 시간, 남은 시간, 잠겨 있는지 아닌지.',
+        '폰이 잠겼을 때 <b>쓸 수 있는 앱과 잠긴 앱</b>을 나눠서 보여드립니다. 누르면 펼쳐집니다.',
         '자녀폰이 인터넷에 연결될 때마다 올려보내는 기록을 읽어옵니다. 그래서 <b>자녀폰이 꺼져 있으면 마지막으로 올라온 값</b>이 보입니다.'],
   when:['「지금 쓰고 있나?」가 궁금할 때 가장 먼저 열어보는 화면입니다.'],
   art:{ kind:'bar', t1:'38분 / 2시간', t2:'2시간 / 2시간', lc:'아직 남았습니다', rc:'다 썼습니다 — 잠깁니다', alt:'남은 시간과 다 쓴 상태 비교' } },
@@ -5133,7 +5160,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 108;
+const PW_REV = 109;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -9307,6 +9334,9 @@ async function openLive(){
   try{ const M = ST.appMeta; await loadAppMeta(!!(M && M.code === ST.code && !Object.keys(M.icons||{}).length && (ST.apps||[]).length)); }catch(e){}          // 앱별 「오늘 쓴 시간」까지 읽어야 남은 시간이 나온다
   loading(false);
   paintLive();
+  liveTimer();
+}
+function liveTimer(){
   clearInterval(LIVE_TIMER);
   // 30초마다 조용히 다시 읽는다. 화면을 벗어나면 스스로 멈춘다.
   LIVE_TIMER = setInterval(async ()=>{
@@ -9315,7 +9345,9 @@ async function openLive(){
     // 화면을 켜둔 채 주머니에 넣어도 계속 돌던 문제 — 안 보이면 서버를 치지 않는다 (2026-08-31)
     if(document.hidden) return;
     await liveReload();
-    paintLive();
+    const y0 = window.scrollY;   // 109차 : 다시 그릴 때 맨 위로 튀던 것 — 보던 자리를 지킨다
+    if((document.getElementById('sTitle')||{}).textContent !== '실시간 제한 상태') return;   // 읽는 사이 다른 화면으로 갔으면 다시 끌고 오지 않는다
+    paintLive(); window.scrollTo(0, y0);
   }, 30000);
 }
 
@@ -9451,6 +9483,117 @@ function why4Html(){
       return '<div class="' + (act === k ? 'act' : (on === false ? 'off' : (on ? 'on' : ''))) + '">' + t + '<br><span>' + lbl + '</span></div>';
     }).join('') + '</div>';
 }
+// ══════════ 📂 109차 (2026-12-26) 쓸 수 있는 앱 · 잠긴 앱 — 대표점장 「앱이 많을 수 있으니 폴더 형태로 접었다 폈다」 ══════════
+//  계기 : 박온후 아버님 「하루 시간을 다 썼는데 문자가 안 된다 · 문자 끄기는 안 켰다」. 잠기면 무엇이 되고 안 되는지 이 화면에 없었다.
+//  🔴 판정은 자녀앱(v136 UsageMonitorService · DailyLimitLockActivity · DowntimeLockActivity)과 같아야 한다. 자녀앱 잠금 규칙을 바꾸면 여기도 같이 바꾼다.
+//   · 하루 시간 소진 : 강력 모드 꺼짐 = 필수 앱(전화 · 연락처 · 설정) · 시계 · 무제한 · 미차감 앱이 열림 / 켜짐 = 전화 · 시계 · 무제한 · 미차감 앱만
+//   · 취침 · 학원    : 꺼짐 = 필수 앱 · 시계 · 「취침시간 도중에도 쓰게 할 앱」 · 미차감 앱 / 켜짐 = 전화 · 시계 · 「취침시간 도중에도 쓰게 할 앱」만
+//   · 즉시 잠금      : 강력 모드와 상관없이 폰 전체 잠금 = 전화 · 시계 · 「취침시간 도중에도 쓰게 할 앱」만
+//   · 여러 잠금이 겹치면 **모두에서 열리는 앱만** 열린다. 따로 막은 앱 · 앱 시간을 다 쓴 앱은 어디서나 잠긴다.
+const LA_DIAL = ['com.samsung.android.dialer','com.google.android.dialer'];
+const LA_SMS = ['com.samsung.android.messaging','com.google.android.apps.messaging','com.samsung.android.mms','com.android.mms','com.android.messaging'];
+const LA_CLOCK = 'com.sec.android.app.clockpackage', LA_HOME = '#home';
+const LA_FIRST = ['com.kakao.talk','com.sec.android.app.camera','com.sec.android.gallery3d'];
+let LA = { ok:false, no:false, tab:'' };   // 펼친 칸 · 미리 보기 탭 — 30초마다 다시 그려도 그대로 남는다
+/** 지금 걸려 있는 잠금 — 순서와 조건은 why4Html · liveSummary 와 같다 */
+function laNow(){
+  const a = [], lim = liveTodayLimit();
+  if(forceLockLeft().on) a.push('force');
+  if(liveDowntime()) a.push('dt');
+  if(liveAcademy()) a.push('ac');
+  if(lim === 0 || (lim > 0 && lim - liveLimitBaseMin() <= 0)) a.push('lim');
+  return a;
+}
+function laFull(k){ const p = ST.pol || {};
+  return k === 'force' || (k === 'lim' ? p.daily_limit_lock_enabled === 'true' : p.downtime_lock_enabled === 'true'); }
+/** 「전화 · 문자 끄기」 스위치가 이 잠금에서 켜져 있나 */
+function laComms(k, what){ const p = ST.pol || {}; return k !== 'force' && afVer(p) >= 41 && p[(k === 'lim' ? 'limit_' : 'dt_') + what + '_off'] === 'true'; }
+/** 이 앱이 잠금 k 때 열리나 — 따로 막은 앱인지는 laList 가 먼저 본다 */
+function laOpen(pkg, k, s){
+  const p = ST.pol || {}, full = laFull(k);
+  if(pkg === LA_HOME) return !full;
+  if(LA_DIAL.includes(pkg)) return !laComms(k, 'phone');
+  if(pkg === LA_CLOCK) return true;
+  if(LA_SMS.includes(pkg) && laComms(k, 'sms')) return false;
+  if(full && k !== 'force' && ['com.android.settings','com.samsung.android.settings'].includes(pkg)) return false;   // 강력 모드는 설정 앱을 무제한으로 풀어 둬도 잠근다(kioskExtraBlockPackages)
+  const ess = !full && ESSENTIAL_PKGS.includes(pkg);
+  if(k === 'lim') return ess || s.isWl || s.exempt || (s.left > 0 && (limitSepReal(p) || !limitStrict() || s.ab > 0));
+  if(k === 'force') return J(p.ignore_dt_apps, []).includes(pkg) || pkg === 'com.skt.prod.dialer' || pkg === 'com.android.dialer';
+  return ess || (!full && s.exempt) || J(p.ignore_dt_apps, []).includes(pkg);
+}
+function laName(pkg){ return pkg === LA_HOME ? '홈 화면' : LA_SMS.includes(pkg) ? '문자(메시지)' : pkg === LA_CLOCK ? '시계·알람'
+  : (ST.apps.find(a => a.app_package === pkg) || {}).app_name || pkg; }
+/** 잠금 목록(kinds)이 모두 걸렸을 때 { ok:[…], no:[…] } */
+function laList(kinds){
+  const ok = [], no = [], seen = new Set();
+  const all = (ST.apps || []).map(a => a.app_package).filter(k => k && k !== 'com.example.studyphone' && !seen.has(k) && seen.add(k));
+  if(!all.length) return { ok, no };
+  [...all, LA_HOME].forEach(pkg => {
+    const s = appStateOf(pkg);
+    const tag = pkg === LA_HOME ? '' : s.isHid ? '숨김' : s.blocked ? '항상 차단' : (s.t > 0 && s.left <= 0 && !s.exempt && !s.essential) ? '앱 시간 소진' : '';
+    const shut = kinds.filter(k => !laOpen(pkg, k, s));
+    const it = { pkg, nm:laName(pkg), tag, shut };
+    (tag || shut.length ? no : ok).push(it);
+  });
+  const rk = x => x.tag ? 90 : LA_SMS.includes(x.pkg) ? 0 : LA_DIAL.includes(x.pkg) ? 1 : x.pkg === LA_CLOCK ? 2 : LA_FIRST.includes(x.pkg) ? 3 + LA_FIRST.indexOf(x.pkg) : x.pkg === LA_HOME ? 80 : ESSENTIAL_PKGS.includes(x.pkg) ? 10 : 20;
+  const by = (a, b) => rk(a) - rk(b) || a.nm.localeCompare(b.nm, 'ko');
+  return { ok:ok.sort(by), no:no.sort(by) };
+}
+function laFoldHtml(id, title, L){
+  const open = LA[id], pv = L.slice(0, 3).map(x => esc(x.nm)).join(' · ') + (L.length > 3 ? ' <i>외 ' + (L.length - 3) + '개</i>' : '');
+  return '<div class="laFold ' + id + '"><button type="button" class="laHd" aria-expanded="' + open + '" onclick="laToggle(this,&#39;' + id + '&#39;)">'
+    + '<span class="grow"><span class="laNm">' + title + ' ' + L.length + '개</span><span class="laPv" style="display:block">' + (pv || '없습니다') + '</span></span>'
+    + '<span class="laCv">' + (open ? '접기 ▴' : '펼치기 ▾') + '</span></button>'
+    + '<div class="laBd' + (open ? '' : ' shut') + '">' + L.map(x => '<span class="laAp' + (id === 'no' ? ' no' : '') + (id === 'no' && LA_SMS.includes(x.pkg) ? ' sms' : '') + '">'
+        + (x.pkg === LA_HOME ? '<span class="laHm">🏠</span>' : appIcoHtml(x.pkg)) + esc(x.nm) + (x.tag ? '<em>' + x.tag + '</em>' : '') + '</span>').join('')
+    + (L.length > 12 ? '<button type="button" class="laDn" onclick="laShut(this,&#39;' + id + '&#39;)">접기 ▴</button>' : '') + '</div></div>';
+}
+function laToggle(btn, id){
+  LA[id] = !LA[id];
+  const box = btn.parentElement;
+  box.querySelector('.laBd').classList.toggle('shut', !LA[id]);
+  box.querySelector('.laCv').textContent = LA[id] ? '접기 ▴' : '펼치기 ▾';
+  btn.setAttribute('aria-expanded', LA[id]);
+}
+/** 긴 목록 맨 아래 「접기」 — 접은 뒤 그 칸 머리줄이 보이게 올린다 */
+function laShut(b, id){ const f = b.closest('.laFold'); laToggle(f.querySelector('.laHd'), id); const y = f.getBoundingClientRect().top; if(y < 90) window.scrollBy(0, y - 90); }
+/** 문자 설정 화면으로 — 뒤로 누르면 이 화면으로 돌아온다 */
+function laGo(fn){ const n = navStack.length; fn(); if(navStack.length > n) navStack[navStack.length - 1] = () => { paintLive(); liveTimer(); }; }
+function laTab(k){ LA.tab = k; const el = document.getElementById('laBox'); if(el) el.innerHTML = laInner(); }
+function laInner(){
+  const p = ST.pol || {}, now = laNow();
+  let kinds = now, tabs = '';
+  if(!now.length){
+    const T = [];
+    if(p.daily_limit_enabled === 'true') T.push(['lim', '하루 시간 소진']);
+    if(p.dt_enabled === 'true' || p.dt2_enabled === 'true') T.push(['dt', p.dt_enabled !== 'true' ? '학원 시간' : p.dt2_enabled === 'true' ? '취침 · 학원' : '취침 시간']);
+    T.push(['force', '즉시 잠금']);
+    if(!T.some(t => t[0] === LA.tab)) LA.tab = T[0][0];
+    kinds = [LA.tab];
+    tabs = '<div class="laTb">' + T.map(t => '<button type="button" class="' + (t[0] === LA.tab ? 'on' : '') + '" onclick="laTab(&#39;' + t[0] + '&#39;)">' + t[1] + '</button>').join('') + '</div>';
+  }
+  const L = laList(kinds);
+  if(!L.ok.length && !L.no.length) return tabs + '<div class="empty">앱 목록이 없습니다<br><span class="sm">자녀폰이 인터넷에 연결되면 표시됩니다</span></div>';
+  let h = tabs + laFoldHtml('ok', '쓸 수 있는 앱', L.ok) + laFoldHtml('no', now.length ? '잠긴 앱' : '잠기는 앱', L.no);
+  const callOff = kinds.some(k => laComms(k, 'phone'));
+  if(callOff) h += '<div class="laNt">' + (now.length && kinds.every(k => k === 'ac' || !laComms(k, 'phone')) ? '「전화 끄기」를 켜 두셔서 전화 걸기가 막힙니다. 걸려 오는 전화는 받을 수 있습니다.' : '「전화 끄기」를 켜 두셔서 전화도 막힙니다. 112 · 119와 긴급 연락처(SOS)에서 오는 전화는 됩니다.') + '</div>';
+  else if(kinds.some(laFull)) h += '<div class="laNt">잠금 화면이 폰 전체를 덮습니다. 전화는 잠금 화면의 「긴급전화」로 걸 수 있습니다.</div>';
+  const sms = L.no.find(x => LA_SMS.includes(x.pkg) && !x.tag);
+  if(sms){
+    h += '<div class="laNt">받은 문자는 지워지지 않습니다. 잠금이 풀리면 볼 수 있습니다.</div>';
+    const off = sms.shut.filter(k => laComms(k, 'sms')), rest = sms.shut.filter(k => !laComms(k, 'sms'));
+    const lk = (fn, t) => '<button type="button" class="laLk" onclick="' + fn + '">💬 ' + t + String.fromCharCode(160) + '›</button>';
+    if(off.includes('lim')) h += lk('laGo(openLimit)', '하루 시간 소진 후 「문자 끄기」 바꾸기');
+    if(off.some(k => k !== 'lim')) h += lk('laGo(openDt)', '취침 · 학원 시간 「문자 끄기」 바꾸기');
+    if(rest.includes('lim')) h += lk('laGo(()=>openAppMode(&#39;' + sms.pkg + '&#39;))', '하루 시간을 다 써도 문자는 쓰게 하기');
+    if(rest.some(k => k !== 'lim')) h += lk('laGo(openIgnoreDt)', '취침·학원·즉시 잠금 때도 문자 쓰게 하기');
+    if(rest.includes('lim') && rest.some(k => k !== 'lim')) h += '<div class="laNt">지금은 잠금이 두 가지라 위 두 곳을 모두 바꾸셔야 문자가 열립니다.</div>';
+  }
+  return h;
+}
+function laHtml(){
+  return '<div class="sec">' + (laNow().length ? '지금 쓸 수 있는 앱 · 잠긴 앱' : '폰이 잠기면 쓸 수 있는 앱') + newBadge(109) + '</div><div class="card" id="laBox">' + laInner() + '</div>';
+}
 function paintLive(){
   const p=ST.pol, appNm = k => (ST.apps.find(a=>a.app_package===k)||{}).app_name || k;
   const sum = liveSummary(), dt = liveDowntime(), nx = liveNextDowntime();
@@ -9536,7 +9679,7 @@ function paintLive(){
   //   🔴 큰 숫자·막대·남은 시간은 전부 `used`(폰이 깎은 값) — 28일·13대 사고의 해답(8-22). 한 군데만 바꾸면 또 갈라진다.
   const tips = [];
   if (hasPhoneCut && exemptGap >= 1)
-    tips.push((noAppCounted() ? (limitSep() ? '앱별 시간을 따로 세는 앱·시간 미차감 앱' : '시간 미차감 앱(전화·문자 등)') : (limitSep() ? '홈 화면·앱별 시간을 따로 세는 앱·시간 미차감 앱' : '홈 화면·시간 미차감 앱(전화·문자 등)'))
+    tips.push(((noAppCounted() ? '' : '홈 화면·') + (limitSep() ? '앱별 시간을 따로 세는 앱·' : '') + '일일한도 중 무제한 앱·시간 미차감 앱')
       + ' <b>' + fmtMin(exemptGap) + '</b> 제외 <span style="color:#98A2B3">(화면 켠 시간 전체 ' + fmtMin(screenMin) + ')</span>');
   if (lim > 0 && timed.length)
     tips.push('앱별 시간(' + timed.slice(0,3).map(t => '<b>' + esc(appNm(t.pkg)) + '</b> ' + fmtMin(t.min)).join(' · ') + (timed.length > 3 ? ' 외 ' + (timed.length - 3) + '개' : '') + ')'
@@ -9628,7 +9771,7 @@ function paintLive(){
     + (online ? '자녀폰 연결됨' : '자녀폰 꺼짐 또는 인터넷 끊김 · 다시 연결되면 자동 반영')
     + '<br>30초마다 자동 새로고칩니다</div>';
 
-  openSub('실시간 제한 상태', hero + why4Html() + dayBandHtml() + bar
+  openSub('실시간 제한 상태', hero + laHtml() + why4Html() + dayBandHtml() + bar
     + appBox
     + '<div class="sec">인터넷 · 기타 차단</div><div class="card" style="padding-top:2px">'+rows+'</div>'
     + foot
