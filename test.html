@@ -1177,6 +1177,26 @@
   .bioBtn{display:block;margin:18px auto 0;border:0;border-radius:999px;padding:13px 22px;font-size:16px;font-weight:800;font-family:inherit;background:#2563EB;color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.25);cursor:pointer}
   .bioBtn.back{background:#F2F4F7;color:#344054;box-shadow:none}
   .bioBtn.hide{display:none}
+  .bioBtn.ask{background:#EFF4FF;color:#1D4ED8;border:2px solid #BFD3FE;box-shadow:none}
+  .bioBtn.want{background:#ECFDF3;color:#067647;border:2px solid #ABEFC6;box-shadow:none}
+  /* 👆 2026-12-27 (113차) 지문 · 얼굴로 바꿔 드릴까요? — bioAskShow() */
+  .baCmp{display:flex;align-items:stretch;gap:8px;margin:4px 0 14px}
+  .baC{flex:1;min-width:0;border-radius:16px;padding:12px 8px;text-align:center;border:2px solid #E4E7EC;background:#F8FAFC}
+  .baC.new{border-color:#75E0A7;background:#ECFDF3}
+  .baC .k{display:inline-block;font-size:13px;font-weight:800;border-radius:99px;padding:3px 10px;background:#E4E7EC;color:#475467}
+  .baC.new .k{background:#067647;color:#fff}
+  .baC .g{height:52px;display:flex;align-items:center;justify-content:center;font-size:40px;line-height:1}
+  .baC .g.d{font-size:13px;gap:4px;color:#98A2B3}
+  .baC .t{font-size:15.5px;font-weight:800;color:#475467;line-height:1.4;word-break:keep-all}
+  .baC.new .t{color:#067647}
+  .baA{align-self:center;font-size:20px;color:#98A2B3}
+  .baPts{list-style:none;margin:0 0 12px;padding:0}
+  .baPts li{font-size:15.5px;line-height:1.55;color:#344054;padding:4px 0 4px 28px;position:relative;word-break:keep-all}
+  .baPts li::before{content:'✅';position:absolute;left:0}
+  .baWarn{background:#FFFAEB;border:1px solid #FEDF89;border-radius:13px;padding:10px 13px;font-size:14.5px;line-height:1.6;color:#93370D;margin-bottom:14px;word-break:keep-all}
+  #bioPop .ip{word-break:keep-all}
+  .baBtm{position:sticky;bottom:0;background:#fff;padding-top:8px;margin:0 -4px;padding-left:4px;padding-right:4px;box-shadow:0 -8px 10px -6px rgba(16,24,40,.10)}   /* 작은 폰 · 큰 글씨에서도 버튼은 늘 보이게 */
+  .baFail{background:#FEF3F2;border:1px solid #FECDCA;border-radius:13px;padding:10px 13px;font-size:14.5px;line-height:1.6;color:#B42318;margin-bottom:12px;word-break:keep-all}
   .lkBox{display:flex;flex-direction:column;gap:10px;margin:4px 0 14px}
   .lkOpt{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #EAECF0;border-radius:16px;padding:14px;cursor:pointer}
   .lkOpt.on{border-color:#2563EB;background:#F5F8FF}
@@ -2387,7 +2407,7 @@ async function verifyPin(){
       // 👆 2026-11-12 : 지문으로 연 세션에서 비밀번호가 꼭 필요한 일(위치 켜기 등)을 하던 중이면 이어서 한다
       if(!pinTarget && REAUTH_THEN){ const f=REAUTH_THEN; REAUTH_THEN=null; show('scMain'); try{ f(); }catch(e){ toast('이어서 하지 못했습니다: '+e.message); } return; }
       if(pinTarget){ const t=pinTarget; pinTarget=null; upsertKid(t); clearAddParam(); toast(`${t.name} 연결되었습니다`); openChild(t); }
-      else afterUnlock();
+      else{ bioAskSoon(); afterUnlock(); }   // 👆 113차 : 지문 · 얼굴로 바꿔 드릴까요?
     }
     else{ pinBuf=''; drawPin();
       const locked = recordPinFail();                 // 🆕 실패 기록 · 5회면 10분 잠금
@@ -2600,7 +2620,7 @@ async function enterMain(){
 //   ※ PIN 통과 후에만 기록한다 (코드만 아는 사람이 연동 표시를 남기지 못하게)
 const WEB_VER = '1.0';
 // 🆕 배포할 때마다 여기만 고치면 전산 표시가 바뀝니다. (부모앱 VERSION_LABEL 과 같은 역할)
-const WEB_LABEL = '12월27일 테스트판 112차 · 알림 숨기기 새 설계';
+const WEB_LABEL = '12월27일 테스트판 113차 · 지문 얼굴로 바꿔 드리기';
 // 🔔 도착·출발 알림을 고객께 여는 스위치 — 서버 sn_loc_flags.zone_push 를 켜는 날 고객판도 true 로(켜기 전 : 위치기반서비스 신고 확인). 알림을 말하는 글은 전부 이 값을 본다.
 const ZONE_PUSH_READY = true;
 // 🆕 2026-10-06 : 기록이 실패했는지 기억한다. 실패했으면 다음에 앱으로 돌아올 때 다시 시도한다.
@@ -3394,7 +3414,10 @@ function bioB64(buf){ let s = ''; new Uint8Array(buf).forEach(b => { s += String
   return btoa(s).split('+').join('-').split('/').join('_').split('=').join(''); }
 function bioUnB64(s){ s = String(s).split('-').join('+').split('_').join('/'); while (s.length % 4) s += '=';
   const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; }
-function bioName(){ return /iPhone|iPad|Macintosh/.test(navigator.userAgent || '') ? 'Face ID' : '지문'; }
+function bioName(){
+  const ua = navigator.userAgent || '';
+  if (/iPhone/.test(ua)){ const a = Math.max(screen.width, screen.height), b = Math.min(screen.width, screen.height); return b && a / b < 1.9 ? '지문' : 'Face ID'; }   // 113차 : 홈 버튼 아이폰(SE 등 16:9)은 지문
+  return /iPad|Macintosh/.test(ua) ? 'Face ID' : '지문'; }
 
 async function bioEnable(){
   if (!(await bioAvailable())){ toast('이 폰(브라우저)에서는 ' + bioName() + ' 잠금을 쓸 수 없습니다. 폰 설정에 지문·얼굴이 등록돼 있는지 봐 주세요'); return false; }
@@ -3432,12 +3455,15 @@ function bioPaintPinBtn(){
   const on = (!!bioSaved() && !pinTarget) || !!REAUTH_THEN;
   b.classList.toggle('hide', !on);
   b.classList.toggle('back', !!REAUTH_THEN);
+  b.classList.remove('ask', 'want');
+  if (!on) bioAskPinBtn();   // 👆 113차 : 아직 안 켠 폰에는 「다음부터 지문으로 열기」
   if (REAUTH_THEN) b.textContent = '← 취소하고 돌아가기';
   else if (on) b.textContent = (bioName() === 'Face ID' ? '🙂 Face ID 로 열기' : '👆 지문으로 열기');
 }
 /** 비밀번호 화면 아래 버튼 하나가 두 가지를 한다 — 평소엔 「지문으로 열기」, 재확인 중엔 「취소」 */
 function bioPinBtnClick(){
   if (REAUTH_THEN){ REAUTH_THEN = null; show('scMain'); paintMain(); return; }
+  if (!bioSaved()){ BA_WANT = !BA_WANT; bioPaintPinBtn(); return; }
   bioUnlockFromPin(false);
 }
 let BIO_BUSY = false;
@@ -3452,6 +3478,81 @@ async function bioUnlockFromPin(auto){
   sessionStorage.setItem('sinae_auth', '1');
   sessionStorage.setItem('sinae_auth_by', 'bio');      // 위치 켜기 같은 일에서 비밀번호를 한 번 더 묻는다
   afterUnlock();
+  // 🔑 113차 : 부모 열쇠(180일)는 비밀번호로 열 때만 기한이 밀렸다 → 지문으로만 여는 집도 밀어 둔다(조용히)
+  setTimeout(() => { kids().forEach(k => { if (locTokenOf(k.code)) locTokenCheck(k.code, k.server).catch(() => {}); }); }, 4000);
+}
+
+// ══════════ 👆 2026-12-27 (113차 · 대표점장) 「지문 · 얼굴로 바꿔 드릴까요?」 ══════════
+//   대표점장 : 「더보기 → 잠금 방식까지 들어가라고 알려 드려도 아는 분이 몇 없다 · 40~50대는 기능이 생긴 줄도 모른다」
+//   ① 비밀번호를 맞게 넣은 직후 창으로 여쭙는다 ② 비밀번호 화면에 「다음부터 지문으로 열기」 버튼을 늘 둔다.
+//   ▸ 「다음에」 = 3일 뒤 다시 · 모두 3번까지만. 그 뒤에는 ②만 남는다(귀찮게 하지 않는다).
+//   ▸ 안 뜨는 때 : 이미 켬 · 지문을 못 쓰는 폰 · 카톡 안 · 아이폰 사파리(홈 화면 앱과 저장 자리가 다르다) · 알림을 눌러 들어온 때 ·
+//     처음 영상이 뜨는 때 · 하루 한도 고르기 창이 떠 있을 때.
+const BA_KEY = 'sinae_bio_ask', BA_DAYS = 3, BA_MAX = 3;   // { n:여쭌 횟수, until:다음에 여쭐 때 }
+let BA_ON = false, BA_WANT = false, BA_CAN = null;          // BA_ON = 창이 떠 있거나 곧 뜬다
+function bioWord(){ return bioName() === 'Face ID' ? '얼굴 인식' : '지문'; }
+function bioAskPlace(){ try{ return !openModeInfo().inApp && (!isIosDev() || isStandalone()); }catch(e){ return false; } }
+function bioAskState(){ try{ return JSON.parse(localStorage.getItem(BA_KEY) || '{}') || {}; }catch(e){ return {}; } }
+async function bioAskCan(){ if (BA_CAN === null) BA_CAN = bioAskPlace() && await bioAvailable(); return BA_CAN; }
+function bioAskPinBtn(){
+  bioAskCan().then(can => {
+    const b = document.getElementById('bioBtn');
+    if (!can || !b || pinTarget || REAUTH_THEN || bioSaved()) return;
+    b.classList.remove('hide', 'back'); b.classList.toggle('ask', !BA_WANT); b.classList.toggle('want', BA_WANT);
+    b.textContent = (BA_WANT ? '✅ 비밀번호를 넣으시면 바꿔 드립니다' : (bioWord() === '지문' ? '👆 다음부터 지문으로 열기' : '🙂 다음부터 얼굴 인식으로 열기'));
+  });
+}
+async function bioAskSoon(){
+  const want = BA_WANT; BA_WANT = false;
+  if (bioSaved() || !bioAskPlace()) return;
+  if (!want){
+    const st = bioAskState();
+    if ((st.n || 0) >= BA_MAX || Date.now() < (st.until || 0) || PENDING_OPEN || !introSeen()) return;
+  }
+  BA_ON = true;
+  if (!(await bioAskCan())){ BA_ON = false; return; }
+  for (let i = 0; i < 60; i++){                       // 첫 화면이 다 뜰 때까지 기다린다(최대 18초)
+    await new Promise(r => setTimeout(r, 300));
+    const vis = id => { const e = document.getElementById(id); return !!e && !e.classList.contains('hide'); };
+    if (vis('scPin') || vis('scConnect') || vis('scSub')) continue;
+    if (document.getElementById('lmdPop') || document.getElementById('ntPop') || vis('instPop') || vis('scIntro') || baLoading()) continue;
+    if (!want) try{ localStorage.setItem(BA_KEY, JSON.stringify({ n:(bioAskState().n || 0) + 1, until:Date.now() + BA_DAYS * 864e5 })); }catch(e){}   // 뜬 것으로 센다 — 안 누르고 앱을 닫아도 매번 뜨지 않게
+    bioAskShow(''); return;
+  }
+  BA_ON = false;
+}
+function baLoading(){ const l = document.getElementById('load'); return !!l && !l.classList.contains('hide'); }
+function bioAskShow(fail){
+  let d = document.getElementById('bioPop');
+  if (!d){ d = document.createElement('div'); d.id = 'bioPop'; d.className = 'instPop'; document.body.appendChild(d); }
+  const w = bioWord(), f = w === '지문', ico = f ? '👆' : '🙂';
+  d.innerHTML = '<div class="ip"><div class="ipGrip"></div>' +
+    '<h3>비밀번호 대신<br><span style="color:#1D4ED8">' + w + '</span>으로 열게 해 드릴까요?</h3>' +
+    '<div class="baCmp"><div class="baC"><span class="k">지금</span><div class="g d">● ● ● ● ● ●</div><div class="t">숫자 6번 누르기</div></div>' +
+      '<div class="baA">➜</div>' +
+      '<div class="baC new"><span class="k">바꾸면</span><div class="g">' + ico + '</div><div class="t">' + (f ? '손가락 한 번 대기' : '화면 한 번 보기') + '</div></div></div>' +
+    '<div class="baWarn">⚠️ 이 폰에 <b>아이 ' + (f ? '지문' : '얼굴') + '</b>도 등록해 두셨다면 아이도 열 수 있습니다. 그런 폰은 지금처럼 비밀번호로 써 주세요.</div>' +
+    '<ul class="baPts"><li>비밀번호도 <b>그대로 쓸 수 있습니다</b>. ' + (f ? '지문이' : '얼굴 인식이') + ' 안 될 때 숫자로 여시면 됩니다</li>' +
+      '<li>' + (f ? '지문은' : '얼굴 정보는') + ' <b>부모님 폰 안에만</b> 있습니다. 저희에게 오지 않습니다</li></ul>' +
+    (fail ? '<div class="baFail">' + fail + '</div>' : '') +
+    '<div class="baBtm"><button class="instGo" id="baGo" onclick="bioAskYes()">' + ico + ' ' + w + '으로 바꾸기</button>' +
+    '<div class="ipSmall">확인 창이 뜨면 ' + (f ? '평소처럼 지문을 대 주세요' : '평소처럼 화면을 봐 주세요') + '</div>' +
+    '<button class="instLater" onclick="bioAskLater()">다음에 하겠습니다</button></div></div>';
+  if (fail){ const x = d.querySelector('.baFail'); if (x) x.scrollIntoView({ block:'center' }); }
+}
+function bioAskClose(){ const d = document.getElementById('bioPop'); if (d) d.remove(); BA_ON = false; NT_SHOWN = true; }   // 이번에는 공지 창을 또 띄우지 않는다
+function bioAskLater(){ bioAskClose(); }
+async function bioAskYes(){
+  const b = document.getElementById('baGo'); if (!b || b.disabled) return;
+  b.disabled = true;
+  const ok = await bioEnable();                       // 여기서 폰이 지문 · 얼굴을 한 번 확인한다
+  if (!document.getElementById('bioPop')) return;
+  if (!ok){ bioAskShow('아직 안 바뀌었습니다. 한 번 더 눌러 보시거나, 지금은 「다음에 하겠습니다」를 눌러 주세요.'); return; }
+  const w = bioWord(), f = w === '지문';
+  document.querySelector('#bioPop .ip').innerHTML = '<div class="ipGrip"></div><div class="ipIco">✅</div>' +
+    '<h3>다 됐습니다</h3><div class="ipTxt">다음에 여실 때부터 <b style="color:#067647">' + (f ? '지문을 대면' : '화면을 보시면') + '</b> 바로 열립니다.</div>' +
+    '<div class="ipGood">🔢 ' + (f ? '지문이' : '얼굴 인식이') + ' 안 될 때는 <b>비밀번호</b>로 여시면 됩니다<br>↩️ 다시 바꾸시려면 <b>더보기 → 잠금 방식</b></div>' +
+    '<button class="instGo" onclick="bioAskClose()">확인</button>';
 }
 
 /** 지문으로 연 세션에서 「비밀번호가 꼭 필요한 일」 — 비밀번호를 받고 이어서 한다 */
@@ -3477,6 +3578,7 @@ async function openLockType(){
                 : '이 폰(브라우저)에서는 쓸 수 없습니다 — 폰 설정에 지문·얼굴을 먼저 등록해 주세요', 'lockPickBio()', !can)}
     </div>
     <div class="note warn">🙅 <b>패턴은 만들지 않았습니다</b> — 손가락 자국이나 옆에서 보는 것만으로 아이가 알아내기 쉽습니다.</div>
+    <div class="note warn">⚠️ 이 폰에 <b>아이 지문이나 얼굴</b>도 등록해 두셨다면 아이도 열 수 있습니다. 그런 폰은 <b>비밀번호</b>로 써 주세요.</div>
     <div class="note">💡 알아 두세요<br>· 지문 정보는 <b>폰 밖으로 나가지 않습니다</b>. 저희도 볼 수 없습니다.<br>
       · 폰에 따라 지문이 안 될 때 <b>폰 잠금 비밀번호</b>를 대신 물을 수 있습니다(폰 설정).<br>
       · 위치 확인 켜기처럼 중요한 일은 <b>비밀번호를 한 번 더</b> 물어볼 수 있습니다.<br>
@@ -4481,7 +4583,7 @@ function ntToday(){ const d = new Date(); return d.getFullYear() + '-' + (d.getM
 function noticeAsk(force){
   try{
     if(!force){
-      if(NT_SHOWN || !ST.code || document.getElementById('lmdPop') || document.getElementById('ntPop')) return;
+      if(NT_SHOWN || !ST.code || BA_ON || document.getElementById('lmdPop') || document.getElementById('ntPop')) return;   // BA_ON : 113차 지문 여쭙는 창이 먼저
       if(PENDING_OPEN) return;   // 🙋 79차 : 알림을 눌러 들어온 이번엔 요청 화면을 덮지 않는다
       if(localStorage.getItem('notice_done') === NOTICE.id) return;
     }
@@ -5203,7 +5305,7 @@ function tzSet(z){
 //   ▸ PW_REV = 테스트판 차수. test.html 을 올릴 때마다 +1 한다.
 //   ▸ 새 기능 표시는 newBadge(넣은 차수) 또는 HTML 에 data-newrev="넣은 차수" — 차수가 2 지나면 저절로 안 보인다.
 //   ▸ 🔴 <span class="betabadge">새 기능</span> 을 글자로 박아 넣지 마라 — 안 지워진다(위치·잠금 방식이 몇 주째 남아 있었다).
-const PW_REV = 112;
+const PW_REV = 113;
 function newBadge(since){ return (PW_REV - since) < 2 ? ' <span class="betabadge">새 기능</span>' : ''; }
 function paintNewBadges(){
   try{ document.querySelectorAll('[data-newrev]').forEach(el => {
@@ -9019,7 +9121,7 @@ function limitModeAsk(){
   try {
     const p = ST.pol || {};
     if (!ST.code || !limitModeOk(p) || p.daily_limit_enabled !== 'true' || limitAppMode(p)) return;
-    if (document.getElementById('lmdPop')) return;
+    if (BA_ON || document.getElementById('lmdPop')) return;
     if (PENDING_OPEN) return;   // 🙋 79차 : 알림으로 들어온 이번엔 건너뜀(다음에 열 때 뜬다)
     LM_PICK = '';
     const d = document.createElement('div');
